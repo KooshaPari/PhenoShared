@@ -27,11 +27,11 @@ func runServe(args []string) error {
 	useLuna := fs.Bool("luna", false, "fall back to GPT-6-Luna over Codex OAuth when exhausted")
 	lunaAuth := fs.String("luna-auth", defaultLunaAuth(), "Codex OAuth credential file")
 	lunaModel := fs.String("luna-model", "gpt-6-luna", "model used for the Luna fallback")
-	freeAlias := fs.String("free-alias", "free", "virtual model name that fans out across the -free models")
+	freeAlias := fs.String("free-alias", "free", "virtual model alias; provider aliases include openrouter-free, nv-free, and kg-free")
 	freeModels := fs.String("free-models", "",
-		"comma-separated models the free alias may resolve to; empty discovers the -free ids upstream")
+		"comma-separated models the free alias may resolve to; empty discovers provider-marked free models upstream")
 	stickyTTL := fs.Duration("sticky-ttl", 12*time.Hour, "how long a session keeps its pinned key and model")
-	priority := fs.String("priority", "ocgo,minimax,luna",
+	priority := fs.String("priority", "ocgo,minimax,openrouter,nvidia,kilo,luna",
 		"fallback order: pooled families, then the luna OAuth login")
 	sessionCap := fs.Int("session-cap", 3,
 		"concurrently active sessions a provider accepts before new sessions go elsewhere")

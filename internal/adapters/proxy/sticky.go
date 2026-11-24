@@ -4,7 +4,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"math/rand"
 	"strings"
 	"sync"
 	"time"
@@ -24,7 +23,6 @@ type Sticky struct {
 
 	mu       sync.Mutex
 	entries  map[string]*stickyEntry
-	rand     *rand.Rand
 	lastGCAt time.Time
 }
 
@@ -32,7 +30,6 @@ type stickyEntry struct {
 	keyID    string
 	provider string
 	model    string
-	failed   map[string]bool
 	expires  time.Time
 }
 
@@ -45,7 +42,6 @@ func NewSticky(ttl time.Duration) *Sticky {
 	return &Sticky{
 		TTL:     ttl,
 		entries: map[string]*stickyEntry{},
-		rand:    rand.New(rand.NewSource(time.Now().UnixNano())),
 	}
 }
 
@@ -99,8 +95,11 @@ func (s *Sticky) Key(session string, usable func(id string) bool) string {
 	if !ok || time.Now().After(entry.expires) {
 		return ""
 	}
+	if entry.keyID == "" {
+		return ""
+	}
 	if !usable(entry.keyID) {
-		delete(s.entries, session) // the pinned key went on cooldown: re-pin on success
+		entry.keyID = "" // re-pin the key on success without losing provider/model affinity
 		return ""
 	}
 	return entry.keyID
@@ -166,7 +165,8 @@ func (s *Sticky) ActiveByProvider() map[string]int {
 	return counts
 }
 
-// Model resolves an alias to a concrete model, choosing once per session and keeping it.
+// Model resolves an alias to its successful concrete model when pinned, otherwise selecting
+// the first current candidate. Failed candidates are tracked by the request handler, not here.
 //
 // `candidates` is the alias's pool (for `free`, every model whose id ends in `-free`). An empty
 // or single-element list is returned unchanged, so this is a no-op for normal model names.
@@ -188,34 +188,17 @@ func (s *Sticky) Model(session string, requested string, candidates []string) st
 	if entry.model != "" && contains(candidates, entry.model) {
 		return entry.model
 	}
-	entry.model = candidates[s.rand.Intn(len(candidates))]
-	return entry.model
+	return candidates[0]
 }
 
-// Rotate moves the session's model pin to the next candidate that has not failed yet, so a
-// dead free model does not pin a conversation. It returns the next model, or "" when every
-// candidate has been tried.
-func (s *Sticky) Rotate(session string, candidates []string) string {
-	if s == nil || len(candidates) < 2 {
-		return ""
-	}
-	if session == "" {
-		session = "\x00global"
+// PinModel records the concrete alias model only after the provider successfully serves it.
+func (s *Sticky) PinModel(session, model string) {
+	if s == nil || session == "" || model == "" {
+		return
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	entry := s.entry(session)
-	if entry.failed == nil {
-		entry.failed = map[string]bool{}
-	}
-	entry.failed[entry.model] = true
-	for _, candidate := range candidates {
-		if !entry.failed[candidate] {
-			entry.model = candidate
-			return candidate
-		}
-	}
-	return ""
+	s.entry(session).model = model
 }
 
 // entry returns a live entry for the session, refreshing its TTL and collecting expired ones
@@ -252,7 +235,8 @@ func StripProviderPrefix(model string) string {
 	}
 	head, tail := model[:i], model[i+1:]
 	switch head {
-	case "ocgo", "ocgo-pool", "minimax", "minimax-direct", "jcode", "kcode":
+	case "ocgo", "ocgo-pool", "minimax", "minimax-direct", "openrouter", "openrouter-pool",
+		"nvidia", "nvidia-pool", "kilo", "kilo-pool", "jcode", "kcode":
 		return tail
 	}
 	return model

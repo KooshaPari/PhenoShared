@@ -35,10 +35,50 @@ ocgo watch                 # small console view that repaints in place
 ocgo-tray                  # system-tray companion (menu mirrors `watch`, opens it on demand)
 ```
 
-`serve` replaces the Python proxy: per-family pools (`/v1/*` = ocgo, `/minimax/v1/*` = minimax),
-round-robin with class-based cooldowns, stream self-heal, `x-opencode-session` injection,
-`/pool` + `/healthz` + `POST /reload`, and `--luna` for the Codex-OAuth last resort.
+`serve` replaces the Python proxy: per-family pools (`/v1/*` = ocgo, `/minimax/v1/*` = minimax,
+`/openrouter/v1/*`, `/nvidia/v1/*`, `/kilo/v1/*`), round-robin with class-based cooldowns,
+stream self-heal, `x-opencode-session` injection, `/pool` + `/healthz` + `POST /reload`, and
+`--luna` for the Codex-OAuth last resort.
 `--heal-test-after N` breaks the first stream after N bytes to exercise the heal path.
+
+### Free-model gateway pools
+
+The proxy discovers non-empty credentials dynamically from environment names matching
+`OR_*_API_KEY`, `NV_*_API_KEY`, and `KG_*_API_KEY` (for example `OR_API_KEY` or
+`OR_TEAM_2_API_KEY`). It re-reads the environment/file-backed source on `/reload` and during
+normal pool sync. Gateway credentials are only used for their own provider. Provider-specific
+routes are `/openrouter/v1/...`, `/nvidia/v1/...`, and `/kilo/v1/...`; the existing `/v1`
+route still defaults to `ocgo`, and the default chain places these gateway tiers after `minimax`
+but before the existing Luna fallback. An explicit `--priority` still controls that chain. Gateway
+requests stay on the explicitly selected provider: they never fall through to another provider or
+Luna/Claude, and a key in cooldown is not retried until its cooldown expires.
+
+The configured API roots are OpenRouter `https://openrouter.ai/api` (therefore `/v1/models` and
+`/v1/chat/completions`), NVIDIA API Catalog `https://integrate.api.nvidia.com`, and Kilo Gateway
+`https://ai-gateway.kilo.ai/api`. All expose OpenAI-compatible chat-completions routes in this
+proxy. The free aliases are `openrouter-free`, `nv-free`, and `kg-free`; OpenRouter `:free` IDs
+and Kilo's documented `kilo-auto/free` alias are also supported. Catalogue selection requires
+provider free markers: OpenRouter `:free`, Kilo `:free` or explicit free metadata, and
+NVIDIA explicit free metadata or zero prompt and completion prices. NVIDIA models can also be
+listed explicitly with `--free-models` after you have independently verified their free/trial
+status. Catalog listing alone is not treated as proof that a model is free. NVIDIA catalog/trial
+availability and its applicable limits remain subject to NVIDIA's own current terms and endpoint
+metadata.
+
+Provider contract references: [OpenRouter models API](https://openrouter.ai/docs/api/api-reference/models/get-models),
+[OpenRouter free model behavior](https://openrouter.ai/collections/free-models/),
+[NVIDIA NIM LLM API](https://docs.api.nvidia.com/nim/reference/llm-apis),
+[Kilo Gateway models and providers](https://kilo.ai/docs/gateway/models-and-providers), and
+[Kilo Gateway API reference](https://kilo.ai/docs/gateway/api-reference). NVIDIA's chat endpoint
+and 429 response are documented; its catalog-list route is consumed using the OpenAI-compatible
+`/v1/models` shape, but was not credential-tested here.
+
+These gateway pools track availability (success/failure, status, and cooldown), not subscription
+quota consumption, quota counters, or burn projections. On 429, a valid `Retry-After` takes
+precedence over reset headers. Reset headers are parsed only when `Retry-After` is absent. The
+15-minute maximum cooldown is an inferred local safety bound, not an official provider guarantee;
+it prevents malformed or distant reset metadata from parking a key for an excessive interval.
+No live credential-backed upstream calls are required by the tests.
 
 Build matrix: `ocgo` cross-compiles everywhere; `ocgo-tray` builds for Windows and Linux with
 `CGO_ENABLED=0`, but **macOS needs cgo** (AppKit), so build the tray on the Mac itself

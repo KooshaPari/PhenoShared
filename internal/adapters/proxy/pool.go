@@ -24,6 +24,9 @@ type Family struct {
 	// with no prefixes owns nothing by name: it only serves the family a request resolved to,
 	// which is what keeps an ocgo model id from being forwarded to MiniMax (and vice versa).
 	ModelPrefixes []string
+	// RateLimited marks free gateway pools whose availability is controlled by provider
+	// throttling, not subscription-plan quota counters.
+	RateLimited bool
 }
 
 // Families are the pools this proxy serves.
@@ -40,6 +43,18 @@ var Families = map[string]Family{
 		Mounts:        []string{"/minimax"},
 		NamePrefix:    "MINIMAX_",
 		ModelPrefixes: []string{"minimax-", "abab", "speech-", "hailuo"},
+	},
+	"openrouter": {
+		Name: "openrouter", Upstream: "https://openrouter.ai/api", Mounts: []string{"/openrouter"},
+		NamePrefix: "OR_", ModelPrefixes: []string{"openrouter/"}, RateLimited: true,
+	},
+	"nvidia": {
+		Name: "nvidia", Upstream: "https://integrate.api.nvidia.com", Mounts: []string{"/nvidia"},
+		NamePrefix: "NV_", ModelPrefixes: []string{"nvidia/"}, RateLimited: true,
+	},
+	"kilo": {
+		Name: "kilo", Upstream: "https://ai-gateway.kilo.ai/api", Mounts: []string{"/kilo"},
+		NamePrefix: "KG_", ModelPrefixes: []string{"kilo-auto/"}, RateLimited: true,
 	},
 }
 
@@ -63,6 +78,9 @@ func (f Family) Claims(model string) bool {
 func (s *Server) familyForModel(model, fallback string) string {
 	if model == "" {
 		return fallback
+	}
+	if family, ok := freeAliasFamily(model, s.FreeAlias); ok && family != "" {
+		return family
 	}
 	if Families[fallback].Claims(model) {
 		return fallback
@@ -186,6 +204,9 @@ func (p *Pool) Candidates(limit int) []*Key {
 		}
 	}
 	if len(ready) == 0 {
+		if Families[p.Family].RateLimited {
+			return nil
+		}
 		sort.Slice(cooling, func(i, j int) bool { return cooling[i].CooldownUntil.Before(cooling[j].CooldownUntil) })
 		ready = cooling
 	}
@@ -226,8 +247,20 @@ func (p *Pool) RecordFailure(key *Key, class string, status int, retryAfter time
 		key.Strikes = maxSteps
 	}
 	wait := cooldown[class] * time.Duration(1<<uint(key.Strikes-1))
-	if retryAfter > wait {
+	if Families[p.Family].RateLimited && class == "rate" && retryAfter > 0 {
 		wait = retryAfter
+	} else if retryAfter > wait {
+		wait = retryAfter
+	}
+	if Families[p.Family].RateLimited {
+		// Public free tiers are throttling-managed. Bound even valid provider reset
+		// metadata so malformed or distant absolute timestamps cannot park a key for weeks.
+		if wait < time.Second {
+			wait = time.Second
+		}
+		if wait > 15*time.Minute {
+			wait = 15 * time.Minute
+		}
 	}
 	key.CooldownUntil = time.Now().Add(wait)
 	key.Fail++
@@ -245,6 +278,7 @@ func (p *Pool) RecordHeal(key *Key) {
 // KeyStatus is the JSON view of one key.
 type KeyStatus struct {
 	Name            string  `json:"name"`
+	Provider        string  `json:"provider"`
 	ID              string  `json:"id"`
 	Key             string  `json:"key"`
 	State           string  `json:"state"`
@@ -254,6 +288,7 @@ type KeyStatus struct {
 	Fail            int     `json:"fail"`
 	Healed          int     `json:"healed"`
 	LastStatus      int     `json:"lastStatus"`
+	RateLimited     bool    `json:"rateLimited"`
 }
 
 // Snapshot masks every credential and reports the current state.
@@ -270,9 +305,10 @@ func (p *Pool) Snapshot() []KeyStatus {
 			remaining = key.CooldownUntil.Sub(now).Seconds()
 		}
 		out = append(out, KeyStatus{
-			Name: key.Name, ID: key.ID, Key: Mask(key.Value), State: state,
+			Name: key.Name, Provider: p.Family, ID: key.ID, Key: Mask(key.Value), State: state,
 			CooldownSeconds: remaining, Strikes: key.Strikes, OK: key.OK,
 			Fail: key.Fail, Healed: key.Healed, LastStatus: key.LastStatus,
+			RateLimited: Families[p.Family].RateLimited,
 		})
 	}
 	return out
@@ -299,9 +335,22 @@ func classify(status int) string {
 	}
 }
 
+func classifyForFamily(family string, status int) string {
+	if Families[family].RateLimited && status == 429 {
+		return "rate"
+	}
+	return classify(status)
+}
+
 func familyFor(name, value string) string {
 	upper := strings.ToUpper(name)
 	switch {
+	case strings.HasPrefix(upper, "OR_"):
+		return "openrouter"
+	case strings.HasPrefix(upper, "NV_"):
+		return "nvidia"
+	case strings.HasPrefix(upper, "KG_"):
+		return "kilo"
 	case strings.HasPrefix(upper, "MINIMAX_"):
 		return "minimax"
 	case strings.HasPrefix(upper, "OC_"):

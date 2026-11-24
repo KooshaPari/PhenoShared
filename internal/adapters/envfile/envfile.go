@@ -12,7 +12,7 @@ import (
 	"ocgo/internal/ports"
 )
 
-var keyName = regexp.MustCompile(`(?i)^(OC|MINIMAX)_([A-Z0-9]+_)*API_KEY$`)
+var keyName = regexp.MustCompile(`(?i)^(OC|MINIMAX|OR|NV|KG)_([A-Z0-9]+_)*API_KEY$`)
 
 // Source reads keys from one env file; the file is re-read on every Discover so edits are
 // picked up without a restart.
@@ -22,7 +22,9 @@ type Source struct {
 
 func New(path string) *Source { return &Source{Path: path} }
 
-// Discover returns every `OC_*_API_KEY` / `MINIMAX_*_API_KEY` that carries a value.
+// Discover returns configured credentials for the supported provider families. Gateway
+// prefixes are intentionally matched dynamically, so OR_ACCOUNT_API_KEY, NV_TEAM_API_KEY,
+// and KG_PRIMARY_API_KEY follow the existing pool naming convention.
 func (s *Source) Discover(_ context.Context) ([]ports.KeyRef, error) {
 	file, err := os.Open(s.Path)
 	if err != nil {
@@ -63,6 +65,12 @@ func (s *Source) Discover(_ context.Context) ([]ports.KeyRef, error) {
 func providerFor(name, value string) string {
 	upper := strings.ToUpper(name)
 	switch {
+	case strings.HasPrefix(upper, "OR_"):
+		return "openrouter"
+	case strings.HasPrefix(upper, "NV_"):
+		return "nvidia"
+	case strings.HasPrefix(upper, "KG_"):
+		return "kilo"
 	case strings.HasPrefix(upper, "MINIMAX_"):
 		return "minimax"
 	case strings.HasPrefix(upper, "OC_"):

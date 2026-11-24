@@ -5,7 +5,7 @@ import "strings"
 // DefaultPriority is the provider chain the proxy walks when a request cannot be served by
 // the family it asked for. Pooled keys come first (cheapest and already paid for), then the
 // OAuth bridges, which burn a subscription rather than a key.
-var DefaultPriority = []string{"ocgo", "minimax", "luna"}
+var DefaultPriority = []string{"ocgo", "minimax", "openrouter", "nvidia", "kilo", "luna"}
 
 // PriorityAfter rotates a priority order so that `requested` is tried first and everything
 // after it keeps the configured order. A requested tier that is not in the order is inserted
