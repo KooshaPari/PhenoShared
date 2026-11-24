@@ -3,3 +3,7 @@
 *.toml text eol=lf
 *.md text eol=lf
 *.js text eol=lf
+
+# Host snapshots are evidence copies: never rewrite their bytes on checkout or commit,
+# so the stored file stays identical to the live file it was captured from.
+hosts/** -text

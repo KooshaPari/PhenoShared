@@ -1,0 +1,19 @@
+# herdr plugin manifest: nixos (100.112.143.99, user kooshapari)
+# Captured: 2026-11-24
+# Source: `herdr plugin list` over the desk ssh wrapper (verbatim, header added)
+# config path: /home/kooshapari/.config/herdr/config.toml
+# herdr client/server: 0.9.5
+# hc: 0.1.22
+# count: 5
+
+5 plugins installed:
+- annotate (Annotate) enabled [github:plannotator/herdr-annotate/lite@864b3fd0065958071ab32c8f60cedca22ea80e04]
+  config: /home/kooshapari/.config/herdr/plugins/config/annotate
+- attention.jump (Attention Jump) enabled [github:milkyskies/herdr-attention@86652b461541a61a2258605e653a0097c61fdc69]
+  config: /home/kooshapari/.config/herdr/plugins/config/attention.jump
+- herdr-sidebar (herdr-sidebar) enabled [github:alexarthurs/herdr-sidebar/plugins/herdr-sidebar@d2fedf522079a0cca67e9aada8ab84e991ec1fcc]
+  config: /home/kooshapari/.config/herdr/plugins/config/herdr-sidebar
+- koosh.fanout (Worktree Fanout) enabled [github:KooshaPari/herdr-fanout@09c74d960fcfbd83116baef1eecf3c1b64547626]
+  config: /home/kooshapari/.config/herdr/plugins/config/koosh.fanout
+- koosh.quota-guard (Quota Guard) enabled [github:KooshaPari/herdr-quota-guard@6a610b002db8f43bb7190790257deee0f089c758]
+  config: /home/kooshapari/.config/herdr/plugins/config/koosh.quota-guard

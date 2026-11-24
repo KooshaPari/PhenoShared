@@ -1,0 +1,27 @@
+# herdr plugin manifest: mac (kooshas-laptop, hostname MacBookPro.lan1, user kooshapari)
+# Captured: 2026-11-24
+# Source: `herdr plugin list` over the desk ssh wrapper (verbatim, header added)
+# config path: /Users/kooshapari/.config/herdr/config.toml
+# herdr client/server: 0.9.5
+# hc: 0.1.22
+# count: 6
+#
+# Note: three plugins were removed earlier on 2026-11-24 (9 -> 6):
+#   KooshaPari/herdr-jcode, KooshaPari/herdr-forgecode, KooshaPari/herdr-helioslite
+# Tombstones: KooshaPari/PhenoRegistry registry/tombstones/20261124-herdr-*.md
+# The surviving `leonardoacosta.herdr-jcode` and the local `kooshapari.forgecode`
+# below are DIFFERENT artifacts from the removed KooshaPari repos.
+
+6 plugins installed:
+- agent-cockpit.pilot (Agent Cockpit) enabled [local:/Users/kooshapari/.local/share/herdr/plugins/herdr-agent-cockpit]
+  config: /Users/kooshapari/.config/herdr/plugins/config/agent-cockpit.pilot
+- capt-marbles.jcode-integration (Jcode Integration) enabled [github:capt-marbles/herdr-jcode-integration@fc20b04afc4909c903c6e3e34f68b0f40d1950a8]
+  config: /Users/kooshapari/.config/herdr/plugins/config/capt-marbles.jcode-integration
+- herdr.control (Herdr Control) enabled [github:benkraus/herdr-plugin-mobile-relay@0195d7d959df5d7df163cf1e25c598aaab9720ef]
+  config: /Users/kooshapari/.config/herdr/plugins/config/herdr.control
+- kooshapari.forgecode (ForgeCode HERDR integration) enabled [local:/Users/kooshapari/.config/herdr/plugins/local/forgecode]
+  config: /Users/kooshapari/.config/herdr/plugins/config/kooshapari.forgecode
+- kooshapari.kcode (Kcode HERDR integration) enabled [local:/Users/kooshapari/.config/herdr/plugins/local/kcode]
+  config: /Users/kooshapari/.config/herdr/plugins/config/kooshapari.kcode
+- leonardoacosta.herdr-jcode (Jcode session hooks) enabled [github:leonardoacosta/herdr-jcode@c62857a3efea4e63fa72b03cbe849739a5fb9321]
+  config: /Users/kooshapari/.config/herdr/plugins/config/leonardoacosta.herdr-jcode

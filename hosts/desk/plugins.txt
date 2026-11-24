@@ -1,0 +1,21 @@
+# herdr plugin manifest: desk (KOOSHAPARI-DESK, native Windows)
+# Captured: 2026-11-24
+# Source: herdr plugin list hung on this host (herdr CLI waits on the local server),
+#         so this list was derived from %APPDATA%\herdr\plugins.json, which is the
+#         authoritative registry the CLI reads. Fields: id (name) v<version> enabled=<bool> [source]
+# herdr client: 0.9.5
+# herdr server: 0.9.3  <-- STALE, see caveat in README
+# hc: 0.1.22
+# count: 11
+
+annotate (Annotate) v0.10.0 enabled=True [github:plannotator/herdr-annotate/lite@dd147a9faf5ab7d716a31abca070c80af508ffbc]
+attention.jump (Attention Jump) v0.1.0 enabled=True [github:milkyskies/herdr-attention@86652b461541a61a2258605e653a0097c61fdc69]
+benjmhart.queues (Queues) v0.45.0 enabled=True [github:Benjmhart/herdr-queues@f71e3ea0b9159842d7e9891dd2ef2ffb95aa7b13]
+capt-marbles.jcode-integration (Jcode Integration) v0.1.0 enabled=False [github:capt-marbles/herdr-jcode-integration@fc20b04afc4909c903c6e3e34f68b0f40d1950a8]
+herdr-agent-grid (Herdr Agent Grid) v2.1.0 enabled=True [github:jeffarese/herdr-agent-grid@343fa026a60b62a042ef1476f495a97a58ab52f5]
+herdr-agent-quota-win (quota-deck) v1.6.0 enabled=True [github:ArtMoreno/quota-deck@759094334d59c1eaf9dcf63d94fbe84ec92c5ab6]
+herdr-sidebar (herdr-sidebar) v0.16.0 enabled=True [github:alexarthurs/herdr-sidebar/plugins/herdr-sidebar@d2fedf522079a0cca67e9aada8ab84e991ec1fcc]
+hhdebb.herdr-radar (Herdr Radar) v1.5.2 enabled=True [github:hhdebb/herdr-radar@8619655557a4d2c2852e819d424e4af4ed83e4b1]
+koosh.fanout (Worktree Fanout) v0.1.0 enabled=True [local]
+koosh.quota-guard (Quota Guard) v0.1.0 enabled=True [local]
+persiyanov.reviewr (reviewr) v0.52.2 enabled=True [github:persiyanov/herdr-reviewr@bb71050caa5d3a0b1a414527783eb7a772447f9f]

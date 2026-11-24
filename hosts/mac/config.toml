@@ -1,0 +1,53 @@
+# Fleet Herdr TUI config for macOS / NixOS hosts.
+# Derived from the desk setup; paths use ~ so they expand per user.
+
+onboarding = false
+
+[theme]
+name = "nord"
+
+[ui]
+agent_panel_sort = "priority"
+sidebar_width = 30
+status_indicators = "dots"
+window_title = "{hostname}: {workspace}"
+confirm_close = true
+# Ordered right-aligned status entries. Syntax proved from herdr v0.9.5
+# docs/next/website/src/content/docs/configuration.mdx
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "hostname" },
+  { type = "datetime", format = "%H:%M" },
+]
+
+[ui.toast]
+delivery = "system"
+delay_seconds = 2
+
+[ui.sound]
+enabled = true
+
+[ui.sidebar.agents]
+row_gap = 0
+
+[ui.sidebar.spaces]
+row_gap = 0
+
+[keys]
+prefix = "ctrl+alt+a"
+open_worktree = "prefix+shift+o"
+previous_agent = "prefix+["
+next_agent = "prefix+]"
+
+[worktrees]
+directory = "~/.herdr/worktrees"
+
+[session]
+resume_agents_on_restore = true
+startup_per_agent_delay_ms = 250
+
+[update]
+channel = "stable"
+
+[remote]
+manage_ssh_config = true

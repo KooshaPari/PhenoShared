@@ -37,6 +37,20 @@ From the desk, over the `hc` channel (no ssh keys needed):
 `rollout.sh` polls hosts that are asleep, streams a tar of this directory through `hc exec ... -i`,
 runs `install.sh` there with a 900 s budget, and reports which hosts are still pending.
 
+## Live host snapshots (`hosts/`)
+
+`share/` holds the **desired** config that `install.sh` deploys. `hosts/` holds the **observed**
+live state of each machine, captured on 2026-11-24 and committed so the fleet is preserved in git
+rather than only on the machines:
+
+- `hosts/desk/config.toml` + `hosts/desk/plugins.txt` (11 plugins; server 0.9.3 is stale vs client 0.9.5)
+- `hosts/nixos/config.toml` + `hosts/nixos/plugins.txt` (5 plugins)
+- `hosts/mac/config.toml` + `hosts/mac/plugins.txt` (6 plugins)
+
+See `hosts/README.md` for per-host paths, versions, the desk server-staleness caveat, and the
+SHA-256 of each stored config. All three hosts are on herdr 0.9.5 client and hc 0.1.22 as of that
+capture, which supersedes the 0.1.21 figures below.
+
 ## Status: both hosts applied and verified
 
 | Host | Result | Evidence |
