@@ -15,6 +15,11 @@ prereleases; 0.3.1 is the first full release.
   exact command and now warns `saved exactly, but not resumable yet: <reason>`.
   An id an entry cannot be looked up for (unknown harness layout, unreadable
   store, empty id, a `create` launch, a plain program) is never refused.
+  The gate covers both surfaces: the desktop app reports the pane in `refused`,
+  and the Unix `restore`/relaunch paths skip the pane (journal outcome
+  `skipped`) with the reason on stderr, so one unbacked pane cannot abort the
+  rest. Measured on Linux against a real Herdr Core in
+  `docs/sessions/2026-11-24-unix-hc-recovery/`.
 
 ## [0.3.1] - 2026-11-17
 

@@ -703,15 +703,19 @@ A `jcode` or `kcode` session is also checked against the harness's own store
 before a restore types a resume. The harness writes `sessions/<id>.json` in
 `$JCODE_HOME` or `$KCODE_HOME` (else `~/.jcode`, `~/.kcode`), and `kcode` keeps
 a `<id>.bak` beside it; any entry named for the id counts, because the harness
-resumes from it. When the store holds no entry for the id, the restore puts the
-pane in `refused` with the store and the id in the reason and types nothing,
-because the harness would answer `No session found`. A save against such a
+resumes from it. When the store holds no entry for the id, the restore types nothing,
+because the harness would answer `No session found`. On native Windows HC the pane is
+put in `refused` with the store and the id in the reason; on the Unix paths there is no
+`refused` field, so the pane is skipped (`outcome: skipped` in the journal, which still
+reports `restored` for the others) and the reason goes to stderr, so one unbacked pane
+cannot abort the rest. A save against such a
 session still stores the exact command and adds the same reason to its warning,
 `saved exactly, but not resumable yet`. Nothing is refused on an unprovable
 claim: an empty id, a store layout Revive does not know (`claude`, `codex`,
 `gemini`, `copilot`, `cursor`), an unreadable store, a `create` launch or a
-plain program is left alone. On native Windows HC this is measured end to end
-(`docs/sessions/2026-11-23-win-hc-impl/RESUMABILITY.md`).
+plain program is left alone. This is measured end to end on native Windows HC
+(`docs/sessions/2026-11-23-win-hc-impl/RESUMABILITY.md`) and on Linux against a real
+Herdr Core (`docs/sessions/2026-11-24-unix-hc-recovery/00_SESSION_OVERVIEW.md`).
 
 ## Recovery and safety limits
 

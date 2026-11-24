@@ -708,6 +708,28 @@ fn plan_pane(
     }))
 }
 
+/// The exact-resume gate, for the two Unix restore paths.
+///
+/// A jcode or kcode session its own store cannot back is never typed, because the
+/// harness would answer the resume with `No session found`. The native Windows
+/// surface returns this as a `refused` entry; here the pane is skipped and the
+/// reason goes to stderr, so one unbacked pane cannot abort the rest.
+fn unbacked_resume(pane: &SavedPane) -> bool {
+    let Some(command) = pane.command.as_ref() else {
+        return false;
+    };
+    match crate::session_store::missing_record(command) {
+        Some(why) => {
+            eprintln!(
+                "herdr-revive: warning: pane {}: {why}; not resumed",
+                pane.pane_id
+            );
+            true
+        }
+        None => false,
+    }
+}
+
 fn relaunch_pane(
     host: &mut HostImpl,
     store: &Store,
@@ -745,6 +767,9 @@ fn relaunch_pane(
                 current.auto_restore,
                 "automatic restore disabled during execution"
             );
+            if unbacked_resume(saved) {
+                return Ok(None);
+            }
             let argv = saved
                 .command
                 .as_ref()
@@ -2119,6 +2144,9 @@ fn restore(
                 !automatic || current_config.auto_restore,
                 "automatic restore disabled during execution"
             );
+            if unbacked_resume(saved) {
+                return Ok(None);
+            }
             let argv = saved
                 .command
                 .as_ref()

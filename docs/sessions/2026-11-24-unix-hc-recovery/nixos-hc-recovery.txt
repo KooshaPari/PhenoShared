@@ -1,0 +1,142 @@
+STEP0_CORE_START rc= 0 out= {"core":{"id":"2627639b6e976997e525d3bbc48bf708","name":"nixos"},"finished":0,"holder":null,"holders":[],"installed_by":null,"keeps_running_after_logout":null,"live":0,"logout_linger_user":null,"pid":1213278,"uptime_ms":32835,"version":"0.1.21"} err= 
+STEP0_SOCKET /home/kooshapari/hcacc3/run/herdr-core/default.sock exists True EXE /home/kooshapari/builds/herdr-revive-hc/target/release/herdr-revive exists True
+STEP0b_HELLO {"id": 1, "jsonrpc": "2.0", "result": {"core": {"id": "2627639b6e976997e525d3bbc48bf708", "name": "nixos"}, "features": ["framed", "attach", "events", "status",
+STEP1_SHELL ids-j address= t1 pid= 1213768 err= null
+STEP1_SHELL ids-k address= t2 pid= 1213772 err= null
+STEP2A_BARE ids-j typed /home/kooshapari/.local/bin/jcode
+STEP2A_BARE ids-k typed /home/kooshapari/.local/bin/kcode
+STEP2A_PROMPT ids-j
+STEP2A_PROMPT ids-k
+STEP3A_DERIVE ids-j fg_pid= 1213822 derived= ["jcode", "session_deer_1795492149569_4a4fa65ed8a77b97"]
+STEP3A_DERIVE ids-k fg_pid= 1213967 derived= ["kcode", "session_macaque_1795492149757_c48bcf234ac46952"]
+STEP3B_IDS {"ids-j": {"address": "t1", "agent": "jcode", "pid": 1213822, "id": "session_deer_1795492149569_4a4fa65ed8a77b97"}, "ids-k": {"address": "t2", "agent": "kcode", "pid": 1213967, "id": "session_macaque_1795492149757_c48bcf234ac46952"}}
+STEP4A_QUIT ids-j fg_name= bash fg_pid= 1213768 EXITED= True
+STEP4A_QUIT ids-k fg_name= jcode fg_pid= 1213967 EXITED= False
+STEP4A_KILL ids-k 1213967
+STEP4B_STORE ids-j id= session_deer_1795492149569_4a4fa65ed8a77b97 entries= ["/home/kooshapari/.jcode/sessions/session_deer_1795492149569_4a4fa65ed8a77b97.bak", "/home/kooshapari/.jcode/sessions/session_deer_1795492149569_4a4fa65ed8a77b97.json"]
+STEP4B_STORE ids-k id= session_macaque_1795492149757_c48bcf234ac46952 entries= ["/home/kooshapari/.kcode/sessions/session_macaque_1795492149757_c48bcf234ac46952.bak", "/home/kooshapari/.kcode/sessions/session_macaque_1795492149757_c48bcf234ac46952.json"]
+STEP5A_RESUME_LAUNCH ids-j /home/kooshapari/.local/bin/jcode --resume session_deer_1795492149569_4a4fa65ed8a77b97
+STEP5A_RESUME_LAUNCH ids-k /home/kooshapari/.local/bin/kcode --resume session_macaque_1795492149757_c48bcf234ac46952
+STEP5B_PROMPT ids-j
+STEP5B_PROMPT ids-k
+STEP6_RESUMED ids-j fg_pid= 1216257 derived= ["jcode", "session_deer_1795492149569_4a4fa65ed8a77b97"] SAME_AS_A= True PID_CHANGED= True
+STEP6_RESUMED ids-k fg_pid= 1216328 derived= ["kcode", "session_macaque_1795492149757_c48bcf234ac46952"] SAME_AS_A= True PID_CHANGED= True
+STEP7_SAVE rc=0
+{
+  "result": {
+    "status": "saved",
+    "panes": 2,
+    "retained_agents": 0,
+    "path": "/home/kooshapari/hcacc3/revive-a/67c79429325f70e124cf91225349ccaa7970260cdccd396e6de2537738e9adf9/latest.json",
+    "carried_panes": 0
+  },
+  "requests": 4,
+  "herdr_children": 0,
+  "identity_connections": 2
+}
+
+STEP7b_COMMANDS [{"pane_id": "hcacc3:pt1", "command": {"kind": "agent", "executable": "/home/kooshapari/.local/share/jcode-nix/jcode", "agent": "jcode", "session_id": "session_deer_1795492149569_4a4fa65ed8a77b97"}}, {"pane_id": "hcacc3:pt2", "command": {"kind": "agent", "executable": "/home/kooshapari/.local/bin/kcode", "agent": "kcode", "session_id": "session_macaque_1795492149757_c48bcf234ac46952"}}]
+STEP7c_EXACT ids-j expected_id= session_deer_1795492149569_4a4fa65ed8a77b97 saved_with_this_id= 1 kind= agent agent= jcode executable= /home/kooshapari/.local/share/jcode-nix/jcode
+STEP7c_EXACT ids-k expected_id= session_macaque_1795492149757_c48bcf234ac46952 saved_with_this_id= 1 kind= agent agent= kcode executable= /home/kooshapari/.local/bin/kcode
+STEP8_QUIT ids-j fg_name= bash EXITED= True
+STEP8_QUIT ids-k fg_name= jcode EXITED= False
+STEP8_KILL ids-k
+STEP9_DRYRUN rc=0
+{
+  "result": {
+    "plan": {
+      "session": "67c79429325f70e124cf91225349ccaa7970260cdccd396e6de2537738e9adf9",
+      "entries": [
+        {
+          "pane_id": "hcacc3:pt1",
+          "decision": "candidate",
+          "terminal_id": "t1"
+        },
+        {
+          "pane_id": "hcacc3:pt2",
+          "decision": "candidate",
+          "terminal_id": "t2"
+        }
+      ]
+    },
+    "reconstruction": null,
+    "execution_revalidation_required": true
+  },
+  "requests": 2,
+  "herdr_children": 0,
+  "identity_connections": 0
+}
+STEP10_RESTORE rc=0
+{
+  "result": {
+    "status": "restored",
+    "journal": {
+      "tool": "herdr-revive",
+      "schema": 1,
+      "session": "67c79429325f70e124cf91225349ccaa7970260cdccd396e6de2537738e9adf9",
+      "generation": "29e9e00a647dd7d23d7d317c9e68bad7566fc02b97d2a6ffd38d50cebd1e7312",
+      "snapshot_hash": "86458e0145dcb052d036981b5759930500e3ec457860af2f7ccd86e3b53fe486",
+      "state": "done",
+      "acknowledged": false,
+      "entries": [
+        {
+          "pane_id": "hcacc3:pt1",
+          "outcome": "applied"
+        },
+        {
+          "pane_id": "hcacc3:pt2",
+          "outcome": "applied"
+        }
+      ]
+    }
+  },
+  "requests": 9,
+  "herdr_children": 0,
+  "identity_connections": 5
+}
+STEP10_STDERR 
+STEP11_AFTER ids-j fg_pid= 1223927 argv= ["/home/kooshapari/.local/share/jcode-nix/jcode", "--resume", "session_deer_1795492149569_4a4fa65ed8a77b97"] EXACT_ID_IN_ARGV= True DERIVED_AFTER= ["jcode", "session_deer_1795492149569_4a4fa65ed8a77b97"] SAME_SESSION= True
+STEP11_AFTER ids-k fg_pid= 1223988 argv= ["/home/kooshapari/.local/bin/kcode", "--resume", "session_macaque_1795492149757_c48bcf234ac46952"] EXACT_ID_IN_ARGV= True DERIVED_AFTER= ["kcode", "session_macaque_1795492149757_c48bcf234ac46952"] SAME_SESSION= True
+VERDICT_POSITIVE saved= ['ids-j', 'ids-k'] restored= ['ids-j', 'ids-k'] expected= ['ids-j', 'ids-k'] PASS= True
+STEP13_SAVE_B rc= 0 path= /home/kooshapari/hcacc3/revive-b/67c79429325f70e124cf91225349ccaa7970260cdccd396e6de2537738e9adf9/latest.json err= 
+STEP13b_SAVED_B {"ids-j": true, "ids-k": true} [{"pane_id": "hcacc3:pt1", "command": {"kind": "agent", "executable": "/home/kooshapari/.local/share/jcode-nix/jcode", "agent": "jcode", "session_id": "session_deer_1795492149569_4a4fa65ed8a77b97"}}, {"pane_id": "hcacc3:pt2", "command": {"kind": "agent", "executable": "/home/kooshapari/.local/bin/kcode", "agent": "kcode", "session_id": "session_macaque_1795492149757_c48bcf234ac46952"}}]
+STEP12_QUIT ids-j EXITED= True
+STEP12_QUIT ids-k EXITED= True
+STEP14_STORE_MASKED ids-j id= session_deer_1795492149569_4a4fa65ed8a77b97 entries_now= []
+STEP14_STORE_MASKED ids-k id= session_macaque_1795492149757_c48bcf234ac46952 entries_now= []
+STEP15_NEG_RESTORE rc= 0
+STEP15_STDERR "herdr-revive: warning: pane hcacc3:pt1: jcode session session_deer_1795492149569_4a4fa65ed8a77b97 has no record in /home/kooshapari/.jcode/sessions: the store holds no record for it, so the harness would answer a resume with 'No session found'; not resumed\nherdr-revive: warning: pane hcacc3:pt2: kcode session session_macaque_1795492149757_c48bcf234ac46952 has no record in /home/kooshapari/.kcode/sessions: the store holds no record for it, so the harness would answer a resume with 'No session found'; not resumed"
+STEP15_STDOUT {
+  "result": {
+    "status": "restored",
+    "journal": {
+      "tool": "herdr-revive",
+      "schema": 1,
+      "session": "67c79429325f70e124cf91225349ccaa7970260cdccd396e6de2537738e9adf9",
+      "generation": "29e9e00a647dd7d23d7d317c9e68bad7566fc02b97d2a6ffd38d50cebd1e7312",
+      "snapshot_hash": "b3d86cd956495df92652302ffc5aabf8c4330e6247d3e1595cd660414690615e",
+      "state": "done",
+      "acknowledged": false,
+      "entries": [
+        {
+          "pane_id": "hcacc3:pt1",
+          "outcome": "skipped"
+        },
+        {
+          "pane_id": "hcacc3:pt2",
+          "outcome": "skipped"
+        }
+      ]
+    }
+  },
+  "requests": 3,
+  "herdr_children": 0,
+  "identity_connections": 3
+}
+STEP16_NEG_AFTER ids-j fg_name= bash argv= ["/run/current-system/sw/bin/bash", "-l"] AGENT_TYPED= False
+STEP16_NEG_AFTER ids-k fg_name= bash argv= ["/run/current-system/sw/bin/bash", "-l"] AGENT_TYPED= False
+VERDICT_NEGATIVE refused= ['ids-j', 'ids-k'] warnings= 2 PASS= True
+STEP17_STORE_RESTORED ids-j entries= ["/home/kooshapari/.jcode/sessions/session_deer_1795492149569_4a4fa65ed8a77b97.bak", "/home/kooshapari/.jcode/sessions/session_deer_1795492149569_4a4fa65ed8a77b97.json"]
+STEP17_STORE_RESTORED ids-k entries= ["/home/kooshapari/.kcode/sessions/session_macaque_1795492149757_c48bcf234ac46952.bak", "/home/kooshapari/.kcode/sessions/session_macaque_1795492149757_c48bcf234ac46952.json"]
+STEP18_KILL ids-j {"address": "t1", "argv": ["/run/current-system/sw/bin/bash", "-l"], "cols": 200, "created_ms": 1795
+STEP18_KILL ids-k {"address": "t2", "argv": ["/run/current-system/sw/bin/bash", "-l"], "cols": 200, "created_ms": 1795
