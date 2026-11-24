@@ -133,3 +133,18 @@ gh api repos/KooshaPari/cs2-decimation-proof --jq .visibility
 # private
 ```
 
+## Licence evidence push, 2026-11-24T18:05Z
+
+| Field | Value |
+| --- | --- |
+| Commit | `83a040dbabc4b50aef4cb77263d4574e159692d6` |
+| Parent | `49cc0c4` (no rewrite, fast-forward) |
+| Subject | Capture licence evidence for both disputed assets: CC BY 4.0 each |
+| Files | 26 changed, 1,357 insertions, 25 deletions; 19 new files under `assets/license/`, plus `pipeline/probe_glb_license_2026_11_24.py` |
+| Remote check | `git ls-remote origin refs/heads/master` returns `83a040dbabc4b50aef4cb77263d4574e159692d6`, equal to local `HEAD` |
+| Byte integrity | `assets/license/.gitattributes` marks `*.html`, `*.json`, `*.headers`, `*.txt` as `-text`, so checkout cannot rewrite the captured bytes. Staged blobs were compared to the downloaded bytes file-by-file (`git cat-file -p :<path>` SHA-256 equal to the working file) before commit |
+
+No third-party geometry was added: `assets/sketchfab/` is still gitignored, and the 981k STL and the
+139.6 MB GLB stay local. The recorded licence values (`hashes.txt`, both sidecars) were re-verified
+after the commit with zero mismatches across 22 entries.
+
