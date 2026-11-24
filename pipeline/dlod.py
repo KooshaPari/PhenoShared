@@ -117,8 +117,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 # ----------------------------------------------------------------------------
 
 def deselect_all():
-    for o in bpy.context.view_layer.objects:
-        o.select_set(False)
+    for o in list(bpy.context.view_layer.objects):
+        if o is None:
+            continue
+        try:
+            o.select_set(False)
+        except (ReferenceError, RuntimeError):
+            pass
 
 
 def activate(obj, select_only=True):

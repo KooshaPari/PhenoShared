@@ -1,0 +1,18 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+06:09:47 | INFO: Data are loaded, start creating Blender stuff
+06:09:47 | INFO: Blender create Mesh node Model_material2_0
+06:10:07 | INFO: glTF import finished in 20.05s
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\probe_mask_2026_11_24.py:54: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+01:36.609  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\MASK_34front.png'
+[dlod   89.77s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\MASK_34front.png (11.6s)
+01:41.953  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\MASK_rear.png'
+[dlod   95.11s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\MASK_rear.png (5.3s)
+01:47.171  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\MASK_side.png'
+[dlod  100.39s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\MASK_side.png (5.3s)
+RENDERED ['E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\probe\\MASK_34front.png', 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\probe\\MASK_rear.png', 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\probe\\MASK_side.png']
+BARREL_VERT_FRACTION 0.0332 PLATE 0.0652
+DONE_MASK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

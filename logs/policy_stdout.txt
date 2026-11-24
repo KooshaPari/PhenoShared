@@ -1,0 +1,4 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\policy_decimate.py:31: SyntaxWarning: invalid escape sequence '\e'
+  --input assets\raw\epic\files\Body_with_plasmas_unsupported.stl ^
+[dlod    1.62s] scene reset; engine=CYCLES

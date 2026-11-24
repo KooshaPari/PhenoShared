@@ -1,0 +1,44 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+06:06:23 | INFO: Data are loaded, start creating Blender stuff
+06:06:23 | INFO: Blender create Mesh node Model_material2_0
+06:06:40 | INFO: glTF import finished in 16.42s
+SRC tris=1300098
+SLICE x= -5.20.. -5.00 count=     1 y[-0.251,-0.251] z[ 0.874, 0.874] ymed=-0.251 zmed= 0.874
+SLICE x= -5.00.. -4.80 count=  4345 y[-1.002, 0.840] z[ 0.091, 1.175] ymed=-0.471 zmed= 0.864
+SLICE x= -4.80.. -4.60 count=  3350 y[-1.002, 0.897] z[ 0.093, 1.207] ymed=-0.383 zmed= 0.737
+SLICE x= -4.60.. -4.40 count=  4151 y[-1.003, 0.889] z[ 0.516, 1.198] ymed=-0.338 zmed= 0.963
+SLICE x= -4.40.. -4.20 count= 11133 y[-1.632, 1.608] z[ 0.352, 1.084] ymed=-0.037 zmed= 0.771
+SLICE x= -4.20.. -4.00 count= 16319 y[-1.710, 1.761] z[ 0.099, 0.990] ymed= 0.033 zmed= 0.733
+SLICE x= -4.00.. -3.80 count= 25179 y[-1.711, 1.600] z[ 0.082, 1.002] ymed= 0.380 zmed= 0.447
+SLICE x= -3.80.. -3.60 count= 18685 y[-1.704, 1.594] z[ 0.076, 1.119] ymed= 0.008 zmed= 0.615
+SLICE x= -3.60.. -3.40 count= 20450 y[-1.672, 1.709] z[ 0.086, 1.131] ymed= 0.001 zmed= 0.744
+SLICE x= -3.40.. -3.20 count= 15142 y[-1.637, 1.740] z[ 0.075, 1.061] ymed= 0.427 zmed= 0.774
+SLICE x= -3.20.. -3.00 count= 13914 y[-2.232, 1.584] z[ 0.078, 1.411] ymed= 0.123 zmed= 0.790
+SLICE x= -3.00.. -2.80 count= 14084 y[-2.242, 1.584] z[ 0.075, 1.412] ymed= 0.202 zmed= 0.747
+SLICE x= -2.80.. -2.60 count= 18949 y[-1.636, 1.584] z[ 0.092, 1.249] ymed=-0.037 zmed= 0.619
+SLICE x= -2.60.. -2.40 count= 18947 y[-1.654, 1.646] z[ 0.071, 1.269] ymed=-0.308 zmed= 0.613
+SLICE x= -2.40.. -2.20 count= 20527 y[-1.652, 1.642] z[ 0.042, 1.188] ymed=-0.105 zmed= 0.594
+SLICE x= -2.20.. -2.00 count= 18244 y[-1.658, 1.566] z[ 0.066, 1.128] ymed=-0.164 zmed= 0.607
+SLICE x= -2.00.. -1.80 count= 16211 y[-1.655, 1.576] z[ 0.081, 1.112] ymed=-0.301 zmed= 0.487
+SLICE x= -1.80.. -1.60 count= 16561 y[-1.818, 1.568] z[ 0.076, 1.099] ymed=-0.460 zmed= 0.455
+SLICE x= -1.60.. -1.40 count= 17074 y[-2.815, 1.557] z[ 0.061, 1.092] ymed=-0.426 zmed= 0.492
+SLICE x= -1.40.. -1.20 count= 16633 y[-2.815, 1.565] z[ 0.079, 1.076] ymed=-0.366 zmed= 0.552
+SLICE x= -1.20.. -1.00 count= 17428 y[-2.815, 1.558] z[ 0.079, 1.066] ymed=-0.352 zmed= 0.505
+SLICE x= -1.00.. -0.80 count= 18622 y[-2.815, 1.592] z[ 0.053, 1.056] ymed=-0.349 zmed= 0.473
+SLICE x= -0.80.. -0.60 count= 17346 y[-2.815, 1.570] z[-0.448, 1.046] ymed= 0.193 zmed= 0.443
+SLICE x= -0.60.. -0.40 count= 15658 y[-2.815, 1.571] z[ 0.087, 1.034] ymed=-0.601 zmed= 0.422
+MEDIANS ['x=-5.00 y=-0.569 z=0.895 n=2387', 'x=-4.90 y=-0.419 z=0.750 n=1958', 'x=-4.80 y=-0.323 z=0.677 n=1912', 'x=-4.70 y=-0.430 z=0.933 n=1438', 'x=-4.60 y=-0.316 z=0.857 n=1342', 'x=-4.50 y=-0.347 z=0.999 n=2809', 'x=-4.40 y=-0.166 z=0.868 n=4354', 'x=-4.30 y=0.063 z=0.742 n=6779', 'x=-4.20 y=-0.028 z=0.723 n=7727', 'x=-4.10 y=0.099 z=0.740 n=8591', 'x=-4.00 y=0.165 z=0.732 n=8877', 'x=-3.90 y=0.657 z=0.376 n=16303', 'x=-3.80 y=0.115 z=0.596 n=9765', 'x=-3.70 y=-0.039 z=0.626 n=8920', 'x=-3.60 y=0.127 z=0.740 n=11723', 'x=-3.50 y=-0.140 z=0.750 n=8727', 'x=-3.40 y=0.137 z=0.753 n=7752', 'x=-3.30 y=0.576 z=0.820 n=7390', 'x=-3.20 y=0.268 z=0.792 n=6414', 'x=-3.10 y=0.079 z=0.789 n=7499', 'x=-3.00 y=0.196 z=0.749 n=6999', 'x=-2.90 y=0.207 z=0.744 n=7086', 'x=-2.80 y=0.080 z=0.622 n=9339', 'x=-2.70 y=-0.193 z=0.617 n=9610', 'x=-2.60 y=-0.351 z=0.580 n=8588', 'x=-2.50 y=-0.290 z=0.632 n=10359', 'x=-2.40 y=-0.227 z=0.593 n=10180', 'x=-2.30 y=0.069 z=0.596 n=10347', 'x=-2.20 y=-0.022 z=0.595 n=8579', 'x=-2.10 y=-0.418 z=0.614 n=9665', 'x=-2.00 y=-0.234 z=0.511 n=8342', 'x=-1.90 y=-0.389 z=0.457 n=7869', 'x=-1.80 y=-0.103 z=0.448 n=7647', 'x=-1.70 y=-0.620 z=0.466 n=8914', 'x=-1.60 y=-0.389 z=0.472 n=8870', 'x=-1.50 y=-0.506 z=0.520 n=8204', 'x=-1.40 y=-0.409 z=0.547 n=8477', 'x=-1.30 y=-0.343 z=0.559 n=8156', 'x=-1.20 y=-0.309 z=0.453 n=8530', 'x=-1.10 y=-0.418 z=0.531 n=8898']
+AXIS y=0.0554*x+0.1398  z=-0.0843*x+0.4151  (n=31)
+CANDIDATE verts=30266 of 912139
+CANDIDATE tris=41805
+01:25.094  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\CANDIDATE_34front.png'
+[dlod   79.82s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\CANDIDATE_34front.png (35.9s)
+01:32.860  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\CANDIDATE_side.png'
+[dlod   87.56s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\CANDIDATE_side.png (7.7s)
+01:42.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\CANDIDATE_rear.png'
+[dlod   97.25s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\CANDIDATE_rear.png (9.7s)
+RENDERED ['E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\probe\\CANDIDATE_34front.png', 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\probe\\CANDIDATE_side.png', 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\probe\\CANDIDATE_rear.png']
+DONE_BARREL2
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

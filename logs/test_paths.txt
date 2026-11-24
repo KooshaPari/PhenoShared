@@ -1,0 +1,40 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+06:14:02 | INFO: Data are loaded, start creating Blender stuff
+06:14:02 | INFO: Blender create Mesh node Model_material2_0
+06:14:28 | INFO: glTF import finished in 26.27s
+[28.3s] source tris=1300098 diag=12.604
+[37.0s] source barrel_tris=42321
+Info: Removed 259350 vertices
+[76.1s] welded tris=1300021 barrel_tris=42319
+[174.6s]   raw_weld collapse ask=5000 ratio=0.003846 -> 5651 tris  (overshoot +651)
+[281.4s]   raw_weld collapse ask=2000 ratio=0.001538 -> 5651 tris  (overshoot +3651)
+[322.3s] island_cleanup deleted 419 islands / 6315 tris -> 1293706 tris
+[414.3s]   island_cleanup collapse ask=5000 ratio=0.000000 -> 4999 tris  (overshoot -1)
+[426.4s] voxel 0.04 -> 172196 tris islands=2304 biggest=48.3% barrel_tris=2073
+[432.8s]    vox 0.04 T=10000 -> 10000 tris islands=2304 (diag<5%: 2277, 5388 tris) barrel_tris=114
+[437.6s]    vox 0.04 T= 5000 ->  5884 tris islands=2304 (diag<5%: 2285, 4690 tris) barrel_tris= 72
+[443.2s]    vox 0.04 T= 2000 ->  5884 tris islands=2304 (diag<5%: 2285, 4690 tris) barrel_tris= 72
+[449.1s]    vox 0.04 T= 1000 ->  5884 tris islands=2304 (diag<5%: 2285, 4690 tris) barrel_tris= 72
+[456.9s]    vox 0.04 T=  500 ->  5884 tris islands=2304 (diag<5%: 2285, 4690 tris) barrel_tris= 72
+[468.9s] voxel 0.05 -> 119652 tris islands=1298 biggest=59.2% barrel_tris=1885
+[473.6s]    vox 0.05 T=10000 -> 10000 tris islands=1298 (diag<5%: 1266, 3236 tris) barrel_tris=124
+[477.9s]    vox 0.05 T= 5000 ->  5000 tris islands=1298 (diag<5%: 1270, 2618 tris) barrel_tris= 55
+[484.0s]    vox 0.05 T= 2000 ->  3440 tris islands=1298 (diag<5%: 1280, 2608 tris) barrel_tris= 38
+[491.3s]    vox 0.05 T= 1000 ->  3440 tris islands=1298 (diag<5%: 1280, 2608 tris) barrel_tris= 38
+[500.9s]    vox 0.05 T=  500 ->  3440 tris islands=1298 (diag<5%: 1280, 2608 tris) barrel_tris= 38
+[520.7s] voxel 0.06 -> 89548 tris islands=724 biggest=69.0% barrel_tris=1360
+[527.7s]    vox 0.06 T=10000 -> 10000 tris islands=724 (diag<5%: 708, 1840 tris) barrel_tris=114
+[532.6s]    vox 0.06 T= 5000 ->  5000 tris islands=724 (diag<5%: 710, 1478 tris) barrel_tris= 55
+[536.8s]    vox 0.06 T= 2000 ->  2574 tris islands=724 (diag<5%: 715, 1430 tris) barrel_tris= 30
+[541.7s]    vox 0.06 T= 1000 ->  2574 tris islands=724 (diag<5%: 715, 1430 tris) barrel_tris= 30
+[546.7s]    vox 0.06 T=  500 ->  2574 tris islands=724 (diag<5%: 715, 1430 tris) barrel_tris= 30
+[555.4s] voxel 0.08 -> 52308 tris islands=215 biggest=82.8% barrel_tris=794
+[558.2s]    vox 0.08 T=10000 -> 10000 tris islands=215 (diag<5%: 204, 584 tris) barrel_tris=128
+[561.3s]    vox 0.08 T= 5000 ->  5000 tris islands=215 (diag<5%: 204, 452 tris) barrel_tris= 53
+[563.8s]    vox 0.08 T= 2000 ->  2000 tris islands=215 (diag<5%: 206, 412 tris) barrel_tris= 11
+[567.3s]    vox 0.08 T= 1000 ->  1418 tris islands=215 (diag<5%: 207, 414 tris) barrel_tris=  6
+[571.2s]    vox 0.08 T=  500 ->  1418 tris islands=215 (diag<5%: 207, 414 tris) barrel_tris=  6
+DONE_PATHS
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

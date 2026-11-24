@@ -1,0 +1,37 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+07:12:41 | INFO: Data are loaded, start creating Blender stuff
+07:12:41 | INFO: Blender create Mesh node Model_material2_0
+07:12:46 | INFO: glTF import finished in 5.48s
+Info: Removed 259350 vertices
+PLATE islands=0 tris=0
+PLATE tris=0  TANK tris=1293706
+PLATE decimated to 0 tris
+BARREL tris=50956 islands  BODY tris=1242693
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\probe_final_design_2026_11_24.py:234: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  CLAY.use_nodes = True
+CAND vs=0.16 T=500 remesh=11344 islands (16, 9) body=396 barrel=103 plate=0 total=499
+00:53.906  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_500_34front.png'
+[dlod   52.95s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_500_34front.png (1.1s)
+00:54.140  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_500_side.png'
+[dlod   53.18s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_500_side.png (0.2s)
+CAND vs=0.28 T=500 remesh=2860 islands (6, 4) body=396 barrel=103 plate=0 total=499
+00:57.062  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.28_500_34front.png'
+[dlod   56.11s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.28_500_34front.png (0.4s)
+00:57.390  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.28_500_side.png'
+[dlod   56.43s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.28_500_side.png (0.3s)
+CAND vs=0.16 T=1000 remesh=11344 islands (16, 9) body=896 barrel=103 plate=0 total=999
+01:00.859  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_1000_34front.png'
+[dlod   59.90s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_1000_34front.png (0.5s)
+01:01.109  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_1000_side.png'
+[dlod   60.14s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.16_1000_side.png (0.2s)
+CAND vs=0.24 T=1000 remesh=4256 islands (8, 5) body=896 barrel=103 plate=0 total=999
+01:03.765  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.24_1000_34front.png'
+[dlod   62.81s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.24_1000_34front.png (0.4s)
+01:04.015  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.24_1000_side.png'
+[dlod   63.06s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\F_0.24_1000_side.png (0.3s)
+01:04.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\PLATE_HI_34front.png'
+[dlod   63.29s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\PLATE_HI_34front.png (0.2s)
+DONE_FINALDESIGN
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

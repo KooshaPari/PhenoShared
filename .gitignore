@@ -5,7 +5,6 @@ tools/
 pipeline/venv/
 out/*/work.blend
 out/**/work.blend
-out/**/lod_*/
 out/*.log
 out/**/*.log
 __pycache__/
@@ -13,3 +12,48 @@ __pycache__/
 # 2026-11-24 experiment: keep the JSON evidence, not the 185 MB of diagnostic GLBs
 out/t72b/matrix/*/
 out/t72b/baseline_2026_11_24_before_fix/
+
+# --- 2026-11-24 hygiene pass -------------------------------------------------
+#
+# Everything below was added after auditing the untracked tree (217 files /
+# 323.5 MB). The rule of this block: third-party raw geometry, nested clones and
+# regenerable Blender intermediates stay out; the licence evidence, the metrics,
+# the renders, the logs, the pipeline scripts and the shipped LOD GLBs stay in.
+
+# Third-party raw geometry is never this repo's content. 233.81 MB of Sketchfab
+# GLBs under CC BY 4.0; `military_landvehicle_kit.glb` alone is 133.11 MB, which
+# is over GitHub's 100 MB hard limit, so a naive `git add -A` fails here.
+# What IS committed is the licence and provenance evidence:
+# `assets/LICENSE-EVIDENCE.md` plus the small text/JSON files in `assets/license/`.
+/assets/sketchfab/
+
+# Nested clones of other repositories. `recon/PhenoShared` is a separate clone of
+# KooshaPari/PhenoShared, already recorded in the index as a gitlink at upstream
+# `main`. Its 321.85 MB working tree must never be absorbed as this repo's files.
+/recon/*/
+
+# Blender backup files. `out/epic_body/work.blend1` is already tracked from an
+# earlier commit and gitignore cannot untrack it; this rule only stops new ones.
+*.blend1
+
+# Literal `%B%` directory left by a cmd `%VAR%` expansion bug. Not a real path;
+# see DELETIONS.md for the hashes that prove nothing unique lived in it.
+/%B%/
+
+# Per-run scratch directories inside out/.
+out/**/work/
+
+# Blender-format FBX duplicates of the shipped LOD GLBs under `out/**/lod_*/`.
+# The GLB is the self-contained deliverable (buffers and images are embedded, no
+# external uri references), so the FBX is the same geometry in a second,
+# Blender-only format and costs 56.9 MB across 15 files.
+out/**/lod_*/*.fbx
+
+# `tex/<name>_normal.png` next to a LOD is byte-identical to the PNG embedded in
+# that LOD's GLB. Verified 2026-11-24 by SHA-256 for all 14 files
+# (`pipeline/check_embed_2026_11_24.py`); the GLB therefore already carries the
+# exact bytes, so the sidecar is a duplicate, not evidence. 44 MB.
+# `tex/<name>_normal_dt.png` is NOT embedded in any GLB - it is the separate
+# Data Transfer bake used by the normal-map repair - and stays tracked.
+out/**/lod_*/tex/*_normal.png
+

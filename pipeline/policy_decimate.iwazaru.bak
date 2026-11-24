@@ -1,0 +1,101 @@
+"""
+policy_decimate.py -- planar-first / feature-aware decimation policy.
+
+The previous LODs used Decimate COLLAPSE, which spends triangles preserving
+rivets as geometry. At 1-5k this turns a flat riveted wall into a field of
+peaks. The policy here is: flatten large planar regions first (DISSOLVE), then
+spend the remaining budget on silhouette and large forms, and bake the small
+relief (rivets, panel lines) from HIGH into a normal map.
+
+Run inside Blender on the existing scene:
+
+  blender -b out/epic_body/work.blend -P pipeline/policy_decimate.py -- --targets 2000 --angle 25
+"""
+
+import bpy, bmesh, math, os, sys, json, argparse
+from types import SimpleNamespace
+
+ROOT = r"E:\koosh\Agents\scratch\cs2-decimation-proof"
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+import dlod
+
+argv = sys.argv
+args = argv[argv.index("--") + 1:] if "--" in argv else []
+p = argparse.ArgumentParser()
+p.add_argument("--targets", default="2000")
+p.add_argument("--angle", type=float, default=25.0)
+p.add_argument("--tex", type=int, default=2048)
+p.add_argument("--no-render", action="store_true")
+a = p.parse_args(args)
+
+targets = [int(x) for x in a.targets.split(",") if x.strip()]
+outdir = os.path.join(ROOT, "out", "policy")
+os.makedirs(outdir, exist_ok=True)
+
+high = bpy.data.objects.get("HIGH")
+if high is None:
+    raise RuntimeError("no HIGH object in the blend")
+
+report = {"angle_deg": a.angle, "targets": {}, "errors": []}
+
+
+def planar_lod(src, T, angle):
+    dup = dlod.new_object_from(src, "PLANAR_%d" % T)
+    m = dup.modifiers.new("planar", "DECIMATE")
+    m.decimate_type = "DISSOLVE"
+    m.angle_limit = math.radians(angle)
+    m.use_dissolve_boundaries = True
+    try:
+        m.delimit = {"NORMAL"}
+    except Exception:
+        pass
+    dlod.apply_all_modifiers(dup)
+    dlod.tri_me(dup.data)
+    n = dlod.tri_count(dup)
+    plan = {"after_planar_tris": n, "angle_deg": angle}
+    if n > T:
+        m2 = dup.modifiers.new("collapse", "DECIMATE")
+        m2.decimate_type = "COLLAPSE"
+        m2.ratio = max(1e-6, float(T) / float(n))
+        m2.use_collapse_triangulate = True
+        dlod.apply_all_modifiers(dup)
+        dlod.tri_me(dup.data)
+        plan["after_collapse_tris"] = dlod.tri_count(dup)
+    return dup, plan
+
+
+bake_args = SimpleNamespace(
+    samples_normal=1, samples_ao=8, samples_diffuse=8,
+    cage_scale=0.02, margin=16, tex=a.tex, render_samples=16,
+)
+
+for T in targets:
+    name = "PLANAR_%d" % T
+    try:
+        low, plan = planar_lod(high, T, a.angle)
+        n = dlod.tri_count(low)
+        v = dlod.vert_count(low)
+        print("POLICY %s tris=%d verts=%d plan=%s" % (name, n, v, plan), flush=True)
+
+        dlod.prepare_uv(low, "never", name)
+        island = dlod.uv_island_mask(low, "UVBake", size=min(a.tex, 1024))
+        img, rec = dlod.bake_pass(low, high, "NORMAL", a.tex, bake_args, name, island)
+        dlod.build_low_material(low, None, img, None, "mat_" + name)
+
+        lod_dir = os.path.join(outdir, "lod_%d" % T)
+        info = dlod.export_lod(low, lod_dir, name, T)
+        texdir = os.path.join(lod_dir, "tex")
+        tex = os.path.join(texdir, "%s_normal.png" % name)
+        report["targets"][str(T)] = {
+            "tris": n, "verts": v, "planar": plan, "bake": rec,
+            "export": info, "normal_png": os.path.relpath(tex, ROOT),
+            "normal_exists": os.path.exists(tex),
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        report["errors"].append({"target": T, "error": str(e)})
+
+with open(os.path.join(outdir, "policy.json"), "w") as f:
+    json.dump(report, f, indent=1)
+print("POLICY_OK", os.path.join(outdir, "policy.json"), flush=True)

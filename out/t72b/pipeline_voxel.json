@@ -1,0 +1,183 @@
+{
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "policy": "direct voxel remesh + gentle collapse",
+ "high_tris": 1300098,
+ "lod": {
+  "5000": {
+   "voxel": 0.2,
+   "remesh_tris": 6552,
+   "tris": 5000,
+   "verts": 2510,
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 2.48,
+    "sentinel_fraction": 0.0,
+    "samples": 1
+   },
+   "export": {
+    "dir": "out\\t72b\\lod_vox_5000",
+    "glb": "out\\t72b\\lod_vox_5000\\lod_5000.glb",
+    "glb_bytes": 3402884,
+    "fbx": "out\\t72b\\lod_vox_5000\\lod_5000.fbx",
+    "fbx_bytes": 3909372,
+    "textures": [
+     {
+      "name": "T72B_VOX_5000_normal",
+      "path": "out\\t72b\\lod_vox_5000\\tex\\T72B_VOX_5000_normal.png",
+      "bytes": 3082673,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3082673
+   },
+   "renders": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_5000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_5000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_5000_rear.png"
+   ]
+  },
+  "2000": {
+   "voxel": 0.3,
+   "remesh_tris": 2744,
+   "tris": 2000,
+   "verts": 998,
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 10.34,
+    "sentinel_fraction": 2e-05,
+    "samples": 1
+   },
+   "export": {
+    "dir": "out\\t72b\\lod_vox_2000",
+    "glb": "out\\t72b\\lod_vox_2000\\lod_2000.glb",
+    "glb_bytes": 3917148,
+    "fbx": "out\\t72b\\lod_vox_2000\\lod_2000.fbx",
+    "fbx_bytes": 4124620,
+    "textures": [
+     {
+      "name": "T72B_VOX_2000_normal",
+      "path": "out\\t72b\\lod_vox_2000\\tex\\T72B_VOX_2000_normal.png",
+      "bytes": 3794105,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3794105
+   },
+   "renders": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_2000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_2000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_2000_rear.png"
+   ]
+  },
+  "1000": {
+   "voxel": 0.4,
+   "remesh_tris": 1284,
+   "tris": 1000,
+   "verts": 502,
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 2.72,
+    "sentinel_fraction": 0.00063,
+    "samples": 1
+   },
+   "export": {
+    "dir": "out\\t72b\\lod_vox_1000",
+    "glb": "out\\t72b\\lod_vox_1000\\lod_1000.glb",
+    "glb_bytes": 4398012,
+    "fbx": "out\\t72b\\lod_vox_1000\\lod_1000.fbx",
+    "fbx_bytes": 4509020,
+    "textures": [
+     {
+      "name": "T72B_VOX_1000_normal",
+      "path": "out\\t72b\\lod_vox_1000\\tex\\T72B_VOX_1000_normal.png",
+      "bytes": 4338048,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 4338048
+   },
+   "renders": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_1000_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_1000_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_1000_rear.png"
+   ]
+  },
+  "500": {
+   "voxel": 0.5,
+   "remesh_tris": 960,
+   "tris": 498,
+   "verts": 247,
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 13.14,
+    "sentinel_fraction": 7e-05,
+    "samples": 1
+   },
+   "export": {
+    "dir": "out\\t72b\\lod_vox_500",
+    "glb": "out\\t72b\\lod_vox_500\\lod_500.glb",
+    "glb_bytes": 3573200,
+    "fbx": "out\\t72b\\lod_vox_500\\lod_500.fbx",
+    "fbx_bytes": 3624300,
+    "textures": [
+     {
+      "name": "T72B_VOX_500_normal",
+      "path": "out\\t72b\\lod_vox_500\\tex\\T72B_VOX_500_normal.png",
+      "bytes": 3537251,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3537251
+   },
+   "renders": [
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_500_34front.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_500_side.png",
+    "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\renders\\T72B_VOX_500_rear.png"
+   ]
+  }
+ },
+ "errors": [],
+ "welded_tris": 1300021,
+ "provenance_correction": {
+  "corrected_on": "2026-11-24",
+  "note": "high_tris 1,300,098 was already correct for tank_only; the same number was mislabelled as t72b_destroyed in pipeline.json"
+ },
+ "superseded_by": "out/t72b/pipeline_repair2_2026_11_24.json",
+ "superseded_reason": "coarse-voxel (0.2-0.5) LODs with eroded barrel and detached plate slivers; see REPAIR_2026-11-24.md"
+}

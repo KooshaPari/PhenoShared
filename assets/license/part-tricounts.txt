@@ -1,0 +1,13 @@
+files=173 total_tris=1,520,620 total_bytes=76.0MB
+  207,864 binary  车面\首上.STL
+  114,380 binary  底盘\底盘.STL
+   92,532 binary  炮塔\反应甲\接触5Z.STL
+   90,004 binary  炮塔\主体\炮塔主体.STL
+   74,330 binary  炮塔\反应甲\接触5Y.STL
+   52,518 binary  车面\车面.STL
+   32,116 binary  jiqiang\2.STL
+   29,744 binary  jiqiang\1.STL
+   28,908 binary  炮塔\挂载\潜水.STL
+   24,722 binary  底盘\裙甲\z1.STL
+   23,582 binary  底盘\裙甲\y1.STL
+   22,864 binary  底盘\后面挂载\钩子 尾巴.STL

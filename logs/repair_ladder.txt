@@ -1,0 +1,248 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+06:49:57 | INFO: Data are loaded, start creating Blender stuff
+06:49:57 | INFO: Blender create Mesh node Model_material2_0
+06:50:17 | INFO: glTF import finished in 19.91s
+Warning: No mesh data to join
+[   26.6s] HIGH tris=1300098 verts=912139 diag=12.6043
+KCODE_PROGRESS {"percent": 5, "message": "source imported"}
+Info: Removed 259350 vertices
+[   68.8s] BASE welded tris=1300021 islands=451
+[   95.7s] BASE cleanup {'before': 451, 'after': 32, 'deleted_islands': 419, 'deleted_tris': 6315} -> tris=1293706
+[  146.9s] split: body tris=1242693 islands=32 | barrel tris=50956 islands={'before': 5, 'after': 4, 'deleted_islands': 1, 'deleted_tris': 57} barrel_tris_metric=51013
+KCODE_PROGRESS {"percent": 10, "message": "barrel segmented"}
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\repair_ladder_2026_11_24.py:231: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+03:40.766  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_34front.png'
+[dlod  177.02s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_34front.png (16.7s)
+03:57.266  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_side.png'
+[dlod  193.45s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_side.png (16.4s)
+04:10.781  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_rear.png'
+[dlod  206.96s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_rear.png (13.5s)
+04:22.610  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_barrel.png'
+[dlod  218.80s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\HIGH_barrel.png (11.8s)
+[  218.9s] HIGH luma after calibration 0.2407 (lights frozen from here)
+KCODE_PROGRESS {"percent": 15, "message": "HIGH rendered, lights frozen"}
+04:40.422  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_34front.png'
+Info: Removed 0 vertices
+[dlod  236.60s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_34front.png (9.3s)
+04:53.047  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_side.png'
+[dlod  249.24s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_side.png (12.6s)
+05:08.016  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_rear.png'
+[dlod  264.20s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_rear.png (15.0s)
+05:19.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_barrel.png'
+[dlod  275.54s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_barrel.png (11.3s)
+[dlod  276.68s] T72B_VOX_10000: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  288.95s] bake T72B_VOX_10000 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 5.5s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  293.27s] bake T72B_VOX_10000 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 3.4s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  301.04s] bake T72B_VOX_10000 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 4.6s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  310.50s] bake T72B_VOX_10000 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 6.9s island_fill=0.00%
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+06:55:07 | INFO: Starting glTF 2.0 export
+06:55:08 | WARNING: Mesh T72B_VOX_10000_mesh is not valid, and may be exported wrongly
+06:55:08 | INFO: Extracting primitive: T72B_VOX_10000_mesh
+06:55:09 | INFO: Primitives created: 1
+06:55:09 | INFO: Finished glTF 2.0 export in 1.4361116886138916 s
+06:05.438  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_vox_10000\\lod_10000.fbx'
+export finished in 1.4411 sec.
+[dlod  321.63s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_10000_SHADED_34front.png (2.1s)
+[  321.6s] vox_10000 tris=10000 barrel=377 islands {'before': 30, 'after': 30, 'deleted_islands': 0, 'deleted_tris': 0}
+KCODE_PROGRESS {"percent": 28, "message": "ladder vox_10000"}
+06:20.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_34front.png'
+Info: Removed 0 vertices
+[dlod  336.73s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_34front.png (1.8s)
+06:22.485  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_side.png'
+[dlod  338.67s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_side.png (1.9s)
+06:24.750  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_rear.png'
+[dlod  340.96s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_rear.png (2.3s)
+06:27.172  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_barrel.png'
+[dlod  343.35s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_barrel.png (2.4s)
+[dlod  343.76s] T72B_VOX_5000: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  352.12s] bake T72B_VOX_5000 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 4.0s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  357.39s] bake T72B_VOX_5000 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 4.4s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  360.35s] bake T72B_VOX_5000 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 2.3s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  363.36s] bake T72B_VOX_5000 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 2.3s island_fill=0.00%
+06:55:55 | INFO: Starting glTF 2.0 export
+06:55:55 | WARNING: Mesh T72B_VOX_5000_mesh is not valid, and may be exported wrongly
+06:55:55 | INFO: Extracting primitive: T72B_VOX_5000_mesh
+06:55:56 | INFO: Primitives created: 1
+06:55:56 | INFO: Finished glTF 2.0 export in 0.24568724632263184 s
+06:50.328  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_vox_5000\\lod_5000.fbx'
+export finished in 0.4422 sec.
+[dlod  366.51s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_5000_SHADED_34front.png (1.7s)
+[  366.4s] vox_5000 tris=4999 barrel=196 islands {'before': 29, 'after': 29, 'deleted_islands': 0, 'deleted_tris': 0}
+KCODE_PROGRESS {"percent": 36, "message": "ladder vox_5000"}
+07:04.891  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_34front.png'
+Info: Removed 0 vertices
+[dlod  381.07s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_34front.png (1.9s)
+07:07.031  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_side.png'
+[dlod  383.21s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_side.png (2.1s)
+07:09.594  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_rear.png'
+[dlod  385.78s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_rear.png (2.6s)
+07:11.735  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_barrel.png'
+[dlod  387.92s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_barrel.png (2.1s)
+[dlod  388.24s] T72B_VOX_2000: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  394.59s] bake T72B_VOX_2000 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 2.5s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  401.55s] bake T72B_VOX_2000 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 3.9s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  406.31s] bake T72B_VOX_2000 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 4.1s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  410.11s] bake T72B_VOX_2000 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 3.1s island_fill=0.00%
+06:56:42 | INFO: Starting glTF 2.0 export
+06:56:42 | WARNING: Mesh T72B_VOX_2000_mesh is not valid, and may be exported wrongly
+06:56:42 | INFO: Extracting primitive: T72B_VOX_2000_mesh
+06:56:42 | INFO: Primitives created: 1
+06:56:42 | INFO: Finished glTF 2.0 export in 0.037674903869628906 s
+07:36.766  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_vox_2000\\lod_2000.fbx'
+export finished in 0.2549 sec.
+[dlod  412.95s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_2000_SHADED_34front.png (1.8s)
+[  412.9s] vox_2000 tris=1999 barrel=84 islands {'before': 29, 'after': 29, 'deleted_islands': 0, 'deleted_tris': 0}
+KCODE_PROGRESS {"percent": 44, "message": "ladder vox_2000"}
+07:42.844  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_34front.png'
+Info: Removed 0 vertices
+[dlod  419.02s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_34front.png (1.8s)
+07:44.875  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_side.png'
+[dlod  421.06s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_side.png (2.0s)
+07:46.688  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_rear.png'
+[dlod  422.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_rear.png (1.8s)
+07:48.469  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_barrel.png'
+[dlod  424.65s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_barrel.png (1.8s)
+[dlod  424.72s] T72B_VOX_1000: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  430.18s] bake T72B_VOX_1000 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 3.3s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  433.20s] bake T72B_VOX_1000 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 2.1s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  441.57s] bake T72B_VOX_1000 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 6.7s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  445.83s] bake T72B_VOX_1000 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 2.8s island_fill=0.00%
+06:57:18 | INFO: Starting glTF 2.0 export
+06:57:18 | WARNING: Mesh T72B_VOX_1000_mesh is not valid, and may be exported wrongly
+06:57:18 | INFO: Extracting primitive: T72B_VOX_1000_mesh
+06:57:18 | INFO: Primitives created: 1
+06:57:18 | INFO: Finished glTF 2.0 export in 0.02399921417236328 s
+08:12.094  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_vox_1000\\lod_1000.fbx'
+export finished in 0.3056 sec.
+[dlod  448.28s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_1000_SHADED_34front.png (1.4s)
+[  448.2s] vox_1000 tris=999 barrel=84 islands {'before': 29, 'after': 29, 'deleted_islands': 0, 'deleted_tris': 0}
+KCODE_PROGRESS {"percent": 52, "message": "ladder vox_1000"}
+08:32.172  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_34front.png'
+Info: Removed 0 vertices
+[dlod  468.36s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_34front.png (1.9s)
+08:34.688  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_side.png'
+[dlod  470.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_side.png (2.5s)
+08:37.016  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_rear.png'
+[dlod  473.21s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_rear.png (2.3s)
+08:38.860  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_barrel.png'
+[dlod  475.04s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_barrel.png (1.8s)
+[dlod  475.05s] T72B_VOX_500: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  482.38s] bake T72B_VOX_500 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 3.7s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  489.38s] bake T72B_VOX_500 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 5.9s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  494.51s] bake T72B_VOX_500 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 3.3s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  499.22s] bake T72B_VOX_500 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 3.9s island_fill=0.00%
+06:58:12 | INFO: Starting glTF 2.0 export
+06:58:12 | WARNING: Mesh T72B_VOX_500_mesh is not valid, and may be exported wrongly
+06:58:12 | INFO: Extracting primitive: T72B_VOX_500_mesh
+06:58:12 | INFO: Primitives created: 1
+06:58:12 | INFO: Finished glTF 2.0 export in 0.035819053649902344 s
+09:07.188  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_vox_500\\lod_500.fbx'
+export finished in 0.2707 sec.
+[dlod  503.37s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_VOX_500_SHADED_34front.png (2.5s)
+[  503.3s] vox_500 tris=499 barrel=84 islands {'before': 12, 'after': 12, 'deleted_islands': 0, 'deleted_tris': 0}
+KCODE_PROGRESS {"percent": 60, "message": "ladder vox_500"}
+10:15.235  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_34front.png'
+Info: Removed 1 vertex
+[dlod  571.42s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_34front.png (2.7s)
+10:18.125  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_side.png'
+[dlod  574.31s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_side.png (2.9s)
+10:20.110  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_rear.png'
+[dlod  576.29s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_rear.png (2.0s)
+10:22.719  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_barrel.png'
+[dlod  578.91s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_barrel.png (2.6s)
+[dlod  579.12s] T72B_10000: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  584.72s] bake T72B_10000 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 2.3s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  587.56s] bake T72B_10000 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 1.9s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  590.71s] bake T72B_10000 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 2.5s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  594.21s] bake T72B_10000 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 3.0s island_fill=0.00%
+06:59:46 | INFO: Starting glTF 2.0 export
+06:59:46 | WARNING: Mesh T72B_10000_mesh is not valid, and may be exported wrongly
+06:59:46 | INFO: Extracting primitive: T72B_10000_mesh
+06:59:46 | INFO: Primitives created: 1
+06:59:46 | INFO: Finished glTF 2.0 export in 0.0743567943572998 s
+10:41.110  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_10000\\lod_10000.fbx'
+export finished in 0.3008 sec.
+[dlod  597.31s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_10000_SHADED_34front.png (2.3s)
+[  597.2s] col_10000 tris=9949 barrel=383 islands {'before': 35, 'after': 24, 'deleted_islands': 11, 'deleted_tris': 50}
+KCODE_PROGRESS {"percent": 68, "message": "ladder col_10000"}
+12:04.360  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_34front.png'
+Info: Removed 0 vertices
+[dlod  680.68s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_34front.png (3.1s)
+12:07.797  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_side.png'
+[dlod  684.12s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_side.png (3.4s)
+12:10.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_rear.png'
+[dlod  686.74s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_rear.png (2.6s)
+12:13.344  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_barrel.png'
+[dlod  689.54s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_barrel.png (2.8s)
+[dlod  689.69s] T72B_COL_5000: smart UV project -> 'UVMap.001'
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  703.02s] bake T72B_COL_5000 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 6.4s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  710.00s] bake T72B_COL_5000 NORMAL: 2048x2048 cage=0.6302 ray=6.3022 6.2s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  717.10s] bake T72B_COL_5000 NORMAL: 2048x2048 cage=1.2604 ray=6.3022 4.7s island_fill=0.00%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod  720.45s] bake T72B_COL_5000 NORMAL: 2048x2048 cage=2.5209 ray=7.5626 2.6s island_fill=0.00%
+07:01:53 | INFO: Starting glTF 2.0 export
+07:01:53 | WARNING: Mesh T72B_COL_5000_mesh is not valid, and may be exported wrongly
+07:01:53 | INFO: Extracting primitive: T72B_COL_5000_mesh
+07:01:53 | INFO: Primitives created: 1
+07:01:53 | INFO: Finished glTF 2.0 export in 0.251725435256958 s
+12:48.531  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_SHADED_34front.png'
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\lod_col_5000\\lod_5000.fbx'
+export finished in 0.5328 sec.
+[dlod  724.73s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\renders\T72B_COL_5000_SHADED_34front.png (2.3s)
+[  724.7s] col_5000 tris=4953 barrel=164 islands {'before': 53, 'after': 43, 'deleted_islands': 10, 'deleted_tris': 47}
+KCODE_PROGRESS {"percent": 76, "message": "ladder col_5000"}
+[  724.7s] wrote pipeline_repair_2026_11_24.json
+REPAIR_OK E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\pipeline_repair_2026_11_24.json
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

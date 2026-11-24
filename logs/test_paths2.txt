@@ -1,0 +1,31 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+06:25:08 | INFO: Data are loaded, start creating Blender stuff
+06:25:08 | INFO: Blender create Mesh node Model_material2_0
+06:25:36 | INFO: glTF import finished in 27.60s
+Info: Removed 259350 vertices
+[  73.8s] welded tris=1300021 islands=451
+[ 103.0s] Q1 clean pct=0.005 islands 451->56 deleted_tris=4539 tris=1295482
+[ 133.9s] Q1 clean pct=0.010 islands 451->32 deleted_tris=6315 tris=1293706
+[ 163.7s] Q1 clean pct=0.020 islands 451->17 deleted_tris=9444 tris=1290577
+[ 213.7s] Q1 base cleaned tris=1293706 islands=32
+[ 292.1s] Q1 collapse ask=10000 ratio=0.0077297 base=1293706 -> 10000  islands=34  OK
+[ 387.9s] Q1 collapse ask= 5000 ratio=0.0038649 base=1293706 -> 4999  islands=53  OK
+[ 490.6s] Q1 collapse ask= 2000 ratio=0.0015459 base=1293706 -> 4935  islands=54  OVERSHOOT
+[ 603.6s] Q1 collapse ask= 1000 ratio=0.0007730 base=1293706 -> 4935  islands=54  OVERSHOOT
+[ 726.8s] Q1 collapse ask=  500 ratio=0.0003865 base=1293706 -> 4935  islands=54  OVERSHOOT
+[ 740.6s] Q2 voxel 0.10 -> 30456 tris; islands 118->24 (deleted 1168 tris)
+[ 744.4s] Q2 vox 0.10 ask=10000 ratio=0.328343 base=30456 -> 10000 islands=24 OK
+[ 748.0s] Q2 vox 0.10 ask= 5000 ratio=0.164171 base=30456 -> 5000 islands=24 OK
+[ 752.2s] Q2 vox 0.10 ask= 2000 ratio=0.065669 base=30456 -> 2000 islands=24 OK
+[ 752.7s] Q2 vox 0.10 ask= 1000 ratio=0.032834 base=30456 -> 1000 islands=24 OK
+[ 753.6s] Q2 vox 0.10 ask=  500 ratio=0.016417 base=30456 -> 814 islands=24 OVERSHOOT
+[ 764.7s] Q2 voxel 0.12 -> 21980 tris; islands 51->15 (deleted 432 tris)
+[ 767.5s] Q2 vox 0.12 ask=10000 ratio=0.454959 base=21980 -> 10000 islands=15 OK
+[ 771.3s] Q2 vox 0.12 ask= 5000 ratio=0.227480 base=21980 -> 5000 islands=15 OK
+[ 771.5s] Q2 vox 0.12 ask= 2000 ratio=0.090992 base=21980 -> 2000 islands=15 OK
+[ 771.9s] Q2 vox 0.12 ask= 1000 ratio=0.045496 base=21980 -> 1000 islands=15 OK
+[ 772.1s] Q2 vox 0.12 ask=  500 ratio=0.022748 base=21980 -> 568 islands=15 OVERSHOOT
+DONE_PATHS2
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

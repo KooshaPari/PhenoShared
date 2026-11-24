@@ -1,0 +1,34 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+07:07:04 | INFO: Data are loaded, start creating Blender stuff
+07:07:04 | INFO: Blender create Mesh node Model_material2_0
+07:07:09 | INFO: glTF import finished in 4.83s
+SRC tris=1300098
+Info: Removed 259350 vertices
+TEST voxel 0.16 remesh=11552 -> collapse ratio 0.4328 -> 5000 tris
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\probe_quality_bake_2026_11_24.py:79: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay.use_nodes = True
+00:27.360  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.16_34front.png'
+[dlod   21.89s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.16_34front.png (3.1s)
+00:27.735  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.16_side.png'
+[dlod   22.28s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.16_side.png (0.4s)
+TEST voxel 0.28 remesh=2972 -> collapse ratio 0.1682 -> 500 tris
+00:30.125  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.28_34front.png'
+[dlod   24.67s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.28_34front.png (1.0s)
+00:30.672  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.28_side.png'
+[dlod   25.20s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\probe\Q_0.28_side.png (0.5s)
+BAKE uv layers before prepare: []
+[dlod   25.30s] BAKETEST: smart UV project -> 'UVMap'
+BAKE uv layers after prepare: ['UVMap', 'UVBake'] active= UVBake
+BAKE UVBake range u[0.011,0.970] v[0.011,0.989] zero_uv_loops=0/15000
+BAKE polygons=5000 with normal.z>0: 2325
+BAKE island mask coverage 5.826%
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod   30.91s] bake BAKETEST NORMAL: 2048x2048 cage=0.2521 ray=6.3022 3.9s island_fill=99.99%
+BAKE after bake_pass: mean=0.1863 min=0.0000 max=1.0000  coverage=99.9885% rec={'cage_extrusion': 0.252087, 'max_ray_distance': 6.302172, 'seconds': 3.94, 'sentinel_fraction': 0.00011, 'samples': 1}
+Info: Baking map saved to internal image, save it externally or pack it
+[dlod   35.41s] bake BAKETEST2 NORMAL: 2048x2048 cage=0.2521 ray=6.3022 3.4s island_fill=99.99%
+BAKE retry after normals_make_consistent: mean=0.1863 coverage=99.9885% rec={'cage_extrusion': 0.252087, 'max_ray_distance': 6.302172, 'seconds': 3.44, 'sentinel_fraction': 0.00011, 'samples': 1}
+DONE_QBAKE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

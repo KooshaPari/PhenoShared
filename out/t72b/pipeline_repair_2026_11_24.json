@@ -1,0 +1,677 @@
+{
+ "tool": "repair_ladder_2026_11_24.py",
+ "blender": "5.3.0",
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "source_tris_blender": 1300098,
+ "weld_threshold": 0.0001,
+ "welded_tris": 1300021,
+ "welded_tris_after_island_cleanup": 1293706,
+ "island_cleanup": {
+  "before": 451,
+  "after": 32,
+  "deleted_islands": 419,
+  "deleted_tris": 6315,
+  "threshold_pct": 1.0,
+  "model_diag": 12.6043,
+  "threshold_units": 0.126
+ },
+ "barrel": {
+  "capsule": {
+   "x": [
+    2.2,
+    5.06
+   ],
+   "y": -1.1,
+   "y_radius": 0.4,
+   "z_axis": "0.51 - 0.28*(x-3.6)",
+   "z_minus": 0.36,
+   "z_plus": 0.34
+  },
+  "source_tris": 50956,
+  "island_cleanup": {
+   "before": 5,
+   "after": 4,
+   "deleted_islands": 1,
+   "deleted_tris": 57
+  }
+ },
+ "rig": {
+  "camera_bbox_source": "HIGH",
+  "views": [
+   "34front",
+   "side",
+   "rear",
+   "barrel"
+  ],
+  "resolution": [
+   1280,
+   720
+  ],
+  "samples": 16,
+  "high_mean_luma": 0.2407
+ },
+ "high_renders": [
+  "out\\t72b\\renders\\HIGH_34front.png",
+  "out\\t72b\\renders\\HIGH_side.png",
+  "out\\t72b\\renders\\HIGH_rear.png",
+  "out\\t72b\\renders\\HIGH_barrel.png"
+ ],
+ "lod": {
+  "vox_10000": {
+   "target": 10000,
+   "mode": "vox",
+   "barrel_budget": 400,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "voxel": 0.1,
+   "voxel_islands": {
+    "before": 118,
+    "after": 26,
+    "deleted_islands": 92,
+    "deleted_tris": 1144
+   },
+   "voxel_decimate": {
+    "base": 29700,
+    "ratio": 0.32329966,
+    "result": 9602
+   },
+   "voxel_reached_budget": true,
+   "voxel_tries": [
+    {
+     "voxel": 0.1,
+     "tris": 9602,
+     "islands": 118,
+     "after_cleanup": 26,
+     "decimated_to": 9602
+    }
+   ],
+   "body_tris": 9602,
+   "joined_tris": 10000,
+   "barrel_tris_after_join": 377,
+   "budget_ok": true,
+   "islands_before_cleanup": 30,
+   "island_cleanup": {
+    "before": 30,
+    "after": 30,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 10000,
+   "barrel_tris_final": 377,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_10000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_10000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_10000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_10000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 5.49,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_10000",
+    "glb": "out\\t72b\\lod_vox_10000\\lod_10000.glb",
+    "glb_bytes": 2001612,
+    "fbx": "out\\t72b\\lod_vox_10000\\lod_10000.fbx",
+    "fbx_bytes": 1367484,
+    "textures": [
+     {
+      "name": "T72B_VOX_10000_normal",
+      "path": "out\\t72b\\lod_vox_10000\\tex\\T72B_VOX_10000_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_10000_SHADED_34front.png"
+   ]
+  },
+  "vox_5000": {
+   "target": 5000,
+   "mode": "vox",
+   "barrel_budget": 220,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00431745,
+    "result": 219
+   },
+   "barrel_tris": 219,
+   "voxel": 0.1,
+   "voxel_islands": {
+    "before": 118,
+    "after": 26,
+    "deleted_islands": 92,
+    "deleted_tris": 1144
+   },
+   "voxel_decimate": {
+    "base": 29700,
+    "ratio": 0.16097643,
+    "result": 4780
+   },
+   "voxel_reached_budget": true,
+   "voxel_tries": [
+    {
+     "voxel": 0.1,
+     "tris": 4780,
+     "islands": 118,
+     "after_cleanup": 26,
+     "decimated_to": 4780
+    }
+   ],
+   "body_tris": 4780,
+   "joined_tris": 4999,
+   "barrel_tris_after_join": 196,
+   "budget_ok": true,
+   "islands_before_cleanup": 29,
+   "island_cleanup": {
+    "before": 29,
+    "after": 29,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 4999,
+   "barrel_tris_final": 196,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_5000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_5000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_5000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_5000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 4.02,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_5000",
+    "glb": "out\\t72b\\lod_vox_5000\\lod_5000.glb",
+    "glb_bytes": 1025168,
+    "fbx": "out\\t72b\\lod_vox_5000\\lod_5000.fbx",
+    "fbx_bytes": 726316,
+    "textures": [
+     {
+      "name": "T72B_VOX_5000_normal",
+      "path": "out\\t72b\\lod_vox_5000\\tex\\T72B_VOX_5000_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_5000_SHADED_34front.png"
+   ]
+  },
+  "vox_2000": {
+   "target": 2000,
+   "mode": "vox",
+   "barrel_budget": 100,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00196248,
+    "result": 103
+   },
+   "barrel_tris": 103,
+   "voxel": 0.1,
+   "voxel_islands": {
+    "before": 118,
+    "after": 26,
+    "deleted_islands": 92,
+    "deleted_tris": 1144
+   },
+   "voxel_decimate": {
+    "base": 29700,
+    "ratio": 0.06387205,
+    "result": 1896
+   },
+   "voxel_reached_budget": true,
+   "voxel_tries": [
+    {
+     "voxel": 0.1,
+     "tris": 1896,
+     "islands": 118,
+     "after_cleanup": 26,
+     "decimated_to": 1896
+    }
+   ],
+   "body_tris": 1896,
+   "joined_tris": 1999,
+   "barrel_tris_after_join": 84,
+   "budget_ok": true,
+   "islands_before_cleanup": 29,
+   "island_cleanup": {
+    "before": 29,
+    "after": 29,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 1999,
+   "barrel_tris_final": 84,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_2000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_2000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_2000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_2000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 2.52,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_2000",
+    "glb": "out\\t72b\\lod_vox_2000\\lod_2000.glb",
+    "glb_bytes": 443860,
+    "fbx": "out\\t72b\\lod_vox_2000\\lod_2000.fbx",
+    "fbx_bytes": 340076,
+    "textures": [
+     {
+      "name": "T72B_VOX_2000_normal",
+      "path": "out\\t72b\\lod_vox_2000\\tex\\T72B_VOX_2000_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_2000_SHADED_34front.png"
+   ]
+  },
+  "vox_1000": {
+   "target": 1000,
+   "mode": "vox",
+   "barrel_budget": 60,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00117749,
+    "result": 103
+   },
+   "barrel_tris": 103,
+   "voxel": 0.1,
+   "voxel_islands": {
+    "before": 118,
+    "after": 26,
+    "deleted_islands": 92,
+    "deleted_tris": 1144
+   },
+   "voxel_decimate": {
+    "base": 29700,
+    "ratio": 0.03020202,
+    "result": 896
+   },
+   "voxel_reached_budget": true,
+   "voxel_tries": [
+    {
+     "voxel": 0.1,
+     "tris": 896,
+     "islands": 118,
+     "after_cleanup": 26,
+     "decimated_to": 896
+    }
+   ],
+   "body_tris": 896,
+   "joined_tris": 999,
+   "barrel_tris_after_join": 84,
+   "budget_ok": true,
+   "islands_before_cleanup": 29,
+   "island_cleanup": {
+    "before": 29,
+    "after": 29,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 999,
+   "barrel_tris_final": 84,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_1000_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_1000_side.png",
+    "out\\t72b\\renders\\T72B_VOX_1000_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_1000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 3.31,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_1000",
+    "glb": "out\\t72b\\lod_vox_1000\\lod_1000.glb",
+    "glb_bytes": 245200,
+    "fbx": "out\\t72b\\lod_vox_1000\\lod_1000.fbx",
+    "fbx_bytes": 208812,
+    "textures": [
+     {
+      "name": "T72B_VOX_1000_normal",
+      "path": "out\\t72b\\lod_vox_1000\\tex\\T72B_VOX_1000_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_1000_SHADED_34front.png"
+   ]
+  },
+  "vox_500": {
+   "target": 500,
+   "mode": "vox",
+   "barrel_budget": 45,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00088311,
+    "result": 103
+   },
+   "barrel_tris": 103,
+   "voxel": 0.14,
+   "voxel_islands": {
+    "before": 24,
+    "after": 9,
+    "deleted_islands": 15,
+    "deleted_tris": 180
+   },
+   "voxel_decimate": {
+    "base": 14936,
+    "ratio": 0.02658007,
+    "result": 396
+   },
+   "voxel_reached_budget": true,
+   "voxel_tries": [
+    {
+     "voxel": 0.1,
+     "tris": 778,
+     "islands": 118,
+     "after_cleanup": 26,
+     "decimated_to": 778
+    },
+    {
+     "voxel": 0.12,
+     "tris": 552,
+     "islands": 48,
+     "after_cleanup": 12,
+     "decimated_to": 552
+    },
+    {
+     "voxel": 0.14,
+     "tris": 396,
+     "islands": 24,
+     "after_cleanup": 9,
+     "decimated_to": 396
+    }
+   ],
+   "body_tris": 396,
+   "joined_tris": 499,
+   "barrel_tris_after_join": 84,
+   "budget_ok": true,
+   "islands_before_cleanup": 12,
+   "island_cleanup": {
+    "before": 12,
+    "after": 12,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 499,
+   "barrel_tris_final": 84,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_VOX_500_34front.png",
+    "out\\t72b\\renders\\T72B_VOX_500_side.png",
+    "out\\t72b\\renders\\T72B_VOX_500_rear.png",
+    "out\\t72b\\renders\\T72B_VOX_500_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 3.68,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_vox_500",
+    "glb": "out\\t72b\\lod_vox_500\\lod_500.glb",
+    "glb_bytes": 149112,
+    "fbx": "out\\t72b\\lod_vox_500\\lod_500.fbx",
+    "fbx_bytes": 143468,
+    "textures": [
+     {
+      "name": "T72B_VOX_500_normal",
+      "path": "out\\t72b\\lod_vox_500\\tex\\T72B_VOX_500_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_VOX_500_SHADED_34front.png"
+   ]
+  },
+  "col_10000": {
+   "target": 10000,
+   "mode": "col",
+   "barrel_budget": 400,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "body_decimate": {
+    "base": 1242693,
+    "ratio": 0.00772677,
+    "result": 9601
+   },
+   "body_tris": 9601,
+   "joined_tris": 9999,
+   "barrel_tris_after_join": 383,
+   "budget_ok": true,
+   "islands_before_cleanup": 35,
+   "island_cleanup": {
+    "before": 35,
+    "after": 24,
+    "deleted_islands": 11,
+    "deleted_tris": 50
+   },
+   "tris": 9949,
+   "barrel_tris_final": 383,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_10000_34front.png",
+    "out\\t72b\\renders\\T72B_10000_side.png",
+    "out\\t72b\\renders\\T72B_10000_rear.png",
+    "out\\t72b\\renders\\T72B_10000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 2.35,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_10000",
+    "glb": "out\\t72b\\lod_10000\\lod_10000.glb",
+    "glb_bytes": 1167380,
+    "fbx": "out\\t72b\\lod_10000\\lod_10000.fbx",
+    "fbx_bytes": 1472620,
+    "textures": [
+     {
+      "name": "T72B_10000_normal",
+      "path": "out\\t72b\\lod_10000\\tex\\T72B_10000_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_10000_SHADED_34front.png"
+   ]
+  },
+  "col_5000": {
+   "target": 5000,
+   "mode": "col",
+   "barrel_budget": 220,
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00431745,
+    "result": 219
+   },
+   "barrel_tris": 219,
+   "body_decimate": {
+    "base": 1242693,
+    "ratio": 0.00384729,
+    "result": 4859
+   },
+   "body_tris": 4859,
+   "joined_tris": 5000,
+   "barrel_tris_after_join": 197,
+   "final_trim": {
+    "base": 5078,
+    "ratio": 0.98463962,
+    "result": 5000
+   },
+   "budget_ok": true,
+   "islands_before_cleanup": 53,
+   "island_cleanup": {
+    "before": 53,
+    "after": 43,
+    "deleted_islands": 10,
+    "deleted_tris": 47
+   },
+   "tris": 4953,
+   "barrel_tris_final": 164,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_COL_5000_34front.png",
+    "out\\t72b\\renders\\T72B_COL_5000_side.png",
+    "out\\t72b\\renders\\T72B_COL_5000_rear.png",
+    "out\\t72b\\renders\\T72B_COL_5000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [
+     "UVMap",
+     "UVMap.001"
+    ],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 6.36,
+    "sentinel_fraction": 1.0,
+    "samples": 1
+   },
+   "baked": true,
+   "export": {
+    "dir": "out\\t72b\\lod_col_5000",
+    "glb": "out\\t72b\\lod_col_5000\\lod_5000.glb",
+    "glb_bytes": 724276,
+    "fbx": "out\\t72b\\lod_col_5000\\lod_5000.fbx",
+    "fbx_bytes": 795340,
+    "textures": [
+     {
+      "name": "T72B_COL_5000_normal",
+      "path": "out\\t72b\\lod_col_5000\\tex\\T72B_COL_5000_normal.png",
+      "bytes": 55235,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 55235
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_COL_5000_SHADED_34front.png"
+   ]
+  }
+ },
+ "errors": []
+}

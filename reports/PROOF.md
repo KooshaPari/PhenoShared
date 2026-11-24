@@ -63,7 +63,7 @@ about the premise. Its companion RAR is RAR5 and could not be opened even with 7
    second pass with **one neutral clay material** so the comparison is geometry-only.
 7. Score PSNR, windowed SSIM and silhouette IoU against HIGH.
 
-Two pipeline bugs were caught by verification and fixed:
+Three pipeline bugs were caught by verification and fixed:
 
 - A **packed** bake image saves its original sentinel bytes, not the bake result.
 - Reassigning an image's **colorspace after writing pixels** silently zeroes a generated
@@ -166,3 +166,33 @@ for %T in (HIGH LOD_10000 LOD_5000 LOD_2000 LOD_1000 LOD_500) do ^
 REM metrics
 "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P pipeline\metrics_fixed.py -- epic_body renders_clay
 ```
+
+## Shipped-file verification (2026-11-21)
+
+The Mac-facing PDF is `PROOF_10k_5k.pdf` in the workspace root and on the
+`koosh` Desktop share. It is 6 landscape pages (13.33 x 7.5 in):
+
+1. thesis and method
+2. HIGH vs 10k shaded
+3. 5k vs 2k shaded
+4. 10k vs 5k per-pixel wireframe
+5. 2k wireframe and the verification recipe
+6. metrics, transition, and the gap/OSS summary
+
+Each LOD image in the PDF is rendered from the **exported GLB**, not from the working
+scene, by `pipeline/prove_glb.py`. That script resets to an empty file, imports the GLB,
+joins and triangulates it, reads `len(mesh.loop_triangles)`, hashes the same file, builds
+the stamp text from those values, and renders that object. The burnt-in stamps are:
+
+- 10k: `tris=9,999 verts=13,888 sha256=7156f7ec8ddad2f0`
+- 5k: `tris=4,999 verts=6,516 sha256=b00fa45dd2753f66`
+- 2k: `tris=1,999 verts=2,448 sha256=d92bc54cdb6dd6be`
+
+The wireframes use a per-pixel Wireframe shader, not a Wireframe modifier, so the rendered
+mesh is unchanged. The GLBs are copied to the Desktop evidence folder for independent
+`shasum -a 256` verification. Expected hashes and the exact reproduction command are in
+`PROOF_10k_5k_VERIFY.txt`.
+
+Still blocked externally: the asset licence is "cc" with no variant and is not
+redistributable; there is no CS2 install or headless Source 2 validator on this host; and
+a clean git commit is blocked by 30+ concurrent git processes from other sessions.

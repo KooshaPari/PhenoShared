@@ -1,0 +1,54 @@
+DECIMATION PROOF - VERIFY FROM THE SHIPPED FILES
+================================================
+
+Source HIGH (STL)
+  file   assets/raw/epic/files/Body_with_plasmas_unsupported.stl
+  tris   981,077
+  verts  490,535
+  sha256 944d41a4f531b1299910f5d9a1aa89e32df5b3babd4350ef71e049310a1515da
+
+Shipped LODs (GLB)
+  LOD_10k  out/epic_body/lod_10000/lod_10000.glb
+           tris 9,999   verts 13,888
+           sha256 7156f7ec8ddad2f0e21c528c350d2f7d85621bd8982e787ada4aedb3acf3a95f
+
+  LOD_5k   out/epic_body/lod_5000/lod_5000.glb
+           tris 4,999   verts 6,516
+           sha256 b00fa45dd2753f669823f1300a9c38e42149095e60919c597ac53a08cff5baaa
+
+  LOD_2k   out/epic_body/lod_2000/lod_2000.glb
+           tris 1,999   verts 2,448
+           sha256 d92bc54cdb6dd6beda94363436cb2a7b2defa1b4f16787537785bd7b081a7a2e
+
+On the Mac (share mounted)
+  shasum -a 256 /Volumes/Jcode-Data/koosh/Agents/scratch/cs2-decimation-proof/out/epic_body/lod_10000/lod_10000.glb
+  shasum -a 256 /Volumes/Jcode-Data/koosh/Agents/scratch/cs2-decimation-proof/out/epic_body/lod_5000/lod_5000.glb
+  shasum -a 256 /Volumes/Jcode-Data/koosh/Agents/scratch/cs2-decimation-proof/out/epic_body/lod_2000/lod_2000.glb
+
+  If the share is mounted under a different name, replace /Volumes/Jcode-Data with
+  the actual mount point shown in Finder.
+
+Re-parse and re-render on Windows (proves the image comes from the file)
+  cd /d E:\koosh\Agents\scratch\cs2-decimation-proof
+  "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P pipeline\prove_glb.py -- "out\epic_body\lod_10000\lod_10000.glb" LOD_10k shaded
+
+  Expected output includes:
+    PARSED LOD_10k tris=9999 verts=13888
+    SHA256 LOD_10k 7156f7ec8ddad2f0e21c528c350d2f7d85621bd8982e787ada4aedb3acf3a95f
+
+How the stamp is produced
+  prove_glb.py starts from an empty scene, imports the GLB, joins its meshes,
+  triangulates, reads len(mesh.loop_triangles), hashes the same file, writes
+  "label tris=N verts=N sha256=..." into the render stamp, and renders that
+  object. No HIGH mesh is present in that process.
+
+Quality metrics (geometry-only, same clay material and camera)
+  LOD_10k  silhouette IoU 0.9967  PSNR 27.14 dB  windowed SSIM 0.8924
+  LOD_5k   silhouette IoU 0.9915  PSNR 23.06 dB  windowed SSIM 0.8458
+  LOD_2k   silhouette IoU 0.9822  PSNR 18.74 dB  windowed SSIM 0.7452
+
+Caveats
+  The asset is a Leman Russ-style battle tank, not a modern real vehicle.
+  Its license says only "cc" with no variant. Do not redistribute the mesh.
+  No CS2 install or Workshop tools are present, so the engine budget is not
+  re-measured in Source 2.

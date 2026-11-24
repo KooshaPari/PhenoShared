@@ -1,0 +1,257 @@
+{
+  "worker": "cs2-toolchain-watcher",
+  "generated_utc": "2026-11-21T06:03:00Z",
+  "generated_local": "2026-11-20T22:03:00-08:00",
+  "brief": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\BRIEF.md",
+  "verdict": {
+    "cs2_installed": false,
+    "workshop_tools_installed": false,
+    "download_in_progress": false,
+    "headless_compile_attempted": false,
+    "headless_compile_possible": null,
+    "status": "CS2_NOT_INSTALLED__NO_DOWNLOAD_IN_PROGRESS__HEADLESS_COMPILE_UNTESTED"
+  },
+  "host": {
+    "os": "windows",
+    "arch": "x86_64",
+    "scratch_root": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof",
+    "disk_free_bytes": {
+      "C:": 505542029312,
+      "C_gb_approx": 470.8,
+      "E:": 3487493369856,
+      "E_gb_approx": 3248.1
+    },
+    "disk_free_note": "Values read via Get-PSDrive at 2026-11-21T05:52Z. C: is below the 500 GB operator policy threshold; CS2 needs ~85 GB and will push it to ~385 GB free."
+  },
+  "steam": {
+    "install_path": "C:\\Program Files (x86)\\Steam",
+    "steam_exe_version": "11.23.65.88",
+    "client_build": "1794536281",
+    "client_manifest_mtime": "2026-11-13T21:54:27-08:00",
+    "process": {
+      "name": "steam.exe",
+      "pid": 36996,
+      "started_local": "2026-11-19T22:10:30-08:00",
+      "external_connections": [
+        "192.168.1.159:61755 -> 162.254.195.75:443 ESTABLISHED"
+      ],
+      "external_connection_note": "Single Valve CM/API socket. No parallel CDN 443 connections, no listening downloader activity that would indicate a content job."
+    },
+    "libraries_declared": [
+      {"index": 0, "path": "C:\\Program Files (x86)\\Steam", "exists": true, "app_ids": ["228980", "255710", "431960", "949230", "1206560", "1363080"]},
+      {"index": 1, "path": "D:\\SteamLibrary", "exists": false, "app_ids": ["397900"], "note": "D:\\ does not exist on this host"},
+      {"index": 2, "path": "E:\\SteamLibrary", "exists": false, "app_ids": [], "note": "E:\\ exists with 3248 GB free but E:\\SteamLibrary was removed"}
+    ],
+    "only_writable_library_at_observation": "C:\\Program Files (x86)\\Steam"
+  },
+  "install_target": {
+    "decision": "E:\\SteamLibrary",
+    "decided_by": "operator (iwazaru relay), 2026-11-20T22:05Z",
+    "why_not_c": "C: free 470.8 GB is below the 500,000,000,000 byte policy threshold; CS2 (~85 GB) plus tools would leave ~380 GB, triggering mandated relocation",
+    "e_free_gb": 3248.1,
+    "prerequisite": "add E:\\SteamLibrary via Steam > Settings > Storage > + Add Drive before installing",
+    "plan_report": "reports\\install_cs2.md",
+    "worker_must_not_initiate_install": true
+  },
+  "targets_checked": [
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\appmanifest_730.acf",
+      "exists": false,
+      "checks": 20
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\downloading\\730",
+      "exists": false,
+      "checks": 20
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Counter-Strike Global Offensive",
+      "exists": true,
+      "contents_entries": 0,
+      "bytes": 0,
+      "creation_local": "2026-11-10T19:15:18-08:00",
+      "modified_local": "2026-11-10T22:07:41-08:00",
+      "note": "empty leftover directory from the 2026-11-17 uninstall"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcecompiler.exe",
+      "exists": false
+    },
+    {
+      "path": "D:\\SteamLibrary\\steamapps\\appmanifest_730.acf",
+      "exists": false,
+      "note": "library root absent"
+    },
+    {
+      "path": "E:\\SteamLibrary\\steamapps\\appmanifest_730.acf",
+      "exists": false,
+      "note": "library root absent"
+    }
+  ],
+  "evidence": {
+    "content_log": {
+      "path": "C:\\Program Files (x86)\\Steam\\logs\\content_log.txt",
+      "mtime_local": "2026-11-20T21:30:12-08:00",
+      "total_lines": 4278,
+      "all_appid_730_lines": [
+        "[2026-11-17 01:35:36] AppID 730 state changed : Update Required,Uninstalling,",
+        "[2026-11-17 01:35:36] AppID 730 state changed : Uninstalled,",
+        "[2026-11-17 01:35:36] AppID 730 finished uninstall (No Error)"
+      ],
+      "newest_line_at_all": "[2026-11-20 21:30:12] AppID 949230 state changed : Fully Installed,",
+      "conclusion": "CS2 was uninstalled on 2026-11-17 and no install/update/download event for app 730 has been logged since."
+    },
+    "console_log": {
+      "path": "C:\\Program Files (x86)\\Steam\\logs\\console_log.txt",
+      "mtime_local": "2026-11-20T21:30:12-08:00",
+      "note": "last events are AppID 949230 (Cities Skylines II) and 1206560 (WorldBox) process add/remove; nothing for 730"
+    },
+    "webhelper_log": {
+      "path": "C:\\Program Files (x86)\\Steam\\logs\\webhelper.txt",
+      "mtime_local": "2026-11-20T21:45:21-08:00",
+      "note": "no install/download request mentioning 730 in the last 4000 lines"
+    },
+    "downloads_staging": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\downloading",
+      "present_app_ids": ["1067360", "228980", "949230"],
+      "note": "730 absent"
+    },
+    "poll_log": {
+      "path": "logs\\cs2_poll.jsonl",
+      "ticks": 20,
+      "interval_seconds": 60,
+      "elapsed_seconds_max": 1235.4,
+      "found": false
+    }
+  },
+  "workshop_tools": {
+    "is_separate_app": false,
+    "relationship": "owner-only DLC of Steam app 730",
+    "display_name": "Counter-Strike 2 Workshop Tools",
+    "appinfo_name_variants": ["Counter-Strike 2 Workshop Tools", "Counter-Strike Workshop Tools"],
+    "appinfo_type": "DLC",
+    "appinfo_visibility": "ownersonly",
+    "appinfo_platforms": "windows,macos,linux",
+    "launch_config": "game\\bin\\win64\\csgocfg.exe -steam -retail -gpuraytracing -vulkan",
+    "separate_manifest_expected": false,
+    "public_store_dlc_for_730": [
+      {"appid": 2678630, "name": "Counter-Strike 2 Soundtrack", "type": "music"}
+    ],
+    "appid_confirmed": null,
+    "appid_note": "No public (store API) appid exists for the Workshop Tools DLC; appinfo.vdf shows it as ownersonly DLC of 730. Do not use a guessed appid.",
+    "evidence_offsets_appinfo_vdf": [92407, 92445, 3472811, 3472938],
+    "evidence_file": "C:\\Program Files (x86)\\Steam\\appcache\\appinfo.vdf",
+    "evidence_scan": "logs\\dlc_dump.txt"
+  },
+  "binary_inventory": {
+    "game_bin_win64_listing": null,
+    "resourcecompiler_version": null,
+    "resourcecompiler_help_output": null,
+    "note": "Not obtainable: the whole install tree is absent."
+  },
+  "sample_vmdl_search": {
+    "performed": false,
+    "found_count": null,
+    "note": "Not performed: no install tree to search."
+  },
+  "headless_compile": {
+    "attempted": false,
+    "commands_run": [],
+    "errors": [],
+    "output_dir": "out\\vmdl_compile",
+    "note": "Blocked on prerequisite files. Runbook in reports\\cs2_toolchain.md section 5."
+  },
+  "blocker": {
+    "code": "STEAM_APP_730_NOT_INSTALLED_AND_NOT_QUEUED",
+    "detail": "Steam has no install job for appid 730: no appmanifest_730.acf in any existing library, no steamapps\\downloading\\730, no content_log event since the 2026-11-17 uninstall, empty leftover installdir, no parallel CDN connections.",
+    "missing_steam_app": {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "type": "game",
+      "free": true,
+      "required_disk_gb": 85
+    },
+    "missing_steam_manifest": "C:\\Program Files (x86)\\Steam\\steamapps\\appmanifest_730.acf",
+    "what_to_install": [
+      "Steam app 730 Counter-Strike 2 into library C:\\Program Files (x86)\\Steam",
+      "Counter-Strike 2 Workshop Tools (owner-only DLC of 730; enable via Library Tools filter)"
+    ],
+    "requires": "The Steam account that owns the existing C: library, authenticated in a GUI client (or a logged-in steamcmd, which is not installed here)"
+  },
+  "unblock_actions": [
+    {"method": "gui_add_library", "command": "Steam > Settings > Storage > + Add Drive > E:  (creates E:\\SteamLibrary\\steamapps and a libraryfolders.vdf entry)"},
+    {"method": "gui_install", "command": "Steam > Library > Counter-Strike 2 > Install > select library E:\\SteamLibrary"},
+    {"method": "gui_tools_dlc", "command": "Steam > Library > filter Tools > Counter-Strike 2 Workshop Tools > Install > E:, or CS2 > Properties > DLC tab"},
+    {"method": "protocol_url", "command": "steam://install/730", "note": "still requires selecting E: in the dialog"},
+    {"method": "steamcmd", "command": "steamcmd.exe +login <account> +app_update 730 +quit", "available": false, "note": "steamcmd.exe not found at C:\\steamcmd, E:\\steamcmd, C:\\Users\\koosh\\steamcmd, or inside the Steam dir; app_update does not reliably pull the owner-only DLC, so GUI is the reliable path"}
+  ],
+  "artifacts": [
+    "reports\\cs2_toolchain.md",
+    "reports\\cs2_toolchain.json",
+    "reports\\install_cs2.md",
+    "tools\\poll_cs2.py",
+    "tools\\watch_cs2.py",
+    "tools\\post_install_probe.py",
+    "pipeline\\make_vmdl_input.py",
+    "pipeline\\vmdl\\cube.fbx",
+    "pipeline\\vmdl\\cube.obj",
+    "tools\\appinfo_scan.py",
+    "tools\\appinfo_scan2.py",
+    "tools\\dlc_dump.py",
+    "logs\\cs2_poll.jsonl",
+    "logs\\cs2_watch2.jsonl",
+    "logs\\appinfo_scan.txt",
+    "logs\\dlc_dump.txt"
+  ],
+  "live_watcher": {
+    "task_id": "168276goi2",
+    "command": "python tools\\watch_cs2.py 240",
+    "interval_seconds": 60,
+    "budget_minutes": 240,
+    "polls": [
+      "E:\\SteamLibrary\\steamapps (intended target)",
+      "C:\\Program Files (x86)\\Steam\\steamapps (fallback)",
+      "D:\\SteamLibrary\\steamapps"
+    ],
+    "signals": [
+      "MILESTONE steam library present: <lib>",
+      "MILESTONE appmanifest_730.acf present: <lib>",
+      "MILESTONE downloading\\730 staging present: <lib>",
+      "MILESTONE game files appearing: <lib> (n)",
+      "MILESTONE resourcecompiler.exe present: <lib>",
+      "KCODE_PROGRESS percent while BytesDownloaded grows",
+      "HEARTBEAT every 10 ticks"
+    ],
+    "threshold_alerts": [
+      "ALERT: CS2 is installing into the C: library -> 500 GB policy threshold will be breached (appmanifest_730.acf in the C: library)",
+      "ALERT: C: free dropped below 460 GB -> threshold breach",
+      "ALERT: C: free dropped below 450 GB -> threshold breach",
+      "ALERT: C: free dropped below 420 GB -> threshold breach"
+    ],
+    "policy_floor_bytes": 500000000000,
+    "exits_zero_when": "resourcecompiler.exe exists in any polled library",
+    "durable_log": "logs\\cs2_milestones.log",
+    "raw_log": "logs\\cs2_watch2.jsonl",
+    "launched_utc": "2026-11-21T06:22:48Z"
+  },
+  "repo_state": {
+    "deliverables_written_to_disk": true,
+    "committed": false,
+    "reason": "shared git index contended (.git/index.lock held by concurrent git processes); operator instructed files-only, no commits",
+    "tools_dir_gitignored": true,
+    "git_add_error": "fatal: Unable to create 'E:/koosh/Agents/scratch/cs2-decimation-proof/.git/index.lock': File exists."
+  },
+  "next_steps": [
+    "Keep tools\\watch_cs2.py running; on exit 0, inventory game\\bin\\win64 and run resourcecompiler.exe with no args and -h.",
+    "Search the install for shipped .vmdl samples; compile a COPY into out\\vmdl_compile (never write into the Steam tree).",
+    "If no .vmdl is shipped, author a minimal cube .vmdl from Blender and retry the compile with -i/-o and -nop4 -v.",
+    "Record exact exit codes/stderr and decide whether ResourceCompiler alone gives a headless validate path or whether cs2.exe -tools is required.",
+    "Decide the install drive: C: has 470.8 GB free and CS2+tooling will take it below the 500 GB policy threshold."
+  ],
+  "modifications_made": {
+    "game_files_modified": false,
+    "assets_downloaded": false,
+    "network_writes": false,
+    "note": "All probes were read-only. Only the scratch project directory was written."
+  }
+}

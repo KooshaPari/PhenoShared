@@ -1,0 +1,24 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+06:43:12 | INFO: Data are loaded, start creating Blender stuff
+06:43:12 | INFO: Blender create Mesh node Model_material2_0
+06:43:32 | INFO: glTF import finished in 20.07s
+Info: Removed 259350 vertices
+[  72.7s] Q3 base cleaned tris=1293706 islands=32
+[ 100.6s] Q3 fill_holes 11.6s -> tris=1298959 islands=32
+[ 149.2s] Q3 filled collapse ask=2000 ratio=0.001540 base=1298959 -> 4834 islands=32 OVERSHOOT
+[ 199.2s] Q3 filled collapse ask=500 ratio=0.000385 base=1298959 -> 4834 islands=32 OVERSHOOT
+[ 292.5s] Q5 pass1 ask=1000 ratio=0.0007730 -> 4935
+[ 292.7s] Q5 pass2 ask=1000 ratio=0.2026342 base=4935 -> 4833 islands=57
+[ 300.6s] Q4 voxel 0.14 tris=15268 islands 28->12
+[ 301.1s] Q4 vox 0.14 ask=1000 ratio=0.065496 base=15268 -> 998 islands=12 OK
+[ 301.3s] Q4 vox 0.14 ask=500 ratio=0.032748 base=15268 -> 498 islands=12 OK
+[ 306.0s] Q4 voxel 0.16 tris=11432 islands 21->12
+[ 306.1s] Q4 vox 0.16 ask=1000 ratio=0.087474 base=11432 -> 1000 islands=12 OK
+[ 306.1s] Q4 vox 0.16 ask=500 ratio=0.043737 base=11432 -> 500 islands=12 OK
+[ 310.8s] Q4 voxel 0.20 tris=6464 islands 14->7
+[ 310.9s] Q4 vox 0.20 ask=1000 ratio=0.154703 base=6464 -> 1000 islands=7 OK
+[ 310.9s] Q4 vox 0.20 ask=500 ratio=0.077351 base=6464 -> 500 islands=7 OK
+DONE_PATHS3
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

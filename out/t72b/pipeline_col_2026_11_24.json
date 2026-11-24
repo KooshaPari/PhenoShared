@@ -1,0 +1,158 @@
+{
+ "tool": "col_ladder_2026_11_24.py",
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "high_tris": 1300098,
+ "welded_tris": 1300021,
+ "island_cleanup": {
+  "before": 451,
+  "after": 32,
+  "deleted_islands": 419,
+  "deleted_tris": 6315
+ },
+ "solidify": 0,
+ "note": "plain COLLAPSE path; plate is a single-sided sheet in this path and QEM flattens it to an edge-on strip",
+ "lod": {
+  "10000": {
+   "target": 10000,
+   "mode": "collapse",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00784991,
+    "result": 398
+   },
+   "barrel_tris": 398,
+   "body_decimate": {
+    "base": 1242693,
+    "ratio": 0.00772677,
+    "result": 9601
+   },
+   "body_tris": 9601,
+   "joined_tris": 9999,
+   "islands_before_cleanup": 35,
+   "island_cleanup": {
+    "before": 35,
+    "after": 24,
+    "deleted_islands": 11,
+    "deleted_tris": 50
+   },
+   "tris": 9949,
+   "barrel_tris_final": 383,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_10000_34front.png",
+    "out\\t72b\\renders\\T72B_10000_side.png",
+    "out\\t72b\\renders\\T72B_10000_rear.png",
+    "out\\t72b\\renders\\T72B_10000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.34,
+    "sentinel_fraction": 0.0,
+    "samples": 1
+   },
+   "bake_fill": 1.0,
+   "export": {
+    "dir": "out\\t72b\\lod_10000",
+    "glb": "out\\t72b\\lod_10000\\lod_10000.glb",
+    "glb_bytes": 5118292,
+    "fbx": "out\\t72b\\lod_10000\\lod_10000.fbx",
+    "fbx_bytes": 5925388,
+    "textures": [
+     {
+      "name": "T72B_10000_normal",
+      "path": "out\\t72b\\lod_10000\\tex\\T72B_10000_normal.png",
+      "bytes": 4127925,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 4127925
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_10000_SHADED_34front.png"
+   ]
+  },
+  "5000": {
+   "target": 5000,
+   "mode": "collapse",
+   "barrel_decimate": {
+    "base": 50956,
+    "ratio": 0.00431745,
+    "result": 219
+   },
+   "barrel_tris": 219,
+   "body_decimate": {
+    "base": 1242693,
+    "ratio": 0.00384729,
+    "result": 4859
+   },
+   "body_tris": 4859,
+   "joined_tris": 5078,
+   "final_trim": {
+    "base": 5078,
+    "ratio": 0.98463962,
+    "result": 5000
+   },
+   "islands_before_cleanup": 53,
+   "island_cleanup": {
+    "before": 53,
+    "after": 43,
+    "deleted_islands": 10,
+    "deleted_tris": 47
+   },
+   "tris": 4953,
+   "barrel_tris_final": 164,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\renders\\T72B_COL_5000_34front.png",
+    "out\\t72b\\renders\\T72B_COL_5000_side.png",
+    "out\\t72b\\renders\\T72B_COL_5000_rear.png",
+    "out\\t72b\\renders\\T72B_COL_5000_barrel.png"
+   ],
+   "uv": {
+    "existing_uvs": [],
+    "uv_source": "smart_uv_project",
+    "bake_uv": "UVBake"
+   },
+   "bake": {
+    "cage_extrusion": 0.252087,
+    "max_ray_distance": 6.302172,
+    "seconds": 1.04,
+    "sentinel_fraction": 0.0,
+    "samples": 1
+   },
+   "bake_fill": 1.0,
+   "export": {
+    "dir": "out\\t72b\\lod_col_5000",
+    "glb": "out\\t72b\\lod_col_5000\\lod_5000.glb",
+    "glb_bytes": 4097128,
+    "fbx": "out\\t72b\\lod_col_5000\\lod_5000.fbx",
+    "fbx_bytes": 4486604,
+    "textures": [
+     {
+      "name": "T72B_COL_5000_normal",
+      "path": "out\\t72b\\lod_col_5000\\tex\\T72B_COL_5000_normal.png",
+      "bytes": 3502923,
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    ],
+    "texture_bytes": 3502923
+   },
+   "renders_shaded": [
+    "out\\t72b\\renders\\T72B_COL_5000_SHADED_34front.png"
+   ]
+  }
+ },
+ "errors": []
+}

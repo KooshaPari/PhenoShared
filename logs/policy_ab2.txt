@@ -1,0 +1,4 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\policy_decimate_full.py:12: SyntaxWarning: invalid escape sequence '\e'
+  blender -b out\epic_body\work.blend -P pipeline\policy_decimate.py -- ^
+01:56.500  blend            | Read blend: "E:\koosh\Agents\scratch\cs2-decimation-proof\out\epic_body\work.blend"

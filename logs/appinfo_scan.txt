@@ -1,0 +1,21 @@
+size=3801426
+
+== names containing Counter-Strike / CS2 ==
+
+== raw context around 'Workshop Tools' ==
+  off=92424
+    ...Counter-Strike 2 (Limited Test)............game\bin\win64\csgocfg.exe......-steam -retail -gpuraytracing -vulkan.......v...windows..c...64......2279721..P...steamglobal............Counter-Strike 2 Workshop Tools.......Counter-Strike 2 Workshop Tools............csgo.sh......-steam......option1.......v...macos..}...cs
+  off=92462
+    ........game\bin\win64\csgocfg.exe......-steam -retail -gpuraytracing -vulkan.......v...windows..c...64......2279721..P...steamglobal............Counter-Strike 2 Workshop Tools.......Counter-Strike 2 Workshop Tools............csgo.sh......-steam......option1.......v...macos..}...csgo_legacy..P...steamglobal............
+  off=1350404
+    ................T{V.......................U.............5......unity prebeta2......9.@\.....9.@\..................$.e@...^.=a........X|`..:....,...W....p.m1.........`,..........................Dota 2 Workshop Tools DLC......ownersonly......DLC......released..v...windows..<...:...................?..............F...:....
+  off=1896296
+    ame/bin/win64/hlvr.exe......-vr -steam -noasserts -nopassiveasserts +map startup......vr.......v...windows..c...64.............game/bin/win64/hlvrcfg.exe......-steam -retail..|...game/bin/win64/......Workshop Tools......editor.......v...windows..c...64......1295040.............game/hlvr.sh......-vr -steam -noasserts -n
+  off=2656967
+    ............[......Z'._.....D$._.............[......1.1.1......+&._.....D$._............................Fg..........].9dM......O.C)..jmKI...&..uT....5...y..kU........................Half-Life: Alyx - Workshop Tools......DLC..<....W.......released...............................................F....W........W...,........
+  off=3472828
+    .....q...........F.................I.........Valve......http://blog.counter-strike.net/....)."..........B.g...=3|.......Q...<.\.\..'........*....../...4.,....r..........)."...........Counter-Strike 2 Workshop Tools......ownersonly......DLC..<............released..v...windows,macos,linux..c.....d..............Counter-St
+  off=3472953
+    .\.\..'........*....../...4.,....r..........)."...........Counter-Strike 2 Workshop Tools......ownersonly......DLC..<............released..v...windows,macos,linux..c.....d..............Counter-Strike Workshop Tools.......full.......l...capsule_231x87_sc_schinese.jpg........l...header_sc_schinese.jpg..........e.........
+
+== appid candidates for name records ==

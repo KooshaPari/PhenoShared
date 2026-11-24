@@ -1,60 +1,117 @@
 {
-  "primary": {
-    "source": "Thingiverse",
-    "model_id": 4650272,
-    "title": "Epic scale Main battle tank",
-    "author": "JahnZizka",
-    "url": "https://www.thingiverse.com/thing:4650272",
-    "archive": "assets/raw/Epic_scale_4650272.zip",
-    "mesh": "assets/raw/epic/files/Body_with_plasmas_unsupported.stl",
-    "mesh_bytes": 46776984,
-    "sha256": "944D41A4F531B1299910F5D9A1AA89E32DF5B3BABD4350EF71E049310A1515DA",
-    "tris": 981077,
-    "subject": "Warhammer-style Leman Russ battle tank hull",
-    "license_label": "cc (variant unspecified)",
-    "license_verified": false,
-    "redistributable": false,
-    "downloaded_at": "2026-11-21T00:46:00Z"
+  "worker": "asset-scout",
+  "status": "success",
+  "asset_path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\assets\\source\\t80u_parts",
+  "asset_kind": "173 separate STL part files (multi-part printable model, print-plate layout, NOT assembled)",
+  "asset_name": "1/16 RC TANK T-80U",
+  "vehicle": "T-80U main battle tank (real-world modern military, Russian)",
+  "source_url": "https://archive.org/download/thingiverse-5398540/16_RC_TANK__T-80U_5398540.zip",
+  "source_page_urls": [
+    "https://archive.org/details/thingiverse-5398540",
+    "https://www.thingiverse.com/thing:5398540"
+  ],
+  "author": "xiao yang (Thingiverse handle xz305913316)",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_evidence_path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\assets\\LICENSE-EVIDENCE.md",
+  "license_text_path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\assets\\license\\CC0-1.0-legalcode.txt",
+  "tris": 1516940,
+  "verts": 767645,
+  "objects": 173,
+  "tris_note": "Blender 5.3.0 authoritative count (faces == tris, all triangle STL facets). Raw binary-STL record count across the 173 files is 1,520,620; Blender count is 1,516,940. Total is 16,940 over a strict 1,500,000 ceiling.",
+  "verification": {
+    "method": "Blender headless import of every STL, counted polygons and vertices",
+    "command": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --python pipeline\\verify_parts.py -- \"<abs>/assets/source/t80u_parts\"",
+    "result": "{\"files\": 173, \"imported\": 173, \"objects\": 173, \"faces\": 1516940, \"tris\": 1516940, \"verts\": 767645, \"failed_count\": 0, \"blender\": \"5.3.0\"}",
+    "bbox_dims_model_units": [1763.999, 1499.541, 606.556],
+    "script": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\pipeline\\verify_parts.py"
   },
-  "secondary": {
-    "source": "Thingiverse",
-    "model_id": 5398540,
-    "title": "T-80U RC 1/16",
-    "mesh": "assets/source/T-80U_RC_1-16.stl",
-    "sha256": "D5E6D47491826B4EC539804FAB52AEB0A82594488C35E4485207B9DC968F0454",
-    "tris": 114380,
-    "license_label": "unknown",
-    "license_verified": false,
-    "note": "Below 500k; companion RAR unreadable/truncated"
+  "downloaded_at": "2026-11-20T16:40:23-08:00",
+  "download_bytes": 225290775,
+  "download_sha256": "caa152f4ca7b6c4dca7c4e8da1509146ddbf11023078941a672e9173b9b2807c",
+  "alternate_single_mesh": {
+    "asset_path": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\assets\\source\\T-80U_RC_1-16.stl",
+    "tris": 114374,
+    "verts": 57292,
+    "sha256": "d5e6d47491826b4ec539804fab52aeb0a82594488c35e4485207b9dc968f0454",
+    "note": "Single chassis/body mesh from the same CC0 item; 114,374 tris, below the 500k target. Use only if a simple single-manifold run matters more than the triangle count."
   },
-  "sketchfab_sample": {
-    "models": 144,
-    "tris_min": 330,
-    "tris_p10": 3588,
-    "tris_p25": 9632,
-    "tris_p50": 25983,
-    "tris_p75": 69500,
-    "tris_p90": 234255,
-    "tris_p95": 480698,
-    "tris_p99": 1328398,
-    "tris_max": 3508519,
-    "ge_500k": 8,
-    "licenses": {
-      "cc-by": 119,
-      "cc-by-nc": 15,
-      "free-standard": 4,
-      "cc-by-nc-nd": 2,
-      "cc-by-nc-sa": 2,
-      "cc0": 2
-    },
-    "download_requires_auth": true,
-    "download_unauth_status": 401
-  },
-  "fallback": true,
+  "fallback": false,
+  "fallback_note": "No fallback needed: this is a genuine real-world modern military vehicle with CC0. The only deviations are (a) total tris is 1.1% over the 1.5M soft ceiling and (b) the model is 173 print-ready parts in print-plate layout rather than one assembled manifold body.",
+  "operator_decision": "2026-11-21: include the optional parts. The full 173-part set (optional skirt armour, dozer blade, spare ERA, machine gun included) is the sanctioned source at 1,516,940 tris; do not trim optionals to hit a strict 1.5M ceiling.",
+  "pipeline_caveats": [
+    "Parts are print-plate laid out (per-part centres span about 1785 x 515 x 606 model units), not in vehicle position. Assemble/position or decimate per part and join before baking. Evidence: pipeline/part_layout.json.",
+    "STL carries no UVs and no materials: albedo and normal must be generated procedurally or baked from a textured reference, not extracted from the source."
+  ],
   "blockers": [
-    "Sketchfab download endpoint requires a token (HTTP 401 unauthenticated)",
-    "Thingiverse page is Cloudflare-gated for headless clients; license variant unverifiable",
-    "No 7-Zip/unrar initially present; portable 7-Zip fetched but the T-80U RAR would not open",
-    "Freely downloadable modern military models observed at ~114k tris, not 500k+"
+    {
+      "route": "Sketchfab downloadable models",
+      "status": "blocked",
+      "detail": "GET https://api.sketchfab.com/v3/models/{uid}/download returns 401 {\"detail\":\"Authentication credentials were not provided.\"}. Download requires an OAuth token bound to a user account. Search/metadata endpoints work unauthenticated.",
+      "error": "HTTP 401"
+    },
+    {
+      "route": "Smithsonian Open Access 3D (CC0)",
+      "status": "insufficient",
+      "detail": "API reachable with api_key=DEMO_KEY (1,937 3D records). Every served derivative is capped at 100k/150k faces (Bell X-1 numFaces 99586; Space Shuttle Discovery max variant 150k). No 500k+ mesh, and no tanks/armour in the collection.",
+      "error": "HTTP 429 on DEMO_KEY after ~7 pages; no mesh above 150k faces"
+    },
+    {
+      "route": "Poly Pizza",
+      "status": "blocked",
+      "detail": "https://api.poly.pizza/v1.1/search/tank -> 401 {\"error\":\"You need an API key to do that dingus\"}. No key present in environment.",
+      "error": "HTTP 401"
+    },
+    {
+      "route": "Poly Haven",
+      "status": "insufficient",
+      "detail": "API returns 200 but the model catalogue contains no military vehicles.",
+      "error": "none (catalogue mismatch)"
+    },
+    {
+      "route": "Thingiverse direct download",
+      "status": "blocked",
+      "detail": "https://www.thingiverse.com/... returns HTTP 403 to non-browser clients (Cloudflare) and file downloads require login. Worked around via the archive.org mirror.",
+      "error": "HTTP 403"
+    },
+    {
+      "route": "Atlas Cloud / fal.ai / Tripo / Hunyuan 3D",
+      "status": "unavailable",
+      "detail": "mcp_search for 3d/asset tooling returns []; connected MCP servers are octocode, node_repl, chrome-devtools only. No ATLAS*/FAL*/TRIPO*/HUNYUAN*/MESHY* env var names exist (names checked only). Generated meshes would also not reach 500k-1.5M faces.",
+      "error": "no tools, no credentials"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "name": "Epic scale Main battle tank (thingiverse-4650272, by JahnZizka)",
+      "license": "CC-BY-4.0",
+      "tris": 981078,
+      "reason": "Warhammer Leman Russ proxy, not a real vehicle; the 981k mesh is the resin print-support variant. Clean body is only 205,928 tris."
+    },
+    {
+      "name": "V3 scutum main battle tank (thingiverse-5144419)",
+      "license": "CC-BY-4.0",
+      "tris": 2737370,
+      "reason": "40k proxy, all parts under 420k tris each, split across option parts."
+    },
+    {
+      "name": "Battle Tank (thingiverse-3332336)",
+      "license": "CC-BY-4.0",
+      "tris": 155208,
+      "reason": "Below 500k target."
+    }
+  ],
+  "artifacts": [
+    "assets\\source\\t80u_parts\\ (173 STLs, 76.0 MB)",
+    "assets\\source\\T-80U_RC_1-16.stl",
+    "assets\\raw\\T80U_5398540.zip (225 MB original)",
+    "assets\\license\\CC0-1.0-legalcode.txt",
+    "assets\\license\\archive-org-metadata-thingiverse-5398540.json",
+    "assets\\license\\provenance-fields.json",
+    "assets\\license\\part-tricount.txt",
+    "assets\\license\\hashes.txt",
+    "assets\\LICENSE-EVIDENCE.md",
+    "reports\\asset.md",
+    "reports\\asset.json"
   ]
 }

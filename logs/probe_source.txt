@@ -1,0 +1,33 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+05:48:04 | INFO: Data are loaded, start creating Blender stuff
+05:48:04 | INFO: Blender create Mesh node Model_material2_0
+05:48:31 | INFO: glTF import finished in 27.11s
+MESH_OBJECTS [('Model_material2_0', 1300098)]
+RAW tris=1300098 verts=912139
+BBOX_MIN ['-5.0001', '-2.8154', '-0.4479']
+BBOX_MAX ['5.8037', '2.6660', '3.0308']
+BBOX_DIM ['10.8038', '5.4813', '3.4787']
+RAW_ISLANDS 35307 tris_total 1300098
+RAW_TOP10 [6641, 4507, 4393, 4382, 3625, 3625, 3451, 3398, 3355, 2960]
+RAW_ISLANDS_LE_4TRIS 26251
+RAW_ISLANDS_LE_20TRIS 29887
+Info: Removed 259350 vertices
+WELD 0.0001 tris=1300021 islands=451 top=[1280519, 2704, 1240, 1174, 1078, 838] le4=140 le20=341
+WELD 0.0001 -> collapse ratio 0.003846 gives 5651 tris
+Info: Removed 259408 vertices
+WELD 0.001 tris=1299972 islands=451 top=[1280476, 2704, 1240, 1174, 1078, 838] le4=140 le20=341
+WELD 0.001 -> collapse ratio 0.003846 gives 5806 tris
+Info: Removed 467211 vertices
+WELD 0.01 tris=889216 islands=199 top=[884343, 798, 640, 563, 342, 238] le4=110 le20=169
+WELD 0.01 -> collapse ratio 0.005623 gives 25163 tris
+Info: Removed 875077 vertices
+WELD 0.05 tris=78421 islands=58 top=[78057, 57, 54, 46, 30, 28] le4=44 le20=52
+WELD 0.05 -> collapse ratio 0.063758 gives 30171 tris
+CENTER ['0.4018', '-0.0747', '1.2915']
+EXTREME_X min=['-5.0001', '-0.2509', '0.8745'] (v737053) max=['5.8037', '-2.4514', '0.2118'] (v6875)
+EXTREME_Y min=['-1.4320', '-2.8154', '0.1104'] (v15710) max=['4.2035', '2.6660', '-0.4479'] (v911884)
+EXTREME_Z min=['-0.6473', '-2.8153', '-0.4479'] (v911803) max=['0.6364', '-0.2544', '3.0308'] (v476834)
+DONE_PROBE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

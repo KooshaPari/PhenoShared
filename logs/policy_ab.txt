@@ -1,0 +1,2 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+00:33.485  blend            | Read blend: "E:\koosh\Agents\scratch\cs2-decimation-proof\out\epic_body\work.blend"

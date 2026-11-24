@@ -1,0 +1,38 @@
+{
+ "LOD_10k": {
+  "input": "out\\epic_body\\lod_10000\\lod_10000.glb",
+  "sha256": "7156f7ec8ddad2f0e21c528c350d2f7d85621bd8982e787ada4aedb3acf3a95f",
+  "tris": 9999,
+  "verts": 13888,
+  "mode": "wire",
+  "stamp": "LOD_10k  tris=9,999  verts=13,888  sha256=7156f7ec8ddad2f0",
+  "files": [
+   "out\\proof_glb\\LOD_10k_wire.png"
+  ],
+  "rendered_utc": "2026-11-21T03:26:50Z"
+ },
+ "LOD_5k": {
+  "input": "out\\epic_body\\lod_5000\\lod_5000.glb",
+  "sha256": "b00fa45dd2753f669823f1300a9c38e42149095e60919c597ac53a08cff5baaa",
+  "tris": 4999,
+  "verts": 6516,
+  "mode": "wire",
+  "stamp": "LOD_5k  tris=4,999  verts=6,516  sha256=b00fa45dd2753f66",
+  "files": [
+   "out\\proof_glb\\LOD_5k_wire.png"
+  ],
+  "rendered_utc": "2026-11-21T03:28:33Z"
+ },
+ "LOD_2k": {
+  "input": "out\\epic_body\\lod_2000\\lod_2000.glb",
+  "sha256": "d92bc54cdb6dd6beda94363436cb2a7b2defa1b4f16787537785bd7b081a7a2e",
+  "tris": 1999,
+  "verts": 2448,
+  "mode": "wire",
+  "stamp": "LOD_2k  tris=1,999  verts=2,448  sha256=d92bc54cdb6dd6be",
+  "files": [
+   "out\\proof_glb\\LOD_2k_wire.png"
+  ],
+  "rendered_utc": "2026-11-21T03:33:15Z"
+ }
+}
