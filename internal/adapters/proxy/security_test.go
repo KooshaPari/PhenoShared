@@ -17,8 +17,9 @@ const fakeSecretB = "oc_sk_FAKEbbbbbbbbbbbbbbbbbbbbbbbbbbbb2222"
 // allowedPoolFields is the exact set of fields /pool may expose. Any key-bearing field is a
 // regression.
 var allowedPoolFields = map[string]bool{
-	"name": true, "id": true, "key": true, "state": true, "cooldownSeconds": true,
+	"name": true, "provider": true, "id": true, "key": true, "state": true, "cooldownSeconds": true,
 	"strikes": true, "ok": true, "fail": true, "healed": true, "lastStatus": true,
+	"rateLimited": true, "parked": true,
 }
 
 func fakePoolKeys() staticKeys {

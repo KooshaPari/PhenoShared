@@ -55,9 +55,10 @@ type Server struct {
 	// admin request (no attempt) from a reload that ran (one attempt).
 	syncs atomic.Int64
 
-	freeMu    sync.Mutex
-	freeCache []string
-	freeAt    time.Time
+	freeMu       sync.Mutex
+	freeCache    []string
+	freeCacheKey string
+	freeAt       time.Time
 
 	placeMu sync.Mutex
 	placeRN *rand.Rand
@@ -209,7 +210,21 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	// A bare /v1 path defaults to the ocgo family, but a model another family owns must go
 	// to that family: forwarding a MiniMax id to zen (or the reverse) is a guaranteed 400.
 	if !mounted {
-		family = s.familyForModel(requestedModel, family)
+		if pinnedFamily := pinnedModelFamily(requestedModel); pinnedFamily != "" {
+			family = pinnedFamily
+		} else {
+			family = s.familyForModel(requestedModel, family)
+		}
+	}
+	if Families[family].RateLimited {
+		pool := s.Pools[family]
+		if pool == nil || len(pool.Candidates(1)) == 0 {
+			s.writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": map[string]string{
+				"message": "selected free gateway has no ready keys",
+				"type":    "pool_exhausted",
+			}})
+			return
+		}
 	}
 	if resolved, ok := s.resolveModel(ctx, family, session, body); ok {
 		body = resolved
@@ -225,6 +240,15 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 			"message": notApprovedMessage(model), "type": "model_not_approved"}})
 		return
 	}
+	if isRateLimitedGateway(family) && r.Method == http.MethodPost &&
+		strings.Contains(upstreamPath, "/chat/completions") && ModelOf(body) != "" &&
+		!s.isFreeGatewayModel(ctx, family, ModelOf(body)) {
+		s.writeJSON(w, http.StatusBadRequest, map[string]any{"error": map[string]string{
+			"message": "model is not verified as free for this provider; select a provider free alias or a free catalogue model",
+			"type":    "unsupported_model",
+		}})
+		return
+	}
 
 	streamWanted := bytes.Contains(bytes.ToLower(bytes.ReplaceAll(body, []byte(" "), nil)), []byte(`"stream":true`))
 
@@ -232,15 +256,27 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 
 	// Alias failover: if the pinned -free model failed, move the session to the next one and
 	// retry. Without this a dead free model would pin a conversation until the TTL expired.
-	for !served && requestedModel != "" {
-		next := s.aliasFailover(ctx, family, session, requestedModel)
+	candidates := s.FreeAliasCandidates(ctx, family, requestedModel)
+	attemptedModels := map[string]bool{}
+	if resolvedModel := ModelOf(body); resolvedModel != "" && contains(candidates, resolvedModel) {
+		attemptedModels[resolvedModel] = true
+	}
+	for !served && lastStatus == http.StatusNotFound && len(candidates) > 1 {
+		next := ""
+		for _, candidate := range candidates {
+			if !attemptedModels[candidate] {
+				next = candidate
+				break
+			}
+		}
 		if next == "" {
 			break
 		}
+		attemptedModels[next] = true
 		if rewritten, ok := RewriteModel(body, next); ok {
 			body = rewritten
 		}
-		served, _ = s.walk(w, r, family, session, upstreamPath, body, streamWanted)
+		served, lastStatus = s.walk(w, r, family, session, upstreamPath, body, streamWanted)
 	}
 	if served {
 		return
@@ -251,6 +287,28 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		"message": "every pool and fallback login is rate limited or failing",
 		"type":    "pool_exhausted",
 	}})
+}
+
+func isRateLimitedGateway(family string) bool {
+	return Families[family].RateLimited
+}
+
+func (s *Server) isFreeGatewayModel(ctx context.Context, family, model string) bool {
+	switch family {
+	case "openrouter":
+		if model == "openrouter/free" || strings.HasSuffix(model, ":free") {
+			return true
+		}
+	case "kilo":
+		if model == "kilo-auto/free" || strings.HasSuffix(model, ":free") || strings.HasSuffix(model, "-free") {
+			return true
+		}
+	}
+	if model == "" {
+		return false
+	}
+	alias := map[string]string{"nvidia": "nv-free", "openrouter": "openrouter-free", "kilo": "kg-free"}[family]
+	return alias != "" && contains(s.FreeAliasCandidates(ctx, family, alias), model)
 }
 
 // tier is one rung of the fallback chain: a pooled family or an OAuth bridge.
@@ -330,7 +388,17 @@ func (s *Server) tiers(family, session, model string) []tier {
 	// rather than a retryable failure and must be skipped.
 	servable := make([]tier, 0, len(base))
 	for _, step := range base {
-		if step.bridge != nil || s.tierServesModel(family, step.name, model) {
+		if step.bridge != nil {
+			if !Families[family].RateLimited {
+				servable = append(servable, step)
+			}
+			continue
+		}
+		if Families[family].RateLimited {
+			if step.name == family {
+				servable = append(servable, step)
+			}
+		} else if s.tierServesModel(family, step.name, model) {
 			servable = append(servable, step)
 		}
 	}
@@ -415,6 +483,7 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 			if committed {
 				s.Sticky.PinKey(session, key.ID)         // keep this conversation on this key for cache warmth
 				s.Sticky.PinProvider(session, step.name) // and on this provider, even at the session cap
+				s.Sticky.PinModel(session, ModelOf(body))
 				return true, 0
 			}
 			if status != 0 {
@@ -588,14 +657,19 @@ func (s *Server) attempt(w http.ResponseWriter, r *http.Request, pool *Pool, key
 			return false, resp.StatusCode
 		}
 	}
+	if Families[pool.Family].RateLimited && resp.StatusCode == http.StatusNotFound && strings.Contains(path, "/chat/completions") {
+		io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
+		resp.Body.Close()
+		return false, resp.StatusCode
+	}
 	if retryable[resp.StatusCode] {
-		retryAfter := parseRetryAfter(resp.Header.Get("Retry-After"))
+		retryAfter := providerRetryAfter(pool.Family, resp.Header, time.Now())
 		var wait time.Duration
 		if resp.StatusCode == http.StatusUnauthorized {
 			// Only a 401 says the credential itself is bad, so only a 401 parks the whole key.
-			wait = pool.RecordFailure(key, classify(resp.StatusCode), resp.StatusCode, retryAfter)
+			wait = pool.RecordFailure(key, classifyForFamily(pool.Family, resp.StatusCode), resp.StatusCode, retryAfter)
 		} else {
-			wait = pool.RecordModelFailure(key, model, classify(resp.StatusCode), resp.StatusCode, retryAfter)
+			wait = pool.RecordModelFailure(key, model, classifyForFamily(pool.Family, resp.StatusCode), resp.StatusCode, retryAfter)
 		}
 		io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
 		resp.Body.Close()
@@ -865,16 +939,24 @@ func copyHeaders(dst, src http.Header) {
 	}
 }
 
-func parseRetryAfter(value string) time.Duration {
+const maxProviderRetryAfter = 15 * time.Minute // inferred safety cap, not a provider guarantee
+
+func parseRetryAfter(value string, now time.Time) time.Duration {
 	if value == "" {
 		return 0
 	}
 	if seconds, err := strconv.Atoi(strings.TrimSpace(value)); err == nil {
-		return time.Duration(seconds) * time.Second
+		if seconds < 0 {
+			return 0
+		}
+		if seconds >= int(maxProviderRetryAfter/time.Second) {
+			return maxProviderRetryAfter
+		}
+		return minDuration(time.Duration(seconds)*time.Second, maxProviderRetryAfter)
 	}
 	if when, err := http.ParseTime(value); err == nil {
-		if wait := time.Until(when); wait > 0 {
-			return wait
+		if wait := when.Sub(now); wait > 0 {
+			return minDuration(wait, maxProviderRetryAfter)
 		}
 	}
 	return 0
@@ -895,6 +977,85 @@ func (s *Server) methodNotAllowed(w http.ResponseWriter, allow string) {
 	w.Header().Set("Allow", allow)
 	s.writeJSON(w, http.StatusMethodNotAllowed, map[string]string{
 		"error": "method not allowed: use " + allow})
+}
+
+func pinnedModelFamily(model string) string {
+	if i := strings.IndexByte(model, ':'); i > 0 {
+		switch model[:i] {
+		case "openrouter", "openrouter-pool":
+			return "openrouter"
+		case "nvidia", "nvidia-pool":
+			return "nvidia"
+		case "kilo", "kilo-pool":
+			return "kilo"
+		}
+	}
+	return ""
+}
+
+func providerRetryAfter(family string, headers http.Header, now time.Time) time.Duration {
+	if retryAfter := strings.TrimSpace(headers.Get("Retry-After")); retryAfter != "" {
+		// Retry-After is the explicit server instruction. Do not extend it with reset
+		// metadata, which can describe a different window or use provider-specific units.
+		return parseRetryAfter(retryAfter, now)
+	}
+	var wait time.Duration
+	if !Families[family].RateLimited {
+		return wait
+	}
+	for _, name := range []string{"X-RateLimit-Reset", "RateLimit-Reset"} {
+		value := strings.TrimSpace(headers.Get(name))
+		if value == "" {
+			continue
+		}
+		reset, ok := parseResetTime(value, now)
+		if ok && reset.After(now) {
+			candidate := minDuration(reset.Sub(now), maxProviderRetryAfter)
+			if candidate > wait {
+				wait = candidate
+			}
+		}
+	}
+	return minDuration(wait, maxProviderRetryAfter)
+}
+
+func parseResetTime(value string, now time.Time) (time.Time, bool) {
+	if value == "" {
+		return time.Time{}, false
+	}
+	if n, err := strconv.ParseInt(value, 10, 64); err == nil {
+		// OpenRouter documents millisecond Unix timestamps; RateLimit-Reset commonly
+		// carries seconds. Magnitude selects units, not a provider-specific assumption.
+		switch {
+		case n >= 1_000_000_000_000:
+			if n > 253_402_300_799_000 { // year 9999, reject overflow/far-future garbage
+				return time.Time{}, false
+			}
+			return time.UnixMilli(n), true
+		case n >= 1_000_000_000:
+			if n > 253_402_300_799 {
+				return time.Time{}, false
+			}
+			return time.Unix(n, 0), true
+		default:
+			// Smaller numeric values are relative seconds, as used by RateLimit-Reset.
+			if n < 0 || n > int64(maxProviderRetryAfter/time.Second) {
+				return time.Time{}, false
+			}
+			return now.Add(time.Duration(n) * time.Second), true
+		}
+	}
+	if when, err := http.ParseTime(value); err == nil {
+		return when, true
+	}
+	return time.Time{}, false
+}
+
+func minDuration(a, b time.Duration) time.Duration {
+	if a > b {
+		return b
+	}
+	return a
 }
 
 func (s *Server) writeJSON(w http.ResponseWriter, status int, payload any) {

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"time"
@@ -11,10 +12,9 @@ import (
 	"ocgo/internal/domain"
 )
 
-// FreeAliasCandidates returns the concrete models the `free` alias may resolve to for a
-// family. An explicit FreeModels list always wins, because the operator may want to pin a
-// subset. Otherwise the upstream catalogue is queried once every ten minutes and filtered to
-// the ids ending in `-free`, which is the definition of the alias.
+// FreeAliasCandidates returns eligible concrete free models for a provider-scoped alias.
+// Native provider aliases such as openrouter/free and kilo-auto/free are passed through as
+// single candidates. Other aliases are discovered from the provider's own model catalogue.
 func (s *Server) FreeAliasCandidates(ctx context.Context, family string, requested string) []string {
 	candidates := s.freeAliasCandidates(ctx, family, requested)
 	if family == "ocgo" && candidates != nil {
@@ -28,20 +28,85 @@ func (s *Server) freeAliasCandidates(ctx context.Context, family string, request
 	if s.FreeAlias == "" {
 		s.FreeAlias = "free"
 	}
-	if requested != s.FreeAlias && requested != s.FreeAlias+"-any" {
+	if requested == "openrouter/free" && family == "openrouter" {
+		return []string{requested}
+	}
+	if requested == "kilo-auto/free" && family == "kilo" {
+		return []string{requested}
+	}
+	aliasFamily, isAlias := freeAliasFamily(requested, s.FreeAlias)
+	if !isAlias {
 		return nil
 	}
-	if len(s.FreeModels) > 0 {
-		return domain.Dedupe(s.FreeModels)
+	if aliasFamily != "" {
+		family = aliasFamily
 	}
+	if len(s.FreeModels) > 0 {
+		return filterFreeModels(s.FreeModels, family)
+	}
+	cacheKey := family + ":" + requested
 	s.freeMu.Lock()
 	defer s.freeMu.Unlock()
-	if !s.freeAt.IsZero() && time.Since(s.freeAt) < 10*time.Minute {
-		return s.freeCache
+	if !s.freeAt.IsZero() && time.Since(s.freeAt) < 10*time.Minute && s.freeCacheKey == cacheKey {
+		return append([]string(nil), s.freeCache...)
 	}
+	s.freeCache = s.freeModelsFromCatalogue(ctx, family)
+	s.freeCacheKey = cacheKey
 	s.freeAt = time.Now()
-	s.freeCache = domain.FreeModelIDs(s.catalogue(ctx, family))
-	return s.freeCache
+	return append([]string(nil), s.freeCache...)
+}
+
+func filterFreeModels(models []string, family string) []string {
+	var eligible []string
+	for _, model := range models {
+		switch family {
+		case "ocgo":
+			if strings.HasSuffix(model, "-free") {
+				eligible = append(eligible, model)
+			}
+		case "openrouter":
+			if strings.HasSuffix(model, ":free") {
+				eligible = append(eligible, model)
+			}
+		case "nvidia":
+			if isNVIDIAChatModel(model) {
+				eligible = append(eligible, model)
+			}
+		case "kilo":
+			if model == "kilo-auto/free" || strings.HasSuffix(model, ":free") {
+				eligible = append(eligible, model)
+			}
+		}
+	}
+	return domain.Dedupe(eligible)
+}
+
+func freeAliasFamily(model, configured string) (string, bool) {
+	switch model {
+	case "openrouter-free":
+		return "openrouter", true
+	case "nv-free":
+		return "nvidia", true
+	case "kg-free", "kilo-auto/free":
+		return "kilo", true
+	case configured, configured + "-any":
+		return "", true
+	default:
+		return "", false
+	}
+}
+
+func (s *Server) freeModelsFromCatalogue(ctx context.Context, family string) []string {
+	models := s.catalogue(ctx, family)
+	var out []string
+	for _, model := range models {
+		if (family == "openrouter" && strings.HasSuffix(model, ":free")) ||
+			(family == "nvidia" && isNVIDIAChatModel(model)) ||
+			family == "kilo" {
+			out = append(out, model)
+		}
+	}
+	return domain.Dedupe(out)
 }
 
 // catalogue lists model ids from the upstream /v1/models endpoint using a ready pool key.
@@ -52,14 +117,6 @@ func (s *Server) catalogue(ctx context.Context, family string) []string {
 	if pool, ok := s.Pools[family]; ok {
 		if keys := pool.Candidates(1); len(keys) > 0 {
 			key = keys[0]
-		}
-	}
-	if key == nil {
-		for _, pool := range s.Pools {
-			if keys := pool.Candidates(1); len(keys) > 0 {
-				key = keys[0]
-				break
-			}
 		}
 	}
 	if key == nil {
@@ -92,19 +149,62 @@ func (s *Server) catalogue(ctx context.Context, family string) []string {
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil
 	}
+	return parseModelCatalogue(resp.Body, family)
+}
+
+type catalogueEntry struct {
+	ID      string `json:"id"`
+	Pricing struct {
+		Prompt     string `json:"prompt"`
+		Completion string `json:"completion"`
+	} `json:"pricing"`
+	Free bool   `json:"free"`
+	Type string `json:"type"`
+}
+
+func parseModelCatalogue(body io.Reader, family string) []string {
 	var payload struct {
-		Data []struct {
-			ID string `json:"id"`
-		} `json:"data"`
+		Data []catalogueEntry `json:"data"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {
+	if json.NewDecoder(body).Decode(&payload) != nil {
 		return nil
 	}
-	ids := make([]string, 0, len(payload.Data))
+	var ids []string
 	for _, model := range payload.Data {
-		ids = append(ids, model.ID)
+		if model.ID == "" {
+			continue
+		}
+		free := model.Free || strings.EqualFold(model.Type, "free")
+		switch family {
+		case "ocgo":
+			free = free || strings.HasSuffix(model.ID, "-free")
+		case "openrouter":
+			// :free is the OpenRouter contract for a no-cost model; zero pricing metadata
+			// alone is not treated as proof that a funded account is unnecessary.
+			free = strings.HasSuffix(model.ID, ":free")
+		case "kilo":
+			free = strings.HasSuffix(model.ID, ":free") || free
+		case "nvidia":
+			// API Catalog availability does not itself prove an endpoint is free. Require
+			// explicit free metadata or zero prompt and completion prices.
+			free = free || (model.Pricing.Prompt == "0" && model.Pricing.Completion == "0")
+		}
+		if free {
+			ids = append(ids, model.ID)
+		}
 	}
-	return ids
+	return domain.Dedupe(ids)
+}
+
+func isNVIDIAChatModel(id string) bool {
+	// Catalog includes embedding, rerank, safety and multimodal generation APIs. Restrict
+	// the openai-compatible chat pool to the text-generation families with documented IDs.
+	for _, prefix := range []string{"nvidia/", "meta/", "google/", "deepseek-ai/", "deepseek/", "qwen/", "z-ai/", "openai/", "mistralai/", "minimaxai/", "moonshotai/", "stepfun-ai/", "poolside/", "microsoft/"} {
+		if strings.HasPrefix(strings.ToLower(id), prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 // resolveModel expands a model alias (`free`) to a concrete model, pinned per session.
@@ -156,24 +256,6 @@ func shortSession(session string) string {
 		return "anonymous"
 	}
 	return session
-}
-
-// aliasFailover moves a session's alias pin to the next candidate after a failed attempt.
-// It returns the next model, or "" once every candidate has been tried.
-func (s *Server) aliasFailover(ctx context.Context, family, session string, requested string) string {
-	if s.Sticky == nil {
-		return ""
-	}
-	candidates := s.FreeAliasCandidates(ctx, family, requested)
-	if len(candidates) < 2 {
-		return ""
-	}
-	next := s.Sticky.Rotate(session, candidates)
-	if next == "" {
-		return ""
-	}
-	s.Logger.Printf("model alias %q failover -> %q (session %s)", requested, next, shortSession(session))
-	return next
 }
 
 // DescribeAlias is the startup line for the free alias: the resolved list when it is

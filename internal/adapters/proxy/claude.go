@@ -486,7 +486,7 @@ func (c *Claude) open(ctx context.Context, payload map[string]any) (*http.Respon
 			}
 			return resp, nil
 		}
-		retryAfter := parseRetryAfter(resp.Header.Get("Retry-After"))
+		retryAfter := parseRetryAfter(resp.Header.Get("Retry-After"), time.Now())
 		resp.Body.Close()
 		if attempt == 3 {
 			break

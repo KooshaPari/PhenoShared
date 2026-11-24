@@ -33,11 +33,11 @@ func runServe(args []string) error {
 	claudeAuth := fs.String("claude-auth", defaultClaudeAuth(), "Claude OAuth credential file, with jcode auth.json fallback")
 	claudeModel := fs.String("claude-model", proxy.DefaultClaudeModel, "model used for the Claude fallback")
 	claudeMaxConcurrency := fs.Int("claude-max-concurrency", 4, "concurrent Claude Messages requests per credential")
-	freeAlias := fs.String("free-alias", "free", "virtual model name that fans out across the -free models")
+	freeAlias := fs.String("free-alias", "free", "virtual model alias; provider aliases include openrouter-free, nv-free, and kg-free")
 	freeModels := fs.String("free-models", "",
-		"comma-separated models the free alias may resolve to; empty discovers the -free ids upstream")
+		"comma-separated models the free alias may resolve to; empty discovers provider-marked free models upstream")
 	stickyTTL := fs.Duration("sticky-ttl", 12*time.Hour, "how long a session keeps its pinned key and model")
-	priority := fs.String("priority", "ocgo,minimax,claude,luna",
+	priority := fs.String("priority", "ocgo,minimax,openrouter,nvidia,kilo,claude,luna",
 		"fallback order: pooled families, then the claude and luna OAuth logins")
 	sessionCap := fs.Int("session-cap", 3,
 		"concurrently active sessions a provider accepts before new sessions go elsewhere")

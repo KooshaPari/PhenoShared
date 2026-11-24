@@ -47,27 +47,15 @@ func TestStickyPinsModelPerSessionAndRotates(t *testing.T) {
 	candidates := []string{"beam-free", "hy4-flash-free", "iceman-contributor-free"}
 
 	first := sticky.Model("s1", "free", candidates)
-	if first == "free" || first == "" {
-		t.Fatalf("alias should resolve to a concrete model, got %q", first)
+	if first != candidates[0] {
+		t.Fatalf("initial alias candidate = %q, want deterministic first candidate %q", first, candidates[0])
 	}
+	sticky.PinModel("s1", first)
 	if again := sticky.Model("s1", "free", candidates); again != first {
-		t.Errorf("model pin moved within a session: %q then %q", first, again)
+		t.Errorf("successful model pin moved within a session: %q then %q", first, again)
 	}
-
-	// Failing over walks the remaining candidates and then stops.
-	seen := map[string]bool{first: true}
-	for {
-		next := sticky.Rotate("s1", candidates)
-		if next == "" {
-			break
-		}
-		if seen[next] {
-			t.Fatalf("rotate revisited %q", next)
-		}
-		seen[next] = true
-	}
-	if len(seen) != len(candidates) {
-		t.Errorf("failover covered %d of %d candidates", len(seen), len(candidates))
+	if next := sticky.Model("s2", "free", candidates); next != candidates[0] {
+		t.Errorf("separate session alias candidate = %q, want %q", next, candidates[0])
 	}
 }
 
@@ -78,9 +66,6 @@ func TestStickySingleCandidateIsPassThrough(t *testing.T) {
 	}
 	if got := sticky.Model("s", "free", nil); got != "free" {
 		t.Errorf("no candidates should return the request unchanged, got %q", got)
-	}
-	if got := sticky.Rotate("s", []string{"beam-free"}); got != "" {
-		t.Errorf("rotate with one candidate = %q, want empty", got)
 	}
 }
 
@@ -105,6 +90,32 @@ func TestStickyKeyPinAndTTL(t *testing.T) {
 	}
 }
 
+func TestStickyKeyLookupPreservesModelAndProviderPins(t *testing.T) {
+	sticky := NewSticky(time.Hour)
+	candidates := []string{"model-one:free", "model-two:free"}
+	model := sticky.Model("session", "free", candidates)
+	sticky.PinProvider("session", "openrouter")
+	if got := sticky.Key("session", func(string) bool { return false }); got != "" {
+		t.Fatalf("unassigned key lookup = %q, want empty", got)
+	}
+	if got := sticky.Model("session", "free", candidates); got != model {
+		t.Fatalf("model pin lost during first key lookup: got %q, want %q", got, model)
+	}
+	if got := sticky.Provider("session"); got != "openrouter" {
+		t.Fatalf("provider pin lost during first key lookup: got %q", got)
+	}
+	sticky.PinKey("session", "unavailable-key")
+	if got := sticky.Key("session", func(string) bool { return false }); got != "" {
+		t.Fatalf("unavailable key lookup = %q, want empty", got)
+	}
+	if got := sticky.Model("session", "free", candidates); got != model {
+		t.Fatalf("model pin lost while repinning key: got %q, want %q", got, model)
+	}
+	if got := sticky.Provider("session"); got != "openrouter" {
+		t.Fatalf("provider pin lost while repinning key: got %q", got)
+	}
+}
+
 func TestFreeAliasCandidatesOnlyForAlias(t *testing.T) {
 	server := New(nil)
 	server.FreeModels = []string{"iceman-contributor-free", "iceman-contributor-free", "beam-free", "hy4-flash"}
@@ -112,12 +123,12 @@ func TestFreeAliasCandidatesOnlyForAlias(t *testing.T) {
 		t.Errorf("a concrete model must pass through, got %v", got)
 	}
 	got := server.FreeAliasCandidates(context.Background(), "ocgo", "free")
-	want := []string{"iceman-contributor-free", "hy4-flash"} // beam-free is not approved and is dropped
+	want := []string{"iceman-contributor-free"} // ocgo alias resolves -free candidates; beam-free/hy4-flash are not -free approved candidates
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("free alias = %v, want %v", got, want)
 	}
-	if got := server.FreeAliasCandidates(context.Background(), "ocgo", "free-any"); len(got) != 2 {
-		t.Errorf("free-any alias = %v, want two candidates", got)
+	if got := server.FreeAliasCandidates(context.Background(), "ocgo", "free-any"); len(got) != 1 || got[0] != "iceman-contributor-free" {
+		t.Errorf("free-any alias = %v, want [iceman-contributor-free]", got)
 	}
 }
 
