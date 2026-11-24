@@ -42,3 +42,36 @@ override to exercise the femtovg renderer.
 
 This crate is deliberately outside the Go module's build: `go build ./...` ignores it, and the
 repo's `go test ./...` never compiles Rust.
+
+## Nonvisual verification (any OS, including Windows)
+
+`examples/verify_console.rs` drives the same `client` module the window uses, so it proves the
+real request path (loopback guard, bearer header, wire-contract decoding) without constructing a
+window. That makes it safe on a headless CI box or a desktop someone is using.
+
+```sh
+cargo build --examples
+OCGO_CONSOLE_TOKEN=<token> cargo run --quiet --example verify_console -- --base http://127.0.0.1:8792
+```
+
+Exit codes: `0` both `/api/status` and `/api/keys` decoded; `1` status/transport/decode failure
+(including `401`); `2` the loopback guard or argument parsing refused the run. Against the fixture
+server, which enforces the bearer token:
+
+```sh
+python scripts/stub_console.py 8811
+cargo run --quiet --example verify_console -- --base http://127.0.0.1:8811 --token stub-token
+cargo run --quiet --example verify_console -- --base http://127.0.0.1:8811 --token wrong   # rc 1
+```
+
+The token is read from `--token`, then `OCGO_CONSOLE_TOKEN`, then `OCGO_CONSOLE_TOKEN_FILE`, then
+`~/.ocgo/console.token` (`%USERPROFILE%\.ocgo\console.token` on Windows). Point
+`OCGO_CONSOLE_TOKEN_FILE` at a scratch copy when you want to verify without touching the live
+console credential.
+
+## Windows
+
+`cargo build`, `cargo build --examples` and `cargo test` (11 tests) pass on
+`x86_64-pc-windows-msvc` with the Visual Studio C++ build tools on `PATH`; Slint's Windows font
+stack uses DirectWrite, so `shell.nix` (fontconfig) is Linux-only and Windows needs no equivalent.
+The Xvfb smoke script is POSIX-shell only; use the nonvisual example above on Windows.
