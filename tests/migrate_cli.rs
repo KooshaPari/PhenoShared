@@ -120,9 +120,16 @@ impl Fake {
         let output = Command::new(env!("CARGO_BIN_EXE_herdr-revive"))
             .args(args)
             .env_clear()
+            // The stand-in scripts need the ambient tools (`cat`, `printf`,
+            // `grep`), which a NixOS host keeps nowhere near `/usr/bin` or
+            // `/bin`, so the fake bin comes first and the real PATH follows.
             .env(
                 "PATH",
-                format!("{}:/usr/bin:/bin", self.path("bin").display()),
+                format!(
+                    "{}:{}:/usr/bin:/bin",
+                    self.path("bin").display(),
+                    std::env::var("PATH").unwrap_or_default()
+                ),
             )
             .env("HOME", self.path("home"))
             .env("XDG_STATE_HOME", self.path("xdg-state"))

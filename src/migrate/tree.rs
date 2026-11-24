@@ -265,7 +265,9 @@ mod tests {
                 })
                 .unwrap();
             assert!(output.status.success());
-            let stdout = String::from_utf8(output.stdout).unwrap();
+            let stdout = crate::platform::without_title_sequences(
+                &String::from_utf8(output.stdout).unwrap(),
+            );
             assert_eq!(
                 stdout.lines().collect::<Vec<_>>().len(),
                 if launch.argv.is_some() && cwd == &dir {

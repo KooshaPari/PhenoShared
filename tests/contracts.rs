@@ -30,14 +30,11 @@ fn config() -> Config {
 
 #[test]
 fn null_output_wrapper_preserves_literal_arguments_and_checks_original_policy() {
-    let args = [
-        "/usr/bin/printf",
-        "%s\\0",
-        "",
-        "space here",
-        "'\"$;|",
-        "$(exit 7)",
-    ];
+    // `printf` is in no fixed directory: `/usr/bin` on Debian, `/bin` on macOS,
+    // `/run/current-system/sw/bin` on NixOS.
+    let printf = platform::find_program("printf").expect("a `printf` on PATH to run");
+    let printf = printf.to_str().unwrap();
+    let args = [printf, "%s\\0", "", "space here", "'\"$;|", "$(exit 7)"];
     let command = CommandSpec::ProgramNullStdio {
         argv: args.iter().map(|s| (*s).into()).collect(),
         null_stdio: [false, false, true],
@@ -45,7 +42,7 @@ fn null_output_wrapper_preserves_literal_arguments_and_checks_original_policy() 
     let mut config = config();
     config.allowed_programs = vec!["/bin/sh".into()];
     assert!(command.allowed_argv(&config).is_err());
-    config.allowed_programs = vec!["/usr/bin/printf".into()];
+    config.allowed_programs = vec![printf.into()];
     let launch = command.allowed_argv(&config).unwrap();
     let output = std::process::Command::new(&launch[0])
         .args(&launch[1..])

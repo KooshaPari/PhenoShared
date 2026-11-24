@@ -300,11 +300,14 @@ fn kept_shell_relaunches_its_program_after_loss() {
         return;
     }
     let mut core = Core::new();
-    std::os::unix::fs::symlink(
-        env!("CARGO_BIN_EXE_herdr-revive"),
-        core.path("bin/herdr-revive"),
-    )
-    .unwrap();
+    // The rc line finds the binary through PATH or, failing that, where an
+    // install puts it. A distro bashrc may rewrite PATH for an interactive
+    // shell (NixOS does), so the installed location has to be there too.
+    let installed = core.home.join(".local/bin");
+    std::fs::create_dir_all(&installed).unwrap();
+    for link in [core.path("bin/herdr-revive"), installed.join("herdr-revive")] {
+        std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_herdr-revive"), link).unwrap();
+    }
     std::fs::write(
         core.home.join(".bashrc"),
         format!("PS1='READY> '\n{}\n", install::RC_LINE),

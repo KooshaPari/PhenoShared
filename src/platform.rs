@@ -16,6 +16,32 @@ mod macos;
 #[cfg(target_os = "macos")]
 pub use macos::*;
 
+/// A regular file the user may execute.
+fn is_program(path: &Path) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::metadata(path)
+        .map(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
+        .unwrap_or(false)
+}
+
+/// Resolve a program the way a POSIX shell does: a name with a separator in it
+/// is already a path, and a bare name is looked up in `PATH`, skipping entries
+/// that are not executable.
+///
+/// Code that runs a stock utility cannot name one fixed directory: `sh`, `cat`
+/// and `printf` live in `/bin` on macOS, in `/usr/bin` on Debian, and in
+/// `/run/current-system/sw/bin` on NixOS, where neither `/bin` nor `/usr/bin`
+/// exists at all.
+pub fn find_program(name: &str) -> Option<std::path::PathBuf> {
+    if name.contains('/') {
+        let path = std::path::PathBuf::from(name);
+        return is_program(&path).then_some(path);
+    }
+    std::env::split_paths(&std::env::var_os("PATH")?)
+        .map(|dir| dir.join(name))
+        .find(|path| is_program(path))
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Process {
     pub pid: u32,
@@ -296,6 +322,30 @@ pub fn login_job(cwd: &str, argv: &[String]) -> Vec<String> {
     wrapped
 }
 
+/// What a terminal renders instead of showing: an OSC sequence (`ESC ]` up to
+/// `BEL` or `ESC \`) that a shell uses to set the window title. NixOS's
+/// `/etc/bashrc` puts one in `PS1`, so an interactive bash there writes it into
+/// a pipe that no terminal ever interprets.
+#[cfg(all(test, unix))]
+pub(crate) fn without_title_sequences(text: &str) -> String {
+    let mut kept = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find("\u{1b}]") {
+        kept.push_str(&rest[..start]);
+        let after = &rest[start + 2..];
+        rest = match after
+            .char_indices()
+            .find(|(_, c)| *c == '\u{7}' || *c == '\u{1b}')
+        {
+            // `ESC \` ends the sequence in two characters, `BEL` in one.
+            Some((at, c)) => &after[at + if c == '\u{1b}' { 2 } else { 1 }..],
+            None => "",
+        };
+    }
+    kept.push_str(rest);
+    kept
+}
+
 static IDENTITY_CONNECTIONS: std::sync::atomic::AtomicUsize =
     std::sync::atomic::AtomicUsize::new(0);
 
@@ -305,10 +355,33 @@ pub fn identity_connections() -> usize {
 
 #[cfg(all(test, unix))]
 mod tests {
-    use super::{login_command, login_job, login_pane, plain_shell_command_matches, shell_command};
+    use super::{
+        find_program, login_command, login_job, login_pane, plain_shell_command_matches,
+        shell_command, without_title_sequences,
+    };
     use std::os::unix::fs::PermissionsExt;
     use std::path::{Path, PathBuf};
     use std::process::{Command, Stdio};
+
+    #[test]
+    fn a_program_is_found_where_a_shell_would_find_it() {
+        let sh = find_program("sh").expect("every Unix keeps a `sh` on PATH");
+        assert!(sh.is_absolute(), "{sh:?}");
+        // A name with a separator is a path, not a `PATH` entry to search.
+        assert_eq!(find_program(sh.to_str().unwrap()).as_deref(), Some(&*sh));
+        assert_eq!(find_program("no-such-program-herdr-revive"), None);
+        assert_eq!(find_program("/bin/no-such-program-herdr-revive"), None);
+    }
+
+    #[test]
+    fn a_path_entry_that_is_not_executable_is_not_a_program() {
+        let root = tempfile::tempdir().unwrap();
+        let plain = root.path().join("plain");
+        std::fs::write(&plain, "").unwrap();
+        assert_eq!(find_program(plain.to_str().unwrap()), None);
+        std::fs::set_permissions(&plain, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(find_program(plain.to_str().unwrap()).as_deref(), Some(&*plain));
+    }
 
     #[test]
     fn a_folder_counts_by_its_path_without_the_removed_mark() {
@@ -412,7 +485,7 @@ mod tests {
             "{shell:?}: {}",
             String::from_utf8_lossy(&output.stderr)
         );
-        String::from_utf8(output.stdout).unwrap()
+        without_title_sequences(&String::from_utf8(output.stdout).unwrap())
     }
 
     fn expected(dir: &Path) -> String {

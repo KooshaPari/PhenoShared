@@ -534,11 +534,8 @@ mod tests {
         script(&bin.join("herdr"), HERDR);
         script(&bin.join("herdr-revive"), REVIVE);
         for tool in ["sh", "cat"] {
-            let found = ["/usr/bin", "/bin"]
-                .iter()
-                .map(|dir| Path::new(dir).join(tool))
-                .find(|path| path.exists())
-                .unwrap();
+            let found = crate::platform::find_program(tool)
+                .unwrap_or_else(|| panic!("no `{tool}` on PATH to hand the child harness"));
             std::os::unix::fs::symlink(found, tools.join(tool)).unwrap();
         }
         let ran = Command::new(std::env::current_exe().unwrap())

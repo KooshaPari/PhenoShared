@@ -1298,7 +1298,9 @@ fn without_core_only_a_shell_started_by_the_holder_gets_the_hook() {
     // that holder.
     let holder = dirs.root.path().join("holder");
     std::fs::create_dir_all(&holder).unwrap();
-    std::os::unix::fs::symlink("/bin/bash", holder.join("herdr-core")).unwrap();
+    // Named by the path it was found at: NixOS has no `/bin`.
+    let bash = herdr_revive::platform::find_program("bash").expect("a `bash` on PATH");
+    std::os::unix::fs::symlink(bash, holder.join("herdr-core")).unwrap();
     let missing = dirs.root.path().join("missing.sock");
     std::fs::write(
         holder.join("hold"),

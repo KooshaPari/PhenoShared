@@ -37,6 +37,9 @@ fn benchmark() -> anyhow::Result<()> {
             pid,
             ..ForegroundProcess::default()
         }],
+        // `idle_shell` reads the name from the live process; the fixture
+        // states none.
+        shell_name: None,
     };
     let start = std::time::Instant::now();
     for _ in 0..checks {

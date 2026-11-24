@@ -577,7 +577,11 @@ mod tests {
         std::fs::write(&fake, "#!/bin/sh\necho \"echo hooked-from-$0\"\n").unwrap();
         std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
         let script = format!("{RC_LINE}\necho \"leftover=[${{__revive_found-unset}}]\"\n");
-        let out = std::process::Command::new("bash")
+        // The child PATH below is minimal on purpose, and it holds no shell on
+        // a distribution whose shells live elsewhere (NixOS has no `/usr/bin`),
+        // so the shell is named by the path it was found at.
+        let bash = crate::platform::find_program("bash").expect("a `bash` on PATH to run");
+        let out = std::process::Command::new(bash)
             .args(["--norc", "--noprofile", "-i", "-c", &script])
             .env("HOME", home.path())
             .env("PATH", "/usr/bin:/bin")
