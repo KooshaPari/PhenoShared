@@ -111,9 +111,11 @@ pub fn sessions_dir(agent: AgentKind) -> Option<PathBuf> {
 /// Whether a session id is durable in the harness's own store.
 ///
 /// `--resume <id>` only works once the harness has written
-/// `<store>/sessions/<id>.json`, and jcode and kcode write that record when a
-/// session exits, not while it runs. A session with no record is therefore not
-/// resumable yet, and a resume sent for it is answered with "No session found".
+/// `<store>/sessions/<id>.json`, and when it writes that record is its own
+/// business: measured on the desk, kcode holds one while it runs, jcode does
+/// not hold one a minute into a session but holds one later. A save therefore
+/// can record a session the store does not have yet, and a resume sent for it
+/// is answered with "No session found".
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Durability {
     /// The store holds this session's record.
@@ -182,8 +184,8 @@ fn missing_record_in(
     };
     match durability_in(*agent, session_id, store) {
         Durability::Missing { store } => Some(format!(
-            "{} session {session_id} has no record in {}: the harness writes it when the session \
-             exits, so a resume would be refused",
+            "{} session {session_id} has no record in {}: the store holds no record for it, so \
+             the harness would answer a resume with 'No session found'",
             agent.name(),
             store.display()
         )),
@@ -594,6 +596,21 @@ mod tests {
     }
 
     #[test]
+    fn the_harness_own_backup_counts_as_a_record() {
+        // Measured on the desk: kcode keeps `<id>.json` and `<id>.bak`, and a
+        // restore resumes from the backup, so a store holding only the backup
+        // still holds the session. Counting the .json alone would refuse a
+        // resume the harness would answer.
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let kcode = store_with(tmp.path(), "kcode", &[]);
+        record(&kcode, "session_a.bak", "session_a", "herb", "/w", 1);
+        assert_eq!(
+            durability_in(AgentKind::Kcode, "session_a", Some(&kcode)),
+            Durability::Durable
+        );
+    }
+
+    #[test]
     fn an_agent_without_a_known_store_is_unchecked() {
         let tmp = tempfile::tempdir().expect("tempdir");
         let dir = store_with(tmp.path(), "jcode", &["session_a"]);
@@ -642,7 +659,7 @@ mod tests {
             .expect("an unwritten session cannot be resumed");
         assert!(reason.contains("session_killed"), "{reason}");
         assert!(reason.contains(&jcode.display().to_string()), "{reason}");
-        assert!(reason.contains("when the session exits"), "{reason}");
+        assert!(reason.contains("holds no record for it"), "{reason}");
     }
 
     #[test]

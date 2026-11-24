@@ -699,6 +699,20 @@ bare `codex`, is saved without a command and a warning names it. The other
 panes still save, and no session saved earlier in that pane is carried over to
 the new agent.
 
+A `jcode` or `kcode` session is also checked against the harness's own store
+before a restore types a resume. The harness writes `sessions/<id>.json` in
+`$JCODE_HOME` or `$KCODE_HOME` (else `~/.jcode`, `~/.kcode`), and `kcode` keeps
+a `<id>.bak` beside it; any entry named for the id counts, because the harness
+resumes from it. When the store holds no entry for the id, the restore puts the
+pane in `refused` with the store and the id in the reason and types nothing,
+because the harness would answer `No session found`. A save against such a
+session still stores the exact command and adds the same reason to its warning,
+`saved exactly, but not resumable yet`. Nothing is refused on an unprovable
+claim: an empty id, a store layout Revive does not know (`claude`, `codex`,
+`gemini`, `copilot`, `cursor`), an unreadable store, a `create` launch or a
+plain program is left alone. On native Windows HC this is measured end to end
+(`docs/sessions/2026-11-23-win-hc-impl/RESUMABILITY.md`).
+
 ## Recovery and safety limits
 
 Plugins run as your user. Their directories and command allowlists are not a

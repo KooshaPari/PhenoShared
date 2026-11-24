@@ -1,0 +1,94 @@
+STEP0_EXECUTABLE kcode='C:\\Users\\koosh\\w6-install\\bin\\kcode.exe'
+STEP1_SHELL address= t89 pid= 34412 err= null
+STEP2_PROMPT
+STEP3_FOREGROUND shell_pid= 34412 fg= {"argv": ["C:\\Users\\koosh\\w6-install\\bin\\kcode.exe"], "cwd": "C:\\Users\\koosh\\durablework", "name": "kcode.exe", "pid": 24480}
+STEP4_DERIVE fg_pid= 24480 derived= ["kcode", "session_tulip_1795480265964_b2a596fffa75dd95"] MATCHES= True
+STEP4b_RECORD path= C:\Users\koosh\.kcode\sessions\session_tulip_1795480265964_b2a596fffa75dd95.json exists= True
+STEP5_SAVE rc=0
+{
+  "saved": 1,
+  "session": "e7330a1315987734a5604af0e960f68bb3d12b1f4184b89b34193cf45f9db574"
+}
+
+STEP5c_EXACT expected_id= session_tulip_1795480265964_b2a596fffa75dd95 saved_with_this_id= 1 kind= agent agent= kcode executable= C:\Users\koosh\w6-install\bin\kcode.exe mode= None
+STEP6_KILL {"code": 0, "ms": 595, "signal": null, "stderr": "", "stdout": "U1VDQ0VTUzogVGhlIHByb2Nlc3Mgd2l0aCBQSUQgMjQ0ODAgKGNoaWxkIHByb2Nlc3Mgb2YgUElEIDM0NDEyKSBoYXMgYmVlbiB0ZXJtaW5hdGVkLg0K", "timed_out": fals null
+STEP6b_IDLE root_pid= 34412 fg_name= pwsh.exe fg_pid= 34412 IDLE_SHELL= True
+STEP7_ENTRIES the store holds for this id: ["session_tulip_1795480265964_b2a596fffa75dd95.bak", "session_tulip_1795480265964_b2a596fffa75dd95.json"]
+STEP7_HELD held= ['session_tulip_1795480265964_b2a596fffa75dd95.bak', 'session_tulip_1795480265964_b2a596fffa75dd95.json'] left_in_store= [] store_empty_for_id= True
+STEP8_DRYRUN rc=0
+{
+  "session": "e7330a1315987734a5604af0e960f68bb3d12b1f4184b89b34193cf45f9db574",
+  "created_ms": 1795480312292,
+  "panes": 1,
+  "plan": [
+    {
+      "pane_id": "durabletest4:pt89",
+      "decision": "candidate",
+      "terminal_id": "t89"
+    }
+  ],
+  "dry_run": true,
+  "sent": [],
+  "refused": [
+    {
+      "pane_id": "durabletest4:pt89",
+      "why": "kcode session session_tulip_1795480265964_b2a596fffa75dd95 has no record in C:\\Users\\koosh\\.kcode\\sessions: the store holds no record for it, so the harness would answer a resume with 'No session found'"
+    }
+  ]
+}
+
+STEP8b_DRYRUN_RESULT refused= [{"pane_id": "durabletest4:pt89", "why": "kcode session session_tulip_1795480265964_b2a596fffa75dd95 has no record in C:\\Users\\koosh\\.kcode\\sessions: the store holds no record for it, so the harness would answer a resume with 'No session found'"}] sent= 0
+STEP9_RESTORE rc=0
+{
+  "session": "e7330a1315987734a5604af0e960f68bb3d12b1f4184b89b34193cf45f9db574",
+  "created_ms": 1795480312292,
+  "panes": 1,
+  "plan": [
+    {
+      "pane_id": "durabletest4:pt89",
+      "decision": "candidate",
+      "terminal_id": "t89"
+    }
+  ],
+  "dry_run": false,
+  "sent": [],
+  "refused": [
+    {
+      "pane_id": "durabletest4:pt89",
+      "why": "kcode session session_tulip_1795480265964_b2a596fffa75dd95 has no record in C:\\Users\\koosh\\.kcode\\sessions: the store holds no record for it, so the harness would answer a resume with 'No session found'"
+    }
+  ]
+}
+
+STEP10_REFUSED fg_name= pwsh.exe fg_pid= 34412 FG_IS_SHELL= True EXACT_ID_IN_ARGV= False SENT= 0 REFUSED= 1 WHY= [{"pane_id": "durabletest4:pt89", "why": "kcode session session_tulip_1795480265964_b2a596fffa75dd95 has no record in C:\\Users\\koosh\\.kcode\\sessions: the store holds no record for it, so the harness would answer a resume with 'No session found'"}]
+STEP11_RECORD_BACK exists= True entries= ["session_tulip_1795480265964_b2a596fffa75dd95.bak", "session_tulip_1795480265964_b2a596fffa75dd95.json"]
+STEP12_RESTORE rc=0
+{
+  "session": "e7330a1315987734a5604af0e960f68bb3d12b1f4184b89b34193cf45f9db574",
+  "created_ms": 1795480312292,
+  "panes": 1,
+  "plan": [
+    {
+      "pane_id": "durabletest4:pt89",
+      "decision": "candidate",
+      "terminal_id": "t89"
+    }
+  ],
+  "dry_run": false,
+  "sent": [
+    {
+      "pane_id": "durabletest4:pt89",
+      "command": "& C:\\Users\\koosh\\w6-install\\bin\\kcode.exe --resume session_tulip_1795480265964_b2a596fffa75dd95",
+      "host_reply": {
+        "started": null,
+        "status": null,
+        "turn": 0
+      }
+    }
+  ],
+  "refused": []
+}
+
+STEP12b_AFTER fg_name= kcode.exe fg_pid= 27084 EXACT_ID_IN_ARGV= True DERIVED_AFTER= ["kcode", "session_tulip_1795480265964_b2a596fffa75dd95"] SAME_SESSION= True SENT= 1 REFUSED= []
+VERDICT refused_without_record= True refusal_names_store= True dry_run_refused= True resumed_with_record= True session= session_tulip_1795480265964_b2a596fffa75dd95 PASS= True
+STEP13_KILL {"address": "t89", "argv": ["C:\\Program Files\\PowerShell\\7\\pwsh.exe"], "cols": 200, "created_ms": 17954802

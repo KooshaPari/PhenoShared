@@ -501,14 +501,14 @@ fn capture_once(
         // session Herdr reports for it is the only exact identity left.
         let command = command.or_else(|| crate::command::reported_session_command(pane));
         // A jcode or kcode session is durable only once the harness writes its
-        // record, which it does when the session exits, so a save of a running
-        // agent is exact and still not resumable yet.
+        // record, and when it does that is the harness's own business, so a
+        // save of a running agent can be exact and still not resumable yet.
         if let Some(reason) = command
             .as_ref()
             .and_then(crate::session_store::missing_record)
         {
             warnings.push(format!(
-                "pane {}: saved exactly, but not resumable until the session exits: {reason}",
+                "pane {}: saved exactly, but not resumable yet: {reason}",
                 pane.pane_id
             ));
         }

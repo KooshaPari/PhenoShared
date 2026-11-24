@@ -3,6 +3,19 @@
 What changed in each release of herdr-revive. Releases up to 0.3.0 were
 prereleases; 0.3.1 is the first full release.
 
+## [Unreleased]
+
+### Added
+- A `jcode` or `kcode` resume is checked against the harness's own session
+  store. When the store holds no record for the saved session id, `restore`
+  reports the pane in `refused`, naming the store and the id, and types
+  nothing, instead of sending a resume the harness answers with
+  `No session found`. Any store entry named for the id counts, including the
+  `<id>.bak` that `kcode` keeps beside its record. `save` keeps storing the
+  exact command and now warns `saved exactly, but not resumable yet: <reason>`.
+  An id an entry cannot be looked up for (unknown harness layout, unreadable
+  store, empty id, a `create` launch, a plain program) is never refused.
+
 ## [0.3.1] - 2026-11-17
 
 ### Changed

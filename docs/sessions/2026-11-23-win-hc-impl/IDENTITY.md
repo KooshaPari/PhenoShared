@@ -61,17 +61,22 @@ the harness's own pid→session record all agree.
    `pwsh`/`powershell` only (`model::is_powershell_name`); `cmd.exe` and POSIX shells are byte-for-byte
    unchanged, because `&` at the start of a `cmd.exe` line is a syntax error.
 3. **An agent killing itself leaves nothing to resume.** `--resume <id>` against a session the
-   harness never wrote answers `No session found matching '<id>'` (measured, same pane). jcode writes
-   `sessions/<id>.json` when the TUI quits; kcode only after a completed turn. So the probe now asks
-   the harness to `/quit` and reports `STEP6b_STORE persisted=…` instead of pretending a hard kill
-   and a graceful quit are the same event.
+   harness never wrote answers `No session found matching '<id>'` (measured, same pane). When each
+   harness writes `sessions/<id>.json` is its own business and was measured later, not assumed:
+   `kcode` holds one while it runs, `jcode` did not hold one a minute into a session but held one
+   later, and `kcode` also keeps a `<id>.bak` beside it. See `RESUMABILITY.md` in this folder, whose
+   first version of this claim ("jcode writes it when the TUI quits, kcode only after a completed
+   turn") was falsified by a probe.
 
 ## Open, honestly
 
-1. **A session killed without a graceful quit is not resumable, and the restore does not conceal
-   it.** HC still records the exact id and still types `--resume <id>`; the harness refuses and the
-   pane is left at its shell. That is fail-closed, but a save-time `resumable` check is not
-   implemented, so nothing warns before the restore.
+1. **A session killed without a graceful quit is not resumable, and the restore now refuses it
+   rather than concealing it.** `session_store::missing_record` checks the harness's own store at
+   restore time: when the store holds no record for the id, the pane is pushed into `refused` with
+   the store and the id named, and nothing is typed. Save time warns the same way instead of staying
+   silent. Proven on the desk by `hc-durable4.py` (`VERDICT ... PASS= True`); the remaining
+   unknowns, including a crash before the first write and `jcode` under the same probe, are listed
+   in `RESUMABILITY.md`.
 2. **`terminal.send` with `if: idle` was not exercised here.** Both panes were silent shells and took
    the ungated path. The gated path is covered by the three `send_params` unit tests only.
 3. **Only these two programs were proven.** `allowed_programs` naming `jcode.exe`/`kcode.exe`; other

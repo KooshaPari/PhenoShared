@@ -107,6 +107,18 @@ Modified:
 | desk (Windows) | `cargo test --lib hcwin` — the three `send_params` cases: silent terminal gets no `if`, an `idle` program keeps it, every other word is refused locally naming the word | 3 passed |
 | Mac (unix) | `cargo test --lib` | 298 passed, 3 failed, 10 ignored — the 3 are `platform::tests::a_login_*`, unchanged and pre-existing (no `revive-login-stub` on the synthetic PATH) |
 
+## Resumability gate (2026-11-24)
+
+| Claim | State | Evidence |
+|---|---|---|
+| `restore` refuses a pane whose saved session has no record in the harness store | **PASS (measured)** | `hc-durable4.py` on the desk: every entry for the id moved aside, `store_empty_for_id= True`, `restore --dry-run` refused `sent=0`, `restore` refused with the pane still a shell and the id absent from its argv, then `resumed_with_record= True` after the entries were put back. `VERDICT ... PASS= True` |
+| The harness keeps its own backup, so one missing file proves nothing | **PASS (measured)** | `hc-durable3.py`: with only `<id>.json` moved, `dir /b` shows `<id>.bak` beside it and the restore still resumed. `the_harness_own_backup_counts_as_a_record` unit test pins the gate to that |
+| The release exe on the desk carries the refusal | **PASS (measured)** | `GATE_IN_EXE` over `E:\koosh\cargo-target\release\herdr-revive.exe` |
+| Desk suite and clippy after the change | **PASS** | `durable.bat`: `TEST_EXIT=0` with `72 passed; 0 failed`, `CLIPPY_EXIT=0` |
+
+Details, including the falsified exit-time claim and the four **UNKNOWN** items, are in
+`RESUMABILITY.md` beside this file.
+
 ## Reproduce
 
 ```
