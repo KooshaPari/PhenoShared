@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-11-24T00:34:01.604968Z",
+  "keys": [
+    {
+      "name": "PROVIDER_ONE_API_KEY",
+      "provider": "minimax",
+      "status": "ready",
+      "models": ["general"],
+      "windows": [
+        {
+          "kind": "5h",
+          "usedPercent": 0,
+          "status": "ok",
+          "resetsAt": "2026-11-24T05:34:02.221Z",
+          "remainingSeconds": 17999.85,
+          "projectedPercent": 0
+        },
+        {
+          "kind": "Weekly",
+          "usedPercent": 100,
+          "status": "exhausted",
+          "resetsAt": "2026-11-25T07:08:49.234Z",
+          "remainingSeconds": 110086.86,
+          "projectedPercent": 100,
+          "hoursToZero": 0
+        }
+      ]
+    },
+    {
+      "name": "POOL_KEY_TWO",
+      "provider": "ocgo",
+      "status": "ready",
+      "windows": [
+        {
+          "kind": "5h",
+          "usedPercent": 46,
+          "status": "ok",
+          "resetsAt": "2026-11-24T02:12:13Z",
+          "remainingSeconds": 5890.63,
+          "projectedPercent": 68.38,
+          "hoursToZero": 3.95
+        },
+        {
+          "kind": "Weekly",
+          "usedPercent": 35,
+          "status": "ok",
+          "resetsAt": "2026-11-30T00:00:00Z",
+          "remainingSeconds": 516357.63,
+          "projectedPercent": 239.34,
+          "hoursToZero": 45.63
+        },
+        {
+          "kind": "Monthly",
+          "usedPercent": 67,
+          "status": "ok",
+          "resetsAt": "2026-12-19T02:21:28Z",
+          "remainingSeconds": 2166445.63,
+          "projectedPercent": 408.09,
+          "hoursToZero": 58.22
+        }
+      ]
+    },
+    {
+      "name": "POOL_KEY_THREE",
+      "provider": "ocgo",
+      "status": "ready",
+      "windows": [
+        {
+          "kind": "Monthly",
+          "usedPercent": 100,
+          "status": "rate-limited",
+          "resetsAt": "2026-12-11T08:46:29Z",
+          "remainingSeconds": 1498346.63,
+          "projectedPercent": 100,
+          "hoursToZero": 0
+        }
+      ]
+    },
+    {
+      "name": "POOL_KEY_FOUR",
+      "provider": "ocgo",
+      "status": "cooling",
+      "error": "spotify: 429 too many requests",
+      "windows": []
+    }
+  ]
+}

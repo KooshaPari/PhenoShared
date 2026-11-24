@@ -1,0 +1,28 @@
+[package]
+name = "ocgo-desktop-poc"
+version = "0.1.0"
+edition = "2021"
+description = "Isolated native desktop proof-of-concept for the ocgo console API (Slint)"
+publish = false
+
+[dependencies]
+# Slint: chosen in ~/CodeProjects/temp/ocgo-ui-comparison.md (performance > visuals >
+# cross-platform > DX, with Go integration and licensing as hard constraints). The Rust crate
+# ships a real ABI rather than an embedded runtime, and the UI is declarative markup that
+# compiles to native widgets.
+slint = { version = "1", default-features = false, features = [
+    "compat-1-2",
+    "std",
+    "backend-winit",
+    # 1.19 names renderers per backend: winit gets femtovg (GPU) with a software fallback.
+    "renderer-winit-femtovg",
+    "renderer-winit-software",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# HTTP only: the console is loopback-only plain HTTP, so no TLS stack is needed at all. `json`
+# brings in the response decoder; ureq's default features would drag in rustls for schemes we never use.
+ureq = { version = "2", default-features = false, features = ["json"] }
+
+[build-dependencies]
+slint-build = "1"

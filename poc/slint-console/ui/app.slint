@@ -1,0 +1,230 @@
+// Native desktop proof-of-concept for the ocgo console API.
+//
+// It is deliberately a CLIENT, not a second server: it reads the token the console already owns
+// (env OCGO_CONSOLE_TOKEN, or ~/.ocgo/console.token at 0600) and speaks HTTP to 127.0.0.1. No
+// listener, no new credential, no relaxed check on the Go side.
+
+export struct KeyRow {
+    name: string,
+    provider: string,
+    status: string,
+    five-hour: float,
+    weekly: float,
+    monthly: float,
+    error: string,
+    detail: string,
+}
+
+export struct FamilyRow {
+    name: string,
+    ready: int,
+    cooling: int,
+}
+
+import { Button, ScrollView } from "std-widgets.slint";
+
+// Slint requires a component to be declared before it is used, so the two row widgets sit above
+// the window that instantiates them.
+component SummaryCard inherits Rectangle {
+    in property <string> label: "";
+    in property <int> value: 0;
+    in property <color> accent: #7cc4ff;
+    min-width: 110px;
+    height: 62px;
+    background: #1a1e25;
+    border-radius: 8px;
+    VerticalLayout {
+        padding: 10px;
+        spacing: 2px;
+        Text {
+            text: root.value;
+            color: root.accent;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        Text {
+            text: root.label;
+            color: #8b93a4;
+            font-size: 11px;
+        }
+    }
+}
+
+component WindowBar inherits Rectangle {
+    in property <string> label: "";
+    in property <float> percent: 0;
+    height: 16px;
+    VerticalLayout {
+        spacing: 2px;
+        HorizontalLayout {
+            spacing: 8px;
+            Text {
+                text: root.label;
+                width: 36px;
+                color: #8b93a4;
+                font-size: 11px;
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 6px;
+                border-radius: 3px;
+                background: #232833;
+                Rectangle {
+                    // 0%..100% consumed, clipped so an over-100% projection cannot overflow.
+                    width: parent.width * Math.min(root.percent / 100.0, 1.0);
+                    height: parent.height;
+                    border-radius: 3px;
+                    background: root.percent >= 90 ? #ff8f8f : root.percent >= 70 ? #ffb86b : #6ee7a8;
+                }
+            }
+            Text {
+                text: Math.round(root.percent) + "%";
+                width: 44px;
+                color: #c8cedb;
+                font-size: 11px;
+                horizontal-alignment: right;
+            }
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "ocgo";
+    preferred-width: 760px;
+    preferred-height: 520px;
+    background: #14161a;
+
+    in property <string> headline: "connecting to the console...";
+    in property <string> subhead: "";
+    in property <string> message: "";
+    in property <bool> busy: false;
+    in property <int> total: 0;
+    in property <int> ready: 0;
+    in property <int> cooling: 0;
+    in property <[FamilyRow]> families: [];
+    in property <[KeyRow]> keys: [];
+    callback refresh();
+
+    VerticalLayout {
+        padding: 18px;
+        spacing: 14px;
+
+        HorizontalLayout {
+            spacing: 12px;
+            Text {
+                text: "ocgo";
+                color: #f2f4f8;
+                font-size: 22px;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+            Rectangle { horizontal-stretch: 1; background: transparent; }
+            Button {
+                text: root.busy ? "refreshing..." : "refresh";
+                enabled: !root.busy;
+                clicked => { root.refresh(); }
+            }
+        }
+
+        Text {
+            text: root.headline;
+            color: #c8cedb;
+            font-size: 13px;
+            wrap: word-wrap;
+        }
+        Text {
+            text: root.subhead;
+            color: #8b93a4;
+            font-size: 12px;
+            wrap: word-wrap;
+            visible: root.subhead != "";
+        }
+        Text {
+            text: root.message;
+            color: #ffb86b;
+            font-size: 12px;
+            wrap: word-wrap;
+            visible: root.message != "";
+        }
+
+        HorizontalLayout {
+            spacing: 10px;
+            SummaryCard { label: "keys"; value: root.total; accent: #7cc4ff; }
+            SummaryCard { label: "ready"; value: root.ready; accent: #6ee7a8; }
+            SummaryCard { label: "cooling"; value: root.cooling; accent: #ffb86b; }
+        }
+
+        HorizontalLayout {
+            spacing: 10px;
+            height: 26px;
+            for family in root.families: Rectangle {
+                background: #1d2129;
+                border-radius: 6px;
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    Text {
+                        text: family.name + "  " + family.ready + " ready / " + family.cooling + " cooling";
+                        color: #c8cedb;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                spacing: 8px;
+                for key in root.keys: Rectangle {
+                    background: #1a1e25;
+                    border-radius: 8px;
+                    VerticalLayout {
+                        padding: 10px;
+                        spacing: 6px;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            Text {
+                                text: key.name;
+                                color: #f2f4f8;
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            Text {
+                                text: key.provider;
+                                color: #8b93a4;
+                                font-size: 12px;
+                                vertical-alignment: center;
+                            }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            Text {
+                                text: key.status;
+                                color: key.status == "ready" ? #6ee7a8 : #ffb86b;
+                                font-size: 12px;
+                                vertical-alignment: center;
+                            }
+                        }
+                        Text {
+                            text: key.error;
+                            color: #ff8f8f;
+                            font-size: 12px;
+                            wrap: word-wrap;
+                            visible: key.error != "";
+                        }
+                        WindowBar { label: "5h"; percent: key.five-hour; }
+                        WindowBar { label: "week"; percent: key.weekly; }
+                        WindowBar { label: "month"; percent: key.monthly; }
+                        Text {
+                            text: key.detail;
+                            color: #8b93a4;
+                            font-size: 11px;
+                            wrap: word-wrap;
+                            visible: key.detail != "";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
