@@ -1,0 +1,7 @@
+VOX_10000 34front +4.4 pct | side +5.7 pct | rear +7.4 pct | barrel +9.0 pct
+VOX_5000 34front +5.8 pct | side +6.0 pct | rear +7.8 pct | barrel +10.4 pct
+VOX_2000 34front +5.8 pct | side +6.6 pct | rear +8.6 pct | barrel +9.8 pct
+VOX_1000 34front +5.7 pct | side +6.4 pct | rear +9.1 pct | barrel +9.0 pct
+VOX_500 34front +5.9 pct | side +7.0 pct | rear +9.8 pct | barrel +9.4 pct
+COL_10000 34front +1.0 pct | side +1.7 pct | rear +0.8 pct | barrel +1.2 pct
+COL_5000 34front -4.2 pct | side -2.2 pct | rear -4.4 pct | barrel -3.4 pct

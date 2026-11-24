@@ -1,0 +1,15 @@
+wrote E:\koosh\Agents\scratch\cs2-decimation-proof\metrics.json
+VOX_10000  tris= 9997 IoU=0.7008 soft=0.7002 filled=0.7999 PSNR=17.30 dB SSIM=0.7368 (full 0.9070) worstIoU=0.6030
+           project-definition: alpha_iou=0.7156 psnr=17.34 dB ssim=0.7278
+VOX_5000   tris= 4999 IoU=0.8047 soft=0.8043 filled=0.8822 PSNR=19.12 dB SSIM=0.7746 (full 0.9199) worstIoU=0.6462
+           project-definition: alpha_iou=0.8145 psnr=19.03 dB ssim=0.7643
+VOX_2000   tris= 1998 IoU=0.6903 soft=0.6899 filled=0.7520 PSNR=17.10 dB SSIM=0.7192 (full 0.9009) worstIoU=0.6104
+           project-definition: alpha_iou=0.7014 psnr=17.14 dB ssim=0.7097
+VOX_1000   tris=  998 IoU=0.6894 soft=0.6891 filled=0.7443 PSNR=17.08 dB SSIM=0.7176 (full 0.9003) worstIoU=0.6040
+           project-definition: alpha_iou=0.6999 psnr=17.12 dB ssim=0.7067
+VOX_500    tris=  498 IoU=0.6651 soft=0.6648 filled=0.7188 PSNR=16.69 dB SSIM=0.7081 (full 0.8973) worstIoU=0.5961
+           project-definition: alpha_iou=0.6732 psnr=16.76 dB ssim=0.6972
+COL_10000  tris= 9935 IoU=0.9745 soft=0.9742 filled=0.9766 PSNR=27.79 dB SSIM=0.9040 (full 0.9672) worstIoU=0.9679
+           project-definition: alpha_iou=0.9754 psnr=26.80 dB ssim=0.8984
+COL_5000   tris= 4937 IoU=0.8316 soft=0.8306 filled=0.8551 PSNR=19.44 dB SSIM=0.7595 (full 0.9160) worstIoU=0.8031
+           project-definition: alpha_iou=0.8420 psnr=19.39 dB ssim=0.7464
