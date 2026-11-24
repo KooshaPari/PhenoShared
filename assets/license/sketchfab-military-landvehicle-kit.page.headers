@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 106663
+Connection: keep-alive
+Date: Tue, 24 Nov 2026 17:59:09 GMT
+Server: gunicorn
+Cache-Control: public, max-age=300
+X-Request-Limit-Limit: 1500
+X-Request-Limit-Remaining: 1499
+Content-Security-Policy-Report-Only: default-src 'unsafe-inline' 'unsafe-eval' * data: blob:
+Strict-Transport-Security: max-age=604800;
+X-XSS-Protection: 1; mode=block
+X-Frame-Options: SAMEORIGIN
+Vary: Cookie
+X-Cache: Miss from cloudfront
+Via: 1.1 ff6c6abfd5a5cf69ba592ec82132209e.cloudfront.net (CloudFront)
+X-Amz-Cf-Pop: LAX54-P5
+X-Amz-Cf-Id: 9Nh-DC_nHMQeOzmZ8ub_IiHA7ys8s9D2ygi3QgOa_WQ2wz4Yp8Swtg==
+

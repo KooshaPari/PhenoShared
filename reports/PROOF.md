@@ -38,9 +38,14 @@ and 981k -> 2k is usable, while blind decimation with no bake does look bad.
 - Verified triangles: **981,077**.
 - Subject: Warhammer-style Leman Russ battle-tank hull. Military hard-surface, but
   **not a modern real-world vehicle** (labelled deviation).
-- Licence: the archive says `cc` with **no variant**. Thingiverse is Cloudflare-gated for
-  headless clients. **Not redistributable until clarified.** Renders may be shown
-  privately; do not publish the mesh.
+- Licence: **CC BY 4.0**, captured 2026-11-24 from the canonical page. The zip's `LICENSE.txt`
+  names no variant, but the page's schema.org JSON-LD states
+  `"license":"http://creativecommons.org/licenses/by/4.0/"` with author `JanZizka`.
+  **Redistributable with attribution to JanZizka plus an indication of changes.** Thingiverse
+  answered a plain HTTPS fetch (HTTP 200, 30,830 B); the visible licence selector is
+  client-side rendered, the API route returns 401 without an app token, `/oembed` does not
+  exist there, and no Wayback snapshot exists. Capture, verbatim strings and hashes:
+  `assets/license/thingiverse-4650272.md`.
 
 A modern real vehicle was also acquired: Thingiverse **5398540**, T-80U RC 1/16,
 **114,380 tris**. That is below the claimed 500k-1.5M band, which is itself evidence
@@ -193,6 +198,7 @@ mesh is unchanged. The GLBs are copied to the Desktop evidence folder for indepe
 `shasum -a 256` verification. Expected hashes and the exact reproduction command are in
 `PROOF_10k_5k_VERIFY.txt`.
 
-Still blocked externally: the asset licence is "cc" with no variant and is not
-redistributable; there is no CS2 install or headless Source 2 validator on this host; and
-a clean git commit is blocked by 30+ concurrent git processes from other sessions.
+Still blocked externally: there is no CS2 install or headless Source 2 validator on this host;
+and a clean git commit was blocked at the time of writing by 30+ concurrent git processes from
+other sessions. The licence is no longer among the blockers - it was captured on 2026-11-24 and
+is CC BY 4.0 with attribution (see "Asset and licence" above).

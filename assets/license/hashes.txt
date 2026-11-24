@@ -2,3 +2,24 @@ caa152f4ca7b6c4dca7c4e8da1509146ddbf11023078941a672e9173b9b2807c  225290775  ass
 d5e6d47491826b4ec539804fab52aeb0a82594488c35e4485207b9dc968f0454  5719084  assets/source/T-80U_RC_1-16.stl
 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499  7048  assets/license/CC0-1.0-legalcode.txt
 91b7eafbcb8b4065e5502acee06b92a3ff79eb348b9589c7feb4f48ae8c0b2ff  3527  assets/license/archive-org-metadata-thingiverse-5398540.json
+
+# Captured licence evidence, 2026-11-24. Format: sha256, bytes, path. Sidecars and the exact
+# fetch commands are assets/license/thingiverse-4650272.md and assets/license/military-landvehicle-kit.md
+724e8c48d5ee236d689730e11d2e883305c1c3def0b48ced2b469f3a9957ca36  30830  assets/license/thingiverse-4650272.page.html
+291b265a46e9976933b7364352278e1bf7e872058791049f3f4a75a83d9a1d9b  1569  assets/license/thingiverse-4650272.page.headers
+b835a6d970e651ba5aef325cf63a508b3e4a09362663867ab0272c5469c5032c  2411  assets/license/thingiverse-4650272.jsonld.json
+718ea63b4790a4621c716fff05355abbf7aa452de92b847b852946fb886e3fe3  102  assets/license/thingiverse-4650272.api.json
+7620e031f79e14f2e7aed778ef0d6a6bc6cf381dd10c54c38a4434587d2fba2d  1672  assets/license/thingiverse-4650272.api.headers
+a1e387d340d79ccf4b44ee08e5a548b3323b26a02a25273d901fe23832016c39  21277  assets/license/thingiverse-4650272.oembed.json
+f2026c5f8ce403962529a8e533614cf7c894eca97a8c74cc37e0d5b4f8b48725  2857  assets/license/thingiverse-4650272.oembed.headers
+aa6c57b3bf769f118c6dedb17a0eea4d8f7eb3a4d6e68a32f4012cdb833ba370  66  assets/license/wayback-available-thingiverse-4650272.json
+94c723fc9dbee02048fd33dbd45c19a59f1d5007f0e0c2c0591e10fe1c06400b  2416  assets/license/wayback-available-thingiverse-4650272.headers
+b7cf859d3d5f9318241504d1e841356d5c5b347769809efae8af42e07da31e67  5431  assets/license/thingiverse-author-janzizka.body.txt
+0f0b60025a324b42a1a6d0e814425cd971418c644867298d3973e0cde2fbe108  2271  assets/license/thingiverse-author-janzizka.headers
+11d4e23aa7c295a57c1605080798df77cc5bc1b9bf1623efa9f21c82049021b7  5434  assets/license/thingiverse-author-jahnzizka.body.txt
+930d9d588dab0a613a85abd6960c81eba6b59362096d35c056aa1a6b4088b8c4  2272  assets/license/thingiverse-author-jahnzizka.headers
+22f569eb943f845f16aaaa25d566e14b085ae56a9e0dbbbc13f23116fae14dd7  618  assets/license/military_landvehicle_kit.asset-block.json
+f5c3d1efa3b6519eef786c44e6b635c50d7bda245b01f8117e7c896ffc75156a  7437  assets/license/sketchfab-91f495435f624d8b97a768f692aa6ce9.api.json
+014c50914223a3572035229f7fedfac410f837154c64a25cc776292f499222b0  653  assets/license/sketchfab-91f495435f624d8b97a768f692aa6ce9.api.headers
+cf05d9bc78cfb6b280130af04172b11f78a70500f07b290cd2b5fe3c2a9a4b77  106663  assets/license/sketchfab-military-landvehicle-kit.page.html
+acc39da9964d86faf5150de69d4a8d041f42a62ba46db26188277e9a78a064ba  671  assets/license/sketchfab-military-landvehicle-kit.page.headers

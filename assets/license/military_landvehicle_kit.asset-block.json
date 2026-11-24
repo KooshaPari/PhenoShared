@@ -1,0 +1,16 @@
+{
+  "asset": {
+    "extras": {
+      "author": "britdawgmasterfunk (https://sketchfab.com/britdawgmasterfunk)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/military-landvehicle-kit-12-cc0-91f495435f624d8b97a768f692aa6ce9",
+      "title": "Military Landvehicle Kit 1.2 (CC0)"
+    },
+    "generator": "Sketchfab-15.31.0",
+    "version": "2.0"
+  },
+  "bytes": 139575468,
+  "document_extras": null,
+  "file": "assets\\sketchfab\\military_landvehicle_kit.glb",
+  "sha256": "4d1deec6c365c49cefa309ce15fbe159449b2acb14e53f6814337bd2d3d881cb"
+}

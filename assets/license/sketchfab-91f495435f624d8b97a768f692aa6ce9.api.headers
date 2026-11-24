@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 7437
+Connection: keep-alive
+Date: Tue, 24 Nov 2026 17:59:07 GMT
+X-Frame-Options: SAMEORIGIN
+Server: gunicorn
+Allow: GET, PUT, PATCH, DELETE, HEAD, OPTIONS
+Cache-Control: public, max-age=300
+Content-Security-Policy-Report-Only: default-src 'unsafe-inline' 'unsafe-eval' * data: blob:
+Strict-Transport-Security: max-age=604800;
+X-XSS-Protection: 1; mode=block
+Vary: Cookie,origin
+X-Cache: Miss from cloudfront
+Via: 1.1 c97d38561d89b21148c2b6052859c760.cloudfront.net (CloudFront)
+X-Amz-Cf-Pop: LAX54-P5
+X-Amz-Cf-Id: p0NIh9ytFTeABM03QxtRRhhbmsGoM0fTRcnWAYfCfsF9GVDZej9QIg==
+

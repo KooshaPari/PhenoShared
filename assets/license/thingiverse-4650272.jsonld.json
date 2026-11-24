@@ -1,0 +1,50 @@
+{
+  "captured_from": "assets\\license\\thingiverse-4650272.page.html",
+  "ld_json_block": {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "Epic scale Main battle tank",
+    "description": "Main battle tank for the tiny humans army.Basic, sniping and close range variants included.Prints well at 0.02, but some parts may break (first time with clear resin so it is probably my fault, as after curing they hold on pretty well). The long barrelled turret may require some reinforcement (or not), I just drilled it and run a pin through it.At some point in the future I may incude versions with characters on top (I modified the turret hatch to be easy to print once opened, but never found the time to actually do them).Will include pictures once painted.THIS IS A REMIX, these are the parts I used:Chasis: By Mkhand Forgeworld https://www.thingiverse.com/thing:4260666Track guards: https://www.thingiverse.com/thing:3647995Skull insignia: https://www.thingiverse.com/thing:399182Plasma sponsors: https://www.thingiverse.com/thing:3749755",
+    "mpn": "4650272",
+    "sku": "4650272",
+    "url": "https://www.thingiverse.com/thing:4650272",
+    "image": [
+      "https://resize.thingiverse.com/?url=https://cdn.thingiverse.com/assets/56/da/4f/f2/30/Leman_Russ.PNG&w=628&h=472&fit=contain&cbg=white&n=-1"
+    ],
+    "brand": {
+      "@type": "Brand",
+      "name": "JanZizka"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.thingiverse.com/thing:4650272"
+    },
+    "mainEntityOfPage": {
+      "@type": "CreativeWork",
+      "url": "https://www.thingiverse.com/thing:4650272",
+      "datePublished": "2020-11-11T17:33:06+00:00",
+      "dateModified": "2020-11-11T17:33:06+00:00",
+      "author": {
+        "@type": "Person",
+        "name": "JanZizka",
+        "url": "https://www.thingiverse.com/JanZizka"
+      },
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "interactionStatistic": [
+        {
+          "@type": "InteractionCounter",
+          "interactionType": "https://schema.org/CommentAction",
+          "userInteractionCount": 1
+        },
+        {
+          "@type": "InteractionCounter",
+          "interactionType": "https://schema.org/LikeAction",
+          "userInteractionCount": 151
+        }
+      ]
+    }
+  }
+}

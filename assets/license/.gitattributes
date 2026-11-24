@@ -1,0 +1,7 @@
+# Saved evidence captures must stay byte-identical. Each file in this directory is recorded
+# with a SHA-256 in `hashes.txt` and in the sidecars; end-of-line conversion on checkout would
+# silently invalidate every one of those hashes. `-text` disables all EOL normalisation.
+*.html    -text
+*.json    -text
+*.headers -text
+*.txt     -text

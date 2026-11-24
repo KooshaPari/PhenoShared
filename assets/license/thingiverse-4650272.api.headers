@@ -1,0 +1,27 @@
+HTTP/1.1 401 Unauthorized
+Date: Tue, 24 Nov 2026 17:58:56 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+www-authenticate: Bearer V1
+Cache-Control: no-cache, private
+strict-transport-security: max-age=0
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+access-control-allow-origin: *
+access-control-allow-methods: GET, PUT, POST, DELETE, PATCH, OPTIONS
+access-control-allow-credentials: true
+access-control-allow-headers: DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization
+access-control-expose-headers: Content-Disposition
+Speculation-Rules: "/cdn-cgi/speculation"
+vary: Cookie
+content-security-policy: frame-ancestors *.thingiverse.com *.onshape.com *.thingiverse.local;
+access-control-max-age: 1728000
+Set-Cookie: PHPSESSID=8fc24fe2d4237916f4c7c6e1163bd7e1; expires=Tue, 08 Dec 2026 17:58:56 GMT; Max-Age=1209600; path=/; domain=.thingiverse.com; secure; HttpOnly; SameSite=Lax
+set-cookie: __cf_bm=XkM3utp6Vy5.3h0rqpsFYb4BaHvbF9vHEdMwKdgSkkk-1795543136.338006-1.0.1.1-QXpGxmHpAgKmfiwbzv0KX1BWlPGD4REUVKGUjenPFdV51YX4X9Uyqebhu9U9NLpeS5WTW2BRvCUkLORuwagm5uChUEVCbvhxb44e7WNo842EQXvnirSp5r1lhiLaBSCn; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=thingiverse.com; Expires=Tue, 24 Nov 2026 18:28:56 GMT
+set-cookie: _cfuvid=3xaL8CKA2kR58xubxAz3o5bgs76HmH5o2ZnV2TPgEn4-1795543136.338006-1.0.1.1-6pQeYX_3YR_TORwaHUXtwuLCmBbAGt_hOV.5pfhq57I; HttpOnly; SameSite=None; Secure; Path=/; Domain=thingiverse.com
+cf-cache-status: DYNAMIC
+Server: cloudflare
+CF-RAY: a5fa4dfa1c843ad6-LAX
+alt-svc: h3=":443"; ma=86400
+
