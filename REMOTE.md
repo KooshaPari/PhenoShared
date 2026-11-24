@@ -24,7 +24,12 @@ Excluded by `.gitignore` and confirmed absent from the remote:
   `*.blend1` created after the ignore rule, `pipeline/venv/`, `tools/`,
   `__pycache__/`.
 
-## Known deviation from the push checklist
+## Known deviation from the push checklist (resolved 2026-11-24T17:50Z)
+
+**Status: resolved by the history rewrite recorded at the end of this file.**
+The deviation below described the state at the first push (`2cc19bd`). `recon/`
+has since been removed from every commit and force-pushed away. The text is kept
+as written so the record shows what was true at that time and what was decided.
 
 The checklist asked to verify that `recon` is absent from the remote tree. It is
 **not** absent, because `recon` is committed history, not untracked content:
@@ -70,3 +75,61 @@ gh api repos/KooshaPari/cs2-decimation-proof/contents --jq '.[].name'
 ```
 
 `git rev-parse HEAD` locally equals the remote `refs/heads/master` SHA.
+
+## History rewrite, 2026-11-24T17:50Z
+
+The history of `master` was rewritten exactly once, on 2026-11-24, to remove
+`recon/` entirely. This is recorded here so nobody reads the old SHAs and assumes
+the current ones are linear descendants.
+
+| Field | Value |
+| --- | --- |
+| Reason | `recon/repolist.json` (24,126 bytes, a 123-entry account repo inventory with 93 private repo names) and the `recon/PhenoShared` gitlink were committed before `/recon/*/` was ignored, and this repository should not carry a private repo inventory at all |
+| Old HEAD | `5a2cb4efbbb3062f6a72511153d7f1c067d80895` |
+| New HEAD | `81a206a9218e77d823bb0286a95e8b09c8771828` |
+| Intermediate HEAD after the filter only | `f818a70a719bb95530befa4f47398ab91dc3129c` |
+| Commits before / after | 9 / 9, subjects and authors unchanged |
+| Tracked blobs before / after | 478 / 476, the 2 removed are `recon/repolist.json` and `recon/PhenoShared` |
+| Everything else | identical. Each remaining entry compared in `git ls-tree -r --long` form before and after, zero differences in mode, type, blob SHA-1 or size |
+| Method | `git filter-repo --invert-paths --path recon --prune-empty never --force` |
+| Push | `git push --force-with-lease=master:5a2cb4ef... origin master`, reported `+ 5a2cb4e...81a206a master -> master (forced update)`. No bare `--force` was used. |
+| Repository status | still PRIVATE, not deleted, not renamed. Visibility checked after the push: `gh api ... --jq .visibility` returns `private`. |
+| Backup | `E:\koosh\Agents\scratch\cs2-decimation-proof-BACKUP-before-purge.bundle`, 238,191,694 bytes, verified by `git bundle verify` before any rewrite. The old history is recoverable from it. |
+| Quarantined working copy | `E:\koosh\Agents\scratch\cs2-recon-quarantine-2026-11-24\` holds the removed `repolist.json` and the `PhenoShared` clone. Moved, not deleted. |
+| Tombstone | see the 2026-11-24T17:50Z entry in `DELETIONS.md`, including the SHA-256 of the removed file computed from the bundle |
+
+Anyone who had a clone of `5a2cb4e` must re-clone or hard-reset onto the new
+history. This repo was minutes old and private at the time, so no other consumer
+is expected. The old commit remains fetchable from GitHub by SHA for a while,
+which is normal for unreachable objects after a force-push; the backup bundle is
+the durable copy.
+
+Post-rewrite remote verification:
+
+```sh
+git ls-remote origin
+# 81a206a9218e77d823bb0286a95e8b09c8771828        HEAD
+# 81a206a9218e77d823bb0286a95e8b09c8771828        refs/heads/master
+
+gh api repos/KooshaPari/cs2-decimation-proof/contents --jq '.[].name'
+# .gitignore BRIEF.md DELETIONS.md EXPERIMENT_2026-11-24.md PROOF_10k_5k.pdf
+# PROOF_10k_5k_VERIFY.txt README.md REMOTE.md REPAIR_2026-11-24.md
+# T72B_REPORT.md VERIFY_2026-11-24.md assets blender_count_all.py
+# blender_count_destroyed.log blender_counts.txt
+# blender_counts_repair_2026_11_24.txt blender_triangle_count_independent.py
+# inventory_filtered.csv logs metrics.json metrics_after_fix_2026_11_24.json
+# out pipeline reports research triangle_count_local.py
+# (no `recon`)
+
+gh api 'repos/KooshaPari/cs2-decimation-proof/git/trees/master?recursive=1' \
+  --jq '[.tree[]|select(.type=="blob")]|length'
+# 476
+
+gh api 'repos/KooshaPari/cs2-decimation-proof/git/trees/master?recursive=1' \
+  --jq '[.tree[]|select(.path|startswith("recon"))]|length'
+# 0
+
+gh api repos/KooshaPari/cs2-decimation-proof --jq .visibility
+# private
+```
+

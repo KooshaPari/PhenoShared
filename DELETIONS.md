@@ -56,3 +56,64 @@ The two GLB comparisons were confirmed twice: once by SHA-256 above and once by
 copies of `t72b_10k.glb`. `/%B%/` is now in `.gitignore` so a recurrence cannot
 be staged.
 
+---
+
+## 2026-11-24T17:50Z - removed `recon/` from history (not from evidence)
+
+This is the first entry that removes data from the **history** rather than from
+the working tree. `/recon/` is now empty in the tracked tree and absent from
+every commit, so the content described below is no longer reachable from any
+commit SHA on the remote. It survives in the backup bundle named below.
+
+| Field | Value |
+|---|---|
+| Removed paths | `recon/repolist.json` (blob) and `recon/PhenoShared` (gitlink) |
+| Repository | `https://github.com/KooshaPari/cs2-decimation-proof.git` (PRIVATE, unchanged) |
+| Introduced by | commit `3586ec0` "Add verified 981k to 10k/2k clay ladder, repaired normal maps, metrics and gap log", before `/recon/*/` existed in `.gitignore` |
+| `recon/repolist.json` blob SHA-1 | `acba2707f3198c57e77f3cb7438841cb100d8579` |
+| `recon/repolist.json` bytes | 24,126 |
+| `recon/repolist.json` SHA-256 | `09dc39a83140716f95f99444dde20caf8aea20195323c364da0f659485ffb792` |
+| `recon/PhenoShared` gitlink target | `3ce7cd899914dbb0e9041d21753d3eee2bc6a7e0` (KooshaPari/PhenoShared) |
+| Why removed | `repolist.json` is a 123-entry inventory of the account's repositories, 93 of them private repo names with descriptions and timestamps. This repository is a decimation proof and has no reason to carry a private repository inventory. The gitlink is a pointer to a private repo with no file content, and there is no `.gitmodules`, so it was a bare gitlink with no reproducible meaning in this tree. |
+| Method | `git filter-repo --invert-paths --path recon --prune-empty never --force`, no other path filtered, working tree quarantined first so the nested clone was not destroyed |
+| Old HEAD | `5a2cb4efbbb3062f6a72511153d7f1c067d80895` |
+| New HEAD after rewrite | `f818a70a719bb95530befa4f47398ab91dc3129c` |
+| New HEAD after ignore fix | `81a206a9218e77d823bb0286a95e8b09c8771828` (force-pushed to master) |
+| Commit count across the rewrite | 9 before, 9 after, all messages and authors preserved |
+| Tracked file count | 478 before, 476 after, difference is exactly these two paths |
+| Paths otherwise changed | none. Every one of the other 476 entries was compared in `git ls-tree -r --long` form (mode, type, blob SHA-1 and size) before and after: zero differences. |
+| Backup bundle | `E:\koosh\Agents\scratch\cs2-decimation-proof-BACKUP-before-purge.bundle`, 238,191,694 bytes, `git bundle verify` reports "is okay" and "records a complete history" |
+| Working copy | the 24,126-byte `repolist.json` and the `PhenoShared` clone were moved, not deleted, to `E:\koosh\Agents\scratch\cs2-recon-quarantine-2026-11-24\` |
+| Unique data lost | none in the sense that no evidence artifact existed here. The two paths were not evidence for the decimation claim, they were reconnaissance scratch. |
+
+The SHA-256 above was computed from the blob read out of the backup bundle
+(`git cat-file blob 5a2cb4e:recon/repolist.json`), not from the working tree, so
+it identifies the exact bytes that were removed from history rather than whatever
+happens to sit on disk.
+
+`.gitignore` now carries `/recon/` instead of `/recon/*/`. The old pattern matched
+directories inside `recon/` and would not have caught `recon/repolist.json`, which
+is a plain file. `git check-ignore -v recon/repolist.json` now reports
+`.gitignore:37:/recon/`.
+
+Verification after the rewrite, before the force-push:
+
+```
+git log --oneline                  # 9 commits, same subjects
+git ls-files | grep '^recon/'      # empty
+git rev-list --objects --all | grep -i 'recon'
+#   a08811991a6aee6bd7a6321ab3696d76361ca2c4 reports/recon.json
+#   bcb0f893767d9d814024d085b44885670ee15446 reports/recon.md
+#   (report artifacts, deliberately kept, not the recon/ directory)
+```
+
+Verification after the force-push:
+
+```
+git ls-remote origin               # 81a206a9218e77d823bb0286a95e8b09c8771828 refs/heads/master
+gh api repos/.../git/trees/master?recursive=1 | blobs     # 476
+gh api repos/.../git/trees/master?recursive=1 | paths starting 'recon'  # 0
+gh api repos/... --jq .visibility  # private
+```
+
+
