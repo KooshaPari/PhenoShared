@@ -1213,6 +1213,7 @@ fn startup_shell_requires_the_parent_shell_in_its_own_foreground_group() {
         shell_pid: Some(std::process::id()),
         foreground_process_group_id: None,
         foreground_processes: vec![],
+        shell_name: None,
     };
     assert!(
         platform::startup_shell(&info, std::process::id() + 1)
@@ -1255,6 +1256,7 @@ impl IdleBash {
                     ..ForegroundProcess::default()
                 })
                 .collect(),
+            shell_name: Some("bash".into()),
         }
     }
 }
