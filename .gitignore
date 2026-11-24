@@ -27,10 +27,14 @@ out/t72b/baseline_2026_11_24_before_fix/
 # `assets/LICENSE-EVIDENCE.md` plus the small text/JSON files in `assets/license/`.
 /assets/sketchfab/
 
-# Nested clones of other repositories. `recon/PhenoShared` is a separate clone of
-# KooshaPari/PhenoShared, already recorded in the index as a gitlink at upstream
-# `main`. Its 321.85 MB working tree must never be absorbed as this repo's files.
-/recon/*/
+# Reconnaissance scratch, including nested clones of other repositories.
+# `recon/PhenoShared` was a separate clone of KooshaPari/PhenoShared recorded in
+# the index as a gitlink, and `recon/repolist.json` was a private repo inventory.
+# Both were committed before this rule existed and were removed from history on
+# 2026-11-24 (see DELETIONS.md). The whole directory is excluded, not just the
+# nested clones, and it also covers plain files: the earlier `/recon/*/` form
+# matched directories only and would not have caught `recon/repolist.json`.
+/recon/
 
 # Blender backup files. `out/epic_body/work.blend1` is already tracked from an
 # earlier commit and gitignore cannot untrack it; this rule only stops new ones.
