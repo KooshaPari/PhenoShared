@@ -497,14 +497,27 @@ fn capture_once(
                 command
             }
         };
+        // A pane that kept no foreground job keeps no argv either, so the
+        // session Herdr reports for it is the only exact identity left.
+        let command = command.or_else(|| crate::command::reported_session_command(pane));
+        // A jcode or kcode session is durable only once the harness writes its
+        // record, which it does when the session exits, so a save of a running
+        // agent is exact and still not resumable yet.
+        if let Some(reason) = command
+            .as_ref()
+            .and_then(crate::session_store::missing_record)
+        {
+            warnings.push(format!(
+                "pane {}: saved exactly, but not resumable until the session exits: {reason}",
+                pane.pane_id
+            ));
+        }
         panes.push(SavedPane {
             workspace_id: pane.workspace_id.clone(),
             tab_id: pane.tab_id.clone(),
             pane_id: pane.pane_id.clone(),
             cwd,
-            // A pane that kept no foreground job keeps no argv either, so the
-            // session Herdr reports for it is the only exact identity left.
-            command: command.or_else(|| crate::command::reported_session_command(pane)),
+            command,
         });
     }
     panes.sort_by(|a, b| a.pane_id.cmp(&b.pane_id));

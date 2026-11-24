@@ -19,7 +19,7 @@
 //! not evidence for any session, and a resume built on a guess would open the
 //! wrong conversation.
 
-use crate::model::AgentKind;
+use crate::model::{AgentKind, AgentSessionMode, CommandSpec};
 use serde::Deserialize;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -106,6 +106,89 @@ pub fn sessions_dir(agent: AgentKind) -> Option<PathBuf> {
     }
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"))?;
     Some(PathBuf::from(home).join(dir).join("sessions"))
+}
+
+/// Whether a session id is durable in the harness's own store.
+///
+/// `--resume <id>` only works once the harness has written
+/// `<store>/sessions/<id>.json`, and jcode and kcode write that record when a
+/// session exits, not while it runs. A session with no record is therefore not
+/// resumable yet, and a resume sent for it is answered with "No session found".
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Durability {
+    /// The store holds this session's record.
+    Durable,
+    /// The store is known and holds no record for this id.
+    Missing { store: PathBuf },
+    /// Revive knows no store layout for this agent, so it claims nothing.
+    Unchecked,
+}
+
+/// Whether `session_id` is durable in `agent`'s store.
+pub fn durability(agent: AgentKind, session_id: &str) -> Durability {
+    durability_in(agent, session_id, sessions_dir(agent).as_deref())
+}
+
+fn durability_in(agent: AgentKind, session_id: &str, store: Option<&Path>) -> Durability {
+    let Some(store) = store else {
+        return Durability::Unchecked;
+    };
+    // An id a launcher would refuse names no session to look up.
+    if session_id.is_empty() || matches!(agent, AgentKind::Claude | AgentKind::Codex) {
+        return Durability::Unchecked;
+    }
+    if dir_records(store, session_id) {
+        Durability::Durable
+    } else {
+        Durability::Missing {
+            store: store.to_path_buf(),
+        }
+    }
+}
+
+/// Why a saved agent command has no durable session behind it, when its store
+/// says so. `None` when the record exists or when revive cannot check it: a
+/// claim it cannot prove is not a refusal.
+pub fn missing_record(command: &CommandSpec) -> Option<String> {
+    missing_record_in(
+        command,
+        sessions_dir(AgentKind::Jcode).as_deref(),
+        sessions_dir(AgentKind::Kcode).as_deref(),
+    )
+}
+
+fn missing_record_in(
+    command: &CommandSpec,
+    jcode: Option<&Path>,
+    kcode: Option<&Path>,
+) -> Option<String> {
+    let CommandSpec::Agent {
+        agent,
+        session_id,
+        session_mode,
+        ..
+    } = command
+    else {
+        return None;
+    };
+    // A create-mode launch starts a session; it resumes nothing.
+    if *session_mode == AgentSessionMode::Create {
+        return None;
+    }
+    let store = match agent {
+        AgentKind::Jcode => jcode,
+        AgentKind::Kcode => kcode,
+        _ => None,
+    };
+    match durability_in(*agent, session_id, store) {
+        Durability::Missing { store } => Some(format!(
+            "{} session {session_id} has no record in {}: the harness writes it when the session \
+             exits, so a resume would be refused",
+            agent.name(),
+            store.display()
+        )),
+        Durability::Durable | Durability::Unchecked => None,
+    }
 }
 
 /// The session ID that `short_name` names in `agent`'s store, running in `cwd`.
@@ -476,5 +559,128 @@ mod tests {
         let tmp = tempfile::tempdir().expect("tempdir");
         let absent = tmp.path().join("absent");
         assert_eq!(agent_of_id_in("session_a", Some(&absent), None), None);
+    }
+
+    fn agent_command(agent: AgentKind, id: &str, mode: AgentSessionMode) -> CommandSpec {
+        CommandSpec::Agent {
+            executable: agent.executable().to_string(),
+            agent,
+            session_id: id.to_string(),
+            session_mode: mode,
+            claude_config_dir: None,
+            claude_home: None,
+            null_stdio: [false; 3],
+        }
+    }
+
+    #[test]
+    fn a_record_the_store_holds_is_durable() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        assert_eq!(
+            durability_in(AgentKind::Jcode, "session_a", Some(&jcode)),
+            Durability::Durable
+        );
+    }
+
+    #[test]
+    fn a_session_the_store_never_wrote_is_not_resumable_yet() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        assert_eq!(
+            durability_in(AgentKind::Jcode, "session_killed", Some(&jcode)),
+            Durability::Missing { store: jcode }
+        );
+    }
+
+    #[test]
+    fn an_agent_without_a_known_store_is_unchecked() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let dir = store_with(tmp.path(), "jcode", &["session_a"]);
+        // Passing a dir for an agent whose layout revive does not know claims
+        // nothing, so no refusal is built on it.
+        assert_eq!(
+            durability_in(AgentKind::Claude, "session_a", Some(&dir)),
+            Durability::Unchecked
+        );
+        assert_eq!(
+            durability_in(AgentKind::Codex, "session_a", Some(&dir)),
+            Durability::Unchecked
+        );
+        for agent in [AgentKind::Gemini, AgentKind::Copilot, AgentKind::Cursor] {
+            assert_eq!(
+                durability_in(agent, "session_a", None),
+                Durability::Unchecked
+            );
+        }
+    }
+
+    #[test]
+    fn an_empty_session_id_is_unchecked_rather_than_missing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        assert_eq!(
+            durability_in(AgentKind::Jcode, "", Some(&jcode)),
+            Durability::Unchecked
+        );
+    }
+
+    #[test]
+    fn a_recorded_agent_command_is_not_refused() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        let command = agent_command(AgentKind::Jcode, "session_a", AgentSessionMode::Resume);
+        assert_eq!(missing_record_in(&command, Some(&jcode), None), None);
+    }
+
+    #[test]
+    fn an_agent_command_without_a_record_names_its_store_and_why() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        let command = agent_command(AgentKind::Jcode, "session_killed", AgentSessionMode::Resume);
+        let reason = missing_record_in(&command, Some(&jcode), None)
+            .expect("an unwritten session cannot be resumed");
+        assert!(reason.contains("session_killed"), "{reason}");
+        assert!(reason.contains(&jcode.display().to_string()), "{reason}");
+        assert!(reason.contains("when the session exits"), "{reason}");
+    }
+
+    #[test]
+    fn each_store_answers_only_for_its_own_harness() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_j"]);
+        let kcode = store_with(tmp.path(), "kcode", &["session_k"]);
+        // The id exists in the other store only: still missing for this one.
+        assert!(
+            missing_record_in(
+                &agent_command(AgentKind::Kcode, "session_j", AgentSessionMode::Resume),
+                Some(&jcode),
+                Some(&kcode)
+            )
+            .is_some()
+        );
+        assert_eq!(
+            missing_record_in(
+                &agent_command(AgentKind::Kcode, "session_k", AgentSessionMode::Resume),
+                Some(&jcode),
+                Some(&kcode)
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn a_create_launch_and_a_plain_program_are_never_refused() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let jcode = store_with(tmp.path(), "jcode", &["session_a"]);
+        let create = agent_command(AgentKind::Jcode, "session_new", AgentSessionMode::Create);
+        assert_eq!(missing_record_in(&create, Some(&jcode), None), None);
+        let program = CommandSpec::Program {
+            argv: vec!["pwsh".into()],
+        };
+        assert_eq!(missing_record_in(&program, Some(&jcode), None), None);
+        // An agent revive knows no store for is not refused either.
+        let claude = agent_command(AgentKind::Claude, "some-uuid", AgentSessionMode::Resume);
+        assert_eq!(missing_record_in(&claude, None, None), None);
     }
 }

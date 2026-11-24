@@ -125,6 +125,17 @@ fn saved_pane(host: &mut impl Host, pane: &LivePane) -> Result<SavedPane> {
             agent.name()
         );
     }
+    // A jcode or kcode session is only durable once the harness writes its
+    // record, which it does when the session exits. A save of a running agent
+    // is therefore recorded exactly and still not resumable yet; restore
+    // refuses it rather than typing a resume the harness would reject.
+    if let Some(reason) = command.as_ref().and_then(session_store::missing_record) {
+        eprintln!(
+            "herdr-revive: warning: pane {}: saved exactly, but not resumable until the session \
+             exits: {reason}",
+            pane.pane_id
+        );
+    }
 
     Ok(SavedPane {
         workspace_id: pane.workspace_id.clone(),

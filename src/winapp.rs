@@ -174,6 +174,13 @@ pub fn run(cli: Cli) -> Result<i32> {
                 let Some(command) = pane.command.as_ref() else {
                     continue;
                 };
+                // A jcode or kcode session the harness never wrote cannot be
+                // resumed: refuse it here, with the store named, instead of
+                // typing a resume the harness answers with "No session found".
+                if let Some(why) = crate::session_store::missing_record(command) {
+                    refused.push(json!({"pane_id": entry.pane_id, "why": why}));
+                    continue;
+                }
                 let line = match shell_line(command, pane_shell(&mut *host, &entry.pane_id)?)? {
                     Some(line) => line,
                     None => {
