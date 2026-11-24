@@ -23,11 +23,23 @@ Each directory holds:
 
 ## Known caveat: desk server is stale
 
-The desk runs herdr **server 0.9.3** while the TUI **client is 0.9.5**. The other two hosts run
-0.9.5 on both sides. A `herdr plugin list` on the desk hangs because the CLI waits on the local
-server, so `desk/plugins.txt` was derived from `%APPDATA%\herdr\plugins.json` (the authoritative
-registry the CLI reads) rather than from the CLI. Until the desk server is restarted on 0.9.5,
-treat desk plugin state as read from the registry, not from the CLI.
+Versions below are measured with `herdr status` (client version and running server version are
+reported separately):
+
+| Host | client | running server | `server_binary_stale` |
+| --- | --- | --- | --- |
+| desk | 0.9.5 | **0.9.3** | **yes** |
+| nixos | 0.9.5 | 0.9.5 | no |
+| mac | 0.9.5 | 0.9.5 | no |
+
+The staleness is not cosmetic: two desk plugins, `koosh.fanout` and `koosh.quota-guard`, require
+Herdr 0.9.5 or newer and report `manifest unavailable` against the 0.9.3 server. Restart the desk
+server on 0.9.5 (`herdr server stop`, then let the 0.9.5 binary restart it) to clear this. Until
+then, `desk/plugins.txt` records the reduced state including those two warnings.
+
+`desk/plugins.txt` is verbatim `herdr plugin list` output. One earlier invocation of that command
+hung for over 60 s while `herdr status` answered immediately; a retry returned without delay, so
+the hang was transient rather than a permanent CLI/server incompatibility.
 
 ## Integrity
 
@@ -54,4 +66,5 @@ ssh -o BatchMode=yes <host> "herdr plugin list" > hosts/<host>/plugins.txt
 ```
 
 On the desk itself the config is read from `%APPDATA%\herdr\config.toml` and the plugin set from
-`%APPDATA%\herdr\plugins.json`, because the CLI hangs against the stale server.
+`herdr plugin list`. If that command stalls, `%APPDATA%\herdr\plugins.json` is the authoritative
+registry the CLI reads and can be used instead; note the substitution in the header if you do.

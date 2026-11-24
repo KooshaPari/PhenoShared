@@ -1,21 +1,39 @@
 # herdr plugin manifest: desk (KOOSHAPARI-DESK, native Windows)
 # Captured: 2026-11-24
-# Source: herdr plugin list hung on this host (herdr CLI waits on the local server),
-#         so this list was derived from %APPDATA%\herdr\plugins.json, which is the
-#         authoritative registry the CLI reads. Fields: id (name) v<version> enabled=<bool> [source]
+# Source: `herdr plugin list` on the desk (verbatim below, header added)
+# config path: C:\Users\koosh\AppData\Roaming\herdr\config.toml
 # herdr client: 0.9.5
-# herdr server: 0.9.3  <-- STALE, see caveat in README
+# herdr server: 0.9.3  <-- STALE (server_binary_stale: yes), see README
 # hc: 0.1.22
 # count: 11
+#
+# Note: the desk server is 0.9.3 while the binary is 0.9.5. Two local plugins
+# (koosh.fanout, koosh.quota-guard) require Herdr 0.9.5+ and therefore have no
+# loadable manifest until the desk server is restarted on 0.9.5. That is a real
+# functional impact of the staleness, not just a version mismatch.
 
-annotate (Annotate) v0.10.0 enabled=True [github:plannotator/herdr-annotate/lite@dd147a9faf5ab7d716a31abca070c80af508ffbc]
-attention.jump (Attention Jump) v0.1.0 enabled=True [github:milkyskies/herdr-attention@86652b461541a61a2258605e653a0097c61fdc69]
-benjmhart.queues (Queues) v0.45.0 enabled=True [github:Benjmhart/herdr-queues@f71e3ea0b9159842d7e9891dd2ef2ffb95aa7b13]
-capt-marbles.jcode-integration (Jcode Integration) v0.1.0 enabled=False [github:capt-marbles/herdr-jcode-integration@fc20b04afc4909c903c6e3e34f68b0f40d1950a8]
-herdr-agent-grid (Herdr Agent Grid) v2.1.0 enabled=True [github:jeffarese/herdr-agent-grid@343fa026a60b62a042ef1476f495a97a58ab52f5]
-herdr-agent-quota-win (quota-deck) v1.6.0 enabled=True [github:ArtMoreno/quota-deck@759094334d59c1eaf9dcf63d94fbe84ec92c5ab6]
-herdr-sidebar (herdr-sidebar) v0.16.0 enabled=True [github:alexarthurs/herdr-sidebar/plugins/herdr-sidebar@d2fedf522079a0cca67e9aada8ab84e991ec1fcc]
-hhdebb.herdr-radar (Herdr Radar) v1.5.2 enabled=True [github:hhdebb/herdr-radar@8619655557a4d2c2852e819d424e4af4ed83e4b1]
-koosh.fanout (Worktree Fanout) v0.1.0 enabled=True [local]
-koosh.quota-guard (Quota Guard) v0.1.0 enabled=True [local]
-persiyanov.reviewr (reviewr) v0.52.2 enabled=True [github:persiyanov/herdr-reviewr@bb71050caa5d3a0b1a414527783eb7a772447f9f]
+11 plugins installed:
+- annotate (Annotate) enabled [github:plannotator/herdr-annotate/lite@dd147a9faf5ab7d716a31abca070c80af508ffbc]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\annotate
+- attention.jump (Attention Jump) enabled [github:milkyskies/herdr-attention@86652b461541a61a2258605e653a0097c61fdc69]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\attention.jump
+- benjmhart.queues (Queues) enabled [github:Benjmhart/herdr-queues@f71e3ea0b9159842d7e9891dd2ef2ffb95aa7b13]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\benjmhart.queues
+- capt-marbles.jcode-integration (Jcode Integration) disabled [github:capt-marbles/herdr-jcode-integration@fc20b04afc4909c903c6e3e34f68b0f40d1950a8]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\capt-marbles.jcode-integration
+- herdr-agent-grid (Herdr Agent Grid) enabled [github:jeffarese/herdr-agent-grid@v2.1.0]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\herdr-agent-grid
+- herdr-agent-quota-win (quota-deck) enabled [github:ArtMoreno/quota-deck@759094334d59c1eaf9dcf63d94fbe84ec92c5ab6]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\herdr-agent-quota-win
+- herdr-sidebar (herdr-sidebar) enabled [github:alexarthurs/herdr-sidebar/plugins/herdr-sidebar@d2fedf522079a0cca67e9aada8ab84e991ec1fcc]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\herdr-sidebar
+- hhdebb.herdr-radar (Herdr Radar) enabled [github:hhdebb/herdr-radar@8619655557a4d2c2852e819d424e4af4ed83e4b1]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\hhdebb.herdr-radar
+- koosh.fanout (Worktree Fanout) enabled [local:E:\koosh\CodeProjects\herdr-plugins\fanout; 1 warning(s)]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\koosh.fanout
+  warning: manifest unavailable: plugin requires Herdr 0.9.5 or newer; current Herdr is 0.9.3
+- koosh.quota-guard (Quota Guard) enabled [local:E:\koosh\CodeProjects\herdr-plugins\quota-guard; 1 warning(s)]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\koosh.quota-guard
+  warning: manifest unavailable: plugin requires Herdr 0.9.5 or newer; current Herdr is 0.9.3
+- persiyanov.reviewr (reviewr) enabled [github:persiyanov/herdr-reviewr@bb71050caa5d3a0b1a414527783eb7a772447f9f]
+  config: C:\Users\koosh\AppData\Roaming\herdr\plugins\config\persiyanov.reviewr
