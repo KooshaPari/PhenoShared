@@ -1,0 +1,84 @@
+== HIGH re-render vs archive ==
+exp1_round2  34front  archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2407 vs 0.2407 same_bytes=False
+exp1_round2  34front  baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2407 vs 0.2407 same_bytes=False
+exp1_round2  side     archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2230 vs 0.2230 same_bytes=False
+exp1_round2  side     baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2230 vs 0.2230 same_bytes=False
+exp1_round2  rear     archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2271 vs 0.2271 same_bytes=False
+exp1_round2  rear     baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2271 vs 0.2271 same_bytes=False
+exp1_round2  barrel   archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2241 vs 0.2241 same_bytes=False
+exp1_round2  barrel   baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2241 vs 0.2241 same_bytes=False
+exp2_round2  34front  archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2407 vs 0.2407 same_bytes=False
+exp2_round2  34front  baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2407 vs 0.2407 same_bytes=False
+exp2_round2  side     archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2230 vs 0.2230 same_bytes=False
+exp2_round2  side     baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2230 vs 0.2230 same_bytes=False
+exp2_round2  rear     archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2271 vs 0.2271 same_bytes=False
+exp2_round2  rear     baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2271 vs 0.2271 same_bytes=False
+exp2_round2  barrel   archived_2026_11_24  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2241 vs 0.2241 same_bytes=False
+exp2_round2  barrel   baseline_before_fix  iou=1.000000 psnr= 99.00 maxdiff=  0 luma 0.2241 vs 0.2241 same_bytes=False
+
+== HIGH mean luma ==
+{
+ "file": "metrics_after_fix_2026_11_24.json",
+ "archived_high_tris": 1300098,
+ "col_10000_mean_luma_high": 0.2407,
+ "archived_2026_11_24": 0.2407,
+ "exp1_round2": 0.2407,
+ "exp2_round2": 0.2407
+}
+
+== new GLBs: 47 ==
+    761856  a84cd820947854da  out\t72b\round2\meshopt\lod_sa_10000\lod_10000.glb
+     69692  9b4e6013b5a60aaf  out\t72b\round2\meshopt\lod_sa_1000\lod_1000.glb
+    149024  2c901f2e95e1b145  out\t72b\round2\meshopt\lod_sa_2000\lod_2000.glb
+    384304  5e644356d5fee499  out\t72b\round2\meshopt\lod_sa_5000\lod_5000.glb
+     35964  ccc8f5697af06aa7  out\t72b\round2\meshopt\lod_sa_500\lod_500.glb
+    761856  3f8aa9b0bb4ed5cc  out\t72b\round2\meshopt\lod_se_10000\lod_10000.glb
+     75036  9cf0db86a1b3568b  out\t72b\round2\meshopt\lod_se_1000\lod_1000.glb
+    152288  f89a0acc9f6c2335  out\t72b\round2\meshopt\lod_se_2000\lod_2000.glb
+    384852  f65a00756b8a5ec3  out\t72b\round2\meshopt\lod_se_5000\lod_5000.glb
+     37328  c40a294d98727de2  out\t72b\round2\meshopt\lod_se_500\lod_500.glb
+      2132  6e9404509fa32003  out\t72b\round2\meshopt\parts\barrel_sa_1000.glb
+      6060  ad1cb424d0d34b3d  out\t72b\round2\meshopt\parts\barrel_sa_10000.glb
+      2140  be013b9070e581fa  out\t72b\round2\meshopt\parts\barrel_sa_2000.glb
+      2144  9f47e09aa6b08eb9  out\t72b\round2\meshopt\parts\barrel_sa_500.glb
+      3272  068a87bddc4c51cf  out\t72b\round2\meshopt\parts\barrel_sa_5000.glb
+      1492  8ee5f2f83e649726  out\t72b\round2\meshopt\parts\barrel_se_1000.glb
+      6048  85bc6ad41fab9a7e  out\t72b\round2\meshopt\parts\barrel_se_10000.glb
+      2080  d3d55e1fbc7ac602  out\t72b\round2\meshopt\parts\barrel_se_2000.glb
+      1312  98503bdcd9597a82  out\t72b\round2\meshopt\parts\barrel_se_500.glb
+      3596  0ecddf48ecaf9e90  out\t72b\round2\meshopt\parts\barrel_se_5000.glb
+      9864  c5ed2b96295a8931  out\t72b\round2\meshopt\parts\body_sa_1000.glb
+    116012  3e3d17060c859317  out\t72b\round2\meshopt\parts\body_sa_10000.glb
+     22928  2db042a06aae338b  out\t72b\round2\meshopt\parts\body_sa_2000.glb
+      4820  a04e95d15ad50237  out\t72b\round2\meshopt\parts\body_sa_500.glb
+     59096  5ba5a2bd732202f0  out\t72b\round2\meshopt\parts\body_sa_5000.glb
+     12100  c2bb2c6029f00803  out\t72b\round2\meshopt\parts\body_se_1000.glb
+    116012  3e3d17060c859317  out\t72b\round2\meshopt\parts\body_se_10000.glb
+     23788  72ea328c6091dc35  out\t72b\round2\meshopt\parts\body_se_2000.glb
+      6300  538f57e73d1f944e  out\t72b\round2\meshopt\parts\body_se_500.glb
+     59048  ea05fefe01d818af  out\t72b\round2\meshopt\parts\body_se_5000.glb
+    617732  535642aaef5ca0a1  out\t72b\round2\meshopt\src\barrel_clean.glb
+  23014304  c32304f7b8bfdf9a  out\t72b\round2\meshopt\src\body_clean.glb
+    628160  7001f46c5f428ac0  out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO180.glb
+    817720  6729ed7dbc0a7031  out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO30.glb
+    954440  705e0d9acdabd020  out\t72b\round2\normals\glb\T72B_VOX_10000_XFER.glb
+     65372  3199251db9875c94  out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO180.glb
+     83652  fd5e44d805860d22  out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO30.glb
+     95532  a1b4108b8b68d1f6  out\t72b\round2\normals\glb\T72B_VOX_1000_XFER.glb
+    151336  938fb48196e80c2a  out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO180.glb
+    179980  daa074a17ef32564  out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO30.glb
+    209540  80a565a0a09ed92c  out\t72b\round2\normals\glb\T72B_VOX_2000_XFER.glb
+    341176  8d8136e21a928ed5  out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO180.glb
+    426180  84140d598da4b62e  out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO30.glb
+    494864  34f03cbf13741940  out\t72b\round2\normals\glb\T72B_VOX_5000_XFER.glb
+     37364  0dc277e50b486299  out\t72b\round2\normals\glb\T72B_VOX_500_AUTO180.glb
+     45052  b9d90c2ac3619878  out\t72b\round2\normals\glb\T72B_VOX_500_AUTO30.glb
+     50332  3eec36a2e8c07c7a  out\t72b\round2\normals\glb\T72B_VOX_500_XFER.glb
+
+== count cross-check: False ==
+MISMATCH {'key': 'VOX_5000_AUTO180', 'manifest_tris': 4998, 'recount_tris_drawn': None, 'recount_unique_tris': None, 'agree': False}
+MISMATCH {'key': 'VOX_2000_AUTO180', 'manifest_tris': 1998, 'recount_tris_drawn': None, 'recount_unique_tris': None, 'agree': False}
+MISMATCH {'key': 'VOX_1000_AUTO180', 'manifest_tris': 998, 'recount_tris_drawn': None, 'recount_unique_tris': None, 'agree': False}
+MISMATCH {'key': 'VOX_500_AUTO180', 'manifest_tris': 498, 'recount_tris_drawn': None, 'recount_unique_tris': None, 'agree': False}
+
+wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\verify_round2.json
