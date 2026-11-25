@@ -1,0 +1,9 @@
+{
+  "name": "herdr-ocgo-mod",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/ocgo.test.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}
