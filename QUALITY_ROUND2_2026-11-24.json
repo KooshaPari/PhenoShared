@@ -1,0 +1,44 @@
+{
+  "report": "QUALITY_ROUND2_2026-11-24.md",
+  "generated": "2026-11-25",
+  "work_root": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof",
+  "rig": {
+    "high_iou": 1.0,
+    "high_psnr_db": 99.0,
+    "high_max_pixel_diff": 0,
+    "high_34front_luma": 0.2407
+  },
+  "validator": {
+    "validator": "gltf-validator 2.0.0-dev.3.10",
+    "node": "v26.12.1",
+    "files": 45,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 30,
+    "hints": 0
+  },
+  "experiment1": {
+    "winner": "meshoptimizer mode SE at 10k, 5k, 2k and 1k; voxel wins at 500",
+    "break_blender_collapse_5k_floor": true,
+    "note": "COL_5000 visibly tears; MO_SE_5000 measured better IoU, PSNR and SSIM at 4,941 triangles."
+  },
+  "experiment2": {
+    "winner": "AUTO30",
+    "removes_voxel_look": false,
+    "ssim_gain_over_ctl": {
+      "10000": 0.0,
+      "5000": 0.0003,
+      "2000": 0.002,
+      "1000": 0.0018,
+      "500": 0.002
+    }
+  },
+  "shipped_levels_changed": false,
+  "texture_ladder_touched": false,
+  "checkpoints": [
+    "c3ebe8e",
+    "0ddd42b",
+    "332a775",
+    "bb96932"
+  ]
+}
