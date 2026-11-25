@@ -485,6 +485,15 @@ the pre-fix record.
 `assets\LICENSE-EVIDENCE.md`, ASSET ENTRY 2, establishes CC BY 4.0 by 3dtomchuk for
 `sketchfab.com/3d-models/destroyed-russian-tank-t-72b-246100389e1f49fc9d325473abc04723`
 from the parent GLB's embedded metadata, proves `t72b_tank_only.glb` is a local
-Blender derivative of that file (byte-identical textures, 100% of its 652,892 world
+Blender derivative of that file (byte-identical embedded source JPEGs, both emissive and neither
+an albedo or normal map; 100% of its 652,892 world
 vertices within 7.5e-5 of a parent vertex), and records the two remaining
 chain-of-custody gaps a human must close. Attribution is required before publishing.
+
+## Changelog
+
+- 2026-11-25: corrected the texture wording above. Artifact evidence shows there is no albedo
+  bake for T72B; the two parent JPEGs are emissive textures. The shipped and ladder materials use
+  a constant grey `baseColorFactor` and bind the baked normal map only on `normalTexture`. See
+  `TEXTURE_LADDER_2026-11-24.md` and `logs/texladder_albedo_truth_rerun.txt`. No texture was
+  invented to preserve an earlier interpretation.
