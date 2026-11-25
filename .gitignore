@@ -61,6 +61,13 @@ out/**/lod_*/*.fbx
 # Data Transfer bake used by the normal-map repair - and stays tracked.
 out/**/lod_*/tex/*_normal.png
 
+# --- TEXTURE LADDER (2026-11-25) --------------------------------------------
+# `pipeline/texladder/albedo_truth.py` extracts the source asset's two embedded
+# JPEGs here so they can be measured in place. They are byte-identical copies of
+# data already inside `assets/sketchfab/t72b_tank_only.glb` (which is gitignored),
+# and the script regenerates them, so they are not committed.
+out/t72b/texladder/source/
+
 # --- ROUND 2 (2026-11-25) ---------------------------------------------------
 # The two intermediate GLBs the external simplifier reads. 23 MB, written once by
 # the top of pipeline/round2_exp1_meshopt_2026_11_25.py from the same cleaned

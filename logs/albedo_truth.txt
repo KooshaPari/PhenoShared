@@ -1,0 +1,95 @@
+=== 1. source asset material/texture reference graph ===
+images: 2 textures: 2 samplers: 1 materials: 3
+textures[]: [{"sampler": 0, "source": 0}, {"sampler": 0, "source": 1}]
+images[]: [{"bufferView": 5, "mimeType": "image/jpeg", "name": "Image_0"}, {"bufferView": 16, "mimeType": "image/jpeg", "name": "Image_1"}]
+material[0] = {"doubleSided": true, "emissiveFactor": [1, 1, 1], "emissiveTexture": {"index": 0}, "name": "material2", "pbrMetallicRoughness": {"baseColorFactor": [0, 0, 0, 1], "metallicFactor": 0, "roughnessFactor": 0.9577051401138306}}
+material[1] = {"doubleSided": true, "name": "blinn1", "pbrMetallicRoughness": {"baseColorFactor": [0.9171772003173828, 0.9171772003173828, 0.9171772003173828, 1], "metallicFactor": 0, "roughnessFactor": 0.46695423126220703}}
+material[2] = {"doubleSided": true, "emissiveFactor": [1, 1, 1], "emissiveTexture": {"index": 1}, "name": "lambert3", "pbrMetallicRoughness": {"baseColorFactor": [0, 0, 0, 1], "metallicFactor": 0, "roughnessFactor": 0.6000000238418579}}
+texture-shaped keys reachable from materials: 2
+    /materials[0]/emissiveTexture = {"index": 0}
+    /materials[2]/emissiveTexture = {"index": 1}
+materials mentioned in meshes JSON: [0, 1, 2]
+
+=== 2. source embedded images, decoded ===
+ wrote out\t72b\texladder\source\source_Image_0_0.jpg 1166446 bytes sha256 1722ba242bbd5e1667d31bd797173f2880538234b7b510266f818b485a0a587f
+  Image_0    RGB 1024x1024  mean RGB=(0.450, 0.429, 0.402)  std=(0.216, 0.200, 0.185)  mean|v| where B>0.5: 0.571  frac(B>0.5): 0.320
+     normal-map verdict: NOT a normal map (blue channel is not dominant/near-neutral)
+ wrote out\t72b\texladder\source\source_Image_1_1.jpg 421239 bytes sha256 b3fd6871358d9a12df3909ef20d0da4ba45956c27bd082d0da062fae91af9075
+  Image_1    RGB 1024x512  mean RGB=(0.789, 0.865, 0.821)  std=(0.145, 0.127, 0.144)  mean|v| where B>0.5: 1.203  frac(B>0.5): 0.967
+     normal-map verdict: NOT a normal map (blue channel is not dominant/near-neutral)
+
+=== 3. image files on disk with albedo-shaped names ===
+  logs\albedo_truth.txt                                                          0 bytes
+  pipeline\texladder\albedo_truth.py                                          5727 bytes
+  pipeline\strip_base_z.py                                                    2675 bytes
+  pipeline\verify_baseline_2026_11_24.py                                      1968 bytes
+  pipeline\venv\Lib\site-packages\numpy\core\function_base.py                  361 bytes
+  pipeline\venv\Lib\site-packages\numpy\core\function_base.pyi                 122 bytes
+  pipeline\venv\Lib\site-packages\numpy\core\shape_base.py                     349 bytes
+  pipeline\venv\Lib\site-packages\numpy\core\shape_base.pyi                    116 bytes
+  pipeline\venv\Lib\site-packages\numpy\core\__pycache__\function_base.cpython-314.pyc       648 bytes
+  pipeline\venv\Lib\site-packages\numpy\core\__pycache__\shape_base.cpython-314.pyc       639 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\_function_base_impl.py          200086 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\_function_base_impl.pyi          79108 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\_shape_base_impl.py              39107 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\_shape_base_impl.pyi              8101 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\_twodim_base_impl.py             36484 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\_twodim_base_impl.pyi            14235 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\tests\test_function_base.py     184869 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\tests\test_shape_base.py         28219 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\tests\test_twodim_base.py        19743 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\tests\__pycache__\test_function_base.cpython-314.pyc    321169 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\tests\__pycache__\test_shape_base.cpython-314.pyc     57527 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\tests\__pycache__\test_twodim_base.cpython-314.pyc     30330 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\__pycache__\_function_base_impl.cpython-314.pyc    202031 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\__pycache__\_shape_base_impl.cpython-314.pyc     39535 bytes
+  pipeline\venv\Lib\site-packages\numpy\lib\__pycache__\_twodim_base_impl.cpython-314.pyc     37744 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\fail\lib_function_base.pyi      2715 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\fail\shape_base.pyi       165 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\fail\twodim_base.pyi      1171 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\reveal\lib_function_base.pyi     21035 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\reveal\nbit_base_example.pyi       537 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\reveal\shape_base.pyi      4139 bytes
+  pipeline\venv\Lib\site-packages\numpy\typing\tests\data\reveal\twodim_base.pyi      8394 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\function_base.py               20236 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\function_base.pyi              11827 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\shape_base.py                  33708 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\shape_base.pyi                  6922 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\tests\test_function_base.py     18102 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\tests\test_shape_base.py       32805 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\tests\__pycache__\test_function_base.cpython-314.pyc     30020 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\tests\__pycache__\test_shape_base.cpython-314.pyc     52281 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\__pycache__\function_base.cpython-314.pyc     19962 bytes
+  pipeline\venv\Lib\site-packages\numpy\_core\__pycache__\shape_base.cpython-314.pyc     33133 bytes
+  pipeline\venv\Lib\site-packages\numpy\_typing\_nbit_base.py                 3107 bytes
+  pipeline\venv\Lib\site-packages\numpy\_typing\_nbit_base.pyi                 811 bytes
+  pipeline\venv\Lib\site-packages\numpy\_typing\__pycache__\_nbit_base.cpython-314.pyc      4100 bytes
+  pipeline\venv\Lib\site-packages\pip\_vendor\urllib3\_base_connection.py      5580 bytes
+  pipeline\venv\Lib\site-packages\pip\_vendor\urllib3\__pycache__\_base_connection.cpython-314.pyc      8375 bytes
+
+=== 4. every texture file the pipeline ever wrote into out/ ===
+  out\epic_body\lod_10000\tex\LOD_10000_normal.png                         4649350 bytes
+  out\epic_body\lod_10000\tex\LOD_10000_normal_dt.png                      2795043 bytes
+  out\epic_body\lod_1000\tex\LOD_1000_normal.png                           2511415 bytes
+  out\epic_body\lod_1000\tex\LOD_1000_normal_dt.png                        2518537 bytes
+  out\epic_body\lod_2000\tex\LOD_2000_normal.png                           2527501 bytes
+  out\epic_body\lod_2000\tex\LOD_2000_normal_dt.png                        2523681 bytes
+  out\epic_body\lod_5000\tex\LOD_5000_normal.png                           2490110 bytes
+  out\epic_body\lod_5000\tex\LOD_5000_normal_dt.png                        2371104 bytes
+  out\epic_body\lod_500\tex\LOD_500_normal.png                             2815554 bytes
+  out\epic_body\lod_500\tex\LOD_500_normal_dt.png                          2836404 bytes
+  out\policy\tex\A_2000_normal.png                                         1184342 bytes
+  out\policy\tex\A_500_normal.png                                          1164646 bytes
+  out\policy\tex\B_2000_normal.png                                         1200716 bytes
+  out\policy\tex\B_500_normal.png                                          1176003 bytes
+  out\t72b\lod_10000\tex\T72B_10000_normal.png                             4127925 bytes
+  out\t72b\lod_col_5000\tex\T72B_COL_5000_normal.png                       3502923 bytes
+  out\t72b\lod_vox_10000\tex\T72B_VOX_10000_normal.png                     3440433 bytes
+  out\t72b\lod_vox_1000\tex\T72B_VOX_1000_normal.png                       3017949 bytes
+  out\t72b\lod_vox_2000\tex\T72B_VOX_2000_normal.png                       2553104 bytes
+  out\t72b\lod_vox_5000\tex\T72B_VOX_5000_normal.png                       2908222 bytes
+  out\t72b\lod_vox_500\tex\T72B_VOX_500_normal.png                         3276481 bytes
+  out\t80u\lod_10000\tex\LOD_10000_normal.png                              4212288 bytes
+  out\t80u\lod_10000\tex\LOD_10000_normal_dt.png                           3171902 bytes
+  out\t80u\lod_5000\tex\LOD_5000_normal.png                                2656426 bytes
+  out\t80u\lod_5000\tex\LOD_5000_normal_dt.png                             2769122 bytes
