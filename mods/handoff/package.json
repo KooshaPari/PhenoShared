@@ -1,0 +1,9 @@
+{
+  "name": "herdr-handoff-mod",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/handoff.test.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

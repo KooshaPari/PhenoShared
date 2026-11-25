@@ -6,4 +6,5 @@
 *.tmp
 __pycache__/
 mods/*/gpui-kit.d.ts
+mods/*/*/gpui-kit.d.ts
 mods/*/jsconfig.json
