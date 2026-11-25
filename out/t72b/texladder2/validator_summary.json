@@ -1,0 +1,168 @@
+{
+  "validator": "gltf-validator 2.0.0-dev.3.10",
+  "node": "v26.12.1",
+  "run_at": "2026-11-25T16:02:51.257Z",
+  "scope": "corrected T72B texture ladder GLBs in out/t72b/texladder2/glbs",
+  "requirement": "0 errors and 0 warnings per file",
+  "files": [
+    {
+      "label": "COL_10000",
+      "file": "out\\t72b\\texladder2\\glbs\\COL_10000.glb",
+      "bytes": 1515352,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "COL_5000",
+      "file": "out\\t72b\\texladder2\\glbs\\COL_5000.glb",
+      "bytes": 1045016,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "GLTFPACK_10000",
+      "file": "out\\t72b\\texladder2\\glbs\\GLTFPACK_10000.glb",
+      "bytes": 803400,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 2,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNSUPPORTED_EXTENSION",
+          "pointer": "/extensionsUsed/1",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'."
+        },
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "VOX_1000",
+      "file": "out\\t72b\\texladder2\\glbs\\VOX_1000.glb",
+      "bytes": 265080,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "VOX_10000",
+      "file": "out\\t72b\\texladder2\\glbs\\VOX_10000.glb",
+      "bytes": 2149936,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "VOX_2000",
+      "file": "out\\t72b\\texladder2\\glbs\\VOX_2000.glb",
+      "bytes": 448036,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "VOX_500",
+      "file": "out\\t72b\\texladder2\\glbs\\VOX_500.glb",
+      "bytes": 114796,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "VOX_5000",
+      "file": "out\\t72b\\texladder2\\glbs\\VOX_5000.glb",
+      "bytes": 1213628,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
