@@ -1,0 +1,7 @@
+renders dir: E:\koosh\Agents\scratch\cs2-decimation-proof\out/t72b/renders
+levels: [('VOX_5000', 'T72B_VOX_5000'), ('VOX_2000', 'T72B_VOX_2000')]
+wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out/t72b/round2/metrics_shipped_spotcheck.json
+VOX_5000   tris= 4998 IoU=0.9708 soft=0.9702 filled=0.9740 PSNR=27.58 dB SSIM=0.8782 (full 0.9581) worstIoU=0.9567
+           project-definition: alpha_iou=0.9734 psnr=26.32 dB ssim=0.8755
+VOX_2000   tris= 1998 IoU=0.9426 soft=0.9421 filled=0.9580 PSNR=24.23 dB SSIM=0.8498 (full 0.9484) worstIoU=0.9307
+           project-definition: alpha_iou=0.9465 psnr=23.66 dB ssim=0.8420

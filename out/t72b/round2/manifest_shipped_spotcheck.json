@@ -1,0 +1,14 @@
+[
+ {
+  "key": "VOX_5000",
+  "prefix": "T72B_VOX_5000",
+  "tris": 4998,
+  "path": "out/t72b/lod_vox_5000/lod_5000.glb"
+ },
+ {
+  "key": "VOX_2000",
+  "prefix": "T72B_VOX_2000",
+  "tris": 1998,
+  "path": "out/t72b/lod_vox_2000/lod_2000.glb"
+ }
+]
