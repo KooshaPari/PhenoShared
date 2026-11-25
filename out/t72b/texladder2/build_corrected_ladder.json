@@ -112,6 +112,228 @@
           "frac_z_positive": 0.9076
         }
       }
+    },
+    "COL_5000": {
+      "level": "COL_5000",
+      "source": "embedded PNG of shipped GLB",
+      "shipped_input": "out/t72b/lod_col_5000/lod_5000.glb",
+      "output": "out/t72b/texladder2/glbs/COL_5000.glb",
+      "png_dim_before": [
+        1024,
+        1024
+      ],
+      "png_dim_after": [
+        512,
+        512
+      ],
+      "png_bytes_before": 1187236,
+      "png_bytes_after": 450807,
+      "glb_bytes_before": 1781444,
+      "glb_bytes_after": 1045016,
+      "glb_bytes_saved": 736428,
+      "shipped_png_dim": [
+        1024,
+        1024
+      ],
+      "shipped_png_bytes": 1187236,
+      "shipped_glb_sha256": "82cfc9addc64173fff122d15a31ca3779efd7dfd140e8dc160ef95b1ace726aa",
+      "new_glb_sha256": "06a1ef43f5b9b7facbe3e4aa941cab26780048d20f6f688bb46e88161a01c36e",
+      "differs_from_shipped": true,
+      "src_stats": {
+        "all": {
+          "texels": 1048576,
+          "frac_of_map": 1.0,
+          "mean_rgb": [
+            0.2591,
+            0.2606,
+            0.4273
+          ],
+          "std_rgb": [
+            0.2918,
+            0.2956,
+            0.4437
+          ],
+          "mean_len": 1.3514,
+          "min_len": 0.9934,
+          "max_len": 1.7321,
+          "frac_len_within_2pct_of_1": 0.5199,
+          "mean_z": -0.1455,
+          "frac_z_positive": 0.4678
+        },
+        "surface": {
+          "texels": 545206,
+          "frac_of_map": 0.5199,
+          "mean_rgb": [
+            0.4983,
+            0.5011,
+            0.8217
+          ],
+          "std_rgb": [
+            0.2111,
+            0.2178,
+            0.2334
+          ],
+          "mean_len": 1.0,
+          "min_len": 0.9934,
+          "max_len": 1.0065,
+          "frac_len_within_2pct_of_1": 1.0,
+          "mean_z": 0.6435,
+          "frac_z_positive": 0.8996
+        }
+      },
+      "dst_stats": {
+        "all": {
+          "texels": 262144,
+          "frac_of_map": 1.0,
+          "mean_rgb": [
+            0.3033,
+            0.305,
+            0.5016
+          ],
+          "std_rgb": [
+            0.2935,
+            0.2974,
+            0.441
+          ],
+          "mean_len": 1.2865,
+          "min_len": 0.9934,
+          "max_len": 1.7321,
+          "frac_len_within_2pct_of_1": 0.6086,
+          "mean_z": 0.0032,
+          "frac_z_positive": 0.5486
+        },
+        "surface": {
+          "texels": 159546,
+          "frac_of_map": 0.6086,
+          "mean_rgb": [
+            0.4984,
+            0.5012,
+            0.8241
+          ],
+          "std_rgb": [
+            0.2104,
+            0.2168,
+            0.2317
+          ],
+          "mean_len": 1.0001,
+          "min_len": 0.9934,
+          "max_len": 1.0066,
+          "frac_len_within_2pct_of_1": 1.0,
+          "mean_z": 0.6483,
+          "frac_z_positive": 0.9015
+        }
+      }
+    },
+    "VOX_10000": {
+      "level": "VOX_10000",
+      "source": "embedded PNG of shipped GLB",
+      "shipped_input": "out/t72b/lod_vox_10000/lod_10000.glb",
+      "output": "out/t72b/texladder2/glbs/VOX_10000.glb",
+      "png_dim_before": [
+        1024,
+        1024
+      ],
+      "png_dim_after": [
+        512,
+        512
+      ],
+      "png_bytes_before": 1164914,
+      "png_bytes_after": 442917,
+      "glb_bytes_before": 2871932,
+      "glb_bytes_after": 2149936,
+      "glb_bytes_saved": 721996,
+      "shipped_png_dim": [
+        1024,
+        1024
+      ],
+      "shipped_png_bytes": 1164914,
+      "shipped_glb_sha256": "2c8be49d61bbacd6f9828755874eea4d060216bfb6c8f6e6dd104bb332bf5cf6",
+      "new_glb_sha256": "4cc6b75914835b72fa3afd49144297fc641b00e9ce3fe617aa5e24f3366b2c49",
+      "differs_from_shipped": true,
+      "src_stats": {
+        "all": {
+          "texels": 1048576,
+          "frac_of_map": 1.0,
+          "mean_rgb": [
+            0.2521,
+            0.2447,
+            0.3142
+          ],
+          "std_rgb": [
+            0.3019,
+            0.2792,
+            0.4111
+          ],
+          "mean_len": 1.365,
+          "min_len": 0.9934,
+          "max_len": 1.7321,
+          "frac_len_within_2pct_of_1": 0.5014,
+          "mean_z": -0.3716,
+          "frac_z_positive": 0.3286
+        },
+        "surface": {
+          "texels": 525793,
+          "frac_of_map": 0.5014,
+          "mean_rgb": [
+            0.5028,
+            0.4879,
+            0.6266
+          ],
+          "std_rgb": [
+            0.2361,
+            0.1917,
+            0.3759
+          ],
+          "mean_len": 1.0,
+          "min_len": 0.9934,
+          "max_len": 1.0065,
+          "frac_len_within_2pct_of_1": 1.0,
+          "mean_z": 0.2532,
+          "frac_z_positive": 0.6554
+        }
+      },
+      "dst_stats": {
+        "all": {
+          "texels": 262144,
+          "frac_of_map": 1.0,
+          "mean_rgb": [
+            0.2969,
+            0.2881,
+            0.3709
+          ],
+          "std_rgb": [
+            0.3064,
+            0.2816,
+            0.4227
+          ],
+          "mean_len": 1.2996,
+          "min_len": 0.9933,
+          "max_len": 1.7321,
+          "frac_len_within_2pct_of_1": 0.5907,
+          "mean_z": -0.2581,
+          "frac_z_positive": 0.3878
+        },
+        "surface": {
+          "texels": 154854,
+          "frac_of_map": 0.5907,
+          "mean_rgb": [
+            0.5026,
+            0.4878,
+            0.6279
+          ],
+          "std_rgb": [
+            0.2358,
+            0.1919,
+            0.3756
+          ],
+          "mean_len": 1.0,
+          "min_len": 0.9933,
+          "max_len": 1.0066,
+          "frac_len_within_2pct_of_1": 1.0,
+          "mean_z": 0.2558,
+          "frac_z_positive": 0.6564
+        }
+      }
     }
   }
 }

@@ -102,7 +102,11 @@ def main():
         image_end = start + len(shipped_png)
         tail = binc[image_end:]
         js["bufferViews"][bvi]["byteLength"] = len(new_png)
-        js["buffers"][0]["byteLength"] = len(binc) + delta
+        newb = binc[:start] + new_png + tail
+        pad = (-len(newb)) % 4
+        newb += b"\x00" * pad
+        js["buffers"][0]["byteLength"] = len(newb)
+        assert len(newb) == len(binc) + delta + pad
 
         # The packed GLB keeps meshopt payloads after the image in buffer 0.
         # Their locations are explicit JSON byteOffsets, so shift every offset
