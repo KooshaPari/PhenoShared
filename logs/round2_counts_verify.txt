@@ -1,0 +1,105 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+04:32:26 | INFO: Data are loaded, start creating Blender stuff
+04:32:26 | INFO: Blender create Mesh node T72B_MO_SA_10000_mesh
+04:32:26 | INFO: glTF import finished in 0.15s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_sa_10000\lod_10000.glb	objects=1	unique_meshes=1	tris_drawn=9775	verts_drawn=29253	unique_tris=9775	unique_verts=29253
+04:32:26 | INFO: Data are loaded, start creating Blender stuff
+04:32:26 | INFO: Blender create Mesh node T72B_MO_SA_1000_mesh
+04:32:26 | INFO: glTF import finished in 0.02s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_sa_1000\lod_1000.glb	objects=1	unique_meshes=1	tris_drawn=889	verts_drawn=2635	unique_tris=889	unique_verts=2635
+04:32:26 | INFO: Data are loaded, start creating Blender stuff
+04:32:26 | INFO: Blender create Mesh node T72B_MO_SA_2000_mesh
+04:32:26 | INFO: glTF import finished in 0.03s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_sa_2000\lod_2000.glb	objects=1	unique_meshes=1	tris_drawn=1910	verts_drawn=5685	unique_tris=1910	unique_verts=5685
+04:32:26 | INFO: Data are loaded, start creating Blender stuff
+04:32:26 | INFO: Blender create Mesh node T72B_MO_SA_5000_mesh
+04:32:26 | INFO: glTF import finished in 0.10s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_sa_5000\lod_5000.glb	objects=1	unique_meshes=1	tris_drawn=4934	verts_drawn=14732	unique_tris=4934	unique_verts=14732
+04:32:27 | INFO: Data are loaded, start creating Blender stuff
+04:32:27 | INFO: Blender create Mesh node T72B_MO_SA_500_mesh
+04:32:27 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_sa_500\lod_500.glb	objects=1	unique_meshes=1	tris_drawn=455	verts_drawn=1338	unique_tris=455	unique_verts=1338
+04:32:27 | INFO: Data are loaded, start creating Blender stuff
+04:32:27 | INFO: Blender create Mesh node T72B_MO_SE_10000_mesh
+04:32:27 | INFO: glTF import finished in 0.25s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_se_10000\lod_10000.glb	objects=1	unique_meshes=1	tris_drawn=9775	verts_drawn=29253	unique_tris=9775	unique_verts=29253
+04:32:27 | INFO: Data are loaded, start creating Blender stuff
+04:32:27 | INFO: Blender create Mesh node T72B_MO_SE_1000_mesh
+04:32:27 | INFO: glTF import finished in 0.02s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_se_1000\lod_1000.glb	objects=1	unique_meshes=1	tris_drawn=967	verts_drawn=2838	unique_tris=967	unique_verts=2838
+04:32:27 | INFO: Data are loaded, start creating Blender stuff
+04:32:27 | INFO: Blender create Mesh node T72B_MO_SE_2000_mesh
+04:32:27 | INFO: glTF import finished in 0.03s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_se_2000\lod_2000.glb	objects=1	unique_meshes=1	tris_drawn=1958	verts_drawn=5809	unique_tris=1958	unique_verts=5809
+04:32:27 | INFO: Data are loaded, start creating Blender stuff
+04:32:27 | INFO: Blender create Mesh node T72B_MO_SE_5000_mesh
+04:32:27 | INFO: glTF import finished in 0.09s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_se_5000\lod_5000.glb	objects=1	unique_meshes=1	tris_drawn=4941	verts_drawn=14753	unique_tris=4941	unique_verts=14753
+04:32:28 | INFO: Data are loaded, start creating Blender stuff
+04:32:28 | INFO: Blender create Mesh node T72B_MO_SE_500_mesh
+04:32:28 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\lod_se_500\lod_500.glb	objects=1	unique_meshes=1	tris_drawn=483	verts_drawn=1388	unique_tris=483	unique_verts=1388
+04:32:28 | INFO: Data are loaded, start creating Blender stuff
+04:32:28 | INFO: Blender create Mesh node T72B_VOX_10000_mesh.002
+04:32:28 | INFO: glTF import finished in 0.13s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO180.glb	objects=1	unique_meshes=1	tris_drawn=9999	verts_drawn=14174	unique_tris=9999	unique_verts=14174
+04:32:28 | INFO: Data are loaded, start creating Blender stuff
+04:32:28 | INFO: Blender create Mesh node T72B_VOX_10000_mesh.001
+04:32:28 | INFO: glTF import finished in 0.12s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=9999	verts_drawn=18913	unique_tris=9999	unique_verts=18913
+04:32:28 | INFO: Data are loaded, start creating Blender stuff
+04:32:28 | INFO: Blender create Mesh node T72B_VOX_10000_mesh.003
+04:32:28 | INFO: glTF import finished in 0.14s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_10000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=9999	verts_drawn=22331	unique_tris=9999	unique_verts=22331
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_1000_mesh.002
+04:32:29 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO180.glb	objects=1	unique_meshes=1	tris_drawn=998	verts_drawn=1455	unique_tris=998	unique_verts=1455
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_1000_mesh.001
+04:32:29 | INFO: glTF import finished in 0.02s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=998	verts_drawn=1912	unique_tris=998	unique_verts=1912
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_1000_mesh.003
+04:32:29 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_1000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=998	verts_drawn=2209	unique_tris=998	unique_verts=2209
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_2000_mesh.002
+04:32:29 | INFO: glTF import finished in 0.02s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO180.glb	objects=1	unique_meshes=1	tris_drawn=1998	verts_drawn=3454	unique_tris=1998	unique_verts=3454
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_2000_mesh.001
+04:32:29 | INFO: glTF import finished in 0.03s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=1998	verts_drawn=4170	unique_tris=1998	unique_verts=4170
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_2000_mesh.003
+04:32:29 | INFO: glTF import finished in 0.03s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_2000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=1998	verts_drawn=4909	unique_tris=1998	unique_verts=4909
+04:32:29 | INFO: Data are loaded, start creating Blender stuff
+04:32:29 | INFO: Blender create Mesh node T72B_VOX_5000_mesh.002
+04:32:29 | INFO: glTF import finished in 0.05s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO180.glb	objects=1	unique_meshes=1	tris_drawn=4998	verts_drawn=7750	unique_tris=4998	unique_verts=7750
+04:32:30 | INFO: Data are loaded, start creating Blender stuff
+04:32:30 | INFO: Blender create Mesh node T72B_VOX_5000_mesh.001
+04:32:30 | INFO: glTF import finished in 0.06s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=4998	verts_drawn=9875	unique_tris=4998	unique_verts=9875
+04:32:30 | INFO: Data are loaded, start creating Blender stuff
+04:32:30 | INFO: Blender create Mesh node T72B_VOX_5000_mesh.003
+04:32:30 | INFO: glTF import finished in 0.09s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_5000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=4998	verts_drawn=11592	unique_tris=4998	unique_verts=11592
+04:32:30 | INFO: Data are loaded, start creating Blender stuff
+04:32:30 | INFO: Blender create Mesh node T72B_VOX_500_mesh.002
+04:32:30 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_500_AUTO180.glb	objects=1	unique_meshes=1	tris_drawn=498	verts_drawn=830	unique_tris=498	unique_verts=830
+04:32:30 | INFO: Data are loaded, start creating Blender stuff
+04:32:30 | INFO: Blender create Mesh node T72B_VOX_500_mesh.001
+04:32:30 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_500_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=498	verts_drawn=1022	unique_tris=498	unique_verts=1022
+04:32:30 | INFO: Data are loaded, start creating Blender stuff
+04:32:30 | INFO: Blender create Mesh node T72B_VOX_500_mesh.003
+04:32:30 | INFO: glTF import finished in 0.01s
+RESULT	E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\glb\T72B_VOX_500_XFER.glb	objects=1	unique_meshes=1	tris_drawn=498	verts_drawn=1154	unique_tris=498	unique_verts=1154
+DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,29 @@
+recounting 25 GLBs
+blender rc=0, log=logs\round2_counts_verify.txt
+recounted 25 files
+  9775 drawn   9775 unique  out\t72b\round2\meshopt\lod_sa_10000\lod_10000.glb
+   889 drawn    889 unique  out\t72b\round2\meshopt\lod_sa_1000\lod_1000.glb
+  1910 drawn   1910 unique  out\t72b\round2\meshopt\lod_sa_2000\lod_2000.glb
+  4934 drawn   4934 unique  out\t72b\round2\meshopt\lod_sa_5000\lod_5000.glb
+   455 drawn    455 unique  out\t72b\round2\meshopt\lod_sa_500\lod_500.glb
+  9775 drawn   9775 unique  out\t72b\round2\meshopt\lod_se_10000\lod_10000.glb
+   967 drawn    967 unique  out\t72b\round2\meshopt\lod_se_1000\lod_1000.glb
+  1958 drawn   1958 unique  out\t72b\round2\meshopt\lod_se_2000\lod_2000.glb
+  4941 drawn   4941 unique  out\t72b\round2\meshopt\lod_se_5000\lod_5000.glb
+   483 drawn    483 unique  out\t72b\round2\meshopt\lod_se_500\lod_500.glb
+  9999 drawn   9999 unique  out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO180.glb
+  9999 drawn   9999 unique  out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO30.glb
+  9999 drawn   9999 unique  out\t72b\round2\normals\glb\T72B_VOX_10000_XFER.glb
+   998 drawn    998 unique  out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO180.glb
+   998 drawn    998 unique  out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO30.glb
+   998 drawn    998 unique  out\t72b\round2\normals\glb\T72B_VOX_1000_XFER.glb
+  1998 drawn   1998 unique  out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO180.glb
+  1998 drawn   1998 unique  out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO30.glb
+  1998 drawn   1998 unique  out\t72b\round2\normals\glb\T72B_VOX_2000_XFER.glb
+  4998 drawn   4998 unique  out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO180.glb
+  4998 drawn   4998 unique  out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO30.glb
+  4998 drawn   4998 unique  out\t72b\round2\normals\glb\T72B_VOX_5000_XFER.glb
+   498 drawn    498 unique  out\t72b\round2\normals\glb\T72B_VOX_500_AUTO180.glb
+   498 drawn    498 unique  out\t72b\round2\normals\glb\T72B_VOX_500_AUTO30.glb
+   498 drawn    498 unique  out\t72b\round2\normals\glb\T72B_VOX_500_XFER.glb
+all manifest counts agree with the recount
