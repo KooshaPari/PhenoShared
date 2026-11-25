@@ -67,6 +67,12 @@ out/**/lod_*/tex/*_normal.png
 # data already inside `assets/sketchfab/t72b_tank_only.glb` (which is gitignored),
 # and the script regenerates them, so they are not committed.
 out/t72b/texladder/source/
+# Per-level copies of the ladder maps. The 2048 originals are recoverable from git
+# (they are the bytes the pre-ladder GLBs embedded) and the downsampled versions are
+# exactly the PNGs now embedded in the shipped GLBs, so neither set is committed.
+out/t72b/texladder/maps/
+out/t72b/texladder/maps2048/
+out/t72b/texladder/gltfpack_repro/
 
 # --- ROUND 2 (2026-11-25) ---------------------------------------------------
 # The two intermediate GLBs the external simplifier reads. 23 MB, written once by

@@ -1,0 +1,363 @@
+{
+  "three": "187",
+  "node": "v26.12.1",
+  "run_at": "2026-11-25T12:44:22.086Z",
+  "source_image_sha256": [
+    "1722ba242bbd5e1667d31bd797173f2880538234b7b510266f818b485a0a587f",
+    "b3fd6871358d9a12df3909ef20d0da4ba45956c27bd082d0da062fae91af9075"
+  ],
+  "files": [
+    {
+      "label": "COL_10000",
+      "file": "out/t72b/lod_10000/lod_10000.glb",
+      "bytes": 2401624,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 9935,
+        "materials": [
+          {
+            "name": "mat_T72B_10000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_10000_normal",
+            "mime": "image/png",
+            "bytes": 1411254,
+            "dims": {
+              "width": 1024,
+              "height": 1024,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "e4fe65cf38458833c5c59781e3b1ecdcd27a6f2fe607a834eb7ef6570cad17b1"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "COL_5000",
+      "file": "out/t72b/lod_col_5000/lod_5000.glb",
+      "bytes": 1781444,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 4937,
+        "materials": [
+          {
+            "name": "mat_T72B_COL_5000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_COL_5000_normal",
+            "mime": "image/png",
+            "bytes": 1187236,
+            "dims": {
+              "width": 1024,
+              "height": 1024,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "a88c2ef340b074d0495a2481edce5f91b828b63aecec7911a504654b5de397e4"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "VOX_10000",
+      "file": "out/t72b/lod_vox_10000/lod_10000.glb",
+      "bytes": 2871932,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 9999,
+        "materials": [
+          {
+            "name": "mat_T72B_VOX_10000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_VOX_10000_normal",
+            "mime": "image/png",
+            "bytes": 1164914,
+            "dims": {
+              "width": 1024,
+              "height": 1024,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "0333eada33c0631c74ecefe56ae658aa50127979ef0797e002b4ca298c555ec0"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "VOX_5000",
+      "file": "out/t72b/lod_vox_5000/lod_5000.glb",
+      "bytes": 1807428,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 4998,
+        "materials": [
+          {
+            "name": "mat_T72B_VOX_5000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_VOX_5000_normal",
+            "mime": "image/png",
+            "bytes": 951673,
+            "dims": {
+              "width": 1024,
+              "height": 1024,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "e220fae40f1c753e877d1e09c4f1d2c158aec5be98b832102180bf8968731767"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "VOX_2000",
+      "file": "out/t72b/lod_vox_2000/lod_2000.glb",
+      "bytes": 625956,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 1998,
+        "materials": [
+          {
+            "name": "mat_T72B_VOX_2000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_VOX_2000_normal",
+            "mime": "image/png",
+            "bytes": 281407,
+            "dims": {
+              "width": 512,
+              "height": 512,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "f795749a35d073dcd60dc88000d6642a5c6c4031b483f8a42478b02c20d3c23e"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "VOX_1000",
+      "file": "out/t72b/lod_vox_1000/lod_1000.glb",
+      "bytes": 450020,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 998,
+        "materials": [
+          {
+            "name": "mat_T72B_VOX_1000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_VOX_1000_normal",
+            "mime": "image/png",
+            "bytes": 279243,
+            "dims": {
+              "width": 512,
+              "height": 512,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "d9212b4e43a3d170afc3473749dac93c1683218d7d9bb8fbcb18882e6d57620e"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "VOX_500",
+      "file": "out/t72b/lod_vox_500/lod_500.glb",
+      "bytes": 177392,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 498,
+        "materials": [
+          {
+            "name": "mat_T72B_VOX_500",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.6200000047683716,
+              0.6299999952316284,
+              0.6499999761581421,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_VOX_500_normal",
+            "mime": "image/png",
+            "bytes": 93958,
+            "dims": {
+              "width": 256,
+              "height": 256,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "4189a23168371ca36946bb3ca162fa2b260b77676a70c1e8a265262f4e16d1d0"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    },
+    {
+      "label": "GLTFPACK_10000",
+      "file": "out/t72b/gltfpack/t72b_10k.glb",
+      "bytes": 1525404,
+      "checks": {
+        "three_parses": true,
+        "three_tris": 9999,
+        "materials": [
+          {
+            "name": "mat_T72B_VOX_10000",
+            "baseColorTexture": false,
+            "baseColorFactor": [
+              0.620000005,
+              0.629999995,
+              0.649999976,
+              1
+            ],
+            "metallicRoughnessTexture": false,
+            "normalTexture": true,
+            "normalScale": 1,
+            "occlusionTexture": false,
+            "emissiveTexture": false,
+            "texCoord": 1
+          }
+        ],
+        "textures": [
+          {
+            "name": "T72B_VOX_10000_normal",
+            "mime": "image/png",
+            "bytes": 1164914,
+            "dims": {
+              "width": 1024,
+              "height": 1024,
+              "bitDepth": 8,
+              "colorType": 2
+            },
+            "sha256": "0333eada33c0631c74ecefe56ae658aa50127979ef0797e002b4ca298c555ec0"
+          }
+        ],
+        "texture_bound_to_normal": true,
+        "pass": true
+      },
+      "messages": []
+    }
+  ]
+}

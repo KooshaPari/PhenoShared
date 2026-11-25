@@ -1,0 +1,85 @@
+COL_10000                2048x2048
+   frac exactly black 0.4266  exactly white 0.0000  rest 0.5734
+   all                n= 4194304 meanRGB 0.288/0.289/0.456 meanZ -0.088 frac z>0 0.519 mean|v| 1.228 frac |v|-1<2% 0.168
+   surface-only       n= 2405076 meanRGB 0.503/0.504/0.795 meanZ +0.590 frac z>0 0.905 mean|v| 0.854 frac |v|-1<2% 0.293
+   surface & |x|<0.08 n=  465025 meanRGB 0.500/0.503/0.828 meanZ +0.655 frac z>0 0.917 mean|v| 0.827 frac |v|-1<2% 0.265
+COL_10000 -> 1024        1024x1024
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n= 1048576 meanRGB 0.372/0.374/0.573 meanZ +0.146 frac z>0 0.520 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n= 1048576 meanRGB 0.372/0.374/0.573 meanZ +0.146 frac z>0 0.520 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=   94190 meanRGB 0.500/0.496/0.894 meanZ +0.788 frac z>0 0.933 mean|v| 1.000 frac |v|-1<2% 1.000
+COL_5000                 2048x2048
+   frac exactly black 0.5252  exactly white 0.0000  rest 0.4748
+   all                n= 4194304 meanRGB 0.237/0.238/0.371 meanZ -0.258 frac z>0 0.427 mean|v| 1.314 frac |v|-1<2% 0.154
+   surface-only       n= 1991389 meanRGB 0.498/0.501/0.781 meanZ +0.562 frac z>0 0.899 mean|v| 0.851 frac |v|-1<2% 0.324
+   surface & |x|<0.08 n=  386238 meanRGB 0.500/0.502/0.813 meanZ +0.625 frac z>0 0.909 mean|v| 0.817 frac |v|-1<2% 0.299
+COL_5000 -> 1024         1024x1024
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n= 1048576 meanRGB 0.342/0.344/0.504 meanZ +0.007 frac z>0 0.428 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n= 1048576 meanRGB 0.342/0.344/0.504 meanZ +0.007 frac z>0 0.428 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=   77150 meanRGB 0.500/0.494/0.882 meanZ +0.763 frac z>0 0.929 mean|v| 1.000 frac |v|-1<2% 1.000
+VOX_10000                2048x2048
+   frac exactly black 0.5426  exactly white 0.0000  rest 0.4574
+   all                n= 4194304 meanRGB 0.230/0.224/0.280 meanZ -0.440 frac z>0 0.300 mean|v| 1.334 frac |v|-1<2% 0.140
+   surface-only       n= 1918441 meanRGB 0.503/0.490/0.613 meanZ +0.225 frac z>0 0.655 mean|v| 0.861 frac |v|-1<2% 0.306
+   surface & |x|<0.08 n=  305912 meanRGB 0.500/0.499/0.625 meanZ +0.249 frac z>0 0.655 mean|v| 0.828 frac |v|-1<2% 0.287
+VOX_10000 -> 1024        1024x1024
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n= 1048576 meanRGB 0.341/0.334/0.402 meanZ -0.197 frac z>0 0.300 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n= 1048576 meanRGB 0.341/0.334/0.402 meanZ -0.197 frac z>0 0.300 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=   63611 meanRGB 0.500/0.488/0.642 meanZ +0.285 frac z>0 0.656 mean|v| 1.000 frac |v|-1<2% 1.000
+VOX_5000                 2048x2048
+   frac exactly black 0.6301  exactly white 0.0000  rest 0.3699
+   all                n= 4194304 meanRGB 0.186/0.182/0.222 meanZ -0.556 frac z>0 0.237 mean|v| 1.413 frac |v|-1<2% 0.125
+   surface-only       n= 1551317 meanRGB 0.502/0.492/0.600 meanZ +0.199 frac z>0 0.640 mean|v| 0.870 frac |v|-1<2% 0.337
+   surface & |x|<0.08 n=  268731 meanRGB 0.501/0.491/0.599 meanZ +0.198 frac z>0 0.620 mean|v| 0.859 frac |v|-1<2% 0.398
+VOX_5000 -> 1024         1024x1024
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n= 1048576 meanRGB 0.317/0.312/0.360 meanZ -0.280 frac z>0 0.238 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n= 1048576 meanRGB 0.317/0.312/0.360 meanZ -0.280 frac z>0 0.238 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=   58221 meanRGB 0.501/0.481/0.611 meanZ +0.222 frac z>0 0.616 mean|v| 1.000 frac |v|-1<2% 1.000
+VOX_2000                 2048x2048
+   frac exactly black 0.6803  exactly white 0.0000  rest 0.3197
+   all                n= 4194304 meanRGB 0.161/0.159/0.192 meanZ -0.616 frac z>0 0.204 mean|v| 1.463 frac |v|-1<2% 0.135
+   surface-only       n= 1340822 meanRGB 0.503/0.496/0.600 meanZ +0.201 frac z>0 0.637 mean|v| 0.891 frac |v|-1<2% 0.422
+   surface & |x|<0.08 n=  272810 meanRGB 0.501/0.497/0.582 meanZ +0.164 frac z>0 0.604 mean|v| 0.898 frac |v|-1<2% 0.538
+VOX_2000 -> 512          512x512
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n=  262144 meanRGB 0.301/0.297/0.340 meanZ -0.320 frac z>0 0.205 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n=  262144 meanRGB 0.301/0.297/0.340 meanZ -0.320 frac z>0 0.205 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=   15556 meanRGB 0.500/0.483/0.580 meanZ +0.161 frac z>0 0.590 mean|v| 1.000 frac |v|-1<2% 1.000
+VOX_1000                 2048x2048
+   frac exactly black 0.5632  exactly white 0.0000  rest 0.4368
+   all                n= 4194304 meanRGB 0.215/0.218/0.275 meanZ -0.449 frac z>0 0.299 mean|v| 1.397 frac |v|-1<2% 0.320
+   surface-only       n= 1832006 meanRGB 0.492/0.499/0.630 meanZ +0.261 frac z>0 0.684 mean|v| 0.965 frac |v|-1<2% 0.733
+   surface & |x|<0.08 n=  386175 meanRGB 0.499/0.501/0.679 meanZ +0.359 frac z>0 0.701 mean|v| 0.972 frac |v|-1<2% 0.825
+VOX_1000 -> 512          512x512
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n=  262144 meanRGB 0.331/0.333/0.400 meanZ -0.199 frac z>0 0.300 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n=  262144 meanRGB 0.331/0.333/0.400 meanZ -0.199 frac z>0 0.300 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=   23710 meanRGB 0.499/0.497/0.678 meanZ +0.357 frac z>0 0.692 mean|v| 1.000 frac |v|-1<2% 1.000
+VOX_500                  2048x2048
+   frac exactly black 0.5062  exactly white 0.0000  rest 0.4938
+   all                n= 4194304 meanRGB 0.251/0.247/0.315 meanZ -0.369 frac z>0 0.341 mean|v| 1.358 frac |v|-1<2% 0.397
+   surface-only       n= 2071260 meanRGB 0.509/0.500/0.639 meanZ +0.277 frac z>0 0.690 mean|v| 0.974 frac |v|-1<2% 0.803
+   surface & |x|<0.08 n=  437044 meanRGB 0.500/0.495/0.676 meanZ +0.352 frac z>0 0.699 mean|v| 0.978 frac |v|-1<2% 0.869
+VOX_500 -> 256           256x256
+   frac exactly black 0.0000  exactly white 0.0000  rest 1.0000
+   all                n=   65536 meanRGB 0.352/0.348/0.431 meanZ -0.137 frac z>0 0.343 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface-only       n=   65536 meanRGB 0.352/0.348/0.431 meanZ -0.137 frac z>0 0.343 mean|v| 0.999 frac |v|-1<2% 1.000
+   surface & |x|<0.08 n=    7048 meanRGB 0.500/0.486/0.666 meanZ +0.332 frac z>0 0.679 mean|v| 1.000 frac |v|-1<2% 1.000
+epic_body_2000_broken    2048x2048
+   frac exactly black 0.5136  exactly white 0.0000  rest 0.4864
+   all                n= 4194304 meanRGB 0.248/0.242/0.411 meanZ -0.178 frac z>0 0.439 mean|v| 1.366 frac |v|-1<2% 0.395
+   surface-only       n= 2040280 meanRGB 0.509/0.497/0.845 meanZ +0.690 frac z>0 0.902 mean|v| 0.980 frac |v|-1<2% 0.813
+   surface & |x|<0.08 n=  592095 meanRGB 0.499/0.496/0.931 meanZ +0.862 frac z>0 0.949 mean|v| 0.990 frac |v|-1<2% 0.904
+epic_body_2000_dt_fixed  2048x2048
+   frac exactly black 0.5127  exactly white 0.0000  rest 0.4873
+   all                n= 4194304 meanRGB 0.247/0.245/0.426 meanZ -0.148 frac z>0 0.443 mean|v| 1.365 frac |v|-1<2% 0.405
+   surface-only       n= 2043703 meanRGB 0.507/0.502/0.875 meanZ +0.749 frac z>0 0.910 mean|v| 0.978 frac |v|-1<2% 0.831
+   surface & |x|<0.08 n=  676666 meanRGB 0.500/0.502/0.925 meanZ +0.850 frac z>0 0.936 mean|v| 0.986 frac |v|-1<2% 0.910
+t80u_10000_normal        4096x4096
+   frac exactly black 0.8188  exactly white 0.0000  rest 0.1812
+   all                n=16777216 meanRGB 0.090/0.091/0.150 meanZ -0.700 frac z>0 0.163 mean|v| 1.586 frac |v|-1<2% 0.114
+   surface-only       n= 3040546 meanRGB 0.499/0.501/0.829 meanZ +0.658 frac z>0 0.897 mean|v| 0.925 frac |v|-1<2% 0.630
+   surface & |x|<0.08 n= 1203534 meanRGB 0.500/0.502/0.903 meanZ +0.807 frac z>0 0.934 mean|v| 0.954 frac |v|-1<2% 0.789
