@@ -1,0 +1,215 @@
+{
+  "tool": "pipeline/texladder/build_separate_ladder.py",
+  "method": "byte-exact copy of shipped ladder GLBs into a separate directory",
+  "note": "shipped GLBs already contain the requested downsampled maps; no image re-encode",
+  "levels": {
+    "COL_10000": {
+      "level": "COL_10000",
+      "input": "out/t72b/lod_10000/lod_10000.glb",
+      "output": "out/t72b/texladder/glbs/COL_10000.glb",
+      "input_bytes": 2401624,
+      "output_bytes": 2401624,
+      "saved_bytes_from_pre_ladder": 2716668,
+      "saved_pct_from_pre_ladder": 53.078,
+      "image_bytes_before": 4127925,
+      "image_bytes_after": 1411254,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        1024,
+        1024
+      ],
+      "image_sha256_after": "e4fe65cf38458833c5c59781e3b1ecdcd27a6f2fe607a834eb7ef6570cad17b1",
+      "glb_sha256": "fabc652a7ad85b1e692bfd76109879a3a3ce7c714453593ecadef65242b8a24a",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "COL_5000": {
+      "level": "COL_5000",
+      "input": "out/t72b/lod_col_5000/lod_5000.glb",
+      "output": "out/t72b/texladder/glbs/COL_5000.glb",
+      "input_bytes": 1781444,
+      "output_bytes": 1781444,
+      "saved_bytes_from_pre_ladder": 2315684,
+      "saved_pct_from_pre_ladder": 56.52,
+      "image_bytes_before": 3502923,
+      "image_bytes_after": 1187236,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        1024,
+        1024
+      ],
+      "image_sha256_after": "a88c2ef340b074d0495a2481edce5f91b828b63aecec7911a504654b5de397e4",
+      "glb_sha256": "82cfc9addc64173fff122d15a31ca3779efd7dfd140e8dc160ef95b1ace726aa",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "VOX_10000": {
+      "level": "VOX_10000",
+      "input": "out/t72b/lod_vox_10000/lod_10000.glb",
+      "output": "out/t72b/texladder/glbs/VOX_10000.glb",
+      "input_bytes": 2871932,
+      "output_bytes": 2871932,
+      "saved_bytes_from_pre_ladder": 2275516,
+      "saved_pct_from_pre_ladder": 44.207,
+      "image_bytes_before": 3440433,
+      "image_bytes_after": 1164914,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        1024,
+        1024
+      ],
+      "image_sha256_after": "0333eada33c0631c74ecefe56ae658aa50127979ef0797e002b4ca298c555ec0",
+      "glb_sha256": "2c8be49d61bbacd6f9828755874eea4d060216bfb6c8f6e6dd104bb332bf5cf6",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "VOX_5000": {
+      "level": "VOX_5000",
+      "input": "out/t72b/lod_vox_5000/lod_5000.glb",
+      "output": "out/t72b/texladder/glbs/VOX_5000.glb",
+      "input_bytes": 1807428,
+      "output_bytes": 1807428,
+      "saved_bytes_from_pre_ladder": 1956548,
+      "saved_pct_from_pre_ladder": 51.981,
+      "image_bytes_before": 2908222,
+      "image_bytes_after": 951673,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        1024,
+        1024
+      ],
+      "image_sha256_after": "e220fae40f1c753e877d1e09c4f1d2c158aec5be98b832102180bf8968731767",
+      "glb_sha256": "3c10042d0dcb5f887b0c996115581116ce54766738f63e530fb60a2fb2b6d98f",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "VOX_2000": {
+      "level": "VOX_2000",
+      "input": "out/t72b/lod_vox_2000/lod_2000.glb",
+      "output": "out/t72b/texladder/glbs/VOX_2000.glb",
+      "input_bytes": 625956,
+      "output_bytes": 625956,
+      "saved_bytes_from_pre_ladder": 2271700,
+      "saved_pct_from_pre_ladder": 78.398,
+      "image_bytes_before": 2553104,
+      "image_bytes_after": 281407,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        512,
+        512
+      ],
+      "image_sha256_after": "f795749a35d073dcd60dc88000d6642a5c6c4031b483f8a42478b02c20d3c23e",
+      "glb_sha256": "a97a38536e3180b65749767dbba2e519eaa6b26ab87f3854291e701ec299fa13",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "VOX_1000": {
+      "level": "VOX_1000",
+      "input": "out/t72b/lod_vox_1000/lod_1000.glb",
+      "output": "out/t72b/texladder/glbs/VOX_1000.glb",
+      "input_bytes": 450020,
+      "output_bytes": 450020,
+      "saved_bytes_from_pre_ladder": 2738704,
+      "saved_pct_from_pre_ladder": 85.887,
+      "image_bytes_before": 3017949,
+      "image_bytes_after": 279243,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        512,
+        512
+      ],
+      "image_sha256_after": "d9212b4e43a3d170afc3473749dac93c1683218d7d9bb8fbcb18882e6d57620e",
+      "glb_sha256": "faba1265c53bb8cb4f868df108381ab1839f7e9393e2f2eec97a96b2c2d18110",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "VOX_500": {
+      "level": "VOX_500",
+      "input": "out/t72b/lod_vox_500/lod_500.glb",
+      "output": "out/t72b/texladder/glbs/VOX_500.glb",
+      "input_bytes": 177392,
+      "output_bytes": 177392,
+      "saved_bytes_from_pre_ladder": 3182524,
+      "saved_pct_from_pre_ladder": 94.72,
+      "image_bytes_before": 3276481,
+      "image_bytes_after": 93958,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        256,
+        256
+      ],
+      "image_sha256_after": "4189a23168371ca36946bb3ca162fa2b260b77676a70c1e8a265262f4e16d1d0",
+      "glb_sha256": "79411a290b76c1c734d9bcf5d29e0121178ef97e878617c41a721a76978077ad",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    },
+    "GLTFPACK_10000": {
+      "level": "GLTFPACK_10000",
+      "input": "out/t72b/gltfpack/t72b_10k.glb",
+      "output": "out/t72b/texladder/glbs/GLTFPACK_10000.glb",
+      "input_bytes": 1525404,
+      "output_bytes": 1525404,
+      "saved_bytes_from_pre_ladder": 2275520,
+      "saved_pct_from_pre_ladder": 59.868,
+      "image_bytes_before": 3440433,
+      "image_bytes_after": 1164914,
+      "image_dim_before": [
+        2048,
+        2048
+      ],
+      "image_dim_after": [
+        1024,
+        1024
+      ],
+      "image_sha256_after": "0333eada33c0631c74ecefe56ae658aa50127979ef0797e002b4ca298c555ec0",
+      "glb_sha256": "9c0ccb1f68bf71fe1f6d7abe57dd3116dbca25d8887b54f165201fd014c48922",
+      "texture_refs": [
+        0
+      ],
+      "dangling_texture_refs": false,
+      "byte_exact_copy": true
+    }
+  }
+}
