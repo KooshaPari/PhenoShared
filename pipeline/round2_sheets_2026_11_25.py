@@ -85,14 +85,14 @@ def exp1_sheet(view):
                 png = os.path.join(EXP, "renders", "T72B_MO_SE_%d_%s.png" % (T, view))
                 return tile(png, "MO_SE_%d  %d tris" % (T, MO_TRIS[("se", T)]))
             if col == ref_cols[2] and T in COL_TRIS:
+                # shipped names: COL_10000 renders as T72B_10000_*, COL_5000 as T72B_COL_5000_*
                 if T == 10000:
-                    png = os.path.join(SHIPPED_REND, "HIGH_%s.png" % view)
-                    return tile(png, "COL_10000 = same mesh  %d" % COL_TRIS[T])
-                png = os.path.join(SHIPPED_REND, "T72B_COL_5000_%s.png" % view)
-                if not os.path.exists(png):
+                    png = os.path.join(SHIPPED_REND, "T72B_10000_%s.png" % view)
+                else:
                     png = os.path.join(SHIPPED_REND, "T72B_COL_%d_%s.png" % (T, view))
                 if os.path.exists(png):
                     return tile(png, "COL_%d  %d tris" % (T, COL_TRIS[T]))
+                print("MISSING", png)
                 return None
             if col == ref_cols[3]:
                 png = os.path.join(SHIPPED_REND, "T72B_VOX_%d_%s.png" % (T, view))
