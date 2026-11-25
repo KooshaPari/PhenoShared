@@ -43,13 +43,15 @@ runs `install.sh` there with a 900 s budget, and reports which hosts are still p
 live state of each machine, captured on 2026-11-24 and committed so the fleet is preserved in git
 rather than only on the machines:
 
-- `hosts/desk/config.toml` + `hosts/desk/plugins.txt` (11 plugins; server 0.9.3 is stale vs client 0.9.5)
-- `hosts/nixos/config.toml` + `hosts/nixos/plugins.txt` (5 plugins)
+- `hosts/desk/config.toml` + `hosts/desk/plugins.txt` (11 plugins; server 0.9.3 is stale vs client 0.9.5, re-measured 2026-11-25 and still stale)
+- `hosts/nixos/config.toml` + `hosts/nixos/plugins.txt` (5 plugins; no herdr server running on 2026-11-25)
 - `hosts/mac/config.toml` + `hosts/mac/plugins.txt` (6 plugins)
 
 See `hosts/README.md` for per-host paths, versions, the desk server-staleness caveat, and the
 SHA-256 of each stored config. All three hosts are on herdr 0.9.5 client and hc 0.1.22 as of that
-capture, which supersedes the 0.1.21 figures below.
+capture, which supersedes the 0.1.21 figures below. The snapshots were re-verified on 2026-11-25:
+all three `config.toml` files were still byte-identical, and the only measured changes were server
+state (desk still 0.9.3 stale; nixos server not running).
 
 ## Status: both hosts applied and verified
 

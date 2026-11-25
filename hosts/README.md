@@ -1,8 +1,8 @@
 # Live host snapshots
 
 These are **observed** copies of each machine's real herdr configuration and plugin set on
-**2026-11-24**, committed so the fleet state is preserved in GitHub rather than only on the
-machines. Mac, NixOS and the desk are work surface, not storage of record.
+**2026-11-24**, re-verified **2026-11-25**, committed so the fleet state is preserved in GitHub
+rather than only on the machines. Mac, NixOS and the desk are work surface, not storage of record.
 
 This is different from `../share/config.toml`, which is the **desired** state that
 `install.sh` deploys. `hosts/` records what each host actually had.
@@ -11,9 +11,9 @@ This is different from `../share/config.toml`, which is the **desired** state th
 
 | Host | Directory | Config path on host | herdr client | herdr server | hc |
 | --- | --- | --- | --- | --- | --- |
-| desk (`KOOSHAPARI-DESK`, native Windows) | `desk/` | `C:\Users\koosh\AppData\Roaming\herdr\config.toml` | 0.9.5 | **0.9.3 (stale)** | 0.1.22 |
-| nixos (`100.112.143.99`, user `kooshapari`) | `nixos/` | `/home/kooshapari/.config/herdr/config.toml` | 0.9.5 | 0.9.5 | 0.1.22 |
-| mac (`kooshas-laptop`, `MacBookPro.lan1`, user `kooshapari`) | `mac/` | `/Users/kooshapari/.config/herdr/config.toml` | 0.9.5 | 0.9.5 | 0.1.22 |
+| desk (`KOOSHAPARI-DESK`, native Windows) | `desk/` | `C:\Users\koosh\AppData\Roaming\herdr\config.toml` | 0.9.5 | **0.9.3 (stale, re-measured 2026-11-25)** | 0.1.22 |
+| nixos (`100.112.143.99`, user `kooshapari`) | `nixos/` | `/home/kooshapari/.config/herdr/config.toml` | 0.9.5 | **not running (re-measured 2026-11-25)** | 0.1.22 |
+| mac (`kooshas-laptop`, `MacBookPro.lan1`, user `kooshapari`) | `mac/` | `/Users/kooshapari/.config/herdr/config.toml` | 0.9.5 | 0.9.5 (re-measured 2026-11-25) | 0.1.22 |
 
 Each directory holds:
 
@@ -29,17 +29,54 @@ reported separately):
 | Host | client | running server | `server_binary_stale` |
 | --- | --- | --- | --- |
 | desk | 0.9.5 | **0.9.3** | **yes** |
-| nixos | 0.9.5 | 0.9.5 | no |
+| nixos | 0.9.5 | not running (2026-11-25) | n/a |
 | mac | 0.9.5 | 0.9.5 | no |
 
 The staleness is not cosmetic: two desk plugins, `koosh.fanout` and `koosh.quota-guard`, require
-Herdr 0.9.5 or newer and report `manifest unavailable` against the 0.9.3 server. Restart the desk
-server on 0.9.5 (`herdr server stop`, then let the 0.9.5 binary restart it) to clear this. Until
-then, `desk/plugins.txt` records the reduced state including those two warnings.
+Herdr 0.9.5 or newer and report `manifest unavailable` against the 0.9.3 server. Restarting the
+server on 0.9.5 (`herdr server stop`, then let the 0.9.5 binary restart it) is the intended fix.
+
+**As measured 2026-11-25T10:55Z (02:55 Pacific), that fix has not taken effect.** The desk was
+reported as having had its herdr server restarted on 2026-11-25, but `herdr status` still reports
+`version: 0.9.3` and `server_binary_stale: yes` while the client is `0.9.5`. Both local plugins
+still report `manifest unavailable: plugin requires Herdr 0.9.5 or newer; current Herdr is 0.9.3`.
+So `desk/plugins.txt` remains accurate as a record of the reduced state. Do not record the desk
+server as 0.9.5 until `herdr status` says so.
 
 `desk/plugins.txt` is verbatim `herdr plugin list` output. One earlier invocation of that command
 hung for over 60 s while `herdr status` answered immediately; a retry returned without delay, so
 the hang was transient rather than a permanent CLI/server incompatibility.
+
+## Re-verification 2026-11-25
+
+Captured on the desk at **2026-11-25T10:55Z** (02:55 Pacific) over the working ssh wrapper.
+All three stored `config.toml` files were still byte-identical to the live files, so no config
+was re-committed; only the version/state tables above changed.
+
+| Host | `herdr --version` | `herdr status` server | `server_binary_stale` | `hc --version` | `config.toml` SHA-256 vs stored | plugins |
+| --- | --- | --- | --- | --- | --- | --- |
+| desk | 0.9.5 | 0.9.3 (running) | yes | 0.1.22 | match (`45dc74eb…`) | 11, unchanged |
+| nixos | 0.9.5 | **not running** | n/a | 0.1.22 | match (`72d30f75…`) | 5, unchanged |
+| mac | 0.9.5 | 0.9.5 (running) | no | 0.1.22 | match (`a7a09b8f…`) | 6, unchanged |
+
+Commands used, verbatim:
+
+```
+herdr --version && herdr status && hc --version          # on the desk
+certutil -hashfile %APPDATA%\herdr\config.toml SHA256   # on the desk
+ssh ... <host> "herdr --version; hc --version; shasum -a 256 <config>; herdr status"
+ssh ... <host> "herdr plugin list"
+```
+
+Two findings that contradict the assumption this pass started from:
+
+1. **The desk server restart did not change the server version.** It is still 0.9.3 with
+   `server_binary_stale: yes`, so the desk is not on 0.9.5 end-to-end. The two local plugins keep
+   their `manifest unavailable` warnings.
+2. **NixOS has no running herdr server** at this capture (`status: not running`). The stored
+   `nixos/plugins.txt` is still valid: it is produced by the client, which reads the plugin
+   registry independently of a running server. It does mean NixOS currently has no live server to
+   host `hc machine` sessions.
 
 ## Integrity
 
