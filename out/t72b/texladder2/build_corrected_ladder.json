@@ -1,0 +1,117 @@
+{
+  "tool": "pipeline/texladder/build_corrected_ladder.py",
+  "method": "downsample preserved 2048 normal map with unit-vector box average; replace only embedded PNG in shipped GLB copy",
+  "levels": {
+    "COL_10000": {
+      "level": "COL_10000",
+      "source": "embedded PNG of shipped GLB",
+      "shipped_input": "out/t72b/lod_10000/lod_10000.glb",
+      "output": "out/t72b/texladder2/glbs/COL_10000.glb",
+      "png_dim_before": [
+        1024,
+        1024
+      ],
+      "png_dim_after": [
+        512,
+        512
+      ],
+      "png_bytes_before": 1411254,
+      "png_bytes_after": 524982,
+      "glb_bytes_before": 2401624,
+      "glb_bytes_after": 1515352,
+      "glb_bytes_saved": 886272,
+      "shipped_png_dim": [
+        1024,
+        1024
+      ],
+      "shipped_png_bytes": 1411254,
+      "shipped_glb_sha256": "fabc652a7ad85b1e692bfd76109879a3a3ce7c714453593ecadef65242b8a24a",
+      "new_glb_sha256": "650578f6444dd6f0189ab7fe6a1f9d22c903dde61c4dfe0274c51638ee25010e",
+      "differs_from_shipped": true,
+      "src_stats": {
+        "all": {
+          "texels": 1048576,
+          "frac_of_map": 1.0,
+          "mean_rgb": [
+            0.3137,
+            0.3155,
+            0.5225
+          ],
+          "std_rgb": [
+            0.2926,
+            0.2947,
+            0.4427
+          ],
+          "mean_len": 1.2748,
+          "min_len": 0.9934,
+          "max_len": 1.7321,
+          "frac_len_within_2pct_of_1": 0.6247,
+          "mean_z": 0.0449,
+          "frac_z_positive": 0.5661
+        },
+        "surface": {
+          "texels": 655022,
+          "frac_of_map": 0.6247,
+          "mean_rgb": [
+            0.5022,
+            0.5051,
+            0.8364
+          ],
+          "std_rgb": [
+            0.2059,
+            0.208,
+            0.2262
+          ],
+          "mean_len": 1.0,
+          "min_len": 0.9934,
+          "max_len": 1.0065,
+          "frac_len_within_2pct_of_1": 1.0,
+          "mean_z": 0.6728,
+          "frac_z_positive": 0.9062
+        }
+      },
+      "dst_stats": {
+        "all": {
+          "texels": 262144,
+          "frac_of_map": 1.0,
+          "mean_rgb": [
+            0.3604,
+            0.3625,
+            0.6021
+          ],
+          "std_rgb": [
+            0.2851,
+            0.2871,
+            0.4227
+          ],
+          "mean_len": 1.2068,
+          "min_len": 0.9934,
+          "max_len": 1.7321,
+          "frac_len_within_2pct_of_1": 0.7175,
+          "mean_z": 0.2043,
+          "frac_z_positive": 0.6512
+        },
+        "surface": {
+          "texels": 188099,
+          "frac_of_map": 0.7175,
+          "mean_rgb": [
+            0.5022,
+            0.5052,
+            0.8392
+          ],
+          "std_rgb": [
+            0.205,
+            0.2069,
+            0.2239
+          ],
+          "mean_len": 1.0,
+          "min_len": 0.9934,
+          "max_len": 1.0067,
+          "frac_len_within_2pct_of_1": 1.0,
+          "mean_z": 0.6783,
+          "frac_z_positive": 0.9076
+        }
+      }
+    }
+  }
+}
