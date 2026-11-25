@@ -1,0 +1,757 @@
+{
+  "validator": "gltf-validator 2.0.0-dev.3.10",
+  "node": "v26.12.1",
+  "run_at": "2026-11-25T12:34:13.927Z",
+  "criteria": "0 errors, 0 warnings on every file",
+  "groups": {
+    "meshopt_levels": [
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_sa_10000\\lod_10000.glb",
+        "bytes": 761856,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_sa_1000\\lod_1000.glb",
+        "bytes": 69692,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_sa_2000\\lod_2000.glb",
+        "bytes": 149024,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_sa_5000\\lod_5000.glb",
+        "bytes": 384304,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_sa_500\\lod_500.glb",
+        "bytes": 35964,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_se_10000\\lod_10000.glb",
+        "bytes": 761856,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_se_1000\\lod_1000.glb",
+        "bytes": 75036,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_se_2000\\lod_2000.glb",
+        "bytes": 152288,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_se_5000\\lod_5000.glb",
+        "bytes": 384852,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_levels",
+        "file": "out\\t72b\\round2\\meshopt\\lod_se_500\\lod_500.glb",
+        "bytes": 37328,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      }
+    ],
+    "voxel_normals": [
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_AUTO180.glb",
+        "bytes": 628160,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_AUTO30.glb",
+        "bytes": 817720,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_XFER.glb",
+        "bytes": 954440,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_AUTO180.glb",
+        "bytes": 65372,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_AUTO30.glb",
+        "bytes": 83652,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_XFER.glb",
+        "bytes": 95532,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_AUTO180.glb",
+        "bytes": 151336,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_AUTO30.glb",
+        "bytes": 179980,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_XFER.glb",
+        "bytes": 209540,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_AUTO180.glb",
+        "bytes": 341176,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_AUTO30.glb",
+        "bytes": 426180,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_XFER.glb",
+        "bytes": 494864,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_AUTO180.glb",
+        "bytes": 37364,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_AUTO30.glb",
+        "bytes": 45052,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      },
+      {
+        "group": "voxel_normals",
+        "file": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_XFER.glb",
+        "bytes": 50332,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 2,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": [
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+            "message": "This object may be unused."
+          },
+          {
+            "severity": "info",
+            "code": "UNUSED_OBJECT",
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_1",
+            "message": "This object may be unused."
+          }
+        ]
+      }
+    ],
+    "meshopt_parts": [
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_1000.glb",
+        "bytes": 2132,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_10000.glb",
+        "bytes": 6060,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_2000.glb",
+        "bytes": 2140,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_500.glb",
+        "bytes": 2144,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_5000.glb",
+        "bytes": 3272,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_1000.glb",
+        "bytes": 1492,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_10000.glb",
+        "bytes": 6048,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_2000.glb",
+        "bytes": 2080,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_500.glb",
+        "bytes": 1312,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_5000.glb",
+        "bytes": 3596,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_1000.glb",
+        "bytes": 9864,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_10000.glb",
+        "bytes": 116012,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_2000.glb",
+        "bytes": 22928,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_500.glb",
+        "bytes": 4820,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_5000.glb",
+        "bytes": 59096,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_1000.glb",
+        "bytes": 12100,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_10000.glb",
+        "bytes": 116012,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_2000.glb",
+        "bytes": 23788,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_500.glb",
+        "bytes": 6300,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      },
+      {
+        "group": "meshopt_parts",
+        "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_5000.glb",
+        "bytes": 59048,
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "truncated": false,
+        "extensionsUsed": [],
+        "messages": []
+      }
+    ]
+  },
+  "totals": {
+    "files": 45,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 30,
+    "hints": 0
+  },
+  "failures": []
+}
