@@ -1,0 +1,437 @@
+{
+  "tool": "pipeline/texladder/check_corrected_normals.py",
+  "levels": {
+    "COL_10000": {
+      "dim": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 188099,
+        "frac_of_map": 0.7175,
+        "mean_rgb": [
+          0.5022,
+          0.5052,
+          0.8392
+        ],
+        "std_rgb": [
+          0.205,
+          0.2069,
+          0.2239
+        ],
+        "mean_len": 1.0,
+        "min_len": 0.9934,
+        "max_len": 1.0067,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.6783,
+        "frac_z_positive": 0.9076
+      },
+      "all": {
+        "texels": 262144,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.3604,
+          0.3625,
+          0.6021
+        ],
+        "std_rgb": [
+          0.2851,
+          0.2871,
+          0.4227
+        ],
+        "mean_len": 1.2068,
+        "min_len": 0.9934,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.7175,
+        "mean_z": 0.2043,
+        "frac_z_positive": 0.6512
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "COL_5000": {
+      "dim": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 159546,
+        "frac_of_map": 0.6086,
+        "mean_rgb": [
+          0.4984,
+          0.5012,
+          0.8241
+        ],
+        "std_rgb": [
+          0.2104,
+          0.2168,
+          0.2317
+        ],
+        "mean_len": 1.0001,
+        "min_len": 0.9934,
+        "max_len": 1.0066,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.6483,
+        "frac_z_positive": 0.9015
+      },
+      "all": {
+        "texels": 262144,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.3033,
+          0.305,
+          0.5016
+        ],
+        "std_rgb": [
+          0.2935,
+          0.2974,
+          0.441
+        ],
+        "mean_len": 1.2865,
+        "min_len": 0.9934,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.6086,
+        "mean_z": 0.0032,
+        "frac_z_positive": 0.5486
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "VOX_10000": {
+      "dim": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 154854,
+        "frac_of_map": 0.5907,
+        "mean_rgb": [
+          0.5026,
+          0.4878,
+          0.6279
+        ],
+        "std_rgb": [
+          0.2358,
+          0.1919,
+          0.3756
+        ],
+        "mean_len": 1.0,
+        "min_len": 0.9933,
+        "max_len": 1.0066,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.2558,
+        "frac_z_positive": 0.6564
+      },
+      "all": {
+        "texels": 262144,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.2969,
+          0.2881,
+          0.3709
+        ],
+        "std_rgb": [
+          0.3064,
+          0.2816,
+          0.4227
+        ],
+        "mean_len": 1.2996,
+        "min_len": 0.9933,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.5907,
+        "mean_z": -0.2581,
+        "frac_z_positive": 0.3878
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "VOX_5000": {
+      "dim": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 120807,
+        "frac_of_map": 0.4608,
+        "mean_rgb": [
+          0.5027,
+          0.4904,
+          0.6136
+        ],
+        "std_rgb": [
+          0.2354,
+          0.1933,
+          0.3798
+        ],
+        "mean_len": 1.0001,
+        "min_len": 0.9935,
+        "max_len": 1.0066,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.2271,
+        "frac_z_positive": 0.6414
+      },
+      "all": {
+        "texels": 262144,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.2316,
+          0.226,
+          0.2828
+        ],
+        "std_rgb": [
+          0.2972,
+          0.2774,
+          0.4
+        ],
+        "mean_len": 1.3947,
+        "min_len": 0.9935,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.4608,
+        "mean_z": -0.4345,
+        "frac_z_positive": 0.2956
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "VOX_2000": {
+      "dim": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 30119,
+        "frac_of_map": 0.4596,
+        "mean_rgb": [
+          0.5045,
+          0.4955,
+          0.6166
+        ],
+        "std_rgb": [
+          0.2231,
+          0.186,
+          0.3899
+        ],
+        "mean_len": 1.0001,
+        "min_len": 0.9935,
+        "max_len": 1.0064,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.2331,
+        "frac_z_positive": 0.6415
+      },
+      "all": {
+        "texels": 65536,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.2319,
+          0.2277,
+          0.2834
+        ],
+        "std_rgb": [
+          0.2934,
+          0.2773,
+          0.4053
+        ],
+        "mean_len": 1.3956,
+        "min_len": 0.9935,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.4596,
+        "mean_z": -0.4333,
+        "frac_z_positive": 0.2948
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "VOX_1000": {
+      "dim": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 34398,
+        "frac_of_map": 0.5249,
+        "mean_rgb": [
+          0.4925,
+          0.4981,
+          0.6493
+        ],
+        "std_rgb": [
+          0.2143,
+          0.1602,
+          0.395
+        ],
+        "mean_len": 1.0001,
+        "min_len": 0.9935,
+        "max_len": 1.0063,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.2986,
+        "frac_z_positive": 0.6884
+      },
+      "all": {
+        "texels": 65536,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.2585,
+          0.2614,
+          0.3408
+        ],
+        "std_rgb": [
+          0.2908,
+          0.2745,
+          0.4325
+        ],
+        "mean_len": 1.3478,
+        "min_len": 0.9935,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.5249,
+        "mean_z": -0.3184,
+        "frac_z_positive": 0.3613
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "VOX_500": {
+      "dim": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 10795,
+        "frac_of_map": 0.6589,
+        "mean_rgb": [
+          0.5079,
+          0.5008,
+          0.6678
+        ],
+        "std_rgb": [
+          0.2037,
+          0.1516,
+          0.3967
+        ],
+        "mean_len": 1.0,
+        "min_len": 0.9939,
+        "max_len": 1.0063,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.3355,
+        "frac_z_positive": 0.7032
+      },
+      "all": {
+        "texels": 16384,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.3346,
+          0.33,
+          0.44
+        ],
+        "std_rgb": [
+          0.2921,
+          0.2674,
+          0.4515
+        ],
+        "mean_len": 1.2497,
+        "min_len": 0.9939,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.6589,
+        "mean_z": -0.12,
+        "frac_z_positive": 0.4633
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    },
+    "GLTFPACK_10000": {
+      "dim": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "surface": {
+        "texels": 154854,
+        "frac_of_map": 0.5907,
+        "mean_rgb": [
+          0.5026,
+          0.4878,
+          0.6279
+        ],
+        "std_rgb": [
+          0.2358,
+          0.1919,
+          0.3756
+        ],
+        "mean_len": 1.0,
+        "min_len": 0.9933,
+        "max_len": 1.0066,
+        "frac_len_within_2pct_of_1": 1.0,
+        "mean_z": 0.2558,
+        "frac_z_positive": 0.6564
+      },
+      "all": {
+        "texels": 262144,
+        "frac_of_map": 1.0,
+        "mean_rgb": [
+          0.2969,
+          0.2881,
+          0.3709
+        ],
+        "std_rgb": [
+          0.3064,
+          0.2816,
+          0.4227
+        ],
+        "mean_len": 1.2996,
+        "min_len": 0.9933,
+        "max_len": 1.7321,
+        "frac_len_within_2pct_of_1": 0.5907,
+        "mean_z": -0.2581,
+        "frac_z_positive": 0.3878
+      },
+      "checks": {
+        "not_constant": true,
+        "mean_z_positive": true,
+        "blue_dominant": true,
+        "unit_within_2pct_ge_95": true
+      },
+      "pass": true
+    }
+  }
+}
