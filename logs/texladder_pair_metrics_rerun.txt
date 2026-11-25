@@ -1,0 +1,10 @@
+HIGH vs archived HIGH: IoU=1.000000 PSNR=inf dB SSIM=1.000000 dLuma=+0.0000
+COL_10000    1024  IoU=1.000000  PSNR=34.32 dB  SSIM=0.97547 (d -0.02453)  dLuma=+0.0055  MAD=2.19/255  p99= 23.5  >8/255 on 6.30% of lit pixels
+COL_5000     1024  IoU=1.000000  PSNR=32.15 dB  SSIM=0.96859 (d -0.03141)  dLuma=+0.0068  MAD=2.99/255  p99= 29.5  >8/255 on 9.77% of lit pixels
+VOX_10000    1024  IoU=1.000000  PSNR=34.36 dB  SSIM=0.97274 (d -0.02726)  dLuma=+0.0060  MAD=2.31/255  p99= 21.8  >8/255 on 6.90% of lit pixels
+VOX_5000     1024  IoU=1.000000  PSNR=34.65 dB  SSIM=0.97082 (d -0.02918)  dLuma=+0.0063  MAD=2.26/255  p99= 20.2  >8/255 on 6.93% of lit pixels
+VOX_2000      512  IoU=1.000000  PSNR=32.22 dB  SSIM=0.95757 (d -0.04243)  dLuma=+0.0091  MAD=3.16/255  p99= 27.7  >8/255 on 12.00% of lit pixels
+VOX_1000      512  IoU=1.000000  PSNR=34.06 dB  SSIM=0.95871 (d -0.04129)  dLuma=+0.0089  MAD=2.83/255  p99= 19.2  >8/255 on 11.01% of lit pixels
+VOX_500       256  IoU=1.000000  PSNR=31.60 dB  SSIM=0.93997 (d -0.06003)  dLuma=+0.0125  MAD=3.85/255  p99= 25.2  >8/255 on 17.00% of lit pixels
+
+wrote out\t72b\texladder\pair_metrics.json

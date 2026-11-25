@@ -223,7 +223,7 @@
   "mean_luma": 0.2407,
   "archived": "out\\t72b\\renders\\HIGH_34front.png",
   "archived_sha256": "e3ee4cabe1f034cc659b45e1fea3cb44b82d7d602a91f645947a65c8e075e339",
-  "new_sha256": "5e4ae167e492c4d0b9ba46c52ed8508dcb0395420eccc9d16aaea5fd02f95d75",
+  "new_sha256": "a098b7980676d79a6aa579ff36b78068b8339eeb179c282a14fde9ed06527a03",
   "byte_identical_to_archived": false,
   "diag": 12.6043
  }
