@@ -72,9 +72,6 @@ def import_joined(path, name):
         bpy.ops.object.join()
     obj = bpy.context.view_layer.objects.active
     obj.name = name
-    obj.data.materials.clear()
-    obj.data.materials.append(CLAY)
-    obj.active_material = CLAY
     obj.data.calc_loop_triangles()
     return obj
 
@@ -158,6 +155,19 @@ for name, src_rel, new_rel in LEVELS:
     obj = import_joined(os.path.join(ROOT, new_rel), name)
     node = image_node(obj)
     assert node is not None, "%s: no normal-map image node" % name
+    # Replace the imported material only after keeping a reference to the image
+    # texture node, then reconnect that same node into the frozen clay material.
+    mat = CLAY.copy()
+    mat.name = "MAT_CLAY_" + name
+    bs = next(x for x in mat.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    nm = mat.node_tree.nodes.new("ShaderNodeNormalMap")
+    tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    mat.node_tree.links.new(tex.outputs["Color"], nm.inputs["Color"])
+    mat.node_tree.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
+    node = tex
+    obj.data.materials.clear()
+    obj.data.materials.append(mat)
+    obj.active_material = mat
     p2048 = os.path.join(OLD, "maps2048", "%s_normal_2048.png" % name)
     small_path = os.path.join(REND, "%s_normal_small.png" % name)
     # Export the exact embedded PNG from the new GLB by re-reading its BIN chunk.
