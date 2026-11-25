@@ -1,0 +1,1422 @@
+{
+  "note": "geometry read through three.js GLTFLoader after dequantisation; container/JSON read from raw bytes",
+  "high_bbox": {
+    "min": [
+      -5.0001373291015625,
+      -0.4478607177734375,
+      -2.6659622192382812
+    ],
+    "max": [
+      5.8037109375,
+      3.0308380126953125,
+      2.81536865234375
+    ],
+    "size": [
+      10.803848266601562,
+      3.47869873046875,
+      5.481330871582031
+    ]
+  },
+  "run_at": "2026-11-25T12:10:26.159Z",
+  "files": [
+    {
+      "label": "COL_10000",
+      "file": "out/t72b/lod_10000/lod_10000.glb",
+      "bytes": 5118292,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 5118292,
+        "actualLength": 5118292,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1796
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 5116468
+          }
+        ],
+        "jsonChunkBytes": 1796,
+        "binChunkBytes": 5116468,
+        "jsonSharePct": 0.04,
+        "binSharePct": 99.96,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 9935,
+        "vertices": 16588,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.4919059077023178e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.00008160256017863965,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 16588,
+            "min": [
+              0.007539401762187481,
+              0.007539570331573486
+            ],
+            "max": [
+              0.9845139980316162,
+              0.9924606084823608
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 16588,
+            "min": [
+              0.007539401762187481,
+              0.007539570331573486
+            ],
+            "max": [
+              0.9845139980316162,
+              0.9924606084823608
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 6065,
+          "uv1Below1e6": 6065,
+          "uvBelow1e9": 13,
+          "uv1Below1e9": 13
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.0073676109313965,
+            -0.4478607177734375,
+            -2.6659622192382812
+          ],
+          "max": [
+            5.8037109375,
+            3.022779703140259,
+            2.815359592437744
+          ]
+        },
+        "bboxSize": [
+          10.811078548431396,
+          3.4706404209136963,
+          5.481321811676025
+        ],
+        "bboxDiagonal": 12.608316823223824
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 0.032,
+        "perAxisDelta": [
+          0.0072,
+          -0.0081,
+          0
+        ],
+        "perAxisDeltaPct": [
+          0.067,
+          -0.232,
+          0
+        ],
+        "minDelta": [
+          -0.0072,
+          0,
+          0
+        ],
+        "maxDelta": [
+          0,
+          -0.0081,
+          0
+        ]
+      }
+    },
+    {
+      "label": "COL_5000",
+      "file": "out/t72b/lod_col_5000/lod_5000.glb",
+      "bytes": 4097128,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 4097128,
+        "actualLength": 4097128,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1808
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 4095292
+          }
+        ],
+        "jsonChunkBytes": 1808,
+        "binChunkBytes": 4095292,
+        "jsonSharePct": 0.04,
+        "binSharePct": 99.96,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 4937,
+        "vertices": 10049,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.3530100617664687e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.0000778211187133504,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 10049,
+            "min": [
+              0.008466653525829315,
+              0.008466601371765137
+            ],
+            "max": [
+              0.9805447459220886,
+              0.9915333390235901
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 10049,
+            "min": [
+              0.008466653525829315,
+              0.008466601371765137
+            ],
+            "max": [
+              0.9805447459220886,
+              0.9915333390235901
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 2504,
+          "uv1Below1e6": 2504,
+          "uvBelow1e9": 6,
+          "uv1Below1e9": 6
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.0073676109313965,
+            -0.2929341495037079,
+            -2.672267198562622
+          ],
+          "max": [
+            5.818354606628418,
+            3.022779703140259,
+            2.815396547317505
+          ]
+        },
+        "bboxSize": [
+          10.825722217559814,
+          3.3157138526439667,
+          5.487663745880127
+        ],
+        "bboxDiagonal": 12.581918505229254
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": -0.178,
+        "perAxisDelta": [
+          0.0219,
+          -0.163,
+          0.0063
+        ],
+        "perAxisDeltaPct": [
+          0.202,
+          -4.685,
+          0.116
+        ],
+        "minDelta": [
+          -0.0072,
+          0.1549,
+          -0.0063
+        ],
+        "maxDelta": [
+          0.0146,
+          -0.0081,
+          0
+        ]
+      }
+    },
+    {
+      "label": "VOX_10000",
+      "file": "out/t72b/lod_vox_10000/lod_10000.glb",
+      "bytes": 5147448,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 5147448,
+        "actualLength": 5147448,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1820
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 5145600
+          }
+        ],
+        "jsonChunkBytes": 1820,
+        "binChunkBytes": 5145600,
+        "jsonSharePct": 0.04,
+        "binSharePct": 99.96,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 9999,
+        "vertices": 29378,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.2957043793448975e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.0000794858428865286,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 29378,
+            "min": [
+              0.008622674271464348,
+              0.008622705936431885
+            ],
+            "max": [
+              0.9760857820510864,
+              0.9913773536682129
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 29378,
+            "min": [
+              0.008622674271464348,
+              0.008622705936431885
+            ],
+            "max": [
+              0.9760857820510864,
+              0.9913773536682129
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 3504,
+          "uv1Below1e6": 3504,
+          "uvBelow1e9": 2,
+          "uv1Below1e9": 2
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.032111167907715,
+            -0.44631433486938477,
+            -2.689052104949951
+          ],
+          "max": [
+            5.826477527618408,
+            3.0462465286254883,
+            2.840815544128418
+          ]
+        },
+        "bboxSize": [
+          10.858588695526123,
+          3.492560863494873,
+          5.529867649078369
+        ],
+        "bboxDiagonal": 12.676212607089994
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 0.57,
+        "perAxisDelta": [
+          0.0547,
+          0.0139,
+          0.0485
+        ],
+        "perAxisDeltaPct": [
+          0.507,
+          0.398,
+          0.885
+        ],
+        "minDelta": [
+          -0.032,
+          0.0015,
+          -0.0231
+        ],
+        "maxDelta": [
+          0.0228,
+          0.0154,
+          0.0254
+        ]
+      }
+    },
+    {
+      "label": "VOX_5000",
+      "file": "out/t72b/lod_vox_5000/lod_5000.glb",
+      "bytes": 3763976,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 3763976,
+        "actualLength": 3763976,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1808
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 3762140
+          }
+        ],
+        "jsonChunkBytes": 1808,
+        "binChunkBytes": 3762140,
+        "jsonSharePct": 0.05,
+        "binSharePct": 99.95,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 4998,
+        "vertices": 14713,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.237929256880932e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.00007910581063963473,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 14713,
+            "min": [
+              0.010171354748308659,
+              0.024679124355316162
+            ],
+            "max": [
+              0.9898285269737244,
+              0.9898286461830139
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 14713,
+            "min": [
+              0.010171354748308659,
+              0.024679124355316162
+            ],
+            "max": [
+              0.9898285269737244,
+              0.9898286461830139
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 92,
+          "uv1Below1e6": 92
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.007497310638428,
+            -0.4445408284664154,
+            -2.68424654006958
+          ],
+          "max": [
+            5.824060440063477,
+            3.021348237991333,
+            2.840815544128418
+          ]
+        },
+        "bboxSize": [
+          10.831557750701904,
+          3.4658890664577484,
+          5.525062084197998
+        ],
+        "bboxDiagonal": 12.643628488769519
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 0.312,
+        "perAxisDelta": [
+          0.0277,
+          -0.0128,
+          0.0437
+        ],
+        "perAxisDeltaPct": [
+          0.256,
+          -0.368,
+          0.798
+        ],
+        "minDelta": [
+          -0.0074,
+          0.0033,
+          -0.0183
+        ],
+        "maxDelta": [
+          0.0203,
+          -0.0095,
+          0.0254
+        ]
+      }
+    },
+    {
+      "label": "VOX_2000",
+      "file": "out/t72b/lod_vox_2000/lod_2000.glb",
+      "bytes": 2897656,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 2897656,
+        "actualLength": 2897656,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1800
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 2895828
+          }
+        ],
+        "jsonChunkBytes": 1800,
+        "binChunkBytes": 2895828,
+        "jsonSharePct": 0.06,
+        "binSharePct": 99.94,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 1998,
+        "vertices": 5906,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.3303292378807896e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.00007586401574588564,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 5906,
+            "min": [
+              0.011822810396552086,
+              0.01449805498123169
+            ],
+            "max": [
+              0.9881771206855774,
+              0.9881771802902222
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 5906,
+            "min": [
+              0.011822810396552086,
+              0.01449805498123169
+            ],
+            "max": [
+              0.9881771206855774,
+              0.9881771802902222
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 27,
+          "uv1Below1e6": 27
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.010874271392822,
+            -0.44725722074508667,
+            -2.676568031311035
+          ],
+          "max": [
+            5.8170294761657715,
+            3.024777412414551,
+            2.83249568939209
+          ]
+        },
+        "bboxSize": [
+          10.827903747558594,
+          3.4720346331596375,
+          5.509063720703125
+        ],
+        "bboxDiagonal": 12.635201111934103
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 0.245,
+        "perAxisDelta": [
+          0.0241,
+          -0.0067,
+          0.0277
+        ],
+        "perAxisDeltaPct": [
+          0.223,
+          -0.192,
+          0.506
+        ],
+        "minDelta": [
+          -0.0107,
+          0.0006,
+          -0.0106
+        ],
+        "maxDelta": [
+          0.0133,
+          -0.0061,
+          0.0171
+        ]
+      }
+    },
+    {
+      "label": "VOX_1000",
+      "file": "out/t72b/lod_vox_1000/lod_1000.glb",
+      "bytes": 3188724,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 3188724,
+        "actualLength": 3188724,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1796
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 3186900
+          }
+        ],
+        "jsonChunkBytes": 1796,
+        "binChunkBytes": 3186900,
+        "jsonSharePct": 0.06,
+        "binSharePct": 99.94,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 998,
+        "vertices": 2910,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.4010639359796073e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.00007366511381245999,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 2910,
+            "min": [
+              0.012552449479699135,
+              0.012552380561828613
+            ],
+            "max": [
+              0.9869910478591919,
+              0.9874475598335266
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 2910,
+            "min": [
+              0.012552449479699135,
+              0.012552380561828613
+            ],
+            "max": [
+              0.9869910478591919,
+              0.9874475598335266
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 13,
+          "uv1Below1e6": 13
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.056529521942139,
+            -0.39841923117637634,
+            -2.690084218978882
+          ],
+          "max": [
+            5.877481937408447,
+            3.079758644104004,
+            2.888078451156616
+          ]
+        },
+        "bboxSize": [
+          10.934011459350586,
+          3.4781778752803802,
+          5.578162670135498
+        ],
+        "bboxDiagonal": 12.757986780828434
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 1.219,
+        "perAxisDelta": [
+          0.1302,
+          -0.0005,
+          0.0968
+        ],
+        "perAxisDeltaPct": [
+          1.205,
+          -0.015,
+          1.767
+        ],
+        "minDelta": [
+          -0.0564,
+          0.0494,
+          -0.0241
+        ],
+        "maxDelta": [
+          0.0738,
+          0.0489,
+          0.0727
+        ]
+      }
+    },
+    {
+      "label": "VOX_500",
+      "file": "out/t72b/lod_vox_500/lod_500.glb",
+      "bytes": 3359916,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 3359916,
+        "actualLength": 3359916,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 1792
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 3358096
+          }
+        ],
+        "jsonChunkBytes": 1792,
+        "binChunkBytes": 3358096,
+        "jsonSharePct": 0.05,
+        "binSharePct": 99.95,
+        "overheadBytes": 28,
+        "asset": {
+          "generator": "Khronos glTF Blender I/O v5.3.43",
+          "version": "2.0"
+        },
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "bufferCount": 1,
+        "bufferViewCount": 7,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 498,
+        "vertices": 1404,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 0,
+          "maxLengthDeviation": 1.1704960578562407e-7
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 0,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.00006462974839882563,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 1404,
+            "min": [
+              0.012098558247089386,
+              0.015803098678588867
+            ],
+            "max": [
+              0.987901508808136,
+              0.9879014492034912
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 1404,
+            "min": [
+              0.012098558247089386,
+              0.015803098678588867
+            ],
+            "max": [
+              0.987901508808136,
+              0.9879014492034912
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 0,
+          "uv1": 0,
+          "uvBelow1e6": 12,
+          "uv1Below1e6": 12
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.027343273162842,
+            -0.39841923117637634,
+            -2.690084218978882
+          ],
+          "max": [
+            5.877481937408447,
+            3.0369744300842285,
+            2.8806986808776855
+          ]
+        },
+        "bboxSize": [
+          10.904825210571289,
+          3.435393661260605,
+          5.570782899856567
+        ],
+        "bboxDiagonal": 12.718127401401318
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 0.903,
+        "perAxisDelta": [
+          0.101,
+          -0.0433,
+          0.0895
+        ],
+        "perAxisDeltaPct": [
+          0.935,
+          -1.245,
+          1.632
+        ],
+        "minDelta": [
+          -0.0272,
+          0.0494,
+          -0.0241
+        ],
+        "maxDelta": [
+          0.0738,
+          0.0061,
+          0.0653
+        ]
+      }
+    },
+    {
+      "label": "GLTFPACK_10000",
+      "file": "out/t72b/gltfpack/t72b_10k.glb",
+      "bytes": 3800924,
+      "container": {
+        "magicOk": true,
+        "glbVersion": 2,
+        "declaredLength": 3800924,
+        "actualLength": 3800924,
+        "lengthMatches": true,
+        "chunkCount": 2,
+        "chunks": [
+          {
+            "type": "JSON",
+            "length": 3004
+          },
+          {
+            "type": "BIN\u0000",
+            "length": 3797892
+          }
+        ],
+        "jsonChunkBytes": 3004,
+        "binChunkBytes": 3797892,
+        "jsonSharePct": 0.08,
+        "binSharePct": 99.92,
+        "overheadBytes": 28,
+        "asset": {
+          "version": "2.0",
+          "generator": "gltfpack 1.3"
+        },
+        "extensionsUsed": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression",
+          "KHR_texture_transform"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ],
+        "bufferCount": 2,
+        "bufferViewCount": 6,
+        "imageCount": 1,
+        "textureCount": 1,
+        "materialCount": 1,
+        "samplerCount": 1,
+        "accessorCount": 6
+      },
+      "jsonIndexErrors": [],
+      "jsonIndexOk": true,
+      "materialTextureBindings": [
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 0,
+          "texCoord": 1
+        }
+      ],
+      "texturesAllEmbedded": true,
+      "dependencyCount": 0,
+      "meshCount": 1,
+      "geometry": {
+        "triangles": 9999,
+        "vertices": 29221,
+        "nanInf": {
+          "position": {
+            "nan": 0,
+            "inf": 0
+          },
+          "normal": {
+            "nan": 0,
+            "inf": 0
+          },
+          "tangent": {
+            "nan": 0,
+            "inf": 0
+          }
+        },
+        "normals": {
+          "present": true,
+          "zeroLength": 0,
+          "nonUnitGt1e3": 20407,
+          "maxLengthDeviation": 0.006001018074992204
+        },
+        "tangents": {
+          "present": true,
+          "zeroLengthXyz": 0,
+          "nonUnitXyzGt1e3": 20113,
+          "wNotPlusMinusOne": 0,
+          "maxLengthDeviation": 0.006001018074992204,
+          "neededByNormalMap": true
+        },
+        "degenerateTriangles": {
+          "exactZeroArea": 0,
+          "below1e12": 0,
+          "repeatedIndex": 0
+        },
+        "uvSets": {
+          "uv": {
+            "present": true,
+            "count": 29221,
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0.06248569466697185,
+              0.06248569466697185
+            ],
+            "nan": 0
+          },
+          "uv1": {
+            "present": true,
+            "count": 29221,
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0.06248569466697185,
+              0.06248569466697185
+            ],
+            "nan": 0
+          }
+        },
+        "uvZeroAreaTriangles": {
+          "uv": 41,
+          "uv1": 41,
+          "uvBelow1e9": 181,
+          "uvBelow1e6": 9999,
+          "uv1Below1e9": 181,
+          "uv1Below1e6": 9999
+        },
+        "uvSetsIdentical": true,
+        "bbox": {
+          "min": [
+            -5.03211117,
+            -0.446314335,
+            -2.6890521
+          ],
+          "max": [
+            5.826478008002999,
+            3.045958531929,
+            2.8406561043629996
+          ]
+        },
+        "bboxSize": [
+          10.858589178003,
+          3.492272866929,
+          5.529708204363
+        ],
+        "bboxDiagonal": 12.676064118610785
+      },
+      "bboxVsHigh": {
+        "highSize": [
+          10.803848266601562,
+          3.47869873046875,
+          5.481330871582031
+        ],
+        "highDiagonal": 12.604343312877221,
+        "diagonalDeltaPct": 0.569,
+        "perAxisDelta": [
+          0.0547,
+          0.0136,
+          0.0484
+        ],
+        "perAxisDeltaPct": [
+          0.507,
+          0.39,
+          0.883
+        ],
+        "minDelta": [
+          -0.032,
+          0.0015,
+          -0.0231
+        ],
+        "maxDelta": [
+          0.0228,
+          0.0151,
+          0.0253
+        ]
+      }
+    }
+  ]
+}

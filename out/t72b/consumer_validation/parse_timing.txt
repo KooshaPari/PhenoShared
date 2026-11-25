@@ -1,0 +1,2 @@
+out/t72b/lod_10000/lod_10000.glb parse ms x3: 74, 20, 23
+out/t72b/lod_vox_1000/lod_1000.glb parse ms x3: 6, 7, 14

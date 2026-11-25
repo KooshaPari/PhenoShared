@@ -1,0 +1,14 @@
+=== COL_10000 === zero-length tangents: 1 [8747]
+  vertex 8747 pos -0.97218,1.01567,1.07626 normal 0.2715,0.3624,0.8916 uv 0.007539,0.00754 uv1 0.007539,0.00754 tangentW 1
+    tri 4957 indices [8747,8728,8742] uvDet -1.093e-9 tangentLengths 0.00e+0,1.00e+0,1.00e+0 edgeProduct 2.343e-4
+    referenced by 1 triangle(s)
+=== COL_5000 === zero-length tangents: 1 [2544]
+  vertex 2544 pos 1.32277,1.09731,1.21616 normal 0.0629,-0.86478,0.49819 uv 0.211958,0.008576 uv1 0.211958,0.008576 tangentW 1
+    tri 4426 indices [2527,2544,2523] uvDet -1.664e-11 tangentLengths 1.00e+0,0.00e+0,1.00e+0 edgeProduct 2.645e-5
+    referenced by 1 triangle(s)
+=== VOX_10000 === zero-length tangents: 0 []
+=== VOX_5000 === zero-length tangents: 0 []
+=== VOX_2000 === zero-length tangents: 0 []
+=== VOX_1000 === zero-length tangents: 0 []
+=== VOX_500 === zero-length tangents: 0 []
+=== GLTFPACK_10000 === zero-length tangents: 0 []

@@ -1,0 +1,50 @@
+{
+  "note": "validator run against the pre-fix bytes recovered with git show HEAD:... , before the tangent repair",
+  "run_at": "2026-11-25T11:49:08.028Z",
+  "files": [
+    {
+      "label": "COL_10000",
+      "bytes": 5118292,
+      "numErrors": 1,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "sha256": "8d3a5e0dacb5ed6a42b73046c28af22a5e4208742ef5c9f09a1d0fdcc4df075d",
+      "messages": [
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "ACCESSOR_VECTOR3_NON_UNIT",
+          "message": "Vector3 at accessor indices 34988..34990 is not of unit length: 0.",
+          "severity": 0,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        }
+      ]
+    },
+    {
+      "label": "COL_5000",
+      "bytes": 4097128,
+      "numErrors": 1,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "sha256": "a557d8eb8ce4666745128b3391781d0b9bf7eecf6901990dbde9bd330704fe40",
+      "messages": [
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "ACCESSOR_VECTOR3_NON_UNIT",
+          "message": "Vector3 at accessor indices 10176..10178 is not of unit length: 0.",
+          "severity": 0,
+          "pointer": "/meshes/0/primitives/0/attributes/TANGENT"
+        }
+      ]
+    }
+  ]
+}

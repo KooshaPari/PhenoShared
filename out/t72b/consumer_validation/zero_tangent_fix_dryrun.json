@@ -1,0 +1,100 @@
+{
+  "run_at": "2026-11-25T11:46:05.198Z",
+  "dry_run": true,
+  "files": [
+    {
+      "label": "COL_10000",
+      "file": "out/t72b/lod_10000/lod_10000.glb",
+      "bytes": 5118292,
+      "sha256_before": "8d3a5e0dacb5ed6a42b73046c28af22a5e4208742ef5c9f09a1d0fdcc4df075d",
+      "fixes": [
+        {
+          "vertex": 8747,
+          "before": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            -0.5140493903306647,
+            -0.7285871472374007,
+            0.45267426830021856,
+            1
+          ],
+          "method": "neighbour-average",
+          "triangles": [
+            4957
+          ]
+        }
+      ],
+      "accessorsUnchanged": true,
+      "tangentAccessorChanged": true,
+      "diffBytes": 12,
+      "diffOffsets": [
+        805296,
+        805297,
+        805298,
+        805299,
+        805300,
+        805301,
+        805302,
+        805303,
+        805304,
+        805305,
+        805306,
+        805307
+      ],
+      "jsonChunkUnchanged": true,
+      "sizeUnchanged": true,
+      "sha256_after": "d52dc158def3b1df2bac919546741257ddadeae14b3cafcc0b24b5f4a672be58"
+    },
+    {
+      "label": "COL_5000",
+      "file": "out/t72b/lod_col_5000/lod_5000.glb",
+      "bytes": 4097128,
+      "sha256_before": "a557d8eb8ce4666745128b3391781d0b9bf7eecf6901990dbde9bd330704fe40",
+      "fixes": [
+        {
+          "vertex": 2544,
+          "before": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            0.8445690510714347,
+            0.3120814864725535,
+            0.43509569496075007,
+            1
+          ],
+          "method": "neighbour-average",
+          "triangles": [
+            4426
+          ]
+        }
+      ],
+      "accessorsUnchanged": true,
+      "tangentAccessorChanged": true,
+      "diffBytes": 12,
+      "diffOffsets": [
+        444500,
+        444501,
+        444502,
+        444503,
+        444504,
+        444505,
+        444506,
+        444507,
+        444508,
+        444509,
+        444510,
+        444511
+      ],
+      "jsonChunkUnchanged": true,
+      "sizeUnchanged": true,
+      "sha256_after": "a2d6d9a449eb3195c184f96012f812c8d5f0489c459d19b847168204f087aa43"
+    }
+  ]
+}

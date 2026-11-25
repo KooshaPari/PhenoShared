@@ -1,0 +1,1460 @@
+{
+  "library": "@gltf-transform/core NodeIO + ALL_EXTENSIONS + three meshopt decoder",
+  "node": "v26.12.1",
+  "run_at": "2026-11-25T12:10:23.504Z",
+  "files": [
+    {
+      "label": "COL_10000",
+      "file": "out/t72b/lod_10000/lod_10000.glb",
+      "bytes": 5118292,
+      "parsed": true,
+      "parse_ms": 7,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 9935,
+      "vertices": 16588,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_10000_mesh",
+          "node": "T72B_10000",
+          "mode": 4,
+          "vertices": 16588,
+          "indices": 29805,
+          "triangles": 9935,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 16588,
+              "elementSize": 3,
+              "min": [
+                -5.0073676109313965,
+                -0.4478607177734375,
+                -2.6659622192382812
+              ],
+              "max": [
+                5.8037109375,
+                3.022779703140259,
+                2.815359592437744
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 16588,
+              "elementSize": 3,
+              "min": [
+                -0.9998269081115723,
+                -0.9992203116416931,
+                -1
+              ],
+              "max": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 16588,
+              "elementSize": 2,
+              "min": [
+                0.007539401762187481,
+                0.007539570331573486
+              ],
+              "max": [
+                0.9845139980316162,
+                0.9924606084823608
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 16588,
+              "elementSize": 2,
+              "min": [
+                0.007539401762187481,
+                0.007539570331573486
+              ],
+              "max": [
+                0.9845139980316162,
+                0.9924606084823608
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 16588,
+              "elementSize": 4,
+              "min": [
+                -0.9998999834060669,
+                -1,
+                -1,
+                1
+              ],
+              "max": [
+                0.9998000264167786,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_10000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_10000",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_10000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 4127925,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_10000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 4127925
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.0073676109313965,
+          -0.4478607177734375,
+          -2.6659622192382812
+        ],
+        "max": [
+          5.8037109375,
+          3.022779703140259,
+          2.815359592437744
+        ],
+        "size": [
+          10.811078548431396,
+          3.4706404209136963,
+          5.481321811676025
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.608316823223824
+    },
+    {
+      "label": "COL_5000",
+      "file": "out/t72b/lod_col_5000/lod_5000.glb",
+      "bytes": 4097128,
+      "parsed": true,
+      "parse_ms": 6,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 4937,
+      "vertices": 10049,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_COL_5000_mesh",
+          "node": "T72B_COL_5000",
+          "mode": 4,
+          "vertices": 10049,
+          "indices": 14811,
+          "triangles": 4937,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 10049,
+              "elementSize": 3,
+              "min": [
+                -5.0073676109313965,
+                -0.2929341495037079,
+                -2.672267198562622
+              ],
+              "max": [
+                5.818354606628418,
+                3.022779703140259,
+                2.815396547317505
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 10049,
+              "elementSize": 3,
+              "min": [
+                -0.9996728301048279,
+                -0.9991280436515808,
+                -0.9989109635353088
+              ],
+              "max": [
+                0.9999947547912598,
+                0.9999904632568359,
+                1
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 10049,
+              "elementSize": 2,
+              "min": [
+                0.008466653525829315,
+                0.008466601371765137
+              ],
+              "max": [
+                0.9805447459220886,
+                0.9915333390235901
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 10049,
+              "elementSize": 2,
+              "min": [
+                0.008466653525829315,
+                0.008466601371765137
+              ],
+              "max": [
+                0.9805447459220886,
+                0.9915333390235901
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 10049,
+              "elementSize": 4,
+              "min": [
+                -1,
+                -1,
+                -0.9993000030517578,
+                1
+              ],
+              "max": [
+                0.9998999834060669,
+                0.9995999932289124,
+                0.9998999834060669,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_COL_5000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_COL_5000",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_COL_5000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 3502923,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_COL_5000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 3502923
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.0073676109313965,
+          -0.2929341495037079,
+          -2.672267198562622
+        ],
+        "max": [
+          5.818354606628418,
+          3.022779703140259,
+          2.815396547317505
+        ],
+        "size": [
+          10.825722217559814,
+          3.3157138526439667,
+          5.487663745880127
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.581918505229254
+    },
+    {
+      "label": "VOX_10000",
+      "file": "out/t72b/lod_vox_10000/lod_10000.glb",
+      "bytes": 5147448,
+      "parsed": true,
+      "parse_ms": 9,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 9999,
+      "vertices": 29378,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_VOX_10000_mesh",
+          "node": "T72B_VOX_10000",
+          "mode": 4,
+          "vertices": 29378,
+          "indices": 29997,
+          "triangles": 9999,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 29378,
+              "elementSize": 3,
+              "min": [
+                -5.032111167907715,
+                -0.44631433486938477,
+                -2.689052104949951
+              ],
+              "max": [
+                5.826477527618408,
+                3.0462465286254883,
+                2.840815544128418
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 29378,
+              "elementSize": 3,
+              "min": [
+                -0.9999902248382568,
+                -0.9999990463256836,
+                -0.9999839067459106
+              ],
+              "max": [
+                0.9999899864196777,
+                0.9999997615814209,
+                0.9999862909317017
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 29378,
+              "elementSize": 2,
+              "min": [
+                0.008622674271464348,
+                0.008622705936431885
+              ],
+              "max": [
+                0.9760857820510864,
+                0.9913773536682129
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 29378,
+              "elementSize": 2,
+              "min": [
+                0.008622674271464348,
+                0.008622705936431885
+              ],
+              "max": [
+                0.9760857820510864,
+                0.9913773536682129
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 29378,
+              "elementSize": 4,
+              "min": [
+                -0.9998999834060669,
+                -1,
+                -1,
+                1
+              ],
+              "max": [
+                0.9997000098228455,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_VOX_10000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_10000",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_VOX_10000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 3440433,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_VOX_10000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 3440433
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.032111167907715,
+          -0.44631433486938477,
+          -2.689052104949951
+        ],
+        "max": [
+          5.826477527618408,
+          3.0462465286254883,
+          2.840815544128418
+        ],
+        "size": [
+          10.858588695526123,
+          3.492560863494873,
+          5.529867649078369
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.676212607089994
+    },
+    {
+      "label": "VOX_5000",
+      "file": "out/t72b/lod_vox_5000/lod_5000.glb",
+      "bytes": 3763976,
+      "parsed": true,
+      "parse_ms": 7,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 4998,
+      "vertices": 14713,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_VOX_5000_mesh",
+          "node": "T72B_VOX_5000",
+          "mode": 4,
+          "vertices": 14713,
+          "indices": 14994,
+          "triangles": 4998,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 14713,
+              "elementSize": 3,
+              "min": [
+                -5.007497310638428,
+                -0.4445408284664154,
+                -2.68424654006958
+              ],
+              "max": [
+                5.824060440063477,
+                3.021348237991333,
+                2.840815544128418
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 14713,
+              "elementSize": 3,
+              "min": [
+                -0.9999985694885254,
+                -0.9999939203262329,
+                -0.9999963045120239
+              ],
+              "max": [
+                0.999995231628418,
+                0.9999916553497314,
+                0.9999932050704956
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 14713,
+              "elementSize": 2,
+              "min": [
+                0.010171354748308659,
+                0.024679124355316162
+              ],
+              "max": [
+                0.9898285269737244,
+                0.9898286461830139
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 14713,
+              "elementSize": 2,
+              "min": [
+                0.010171354748308659,
+                0.024679124355316162
+              ],
+              "max": [
+                0.9898285269737244,
+                0.9898286461830139
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 14713,
+              "elementSize": 4,
+              "min": [
+                -0.9998999834060669,
+                -1,
+                -1,
+                1
+              ],
+              "max": [
+                0.9993000030517578,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_VOX_5000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_5000",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_VOX_5000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 2908222,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_VOX_5000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 2908222
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.007497310638428,
+          -0.4445408284664154,
+          -2.68424654006958
+        ],
+        "max": [
+          5.824060440063477,
+          3.021348237991333,
+          2.840815544128418
+        ],
+        "size": [
+          10.831557750701904,
+          3.4658890664577484,
+          5.525062084197998
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.643628488769519
+    },
+    {
+      "label": "VOX_2000",
+      "file": "out/t72b/lod_vox_2000/lod_2000.glb",
+      "bytes": 2897656,
+      "parsed": true,
+      "parse_ms": 3,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 1998,
+      "vertices": 5906,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_VOX_2000_mesh",
+          "node": "T72B_VOX_2000",
+          "mode": 4,
+          "vertices": 5906,
+          "indices": 5994,
+          "triangles": 1998,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 5906,
+              "elementSize": 3,
+              "min": [
+                -5.010874271392822,
+                -0.44725722074508667,
+                -2.676568031311035
+              ],
+              "max": [
+                5.8170294761657715,
+                3.024777412414551,
+                2.83249568939209
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 5906,
+              "elementSize": 3,
+              "min": [
+                -0.9999374747276306,
+                -0.9999215006828308,
+                -0.9999978542327881
+              ],
+              "max": [
+                0.9999926090240479,
+                0.9999529123306274,
+                0.9999810457229614
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 5906,
+              "elementSize": 2,
+              "min": [
+                0.011822810396552086,
+                0.01449805498123169
+              ],
+              "max": [
+                0.9881771206855774,
+                0.9881771802902222
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 5906,
+              "elementSize": 2,
+              "min": [
+                0.011822810396552086,
+                0.01449805498123169
+              ],
+              "max": [
+                0.9881771206855774,
+                0.9881771802902222
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 5906,
+              "elementSize": 4,
+              "min": [
+                -1,
+                -1,
+                -1,
+                1
+              ],
+              "max": [
+                0.9998999834060669,
+                1,
+                0.9997000098228455,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_VOX_2000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_2000",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_VOX_2000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 2553104,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_VOX_2000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 2553104
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.010874271392822,
+          -0.44725722074508667,
+          -2.676568031311035
+        ],
+        "max": [
+          5.8170294761657715,
+          3.024777412414551,
+          2.83249568939209
+        ],
+        "size": [
+          10.827903747558594,
+          3.4720346331596375,
+          5.509063720703125
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.635201111934103
+    },
+    {
+      "label": "VOX_1000",
+      "file": "out/t72b/lod_vox_1000/lod_1000.glb",
+      "bytes": 3188724,
+      "parsed": true,
+      "parse_ms": 4,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 998,
+      "vertices": 2910,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_VOX_1000_mesh",
+          "node": "T72B_VOX_1000",
+          "mode": 4,
+          "vertices": 2910,
+          "indices": 2994,
+          "triangles": 998,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 2910,
+              "elementSize": 3,
+              "min": [
+                -5.056529521942139,
+                -0.39841923117637634,
+                -2.690084218978882
+              ],
+              "max": [
+                5.877481937408447,
+                3.079758644104004,
+                2.888078451156616
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 2910,
+              "elementSize": 3,
+              "min": [
+                -0.999724805355072,
+                -0.9999977350234985,
+                -0.9999616146087646
+              ],
+              "max": [
+                0.9986373782157898,
+                0.9999661445617676,
+                0.9994378089904785
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 2910,
+              "elementSize": 2,
+              "min": [
+                0.012552449479699135,
+                0.012552380561828613
+              ],
+              "max": [
+                0.9869910478591919,
+                0.9874475598335266
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 2910,
+              "elementSize": 2,
+              "min": [
+                0.012552449479699135,
+                0.012552380561828613
+              ],
+              "max": [
+                0.9869910478591919,
+                0.9874475598335266
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 2910,
+              "elementSize": 4,
+              "min": [
+                -0.9929999709129333,
+                -1,
+                -1,
+                1
+              ],
+              "max": [
+                0.9991999864578247,
+                1,
+                0.9721999764442444,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_VOX_1000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_1000",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_VOX_1000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 3017949,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_VOX_1000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 3017949
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.056529521942139,
+          -0.39841923117637634,
+          -2.690084218978882
+        ],
+        "max": [
+          5.877481937408447,
+          3.079758644104004,
+          2.888078451156616
+        ],
+        "size": [
+          10.934011459350586,
+          3.4781778752803802,
+          5.578162670135498
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.757986780828434
+    },
+    {
+      "label": "VOX_500",
+      "file": "out/t72b/lod_vox_500/lod_500.glb",
+      "bytes": 3359916,
+      "parsed": true,
+      "parse_ms": 5,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 498,
+      "vertices": 1404,
+      "primitiveDetails": [
+        {
+          "mesh": "T72B_VOX_500_mesh",
+          "node": "T72B_VOX_500",
+          "mode": 4,
+          "vertices": 1404,
+          "indices": 1494,
+          "triangles": 498,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 1404,
+              "elementSize": 3,
+              "min": [
+                -5.027343273162842,
+                -0.39841923117637634,
+                -2.690084218978882
+              ],
+              "max": [
+                5.877481937408447,
+                3.0369744300842285,
+                2.8806986808776855
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 1404,
+              "elementSize": 3,
+              "min": [
+                -0.9990860819816589,
+                -0.9999418258666992,
+                -0.9992141723632812
+              ],
+              "max": [
+                0.9999960660934448,
+                0.999690592288971,
+                0.999951958656311
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 1404,
+              "elementSize": 2,
+              "min": [
+                0.012098558247089386,
+                0.015803098678588867
+              ],
+              "max": [
+                0.987901508808136,
+                0.9879014492034912
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 1404,
+              "elementSize": 2,
+              "min": [
+                0.012098558247089386,
+                0.015803098678588867
+              ],
+              "max": [
+                0.987901508808136,
+                0.9879014492034912
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5126,
+              "normalized": false,
+              "count": 1404,
+              "elementSize": 4,
+              "min": [
+                -0.992900013923645,
+                -1,
+                -1,
+                1
+              ],
+              "max": [
+                0.9968000054359436,
+                1,
+                0.9878000020980835,
+                1
+              ]
+            }
+          ],
+          "material": "mat_T72B_VOX_500"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_500",
+          "baseColorFactor": [
+            0.6200000047683716,
+            0.6299999952316284,
+            0.6499999761581421,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_VOX_500_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 3276481,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_VOX_500_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 3276481
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.027343273162842,
+          -0.39841923117637634,
+          -2.690084218978882
+        ],
+        "max": [
+          5.877481937408447,
+          3.0369744300842285,
+          2.8806986808776855
+        ],
+        "size": [
+          10.904825210571289,
+          3.435393661260605,
+          5.570782899856567
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.718127401401318
+    },
+    {
+      "label": "GLTFPACK_10000",
+      "file": "out/t72b/gltfpack/t72b_10k.glb",
+      "bytes": 3800924,
+      "parsed": true,
+      "parse_ms": 21,
+      "asset": {
+        "generator": "glTF-Transform v4.5.1",
+        "version": "2.0"
+      },
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_transform"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "meshInstances": 1,
+      "primitives": 1,
+      "triangles": 9999,
+      "vertices": 29221,
+      "primitiveDetails": [
+        {
+          "mesh": "",
+          "node": "",
+          "mode": 4,
+          "vertices": 29221,
+          "indices": 29997,
+          "triangles": 9999,
+          "attributes": [
+            {
+              "semantic": "POSITION",
+              "type": "VEC3",
+              "componentType": 5123,
+              "normalized": false,
+              "count": 29221,
+              "elementSize": 3,
+              "min": [
+                0,
+                0,
+                0
+              ],
+              "max": [
+                16383,
+                5269,
+                8343
+              ]
+            },
+            {
+              "semantic": "NORMAL",
+              "type": "VEC3",
+              "componentType": 5120,
+              "normalized": true,
+              "count": 29221,
+              "elementSize": 3,
+              "min": [
+                -127,
+                -127,
+                -127
+              ],
+              "max": [
+                127,
+                127,
+                127
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_0",
+              "type": "VEC2",
+              "componentType": 5123,
+              "normalized": true,
+              "count": 29221,
+              "elementSize": 2,
+              "min": [
+                0,
+                0
+              ],
+              "max": [
+                4095,
+                4095
+              ]
+            },
+            {
+              "semantic": "TEXCOORD_1",
+              "type": "VEC2",
+              "componentType": 5123,
+              "normalized": true,
+              "count": 29221,
+              "elementSize": 2,
+              "min": [
+                0,
+                0
+              ],
+              "max": [
+                4095,
+                4095
+              ]
+            },
+            {
+              "semantic": "TANGENT",
+              "type": "VEC4",
+              "componentType": 5120,
+              "normalized": true,
+              "count": 29221,
+              "elementSize": 4,
+              "min": [
+                -127,
+                -127,
+                -127,
+                127
+              ],
+              "max": [
+                127,
+                127,
+                127,
+                127
+              ]
+            }
+          ],
+          "material": "mat_T72B_VOX_10000"
+        }
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_10000",
+          "baseColorFactor": [
+            0.620000005,
+            0.629999995,
+            0.649999976,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000012,
+          "baseColorTexture": null,
+          "normalTexture": {
+            "texture": "T72B_VOX_10000_normal",
+            "mimeType": "image/png",
+            "texCoord": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "imageBytes": 3440433,
+            "source": "bufferView",
+            "scale": 1
+          },
+          "emissiveTexture": null,
+          "occlusionTexture": null,
+          "metallicRoughnessTexture": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "T72B_VOX_10000_normal",
+          "mimeType": "image/png",
+          "uri": null,
+          "imageBytes": 3440433
+        }
+      ],
+      "externalUris": [],
+      "selfContained": true,
+      "dependencyCount": 0,
+      "bboxAccessorAabb": {
+        "min": [
+          -5.03211117,
+          -0.446314335,
+          -2.6890521
+        ],
+        "max": [
+          5.826478008002999,
+          3.045958531929,
+          2.8406561043629996
+        ],
+        "size": [
+          10.858589178003,
+          3.492272866929,
+          5.529708204363
+        ]
+      },
+      "bboxDiagonalAccessorAabb": 12.676064118610785
+    }
+  ],
+  "high_source": {
+    "file": "assets/sketchfab/t72b_tank_only.glb",
+    "method": "glTF-Transform POSITION accessor min/max x world matrix, per primitive",
+    "bbox": {
+      "min": [
+        -5.0001373291015625,
+        -0.4478607177734375,
+        -2.6659622192382812
+      ],
+      "max": [
+        5.8037109375,
+        3.0308380126953125,
+        2.81536865234375
+      ],
+      "size": [
+        10.803848266601562,
+        3.47869873046875,
+        5.481330871582031
+      ]
+    },
+    "diagonal": 12.604343312877221
+  }
+}

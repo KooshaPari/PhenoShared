@@ -1,0 +1,8 @@
+COL_10000       file=5118292 image=4127925 imageShare=80.7% binMinusImage=988543 duplicateUV0Bytes=132704 duplicateUV0Share=2.6%
+COL_5000        file=4097128 image=3502923 imageShare=85.5% binMinusImage=592369 duplicateUV0Bytes=80392 duplicateUV0Share=2.0%
+VOX_10000       file=5147448 image=3440433 imageShare=66.8% binMinusImage=1705167 duplicateUV0Bytes=235024 duplicateUV0Share=4.6%
+VOX_5000        file=3763976 image=2908222 imageShare=77.3% binMinusImage=853918 duplicateUV0Bytes=117704 duplicateUV0Share=3.1%
+VOX_2000        file=2897656 image=2553104 imageShare=88.1% binMinusImage=342724 duplicateUV0Bytes=47248 duplicateUV0Share=1.6%
+VOX_1000        file=3188724 image=3017949 imageShare=94.6% binMinusImage=168951 duplicateUV0Bytes=23280 duplicateUV0Share=0.7%
+VOX_500         file=3359916 image=3276481 imageShare=97.5% binMinusImage=81615 duplicateUV0Bytes=11232 duplicateUV0Share=0.3%
+GLTFPACK_10000  file=3800924 image=3440433 imageShare=90.5% binMinusImage=357459 duplicateUV0Bytes=233768 duplicateUV0Share=6.2%

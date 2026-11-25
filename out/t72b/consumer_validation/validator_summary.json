@@ -1,0 +1,466 @@
+{
+  "validator": "gltf-validator 2.0.0-dev.3.10",
+  "node": "v26.12.1",
+  "run_at": "2026-11-25T12:10:20.703Z",
+  "files": [
+    {
+      "label": "COL_10000",
+      "file": "out/t72b/lod_10000/lod_10000.glb",
+      "bytes": 5118292,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 5116468
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 16588,
+        "totalTriangleCount": 9935,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "COL_5000",
+      "file": "out/t72b/lod_col_5000/lod_5000.glb",
+      "bytes": 4097128,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 4095292
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 10049,
+        "totalTriangleCount": 4937,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "VOX_10000",
+      "file": "out/t72b/lod_vox_10000/lod_10000.glb",
+      "bytes": 5147448,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 5145600
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 29378,
+        "totalTriangleCount": 9999,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "VOX_5000",
+      "file": "out/t72b/lod_vox_5000/lod_5000.glb",
+      "bytes": 3763976,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 3762140
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 14713,
+        "totalTriangleCount": 4998,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "VOX_2000",
+      "file": "out/t72b/lod_vox_2000/lod_2000.glb",
+      "bytes": 2897656,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 2895828
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 5906,
+        "totalTriangleCount": 1998,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "VOX_1000",
+      "file": "out/t72b/lod_vox_1000/lod_1000.glb",
+      "bytes": 3188724,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 3186900
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 2910,
+        "totalTriangleCount": 998,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "VOX_500",
+      "file": "out/t72b/lod_vox_500/lod_500.glb",
+      "bytes": 3359916,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 3358096
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 1404,
+        "totalTriangleCount": 498,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    },
+    {
+      "label": "GLTFPACK_10000",
+      "file": "out/t72b/gltfpack/t72b_10k.glb",
+      "bytes": 3800924,
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 2,
+      "numHints": 0,
+      "truncated": false,
+      "validatorInfo": {
+        "version": "2.0",
+        "generator": "gltfpack 1.3",
+        "extensionsUsed": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression",
+          "KHR_texture_transform"
+        ],
+        "extensionsRequired": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 3797892
+          },
+          {
+            "pointer": "/buffers/1",
+            "mimeType": "application/gltf-buffer"
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 2048,
+              "height": 2048,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 1,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 1,
+        "totalVertexCount": 29221,
+        "totalTriangleCount": 9999,
+        "maxUVs": 2,
+        "maxInfluences": 0,
+        "maxAttributes": 5
+      },
+      "messages": [
+        {
+          "severity": "info",
+          "code": "UNSUPPORTED_EXTENSION",
+          "pointer": "/extensionsUsed/1",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'."
+        },
+        {
+          "severity": "info",
+          "code": "UNUSED_OBJECT",
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0",
+          "message": "This object may be unused."
+        }
+      ]
+    }
+  ]
+}
