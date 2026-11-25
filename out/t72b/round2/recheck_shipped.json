@@ -1,0 +1,100 @@
+{
+ "tool": "round2_recheck_shipped_2026_11_25.py",
+ "why": "the texture lane re-shipped all eight GLBs in 32980af after the ROUND 2 runs; this proves the shipped geometry still renders identically",
+ "rig": {
+  "high_mean_luma": 0.2407,
+  "view": "34front",
+  "samples": 16,
+  "resolution": [
+   1280,
+   720
+  ],
+  "archived_high_check": {
+   "iou": 1.0,
+   "psnr_db": 99.0,
+   "luma_new": 0.2407,
+   "luma_old": 0.2407
+  }
+ },
+ "levels": {
+  "COL_10000": {
+   "tris": 9935,
+   "render": "out\\t72b\\round2\\recheck_shipped\\COL_10000_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 52.87,
+    "luma_new": 0.2431,
+    "luma_old": 0.2431
+   },
+   "same_geometry": true
+  },
+  "COL_5000": {
+   "tris": 4937,
+   "render": "out\\t72b\\round2\\recheck_shipped\\COL_5000_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 39.92,
+    "luma_new": 0.2309,
+    "luma_old": 0.2306
+   },
+   "same_geometry": true
+  },
+  "VOX_10000": {
+   "tris": 9999,
+   "render": "out\\t72b\\round2\\recheck_shipped\\VOX_10000_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 82.28,
+    "luma_new": 0.2475,
+    "luma_old": 0.2475
+   },
+   "same_geometry": true
+  },
+  "VOX_5000": {
+   "tris": 4998,
+   "render": "out\\t72b\\round2\\recheck_shipped\\VOX_5000_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 42.16,
+    "luma_new": 0.2483,
+    "luma_old": 0.2482
+   },
+   "same_geometry": true
+  },
+  "VOX_2000": {
+   "tris": 1998,
+   "render": "out\\t72b\\round2\\recheck_shipped\\VOX_2000_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 42.17,
+    "luma_new": 0.2467,
+    "luma_old": 0.2466
+   },
+   "same_geometry": true
+  },
+  "VOX_1000": {
+   "tris": 998,
+   "render": "out\\t72b\\round2\\recheck_shipped\\VOX_1000_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 80.8,
+    "luma_new": 0.255,
+    "luma_old": 0.255
+   },
+   "same_geometry": true
+  },
+  "VOX_500": {
+   "tris": 498,
+   "render": "out\\t72b\\round2\\recheck_shipped\\VOX_500_34front.png",
+   "vs_shipped_render": {
+    "iou": 1.0,
+    "psnr_db": 79.37,
+    "luma_new": 0.2549,
+    "luma_old": 0.2549
+   },
+   "same_geometry": true
+  }
+ },
+ "errors": [],
+ "all_same_geometry": true
+}

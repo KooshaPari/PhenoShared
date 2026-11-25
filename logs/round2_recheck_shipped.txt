@@ -1,0 +1,72 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+04:59:54 | INFO: Data are loaded, start creating Blender stuff
+04:59:54 | INFO: Blender create Mesh node Model_material2_0
+05:00:00 | INFO: glTF import finished in 5.95s
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\round2_recheck_shipped_2026_11_25.py:70: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:21.438  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\HIGH_34front.png'
+Warning: No mesh data to join
+[dlod   20.18s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\HIGH_34front.png (8.9s)
+[   20.2s] HIGH luma 0.2407
+[   20.6s] HIGH vs archived: {'iou': 1.0, 'psnr_db': 99.0, 'luma_new': 0.2407, 'luma_old': 0.2407}
+05:00:14 | INFO: Data are loaded, start creating Blender stuff
+05:00:14 | INFO: Blender create Mesh node T72B_10000_mesh
+05:00:14 | INFO: glTF import finished in 0.10s
+00:27.531  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\COL_10000_34front.png'
+Warning: No mesh data to join
+[dlod   26.28s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\COL_10000_34front.png (5.6s)
+[   27.2s] COL_10000 tris=9935 {'iou': 1.0, 'psnr_db': 52.87, 'luma_new': 0.2431, 'luma_old': 0.2431}
+KCODE_PROGRESS {"current": 1, "total": 7, "message": "COL_10000"}
+05:00:21 | INFO: Data are loaded, start creating Blender stuff
+05:00:21 | INFO: Blender create Mesh node T72B_COL_5000_mesh
+05:00:21 | INFO: glTF import finished in 0.07s
+00:34.484  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\COL_5000_34front.png'
+Warning: No mesh data to join
+[dlod   33.22s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\COL_5000_34front.png (6.0s)
+[   33.7s] COL_5000 tris=4937 {'iou': 1.0, 'psnr_db': 39.92, 'luma_new': 0.2309, 'luma_old': 0.2306}
+KCODE_PROGRESS {"current": 2, "total": 7, "message": "COL_5000"}
+05:00:27 | INFO: Data are loaded, start creating Blender stuff
+05:00:27 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+05:00:27 | INFO: glTF import finished in 0.18s
+00:40.766  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_10000_34front.png'
+Warning: No mesh data to join
+[dlod   39.50s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_10000_34front.png (5.7s)
+[   40.1s] VOX_10000 tris=9999 {'iou': 1.0, 'psnr_db': 82.28, 'luma_new': 0.2475, 'luma_old': 0.2475}
+KCODE_PROGRESS {"current": 3, "total": 7, "message": "VOX_10000"}
+05:00:34 | INFO: Data are loaded, start creating Blender stuff
+05:00:34 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+05:00:34 | INFO: glTF import finished in 0.09s
+00:47.016  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_5000_34front.png'
+Warning: No mesh data to join
+[dlod   45.75s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_5000_34front.png (5.6s)
+[   46.3s] VOX_5000 tris=4998 {'iou': 1.0, 'psnr_db': 42.16, 'luma_new': 0.2483, 'luma_old': 0.2482}
+KCODE_PROGRESS {"current": 4, "total": 7, "message": "VOX_5000"}
+05:00:40 | INFO: Data are loaded, start creating Blender stuff
+05:00:40 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+05:00:40 | INFO: glTF import finished in 0.04s
+00:52.859  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_2000_34front.png'
+Warning: No mesh data to join
+[dlod   51.61s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_2000_34front.png (5.2s)
+[   51.9s] VOX_2000 tris=1998 {'iou': 1.0, 'psnr_db': 42.17, 'luma_new': 0.2467, 'luma_old': 0.2466}
+KCODE_PROGRESS {"current": 5, "total": 7, "message": "VOX_2000"}
+05:00:45 | INFO: Data are loaded, start creating Blender stuff
+05:00:45 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+05:00:45 | INFO: glTF import finished in 0.02s
+00:58.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_1000_34front.png'
+Warning: No mesh data to join
+[dlod   57.28s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_1000_34front.png (5.4s)
+[   57.5s] VOX_1000 tris=998 {'iou': 1.0, 'psnr_db': 80.8, 'luma_new': 0.255, 'luma_old': 0.255}
+KCODE_PROGRESS {"current": 6, "total": 7, "message": "VOX_1000"}
+05:00:51 | INFO: Data are loaded, start creating Blender stuff
+05:00:51 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+05:00:51 | INFO: glTF import finished in 0.01s
+01:04.859  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_500_34front.png'
+Warning: No mesh data to join
+[dlod   63.60s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\recheck_shipped\VOX_500_34front.png (6.0s)
+[   63.9s] VOX_500 tris=498 {'iou': 1.0, 'psnr_db': 79.37, 'luma_new': 0.2549, 'luma_old': 0.2549}
+KCODE_PROGRESS {"current": 7, "total": 7, "message": "VOX_500"}
+[   63.9s] all_same_geometry=True
+RECHECK_OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

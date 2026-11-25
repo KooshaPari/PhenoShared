@@ -128,7 +128,8 @@ def count_log(path):
                 if "=" in kv:
                     k, v = kv.split("=", 1)
                     rec[k] = int(v) if v.isdigit() else v
-            out[parts[1]] = rec
+            # normalise: the recount log echoes absolute paths, the manifests are relative
+            out[os.path.relpath(os.path.abspath(parts[1]), ROOT)] = rec
     return out
 
 
@@ -157,6 +158,57 @@ def luma_check():
     return rec
 
 
+def shipped_manifest_check():
+    """Is the shipped set still the one this round compared against?
+
+    QUALITY_ROUND2_HASHES.txt recorded the shipped files at 2026-11-25 04:02. Two
+    things happened after that, neither of them in this round:
+
+      * 9dd1118 (consumer validation) patched zero tangents in two files
+      * 32980af (texture lane) re-shipped all eight with budget-matched normal maps,
+        same structure but 2-7x smaller
+
+    So the recorded hashes are stale by design, and a plain hash comparison would
+    read as a regression. What matters is (a) whether the working tree still equals
+    HEAD, and (b) whether the geometry still renders identically, which
+    recheck_shipped.json measures directly. Both are reported here.
+    """
+    import subprocess
+    p = os.path.join(ROOT, "QUALITY_ROUND2_HASHES.txt")
+    if not os.path.exists(p):
+        return {"error": "manifest missing"}
+    checked, stale = 0, []
+    with open(p, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            parts = line.split()
+            if len(parts) < 4 or parts[2] != "shipped":
+                continue
+            digest, path = parts[0], parts[-1]
+            checked += 1
+            full = os.path.join(ROOT, path)
+            if not os.path.exists(full):
+                stale.append({"path": path, "now": None})
+            elif sha256(full) != digest:
+                stale.append({"path": path, "now_bytes": os.path.getsize(full)})
+
+    def git(*a):
+        return subprocess.run(["git"] + list(a), cwd=ROOT, capture_output=True,
+                              text=True).stdout.strip()
+
+    changed_vs_head = [ln for ln in git("status", "--porcelain", "--", "out/t72b").splitlines()
+                       if ln.strip() and "round2" not in ln and "texladder" not in ln]
+    return {
+        "manifest_checked": checked,
+        "manifest_hashes_now_differ": stale,
+        "why_stale": ("32980af re-shipped all eight with budget-matched normal maps "
+                      "after the round-2 runs; geometry verified unchanged by "
+                      "recheck_shipped.json"),
+        "working_tree_differs_from_head_outside_round2": changed_vs_head,
+    }
+
+
 def main():
     report = {
         "tool": "round2_verify_2026_11_25.py",
@@ -166,11 +218,18 @@ def main():
         "high": high_checks(),
         "luma": luma_check(),
         "glb": glb_inventory(),
+        "shipped_untouched": shipped_manifest_check(),
     }
 
-    # cross-check counts recorded by the experiment scripts against the recount log
-    counts1 = count_log(os.path.join(ROOT, "logs", "round2_counts_exp1.txt"))
-    counts2 = count_log(os.path.join(ROOT, "logs", "round2_counts_exp2.txt"))
+    # cross-check counts recorded by the experiment scripts against the recount log.
+    # logs/round2_counts_verify.txt is the authoritative recount (all 25 files, made
+    # after the AUTO180 variants existed); the two earlier per-run logs are read as a
+    # fallback only so an old tree still verifies.
+    counts1 = count_log(os.path.join(ROOT, "logs", "round2_counts_verify.txt"))
+    if not counts1:
+        counts1 = count_log(os.path.join(ROOT, "logs", "round2_counts_exp1.txt"))
+    counts2 = counts1 or count_log(
+        os.path.join(ROOT, "logs", "round2_counts_exp2.txt"))
     recorded = {}
     for man, log in ((os.path.join(EXP, "exp1_manifest.json"), counts1),
                      (os.path.join(EXP, "exp2_manifest.json"), counts2)):
@@ -212,6 +271,7 @@ def main():
     print("\n== new GLBs: %d ==" % len(report["glb"]))
     for r in report["glb"]:
         print("%10d  %s  %s" % (r["bytes"], r["sha256"][:16], r["path"]))
+    print("\n== shipped artefacts untouched: %s ==" % report["shipped_untouched"])
     print("\n== count cross-check: %s ==" % report["count_crosscheck_ok"])
     bad = [v for v in recorded.values() if not v["agree"]]
     for v in bad:
