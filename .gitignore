@@ -61,3 +61,10 @@ out/**/lod_*/*.fbx
 # Data Transfer bake used by the normal-map repair - and stays tracked.
 out/**/lod_*/tex/*_normal.png
 
+# --- ROUND 2 (2026-11-25) ---------------------------------------------------
+# The two intermediate GLBs the external simplifier reads. 23 MB, written once by
+# the top of pipeline/round2_exp1_meshopt_2026_11_25.py from the same cleaned
+# source the collapse path uses, and regenerable from it. Everything downstream
+# (parts/, lod_<mode>_<T>/lod_<T>.glb, renders, JSON) stays tracked.
+out/t72b/round2/meshopt/src/
+
