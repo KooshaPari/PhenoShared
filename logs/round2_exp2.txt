@@ -1,0 +1,380 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+03:33:15 | INFO: Data are loaded, start creating Blender stuff
+03:33:15 | INFO: Blender create Mesh node Model_material2_0
+03:33:20 | INFO: glTF import finished in 5.44s
+Warning: No mesh data to join
+[    5.8s] HIGH tris=1300098
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\round2_exp2_normals_2026_11_25.py:113: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:15.593  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_34front.png'
+[dlod   14.56s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_34front.png (5.7s)
+00:21.140  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_side.png'
+[dlod   20.12s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_side.png (5.6s)
+00:26.703  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_rear.png'
+[dlod   25.68s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_rear.png (5.6s)
+00:32.234  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_barrel.png'
+[dlod   31.21s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\HIGH_barrel.png (5.5s)
+[   31.2s] HIGH luma 0.2407 (lights frozen)
+[   31.3s] RIG CHECK new HIGH vs archived HIGH: iou=1.000000 psnr=99.0 dB luma 0.2407 vs 0.2407
+03:33:46 | INFO: Data are loaded, start creating Blender stuff
+03:33:46 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+03:33:46 | INFO: glTF import finished in 0.12s
+00:37.500  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_34front.png'
+Warning: No mesh data to join
+[dlod   36.47s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_34front.png (5.0s)
+00:42.750  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_side.png'
+[dlod   41.72s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_side.png (5.2s)
+00:47.781  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_rear.png'
+[dlod   46.76s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_rear.png (5.0s)
+00:53.187  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_barrel.png'
+[dlod   52.16s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_CTL_barrel.png (5.4s)
+[   52.6s] T72B_VOX_10000_CTL tris=9999/9999 verts=29378/29378
+03:34:07 | INFO: Data are loaded, start creating Blender stuff
+03:34:07 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+03:34:07 | INFO: glTF import finished in 0.14s
+00:59.390  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_34front.png'
+Warning: No mesh data to join
+Info: Removed 24463 vertices
+[dlod   58.37s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_34front.png (5.5s)
+01:04.828  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_side.png'
+[dlod   63.80s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_side.png (5.4s)
+01:10.031  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_rear.png'
+[dlod   69.00s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_rear.png (5.2s)
+01:15.140  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_barrel.png'
+[dlod   74.11s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO30_barrel.png (5.1s)
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+03:34:29 | INFO: Starting glTF 2.0 export
+03:34:29 | INFO: Extracting primitive: T72B_VOX_10000_mesh.001
+03:34:29 | INFO: Primitives created: 1
+03:34:29 | INFO: Finished glTF 2.0 export in 0.03953981399536133 s
+
+[   74.2s] T72B_VOX_10000_AUTO30 tris=9999/9999 verts=4915/29378
+03:34:29 | INFO: Data are loaded, start creating Blender stuff
+03:34:29 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+03:34:29 | INFO: glTF import finished in 0.16s
+01:20.546  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_34front.png'
+Warning: No mesh data to join
+Info: Removed 24463 vertices
+[dlod   79.52s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_34front.png (5.0s)
+01:25.906  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_side.png'
+[dlod   84.88s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_side.png (5.4s)
+01:30.734  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_rear.png'
+[dlod   89.70s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_rear.png (4.8s)
+01:36.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_barrel.png'
+[dlod   95.63s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_AUTO180_barrel.png (5.9s)
+03:34:50 | INFO: Starting glTF 2.0 export
+03:34:50 | INFO: Extracting primitive: T72B_VOX_10000_mesh.002
+03:34:50 | INFO: Primitives created: 1
+03:34:50 | INFO: Finished glTF 2.0 export in 0.041062355041503906 s
+
+[   95.7s] T72B_VOX_10000_AUTO180 tris=9999/9999 verts=4915/29378
+03:34:50 | INFO: Data are loaded, start creating Blender stuff
+03:34:50 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+03:34:51 | INFO: glTF import finished in 0.19s
+01:43.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_34front.png'
+Warning: No mesh data to join
+Info: Removed 24463 vertices
+[dlod  102.62s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_34front.png (5.4s)
+01:49.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_side.png'
+[dlod  108.34s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_side.png (5.7s)
+01:54.578  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_rear.png'
+[dlod  113.55s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_rear.png (5.2s)
+02:00.375  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_barrel.png'
+[dlod  119.35s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_10000_XFER_barrel.png (5.8s)
+03:35:14 | INFO: Starting glTF 2.0 export
+03:35:14 | INFO: Extracting primitive: T72B_VOX_10000_mesh.003
+03:35:14 | INFO: Primitives created: 1
+03:35:14 | INFO: Finished glTF 2.0 export in 0.044376373291015625 s
+
+[  119.4s] T72B_VOX_10000_XFER tris=9999/9999 verts=4915/29378
+KCODE_PROGRESS {"percent": 20, "message": "vox_10000 normals"}
+03:35:14 | INFO: Data are loaded, start creating Blender stuff
+03:35:14 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+03:35:14 | INFO: glTF import finished in 0.08s
+02:06.000  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_34front.png'
+Warning: No mesh data to join
+[dlod  124.98s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_34front.png (5.5s)
+02:11.921  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_side.png'
+[dlod  130.90s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_side.png (5.9s)
+02:17.281  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_rear.png'
+[dlod  136.26s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_rear.png (5.4s)
+02:22.671  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_barrel.png'
+[dlod  141.65s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_CTL_barrel.png (5.4s)
+[  142.2s] T72B_VOX_5000_CTL tris=4998/4998 verts=14713/14713
+03:35:37 | INFO: Data are loaded, start creating Blender stuff
+03:35:37 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+03:35:37 | INFO: glTF import finished in 0.11s
+02:29.734  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_34front.png'
+Warning: No mesh data to join
+Info: Removed 12324 vertices
+[dlod  148.70s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_34front.png (6.3s)
+02:35.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_side.png'
+[dlod  154.61s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_side.png (5.9s)
+02:40.609  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_rear.png'
+[dlod  159.58s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_rear.png (5.0s)
+02:46.656  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_barrel.png'
+[dlod  165.64s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO30_barrel.png (6.1s)
+03:36:00 | INFO: Starting glTF 2.0 export
+03:36:00 | INFO: Extracting primitive: T72B_VOX_5000_mesh.001
+03:36:00 | INFO: Primitives created: 1
+03:36:00 | INFO: Finished glTF 2.0 export in 0.04249405860900879 s
+
+[  165.7s] T72B_VOX_5000_AUTO30 tris=4998/4998 verts=2389/14713
+03:36:00 | INFO: Data are loaded, start creating Blender stuff
+03:36:00 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+03:36:01 | INFO: glTF import finished in 0.13s
+02:52.921  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_34front.png'
+Warning: No mesh data to join
+Info: Removed 12324 vertices
+[dlod  171.90s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_34front.png (5.9s)
+02:59.453  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_side.png'
+[dlod  178.44s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_side.png (6.5s)
+03:06.390  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_rear.png'
+[dlod  185.37s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_rear.png (6.9s)
+03:12.546  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_barrel.png'
+[dlod  191.52s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_AUTO180_barrel.png (6.2s)
+03:36:26 | INFO: Starting glTF 2.0 export
+03:36:26 | INFO: Extracting primitive: T72B_VOX_5000_mesh.002
+03:36:26 | INFO: Primitives created: 1
+03:36:26 | INFO: Finished glTF 2.0 export in 0.025860309600830078 s
+
+[  191.6s] T72B_VOX_5000_AUTO180 tris=4998/4998 verts=2389/14713
+03:36:26 | INFO: Data are loaded, start creating Blender stuff
+03:36:26 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+03:36:26 | INFO: glTF import finished in 0.12s
+03:18.562  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_34front.png'
+Warning: No mesh data to join
+Info: Removed 12324 vertices
+[dlod  197.54s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_34front.png (5.4s)
+03:23.968  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_side.png'
+[dlod  202.95s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_side.png (5.4s)
+03:29.015  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_rear.png'
+[dlod  207.99s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_rear.png (5.0s)
+03:34.609  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_barrel.png'
+[dlod  213.58s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_5000_XFER_barrel.png (5.6s)
+03:36:48 | INFO: Starting glTF 2.0 export
+03:36:48 | INFO: Extracting primitive: T72B_VOX_5000_mesh.003
+03:36:48 | INFO: Primitives created: 1
+03:36:48 | INFO: Finished glTF 2.0 export in 0.02712702751159668 s
+
+[  213.6s] T72B_VOX_5000_XFER tris=4998/4998 verts=2389/14713
+KCODE_PROGRESS {"percent": 40, "message": "vox_5000 normals"}
+03:36:48 | INFO: Data are loaded, start creating Blender stuff
+03:36:48 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+03:36:48 | INFO: glTF import finished in 0.04s
+03:39.765  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_34front.png'
+Warning: No mesh data to join
+[dlod  218.74s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_34front.png (5.1s)
+03:45.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_side.png'
+[dlod  224.23s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_side.png (5.5s)
+03:50.515  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_rear.png'
+[dlod  229.50s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_rear.png (5.3s)
+03:55.718  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_barrel.png'
+[dlod  234.70s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_CTL_barrel.png (5.2s)
+[  235.2s] T72B_VOX_2000_CTL tris=1998/1998 verts=5906/5906
+03:37:10 | INFO: Data are loaded, start creating Blender stuff
+03:37:10 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+03:37:10 | INFO: glTF import finished in 0.04s
+04:02.093  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_34front.png'
+Warning: No mesh data to join
+Info: Removed 5041 vertices
+[dlod  241.08s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_34front.png (5.8s)
+04:08.140  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_side.png'
+[dlod  247.12s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_side.png (6.0s)
+04:13.437  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_rear.png'
+[dlod  252.42s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_rear.png (5.3s)
+04:18.890  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_barrel.png'
+[dlod  257.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO30_barrel.png (5.5s)
+03:37:33 | INFO: Starting glTF 2.0 export
+03:37:33 | INFO: Extracting primitive: T72B_VOX_2000_mesh.001
+03:37:33 | INFO: Primitives created: 1
+03:37:33 | INFO: Finished glTF 2.0 export in 0.012953996658325195 s
+
+[  257.9s] T72B_VOX_2000_AUTO30 tris=1998/1998 verts=865/5906
+03:37:33 | INFO: Data are loaded, start creating Blender stuff
+03:37:33 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+03:37:33 | INFO: glTF import finished in 0.06s
+04:24.390  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_34front.png'
+Warning: No mesh data to join
+Info: Removed 5041 vertices
+[dlod  263.36s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_34front.png (5.4s)
+04:30.156  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_side.png'
+[dlod  269.14s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_side.png (5.8s)
+04:35.937  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_rear.png'
+[dlod  274.91s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_rear.png (5.8s)
+04:41.953  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_barrel.png'
+[dlod  280.94s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_AUTO180_barrel.png (6.0s)
+03:37:56 | INFO: Starting glTF 2.0 export
+03:37:56 | INFO: Extracting primitive: T72B_VOX_2000_mesh.002
+03:37:56 | INFO: Primitives created: 1
+03:37:56 | INFO: Finished glTF 2.0 export in 0.008648395538330078 s
+
+[  280.9s] T72B_VOX_2000_AUTO180 tris=1998/1998 verts=865/5906
+03:37:56 | INFO: Data are loaded, start creating Blender stuff
+03:37:56 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+03:37:56 | INFO: glTF import finished in 0.05s
+04:48.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_34front.png'
+Warning: No mesh data to join
+Info: Removed 5041 vertices
+[dlod  287.34s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_34front.png (6.0s)
+04:54.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_side.png'
+[dlod  293.34s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_side.png (6.0s)
+04:59.765  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_rear.png'
+[dlod  298.75s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_rear.png (5.4s)
+05:05.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_barrel.png'
+[dlod  304.62s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_2000_XFER_barrel.png (5.9s)
+03:38:19 | INFO: Starting glTF 2.0 export
+03:38:19 | INFO: Extracting primitive: T72B_VOX_2000_mesh.003
+03:38:19 | INFO: Primitives created: 1
+03:38:19 | INFO: Finished glTF 2.0 export in 0.022281646728515625 s
+
+[  304.7s] T72B_VOX_2000_XFER tris=1998/1998 verts=865/5906
+KCODE_PROGRESS {"percent": 60, "message": "vox_2000 normals"}
+03:38:19 | INFO: Data are loaded, start creating Blender stuff
+03:38:19 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+03:38:19 | INFO: glTF import finished in 0.03s
+05:11.343  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_34front.png'
+Warning: No mesh data to join
+[dlod  310.32s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_34front.png (5.6s)
+05:17.265  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_side.png'
+[dlod  316.25s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_side.png (5.9s)
+05:22.031  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_rear.png'
+[dlod  321.02s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_rear.png (4.8s)
+05:27.625  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_barrel.png'
+[dlod  326.61s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_CTL_barrel.png (5.6s)
+[  327.3s] T72B_VOX_1000_CTL tris=998/998 verts=2910/2910
+03:38:42 | INFO: Data are loaded, start creating Blender stuff
+03:38:42 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+03:38:42 | INFO: glTF import finished in 0.02s
+05:34.078  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_34front.png'
+Warning: No mesh data to join
+Info: Removed 2419 vertices
+[dlod  333.06s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_34front.png (5.7s)
+05:42.125  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_side.png'
+[dlod  341.11s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_side.png (8.1s)
+05:47.703  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_rear.png'
+[dlod  346.68s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_rear.png (5.6s)
+05:53.171  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_barrel.png'
+[dlod  352.14s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO30_barrel.png (5.5s)
+03:39:07 | INFO: Starting glTF 2.0 export
+03:39:07 | INFO: Extracting primitive: T72B_VOX_1000_mesh.001
+03:39:07 | INFO: Primitives created: 1
+03:39:07 | INFO: Finished glTF 2.0 export in 0.008159875869750977 s
+
+[  352.2s] T72B_VOX_1000_AUTO30 tris=998/998 verts=491/2910
+03:39:07 | INFO: Data are loaded, start creating Blender stuff
+03:39:07 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+03:39:07 | INFO: glTF import finished in 0.02s
+05:58.484  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_34front.png'
+Warning: No mesh data to join
+Info: Removed 2419 vertices
+[dlod  357.46s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_34front.png (5.3s)
+06:03.953  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_side.png'
+[dlod  362.93s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_side.png (5.5s)
+06:09.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_rear.png'
+[dlod  368.34s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_rear.png (5.4s)
+06:14.656  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_barrel.png'
+[dlod  373.63s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_AUTO180_barrel.png (5.3s)
+03:39:28 | INFO: Starting glTF 2.0 export
+03:39:28 | INFO: Extracting primitive: T72B_VOX_1000_mesh.002
+03:39:28 | INFO: Primitives created: 1
+03:39:28 | INFO: Finished glTF 2.0 export in 0.007055997848510742 s
+
+[  373.6s] T72B_VOX_1000_AUTO180 tris=998/998 verts=491/2910
+03:39:28 | INFO: Data are loaded, start creating Blender stuff
+03:39:28 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+03:39:28 | INFO: glTF import finished in 0.02s
+06:20.125  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_34front.png'
+Warning: No mesh data to join
+Info: Removed 2419 vertices
+[dlod  379.10s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_34front.png (5.3s)
+06:25.875  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_side.png'
+[dlod  384.85s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_side.png (5.7s)
+06:31.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_rear.png'
+[dlod  390.33s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_rear.png (5.5s)
+06:37.031  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_barrel.png'
+[dlod  396.01s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_1000_XFER_barrel.png (5.7s)
+03:39:51 | INFO: Starting glTF 2.0 export
+03:39:51 | INFO: Extracting primitive: T72B_VOX_1000_mesh.003
+03:39:51 | INFO: Primitives created: 1
+03:39:51 | INFO: Finished glTF 2.0 export in 0.043021440505981445 s
+
+[  396.1s] T72B_VOX_1000_XFER tris=998/998 verts=491/2910
+KCODE_PROGRESS {"percent": 80, "message": "vox_1000 normals"}
+03:39:51 | INFO: Data are loaded, start creating Blender stuff
+03:39:51 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+03:39:51 | INFO: glTF import finished in 0.02s
+06:43.046  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_34front.png'
+Warning: No mesh data to join
+[dlod  402.02s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_34front.png (5.9s)
+06:48.968  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_side.png'
+[dlod  407.94s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_side.png (5.9s)
+06:54.468  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_rear.png'
+[dlod  413.45s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_rear.png (5.5s)
+07:00.156  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_barrel.png'
+[dlod  419.14s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_CTL_barrel.png (5.7s)
+[  419.8s] T72B_VOX_500_CTL tris=498/498 verts=1404/1404
+03:40:15 | INFO: Data are loaded, start creating Blender stuff
+03:40:15 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+03:40:15 | INFO: glTF import finished in 0.02s
+07:06.093  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_34front.png'
+Warning: No mesh data to join
+Info: Removed 1163 vertices
+[dlod  425.07s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_34front.png (5.2s)
+07:11.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_side.png'
+[dlod  430.62s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_side.png (5.5s)
+07:16.937  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_rear.png'
+[dlod  435.92s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_rear.png (5.3s)
+07:23.000  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_barrel.png'
+[dlod  441.98s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO30_barrel.png (6.1s)
+03:40:37 | INFO: Starting glTF 2.0 export
+03:40:37 | INFO: Extracting primitive: T72B_VOX_500_mesh.001
+03:40:37 | INFO: Primitives created: 1
+03:40:37 | INFO: Finished glTF 2.0 export in 0.005712747573852539 s
+
+[  442.0s] T72B_VOX_500_AUTO30 tris=498/498 verts=241/1404
+03:40:37 | INFO: Data are loaded, start creating Blender stuff
+03:40:37 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+03:40:37 | INFO: glTF import finished in 0.01s
+07:28.484  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_34front.png'
+Warning: No mesh data to join
+Info: Removed 1163 vertices
+[dlod  447.46s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_34front.png (5.4s)
+07:34.187  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_side.png'
+[dlod  453.17s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_side.png (5.7s)
+07:39.343  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_rear.png'
+[dlod  458.33s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_rear.png (5.2s)
+07:44.890  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_barrel.png'
+[dlod  463.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_AUTO180_barrel.png (5.5s)
+03:40:59 | INFO: Starting glTF 2.0 export
+03:40:59 | INFO: Extracting primitive: T72B_VOX_500_mesh.002
+03:40:59 | INFO: Primitives created: 1
+03:40:59 | INFO: Finished glTF 2.0 export in 0.005155086517333984 s
+
+[  463.9s] T72B_VOX_500_AUTO180 tris=498/498 verts=241/1404
+03:40:59 | INFO: Data are loaded, start creating Blender stuff
+03:40:59 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+03:40:59 | INFO: glTF import finished in 0.01s
+07:50.187  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_34front.png'
+Warning: No mesh data to join
+Info: Removed 1163 vertices
+[dlod  469.17s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_34front.png (5.2s)
+07:55.750  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_side.png'
+[dlod  474.73s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_side.png (5.6s)
+08:00.671  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_rear.png'
+[dlod  479.64s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_rear.png (4.9s)
+08:05.671  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_barrel.png'
+[dlod  484.65s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\renders\T72B_VOX_500_XFER_barrel.png (5.0s)
+03:41:19 | INFO: Starting glTF 2.0 export
+03:41:19 | INFO: Extracting primitive: T72B_VOX_500_mesh.003
+03:41:19 | INFO: Primitives created: 1
+03:41:19 | INFO: Finished glTF 2.0 export in 0.02659916877746582 s
+
+[  484.7s] T72B_VOX_500_XFER tris=498/498 verts=241/1404
+KCODE_PROGRESS {"percent": 100, "message": "vox_500 normals"}
+[  484.7s] wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\normals\exp2_normals.json
+EXP2_OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

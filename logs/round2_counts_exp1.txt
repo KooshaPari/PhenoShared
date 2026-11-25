@@ -1,0 +1,45 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+03:52:55 | INFO: Data are loaded, start creating Blender stuff
+03:52:55 | INFO: Blender create Mesh node T72B_MO_SA_10000_mesh
+03:52:55 | INFO: glTF import finished in 0.15s
+RESULT	out\t72b\round2\meshopt\lod_sa_10000\lod_10000.glb	objects=1	unique_meshes=1	tris_drawn=9775	verts_drawn=29253	unique_tris=9775	unique_verts=29253
+03:52:55 | INFO: Data are loaded, start creating Blender stuff
+03:52:55 | INFO: Blender create Mesh node T72B_MO_SA_5000_mesh
+03:52:56 | INFO: glTF import finished in 0.07s
+RESULT	out\t72b\round2\meshopt\lod_sa_5000\lod_5000.glb	objects=1	unique_meshes=1	tris_drawn=4934	verts_drawn=14732	unique_tris=4934	unique_verts=14732
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SA_2000_mesh
+03:52:56 | INFO: glTF import finished in 0.02s
+RESULT	out\t72b\round2\meshopt\lod_sa_2000\lod_2000.glb	objects=1	unique_meshes=1	tris_drawn=1910	verts_drawn=5685	unique_tris=1910	unique_verts=5685
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SA_1000_mesh
+03:52:56 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\meshopt\lod_sa_1000\lod_1000.glb	objects=1	unique_meshes=1	tris_drawn=889	verts_drawn=2635	unique_tris=889	unique_verts=2635
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SA_500_mesh
+03:52:56 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\meshopt\lod_sa_500\lod_500.glb	objects=1	unique_meshes=1	tris_drawn=455	verts_drawn=1338	unique_tris=455	unique_verts=1338
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SE_10000_mesh
+03:52:56 | INFO: glTF import finished in 0.14s
+RESULT	out\t72b\round2\meshopt\lod_se_10000\lod_10000.glb	objects=1	unique_meshes=1	tris_drawn=9775	verts_drawn=29253	unique_tris=9775	unique_verts=29253
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SE_5000_mesh
+03:52:56 | INFO: glTF import finished in 0.06s
+RESULT	out\t72b\round2\meshopt\lod_se_5000\lod_5000.glb	objects=1	unique_meshes=1	tris_drawn=4941	verts_drawn=14753	unique_tris=4941	unique_verts=14753
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SE_2000_mesh
+03:52:56 | INFO: glTF import finished in 0.02s
+RESULT	out\t72b\round2\meshopt\lod_se_2000\lod_2000.glb	objects=1	unique_meshes=1	tris_drawn=1958	verts_drawn=5809	unique_tris=1958	unique_verts=5809
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SE_1000_mesh
+03:52:56 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\meshopt\lod_se_1000\lod_1000.glb	objects=1	unique_meshes=1	tris_drawn=967	verts_drawn=2838	unique_tris=967	unique_verts=2838
+03:52:56 | INFO: Data are loaded, start creating Blender stuff
+03:52:56 | INFO: Blender create Mesh node T72B_MO_SE_500_mesh
+03:52:56 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\meshopt\lod_se_500\lod_500.glb	objects=1	unique_meshes=1	tris_drawn=483	verts_drawn=1388	unique_tris=483	unique_verts=1388
+DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

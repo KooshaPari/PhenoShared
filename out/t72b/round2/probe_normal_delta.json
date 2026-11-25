@@ -1,0 +1,447 @@
+{
+ "10000": {
+  "AUTO30": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 42.31,
+     "ssim_full": 0.9979,
+     "mean_abs_luma_delta": -0.13
+    },
+    {
+     "view": "side",
+     "psnr_db": 45.49,
+     "ssim_full": 0.9984,
+     "mean_abs_luma_delta": -0.2
+    },
+    {
+     "view": "rear",
+     "psnr_db": 43.2,
+     "ssim_full": 0.9986,
+     "mean_abs_luma_delta": -0.07
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 42.66,
+     "ssim_full": 0.9979,
+     "mean_abs_luma_delta": -0.0
+    }
+   ],
+   "mean_psnr_vs_ctl": 43.41
+  },
+  "AUTO180": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 30.73,
+     "ssim_full": 0.9881,
+     "mean_abs_luma_delta": -2.34
+    },
+    {
+     "view": "side",
+     "psnr_db": 35.47,
+     "ssim_full": 0.9926,
+     "mean_abs_luma_delta": 0.04
+    },
+    {
+     "view": "rear",
+     "psnr_db": 32.36,
+     "ssim_full": 0.9902,
+     "mean_abs_luma_delta": -1.19
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 30.2,
+     "ssim_full": 0.9877,
+     "mean_abs_luma_delta": -1.86
+    }
+   ],
+   "mean_psnr_vs_ctl": 32.19
+  },
+  "XFER": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 30.87,
+     "ssim_full": 0.9852,
+     "mean_abs_luma_delta": -2.79
+    },
+    {
+     "view": "side",
+     "psnr_db": 32.58,
+     "ssim_full": 0.9884,
+     "mean_abs_luma_delta": -1.85
+    },
+    {
+     "view": "rear",
+     "psnr_db": 29.01,
+     "ssim_full": 0.984,
+     "mean_abs_luma_delta": -3.62
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 30.4,
+     "ssim_full": 0.984,
+     "mean_abs_luma_delta": -2.52
+    }
+   ],
+   "mean_psnr_vs_ctl": 30.72
+  }
+ },
+ "5000": {
+  "AUTO30": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 42.43,
+     "ssim_full": 0.9981,
+     "mean_abs_luma_delta": 0.09
+    },
+    {
+     "view": "side",
+     "psnr_db": 45.42,
+     "ssim_full": 0.9984,
+     "mean_abs_luma_delta": 0.09
+    },
+    {
+     "view": "rear",
+     "psnr_db": 43.87,
+     "ssim_full": 0.9988,
+     "mean_abs_luma_delta": 0.01
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 42.32,
+     "ssim_full": 0.9982,
+     "mean_abs_luma_delta": 0.07
+    }
+   ],
+   "mean_psnr_vs_ctl": 43.51
+  },
+  "AUTO180": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 29.35,
+     "ssim_full": 0.987,
+     "mean_abs_luma_delta": -3.14
+    },
+    {
+     "view": "side",
+     "psnr_db": 32.95,
+     "ssim_full": 0.9914,
+     "mean_abs_luma_delta": -1.29
+    },
+    {
+     "view": "rear",
+     "psnr_db": 29.97,
+     "ssim_full": 0.9889,
+     "mean_abs_luma_delta": -2.28
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 29.78,
+     "ssim_full": 0.9867,
+     "mean_abs_luma_delta": -1.73
+    }
+   ],
+   "mean_psnr_vs_ctl": 30.51
+  },
+  "XFER": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 28.13,
+     "ssim_full": 0.9829,
+     "mean_abs_luma_delta": -4.4
+    },
+    {
+     "view": "side",
+     "psnr_db": 28.55,
+     "ssim_full": 0.9848,
+     "mean_abs_luma_delta": -4.27
+    },
+    {
+     "view": "rear",
+     "psnr_db": 26.0,
+     "ssim_full": 0.9808,
+     "mean_abs_luma_delta": -5.97
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 28.41,
+     "ssim_full": 0.9819,
+     "mean_abs_luma_delta": -3.72
+    }
+   ],
+   "mean_psnr_vs_ctl": 27.77
+  }
+ },
+ "2000": {
+  "AUTO30": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 36.02,
+     "ssim_full": 0.9971,
+     "mean_abs_luma_delta": 0.44
+    },
+    {
+     "view": "side",
+     "psnr_db": 41.16,
+     "ssim_full": 0.9981,
+     "mean_abs_luma_delta": 0.1
+    },
+    {
+     "view": "rear",
+     "psnr_db": 41.6,
+     "ssim_full": 0.9988,
+     "mean_abs_luma_delta": 0.11
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 35.72,
+     "ssim_full": 0.9971,
+     "mean_abs_luma_delta": 0.43
+    }
+   ],
+   "mean_psnr_vs_ctl": 38.62
+  },
+  "AUTO180": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 27.49,
+     "ssim_full": 0.9862,
+     "mean_abs_luma_delta": -4.67
+    },
+    {
+     "view": "side",
+     "psnr_db": 29.67,
+     "ssim_full": 0.9892,
+     "mean_abs_luma_delta": -2.84
+    },
+    {
+     "view": "rear",
+     "psnr_db": 27.45,
+     "ssim_full": 0.9898,
+     "mean_abs_luma_delta": -4.65
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 28.25,
+     "ssim_full": 0.9851,
+     "mean_abs_luma_delta": -2.82
+    }
+   ],
+   "mean_psnr_vs_ctl": 28.21
+  },
+  "XFER": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 25.16,
+     "ssim_full": 0.978,
+     "mean_abs_luma_delta": -7.51
+    },
+    {
+     "view": "side",
+     "psnr_db": 26.07,
+     "ssim_full": 0.9776,
+     "mean_abs_luma_delta": -6.64
+    },
+    {
+     "view": "rear",
+     "psnr_db": 23.48,
+     "ssim_full": 0.9791,
+     "mean_abs_luma_delta": -9.93
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 25.13,
+     "ssim_full": 0.9755,
+     "mean_abs_luma_delta": -6.87
+    }
+   ],
+   "mean_psnr_vs_ctl": 24.96
+  }
+ },
+ "1000": {
+  "AUTO30": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 36.16,
+     "ssim_full": 0.9972,
+     "mean_abs_luma_delta": 0.42
+    },
+    {
+     "view": "side",
+     "psnr_db": 40.77,
+     "ssim_full": 0.9978,
+     "mean_abs_luma_delta": 0.21
+    },
+    {
+     "view": "rear",
+     "psnr_db": 42.23,
+     "ssim_full": 0.9987,
+     "mean_abs_luma_delta": 0.04
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 35.74,
+     "ssim_full": 0.9967,
+     "mean_abs_luma_delta": 0.48
+    }
+   ],
+   "mean_psnr_vs_ctl": 38.73
+  },
+  "AUTO180": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 31.1,
+     "ssim_full": 0.9919,
+     "mean_abs_luma_delta": -2.6
+    },
+    {
+     "view": "side",
+     "psnr_db": 33.86,
+     "ssim_full": 0.9941,
+     "mean_abs_luma_delta": -0.94
+    },
+    {
+     "view": "rear",
+     "psnr_db": 31.43,
+     "ssim_full": 0.9935,
+     "mean_abs_luma_delta": -2.68
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 31.12,
+     "ssim_full": 0.991,
+     "mean_abs_luma_delta": -1.73
+    }
+   ],
+   "mean_psnr_vs_ctl": 31.88
+  },
+  "XFER": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 28.96,
+     "ssim_full": 0.988,
+     "mean_abs_luma_delta": -3.44
+    },
+    {
+     "view": "side",
+     "psnr_db": 31.9,
+     "ssim_full": 0.9909,
+     "mean_abs_luma_delta": -1.94
+    },
+    {
+     "view": "rear",
+     "psnr_db": 27.8,
+     "ssim_full": 0.9889,
+     "mean_abs_luma_delta": -4.22
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 28.74,
+     "ssim_full": 0.9869,
+     "mean_abs_luma_delta": -3.05
+    }
+   ],
+   "mean_psnr_vs_ctl": 29.35
+  }
+ },
+ "500": {
+  "AUTO30": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 35.92,
+     "ssim_full": 0.9972,
+     "mean_abs_luma_delta": 0.57
+    },
+    {
+     "view": "side",
+     "psnr_db": 41.25,
+     "ssim_full": 0.9983,
+     "mean_abs_luma_delta": 0.08
+    },
+    {
+     "view": "rear",
+     "psnr_db": 42.17,
+     "ssim_full": 0.9989,
+     "mean_abs_luma_delta": 0.02
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 35.5,
+     "ssim_full": 0.9969,
+     "mean_abs_luma_delta": 0.69
+    }
+   ],
+   "mean_psnr_vs_ctl": 38.71
+  },
+  "AUTO180": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 28.69,
+     "ssim_full": 0.9906,
+     "mean_abs_luma_delta": -4.01
+    },
+    {
+     "view": "side",
+     "psnr_db": 30.85,
+     "ssim_full": 0.9929,
+     "mean_abs_luma_delta": -1.5
+    },
+    {
+     "view": "rear",
+     "psnr_db": 29.1,
+     "ssim_full": 0.9931,
+     "mean_abs_luma_delta": -4.12
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 28.94,
+     "ssim_full": 0.9907,
+     "mean_abs_luma_delta": -3.25
+    }
+   ],
+   "mean_psnr_vs_ctl": 29.4
+  },
+  "XFER": {
+   "vs_ctl": [
+    {
+     "view": "34front",
+     "psnr_db": 27.31,
+     "ssim_full": 0.988,
+     "mean_abs_luma_delta": -4.93
+    },
+    {
+     "view": "side",
+     "psnr_db": 28.42,
+     "ssim_full": 0.9884,
+     "mean_abs_luma_delta": -2.89
+    },
+    {
+     "view": "rear",
+     "psnr_db": 26.12,
+     "ssim_full": 0.9889,
+     "mean_abs_luma_delta": -7.67
+    },
+    {
+     "view": "barrel",
+     "psnr_db": 27.19,
+     "ssim_full": 0.987,
+     "mean_abs_luma_delta": -5.1
+    }
+   ],
+   "mean_psnr_vs_ctl": 27.26
+  }
+ }
+}

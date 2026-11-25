@@ -1,0 +1,583 @@
+{
+ "tool": "round2_exp2_normals_2026_11_25.py",
+ "experiment": "remove the voxel flat-shading penalty without changing geometry",
+ "blender": "5.3.0",
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "high_tris": 1300098,
+ "rig": {
+  "camera_bbox_source": "HIGH",
+  "views": [
+   "34front",
+   "side",
+   "rear",
+   "barrel"
+  ],
+  "resolution": [
+   1280,
+   720
+  ],
+  "samples": 16,
+  "high_mean_luma": 0.2407,
+  "archived_high_check": {
+   "iou": 1.0,
+   "psnr_db": 99.0,
+   "luma_a": 0.2407,
+   "luma_b": 0.2407
+  }
+ },
+ "high_renders": [
+  "out\\t72b\\round2\\normals\\renders\\HIGH_34front.png",
+  "out\\t72b\\round2\\normals\\renders\\HIGH_side.png",
+  "out\\t72b\\round2\\normals\\renders\\HIGH_rear.png",
+  "out\\t72b\\round2\\normals\\renders\\HIGH_barrel.png"
+ ],
+ "variants": {
+  "CTL": "as shipped (flat normals from the GLB)",
+  "AUTO30": "custom normals cleared, weld 0.0001, smooth, sharp > 30 deg",
+  "AUTO180": "custom normals cleared, weld 0.0001, all faces smooth",
+  "XFER": "custom normals cleared, weld 0.0001, HIGH loop normals transferred"
+ },
+ "levels": {
+  "10000": {
+   "target": 10000,
+   "shipped_glb": "out\\t72b\\lod_vox_10000\\lod_10000.glb",
+   "variants": {
+    "CTL": {
+     "variant": "CTL",
+     "tris_before": 9999,
+     "verts_before": 29378,
+     "tris_after": 9999,
+     "verts_after": 29378,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_barrel.png"
+     ],
+     "reproduces_shipped_render": {
+      "34front": {
+       "iou": 1.0,
+       "psnr_db": 82.28,
+       "luma_a": 0.2475,
+       "luma_b": 0.2475
+      },
+      "side": {
+       "iou": 1.0,
+       "psnr_db": 83.18,
+       "luma_a": 0.2296,
+       "luma_b": 0.2296
+      },
+      "rear": {
+       "iou": 1.0,
+       "psnr_db": 67.78,
+       "luma_a": 0.2374,
+       "luma_b": 0.2374
+      },
+      "barrel": {
+       "iou": 1.0,
+       "psnr_db": 66.96,
+       "luma_a": 0.2342,
+       "luma_b": 0.2342
+      }
+     }
+    },
+    "AUTO30": {
+     "variant": "AUTO30",
+     "tris_before": 9999,
+     "verts_before": 29378,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 9999,
+     "verts_after": 4915,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_AUTO30.glb"
+    },
+    "AUTO180": {
+     "variant": "AUTO180",
+     "tris_before": 9999,
+     "verts_before": 29378,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 9999,
+     "verts_after": 4915,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_AUTO180.glb"
+    },
+    "XFER": {
+     "variant": "XFER",
+     "tris_before": 9999,
+     "verts_before": 29378,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "transfer": {
+      "has_custom_normals": true
+     },
+     "has_custom_normals_after": true,
+     "tris_after": 9999,
+     "verts_after": 4915,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_XFER.glb"
+    }
+   }
+  },
+  "5000": {
+   "target": 5000,
+   "shipped_glb": "out\\t72b\\lod_vox_5000\\lod_5000.glb",
+   "variants": {
+    "CTL": {
+     "variant": "CTL",
+     "tris_before": 4998,
+     "verts_before": 14713,
+     "tris_after": 4998,
+     "verts_after": 14713,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_barrel.png"
+     ],
+     "reproduces_shipped_render": {
+      "34front": {
+       "iou": 1.0,
+       "psnr_db": 42.16,
+       "luma_a": 0.2483,
+       "luma_b": 0.2482
+      },
+      "side": {
+       "iou": 1.0,
+       "psnr_db": 43.19,
+       "luma_a": 0.2302,
+       "luma_b": 0.2301
+      },
+      "rear": {
+       "iou": 1.0,
+       "psnr_db": 42.62,
+       "luma_a": 0.2377,
+       "luma_b": 0.2375
+      },
+      "barrel": {
+       "iou": 1.0,
+       "psnr_db": 42.11,
+       "luma_a": 0.2347,
+       "luma_b": 0.2345
+      }
+     }
+    },
+    "AUTO30": {
+     "variant": "AUTO30",
+     "tris_before": 4998,
+     "verts_before": 14713,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 4998,
+     "verts_after": 2389,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_AUTO30.glb"
+    },
+    "AUTO180": {
+     "variant": "AUTO180",
+     "tris_before": 4998,
+     "verts_before": 14713,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 4998,
+     "verts_after": 2389,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_AUTO180.glb"
+    },
+    "XFER": {
+     "variant": "XFER",
+     "tris_before": 4998,
+     "verts_before": 14713,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "transfer": {
+      "has_custom_normals": true
+     },
+     "has_custom_normals_after": true,
+     "tris_after": 4998,
+     "verts_after": 2389,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_XFER.glb"
+    }
+   }
+  },
+  "2000": {
+   "target": 2000,
+   "shipped_glb": "out\\t72b\\lod_vox_2000\\lod_2000.glb",
+   "variants": {
+    "CTL": {
+     "variant": "CTL",
+     "tris_before": 1998,
+     "verts_before": 5906,
+     "tris_after": 1998,
+     "verts_after": 5906,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_barrel.png"
+     ],
+     "reproduces_shipped_render": {
+      "34front": {
+       "iou": 1.0,
+       "psnr_db": 42.17,
+       "luma_a": 0.2467,
+       "luma_b": 0.2466
+      },
+      "side": {
+       "iou": 1.0,
+       "psnr_db": 43.29,
+       "luma_a": 0.2315,
+       "luma_b": 0.2314
+      },
+      "rear": {
+       "iou": 1.0,
+       "psnr_db": 42.63,
+       "luma_a": 0.2394,
+       "luma_b": 0.2392
+      },
+      "barrel": {
+       "iou": 1.0,
+       "psnr_db": 41.93,
+       "luma_a": 0.233,
+       "luma_b": 0.2329
+      }
+     }
+    },
+    "AUTO30": {
+     "variant": "AUTO30",
+     "tris_before": 1998,
+     "verts_before": 5906,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 1998,
+     "verts_after": 865,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_AUTO30.glb"
+    },
+    "AUTO180": {
+     "variant": "AUTO180",
+     "tris_before": 1998,
+     "verts_before": 5906,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 1998,
+     "verts_after": 865,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_AUTO180.glb"
+    },
+    "XFER": {
+     "variant": "XFER",
+     "tris_before": 1998,
+     "verts_before": 5906,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "transfer": {
+      "has_custom_normals": true
+     },
+     "has_custom_normals_after": true,
+     "tris_after": 1998,
+     "verts_after": 865,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_XFER.glb"
+    }
+   }
+  },
+  "1000": {
+   "target": 1000,
+   "shipped_glb": "out\\t72b\\lod_vox_1000\\lod_1000.glb",
+   "variants": {
+    "CTL": {
+     "variant": "CTL",
+     "tris_before": 998,
+     "verts_before": 2910,
+     "tris_after": 998,
+     "verts_after": 2910,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_barrel.png"
+     ],
+     "reproduces_shipped_render": {
+      "34front": {
+       "iou": 1.0,
+       "psnr_db": 80.8,
+       "luma_a": 0.255,
+       "luma_b": 0.255
+      },
+      "side": {
+       "iou": 1.0,
+       "psnr_db": 83.48,
+       "luma_a": 0.2366,
+       "luma_b": 0.2366
+      },
+      "rear": {
+       "iou": 1.0,
+       "psnr_db": 71.76,
+       "luma_a": 0.2499,
+       "luma_b": 0.2499
+      },
+      "barrel": {
+       "iou": 1.0,
+       "psnr_db": 78.73,
+       "luma_a": 0.2487,
+       "luma_b": 0.2487
+      }
+     }
+    },
+    "AUTO30": {
+     "variant": "AUTO30",
+     "tris_before": 998,
+     "verts_before": 2910,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 998,
+     "verts_after": 491,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_AUTO30.glb"
+    },
+    "AUTO180": {
+     "variant": "AUTO180",
+     "tris_before": 998,
+     "verts_before": 2910,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 998,
+     "verts_after": 491,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_AUTO180.glb"
+    },
+    "XFER": {
+     "variant": "XFER",
+     "tris_before": 998,
+     "verts_before": 2910,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "transfer": {
+      "has_custom_normals": true
+     },
+     "has_custom_normals_after": true,
+     "tris_after": 998,
+     "verts_after": 491,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_XFER.glb"
+    }
+   }
+  },
+  "500": {
+   "target": 500,
+   "shipped_glb": "out\\t72b\\lod_vox_500\\lod_500.glb",
+   "variants": {
+    "CTL": {
+     "variant": "CTL",
+     "tris_before": 498,
+     "verts_before": 1404,
+     "tris_after": 498,
+     "verts_after": 1404,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_barrel.png"
+     ],
+     "reproduces_shipped_render": {
+      "34front": {
+       "iou": 1.0,
+       "psnr_db": 79.37,
+       "luma_a": 0.2549,
+       "luma_b": 0.2549
+      },
+      "side": {
+       "iou": 1.0,
+       "psnr_db": 84.02,
+       "luma_a": 0.2379,
+       "luma_b": 0.2379
+      },
+      "rear": {
+       "iou": 1.0,
+       "psnr_db": 71.09,
+       "luma_a": 0.2527,
+       "luma_b": 0.2527
+      },
+      "barrel": {
+       "iou": 1.0,
+       "psnr_db": 79.51,
+       "luma_a": 0.2488,
+       "luma_b": 0.2488
+      }
+     }
+    },
+    "AUTO30": {
+     "variant": "AUTO30",
+     "tris_before": 498,
+     "verts_before": 1404,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 498,
+     "verts_after": 241,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_AUTO30.glb"
+    },
+    "AUTO180": {
+     "variant": "AUTO180",
+     "tris_before": 498,
+     "verts_before": 1404,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "has_custom_normals_after": false,
+     "tris_after": 498,
+     "verts_after": 241,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_AUTO180.glb"
+    },
+    "XFER": {
+     "variant": "XFER",
+     "tris_before": 498,
+     "verts_before": 1404,
+     "custom_normals_cleared": {
+      "had_custom_normals": true,
+      "still_has": false
+     },
+     "transfer": {
+      "has_custom_normals": true
+     },
+     "has_custom_normals_after": true,
+     "tris_after": 498,
+     "verts_after": 241,
+     "geometry_unchanged": true,
+     "renders": [
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_34front.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_side.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_rear.png",
+      "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_barrel.png"
+     ],
+     "export": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_XFER.glb"
+    }
+   }
+  }
+ },
+ "errors": []
+}

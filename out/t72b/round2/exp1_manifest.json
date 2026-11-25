@@ -1,0 +1,72 @@
+[
+ {
+  "key": "MO_SA_10000",
+  "prefix": "T72B_MO_SA_10000",
+  "tris": 9775,
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_10000\\lod_10000.glb",
+  "note": "gltfpack -si mode sa, barrel budget 400"
+ },
+ {
+  "key": "MO_SA_5000",
+  "prefix": "T72B_MO_SA_5000",
+  "tris": 4934,
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_5000\\lod_5000.glb",
+  "note": "gltfpack -si mode sa, barrel budget 220"
+ },
+ {
+  "key": "MO_SA_2000",
+  "prefix": "T72B_MO_SA_2000",
+  "tris": 1910,
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_2000\\lod_2000.glb",
+  "note": "gltfpack -si mode sa, barrel budget 100"
+ },
+ {
+  "key": "MO_SA_1000",
+  "prefix": "T72B_MO_SA_1000",
+  "tris": 889,
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_1000\\lod_1000.glb",
+  "note": "gltfpack -si mode sa, barrel budget 60"
+ },
+ {
+  "key": "MO_SA_500",
+  "prefix": "T72B_MO_SA_500",
+  "tris": 455,
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_500\\lod_500.glb",
+  "note": "gltfpack -si mode sa, barrel budget 45"
+ },
+ {
+  "key": "MO_SE_10000",
+  "prefix": "T72B_MO_SE_10000",
+  "tris": 9775,
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_10000\\lod_10000.glb",
+  "note": "gltfpack -si mode se, barrel budget 400"
+ },
+ {
+  "key": "MO_SE_5000",
+  "prefix": "T72B_MO_SE_5000",
+  "tris": 4941,
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_5000\\lod_5000.glb",
+  "note": "gltfpack -si mode se, barrel budget 220"
+ },
+ {
+  "key": "MO_SE_2000",
+  "prefix": "T72B_MO_SE_2000",
+  "tris": 1958,
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_2000\\lod_2000.glb",
+  "note": "gltfpack -si mode se, barrel budget 100"
+ },
+ {
+  "key": "MO_SE_1000",
+  "prefix": "T72B_MO_SE_1000",
+  "tris": 967,
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_1000\\lod_1000.glb",
+  "note": "gltfpack -si mode se, barrel budget 60"
+ },
+ {
+  "key": "MO_SE_500",
+  "prefix": "T72B_MO_SE_500",
+  "tris": 483,
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_500\\lod_500.glb",
+  "note": "gltfpack -si mode se, barrel budget 45"
+ }
+]

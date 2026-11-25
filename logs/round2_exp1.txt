@@ -1,0 +1,301 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+03:26:42 | INFO: Data are loaded, start creating Blender stuff
+03:26:42 | INFO: Blender create Mesh node Model_material2_0
+03:26:48 | INFO: glTF import finished in 5.86s
+Warning: No mesh data to join
+[    8.1s] HIGH tris=1300098 diag=12.6043
+Info: Removed 259350 vertices
+[   34.6s] BASE welded=1300021 cleanup={'before': 451, 'after': 32, 'deleted_islands': 419, 'deleted_tris': 6315} -> 1293706 tris islands=32
+[   43.0s] BARREL tris=50956 BODY tris=1242693 (no solidify, same cleaned source as COL)
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+03:27:24 | INFO: Starting glTF 2.0 export
+03:27:24 | INFO: Extracting primitive: MOSPLIT_DROP_mesh
+03:27:25 | INFO: Primitives created: 1
+03:27:25 | INFO: Extracting primitive: MOSPLIT_KEEP_mesh
+03:27:25 | INFO: Primitives created: 1
+03:27:25 | INFO: Finished glTF 2.0 export in 1.2141852378845215 s
+
+03:27:25 | INFO: Starting glTF 2.0 export
+03:27:25 | INFO: Extracting primitive: MOSPLIT_KEEP_mesh
+03:27:25 | INFO: Primitives created: 1
+03:27:25 | INFO: Finished glTF 2.0 export in 0.03905677795410156 s
+
+[   45.3s] exported body_clean.glb and barrel_clean.glb
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\round2_exp1_meshopt_2026_11_25.py:221: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+01:02.781  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_34front.png'
+[dlod   56.49s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_34front.png (7.4s)
+01:09.890  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_side.png'
+[dlod   63.60s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_side.png (7.1s)
+01:15.375  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_rear.png'
+[dlod   69.09s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_rear.png (5.5s)
+01:21.500  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_barrel.png'
+[dlod   75.22s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\HIGH_barrel.png (6.1s)
+[   75.2s] HIGH luma 0.2407 (lights frozen)
+[   75.4s] RIG CHECK new HIGH vs archived HIGH: iou=1.000000 psnr=99.0 dB luma 0.2407 vs 0.2407
+[   79.3s] MO_SA_10000 parts: barrel 400/400, body 9596/9600 -> total 9996 of 10000 (hit=True)
+03:27:59 | INFO: Data are loaded, start creating Blender stuff
+03:27:59 | INFO: Blender create Mesh node 0
+03:27:59 | INFO: glTF import finished in 0.00s
+03:27:59 | INFO: Data are loaded, start creating Blender stuff
+03:27:59 | INFO: Blender create Mesh node 0
+03:27:59 | INFO: glTF import finished in 0.01s
+01:31.468  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_34front.png'
+Info: Removed 14 vertices
+[dlod   85.18s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_34front.png (5.7s)
+01:37.765  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_side.png'
+[dlod   91.49s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_side.png (6.3s)
+01:43.437  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_rear.png'
+[dlod   97.15s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_rear.png (5.7s)
+01:49.359  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_barrel.png'
+[dlod  103.07s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_10000_barrel.png (5.9s)
+03:28:23 | INFO: Starting glTF 2.0 export
+03:28:23 | INFO: Extracting primitive: T72B_MO_SA_10000_mesh
+03:28:23 | INFO: Primitives created: 1
+03:28:23 | INFO: Finished glTF 2.0 export in 0.07995367050170898 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_sa_10000\\lod_10000.fbx'
+export finished in 0.0354 sec.
+[  103.3s] MO_SA_10000 assembled tris=9775 barrel=524 islands={'before': 31, 'after': 29, 'deleted_islands': 2, 'deleted_tris': 2} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SA_10000"}
+[  106.4s] MO_SA_5000 parts: barrel 210/220, body 4880/4790 -> total 5090 of 5000 (hit=True)
+03:28:26 | INFO: Data are loaded, start creating Blender stuff
+03:28:26 | INFO: Blender create Mesh node 0
+03:28:26 | INFO: glTF import finished in 0.00s
+03:28:26 | INFO: Data are loaded, start creating Blender stuff
+03:28:26 | INFO: Blender create Mesh node 0
+03:28:26 | INFO: glTF import finished in 0.00s
+01:58.687  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_34front.png'
+Info: Removed 1 vertex
+[dlod  112.41s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_34front.png (5.9s)
+02:04.422  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_side.png'
+[dlod  118.14s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_side.png (5.7s)
+02:10.062  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_rear.png'
+[dlod  123.78s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_rear.png (5.6s)
+02:15.515  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_barrel.png'
+[dlod  129.23s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_5000_barrel.png (5.5s)
+03:28:49 | INFO: Starting glTF 2.0 export
+03:28:49 | INFO: Extracting primitive: T72B_MO_SA_5000_mesh
+03:28:49 | INFO: Primitives created: 1
+03:28:49 | INFO: Finished glTF 2.0 export in 0.016021728515625 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_sa_5000\\lod_5000.fbx'
+export finished in 0.0201 sec.
+[  129.3s] MO_SA_5000 assembled tris=4934 barrel=266 islands={'before': 21, 'after': 21, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SA_5000"}
+[  133.0s] MO_SA_2000 parts: barrel 119/100, body 1884/1881 -> total 2003 of 2000 (hit=True)
+03:28:53 | INFO: Data are loaded, start creating Blender stuff
+03:28:53 | INFO: Blender create Mesh node 0
+03:28:53 | INFO: glTF import finished in 0.00s
+03:28:53 | INFO: Data are loaded, start creating Blender stuff
+03:28:53 | INFO: Blender create Mesh node 0
+03:28:53 | INFO: glTF import finished in 0.00s
+02:24.437  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_34front.png'
+Info: Removed 0 vertices
+[dlod  138.15s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_34front.png (5.1s)
+02:30.031  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_side.png'
+[dlod  143.74s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_side.png (5.6s)
+02:35.156  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_rear.png'
+[dlod  148.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_rear.png (5.1s)
+02:40.500  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_barrel.png'
+[dlod  154.21s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_2000_barrel.png (5.3s)
+03:29:14 | INFO: Starting glTF 2.0 export
+03:29:14 | INFO: Extracting primitive: T72B_MO_SA_2000_mesh
+03:29:14 | INFO: Primitives created: 1
+03:29:14 | INFO: Finished glTF 2.0 export in 0.016602516174316406 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_sa_2000\\lod_2000.fbx'
+export finished in 0.0169 sec.
+[  154.2s] MO_SA_2000 assembled tris=1910 barrel=127 islands={'before': 6, 'after': 6, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SA_2000"}
+[  157.1s] MO_SA_1000 parts: barrel 118/60, body 887/882 -> total 1005 of 1000 (hit=True)
+03:29:17 | INFO: Data are loaded, start creating Blender stuff
+03:29:17 | INFO: Blender create Mesh node 0
+03:29:17 | INFO: glTF import finished in 0.01s
+03:29:17 | INFO: Data are loaded, start creating Blender stuff
+03:29:17 | INFO: Blender create Mesh node 0
+03:29:17 | INFO: glTF import finished in 0.00s
+02:48.656  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_34front.png'
+Info: Removed 0 vertices
+[dlod  162.37s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_34front.png (5.2s)
+02:54.672  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_side.png'
+[dlod  168.38s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_side.png (6.0s)
+02:59.609  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_rear.png'
+[dlod  173.32s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_rear.png (4.9s)
+03:04.578  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_barrel.png'
+[dlod  178.30s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_1000_barrel.png (5.0s)
+03:29:38 | INFO: Starting glTF 2.0 export
+03:29:38 | INFO: Extracting primitive: T72B_MO_SA_1000_mesh
+03:29:38 | INFO: Primitives created: 1
+03:29:38 | INFO: Finished glTF 2.0 export in 0.009220123291015625 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_sa_1000\\lod_1000.fbx'
+export finished in 0.0098 sec.
+[  178.3s] MO_SA_1000 assembled tris=889 barrel=123 islands={'before': 3, 'after': 3, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SA_1000"}
+[  186.3s] MO_SA_500 parts: barrel 122/45, body 357/378 -> total 479 of 500 (hit=True)
+03:29:46 | INFO: Data are loaded, start creating Blender stuff
+03:29:46 | INFO: Blender create Mesh node 0
+03:29:46 | INFO: glTF import finished in 0.00s
+03:29:46 | INFO: Data are loaded, start creating Blender stuff
+03:29:46 | INFO: Blender create Mesh node 0
+03:29:46 | INFO: glTF import finished in 0.00s
+03:17.578  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_34front.png'
+Info: Removed 0 vertices
+[dlod  191.29s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_34front.png (5.0s)
+03:22.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_side.png'
+[dlod  196.36s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_side.png (5.1s)
+03:27.328  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_rear.png'
+[dlod  201.05s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_rear.png (4.7s)
+03:32.000  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_barrel.png'
+[dlod  205.71s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SA_500_barrel.png (4.7s)
+03:30:05 | INFO: Starting glTF 2.0 export
+03:30:06 | INFO: Extracting primitive: T72B_MO_SA_500_mesh
+03:30:06 | INFO: Primitives created: 1
+03:30:06 | INFO: Finished glTF 2.0 export in 0.02556753158569336 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_sa_500\\lod_500.fbx'
+export finished in 0.0080 sec.
+[  205.7s] MO_SA_500 assembled tris=455 barrel=109 islands={'before': 2, 'after': 2, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SA_500"}
+[  208.7s] MO_SE_10000 parts: barrel 400/400, body 9596/9600 -> total 9996 of 10000 (hit=True)
+03:30:08 | INFO: Data are loaded, start creating Blender stuff
+03:30:08 | INFO: Blender create Mesh node 0
+03:30:08 | INFO: glTF import finished in 0.00s
+03:30:08 | INFO: Data are loaded, start creating Blender stuff
+03:30:08 | INFO: Blender create Mesh node 0
+03:30:08 | INFO: glTF import finished in 0.01s
+03:39.922  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_34front.png'
+Info: Removed 14 vertices
+[dlod  213.63s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_34front.png (4.8s)
+03:44.984  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_side.png'
+[dlod  218.70s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_side.png (5.1s)
+03:49.672  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_rear.png'
+[dlod  223.38s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_rear.png (4.7s)
+03:54.593  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_barrel.png'
+[dlod  228.31s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_10000_barrel.png (4.9s)
+03:30:28 | INFO: Starting glTF 2.0 export
+03:30:28 | INFO: Extracting primitive: T72B_MO_SE_10000_mesh
+03:30:28 | INFO: Primitives created: 1
+03:30:28 | INFO: Finished glTF 2.0 export in 0.03573203086853027 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_se_10000\\lod_10000.fbx'
+export finished in 0.0408 sec.
+[  228.4s] MO_SE_10000 assembled tris=9775 barrel=524 islands={'before': 31, 'after': 29, 'deleted_islands': 2, 'deleted_tris': 2} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SE_10000"}
+[  229.9s] MO_SE_5000 parts: barrel 217/220, body 4876/4783 -> total 5093 of 5000 (hit=True)
+03:30:30 | INFO: Data are loaded, start creating Blender stuff
+03:30:30 | INFO: Blender create Mesh node 0
+03:30:30 | INFO: glTF import finished in 0.00s
+03:30:30 | INFO: Data are loaded, start creating Blender stuff
+03:30:30 | INFO: Blender create Mesh node 0
+03:30:30 | INFO: glTF import finished in 0.01s
+04:01.109  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_34front.png'
+Info: Removed 4 vertices
+[dlod  234.83s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_34front.png (4.9s)
+04:06.187  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_side.png'
+[dlod  239.90s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_side.png (5.1s)
+04:10.875  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_rear.png'
+[dlod  244.59s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_rear.png (4.7s)
+04:15.828  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_barrel.png'
+[dlod  249.54s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_5000_barrel.png (4.9s)
+03:30:49 | INFO: Starting glTF 2.0 export
+03:30:49 | INFO: Extracting primitive: T72B_MO_SE_5000_mesh
+03:30:49 | INFO: Primitives created: 1
+03:30:49 | INFO: Finished glTF 2.0 export in 0.024281978607177734 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_se_5000\\lod_5000.fbx'
+export finished in 0.0185 sec.
+[  249.6s] MO_SE_5000 assembled tris=4941 barrel=281 islands={'before': 22, 'after': 22, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SE_5000"}
+[  251.2s] MO_SE_2000 parts: barrel 101/100, body 1935/1899 -> total 2036 of 2000 (hit=True)
+03:30:51 | INFO: Data are loaded, start creating Blender stuff
+03:30:51 | INFO: Blender create Mesh node 0
+03:30:51 | INFO: glTF import finished in 0.00s
+03:30:51 | INFO: Data are loaded, start creating Blender stuff
+03:30:51 | INFO: Blender create Mesh node 0
+03:30:51 | INFO: glTF import finished in 0.00s
+04:22.406  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_34front.png'
+Info: Removed 0 vertices
+[dlod  256.12s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_34front.png (4.9s)
+04:27.125  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_side.png'
+[dlod  260.85s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_side.png (4.7s)
+04:31.578  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_rear.png'
+[dlod  265.29s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_rear.png (4.4s)
+04:36.312  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_barrel.png'
+[dlod  270.03s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_2000_barrel.png (4.7s)
+03:31:10 | INFO: Starting glTF 2.0 export
+03:31:10 | INFO: Extracting primitive: T72B_MO_SE_2000_mesh
+03:31:10 | INFO: Primitives created: 1
+03:31:10 | INFO: Finished glTF 2.0 export in 0.011820077896118164 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_se_2000\\lod_2000.fbx'
+export finished in 0.0149 sec.
+[  270.1s] MO_SE_2000 assembled tris=1958 barrel=118 islands={'before': 7, 'after': 7, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SE_2000"}
+[  272.1s] MO_SE_1000 parts: barrel 60/60, body 956/940 -> total 1016 of 1000 (hit=True)
+03:31:12 | INFO: Data are loaded, start creating Blender stuff
+03:31:12 | INFO: Blender create Mesh node 0
+03:31:12 | INFO: glTF import finished in 0.00s
+03:31:12 | INFO: Data are loaded, start creating Blender stuff
+03:31:12 | INFO: Blender create Mesh node 0
+03:31:12 | INFO: glTF import finished in 0.00s
+04:43.156  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_34front.png'
+Info: Removed 0 vertices
+[dlod  276.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_34front.png (4.7s)
+04:48.156  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_side.png'
+[dlod  281.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_side.png (5.0s)
+04:52.640  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_rear.png'
+[dlod  286.35s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_rear.png (4.5s)
+04:57.297  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_barrel.png'
+[dlod  291.01s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_1000_barrel.png (4.7s)
+03:31:31 | INFO: Starting glTF 2.0 export
+03:31:31 | INFO: Extracting primitive: T72B_MO_SE_1000_mesh
+03:31:31 | INFO: Primitives created: 1
+03:31:31 | INFO: Finished glTF 2.0 export in 0.0397799015045166 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_se_1000\\lod_1000.fbx'
+export finished in 0.0104 sec.
+[  291.1s] MO_SE_1000 assembled tris=967 barrel=63 islands={'before': 6, 'after': 6, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SE_1000"}
+[  294.1s] MO_SE_500 parts: barrel 46/45, body 459/454 -> total 505 of 500 (hit=True)
+03:31:34 | INFO: Data are loaded, start creating Blender stuff
+03:31:34 | INFO: Blender create Mesh node 0
+03:31:34 | INFO: glTF import finished in 0.00s
+03:31:34 | INFO: Data are loaded, start creating Blender stuff
+03:31:34 | INFO: Blender create Mesh node 0
+03:31:34 | INFO: glTF import finished in 0.00s
+05:04.859  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_34front.png'
+Info: Removed 0 vertices
+[dlod  298.57s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_34front.png (4.4s)
+05:09.390  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_side.png'
+[dlod  303.11s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_side.png (4.5s)
+05:13.593  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_rear.png'
+[dlod  307.31s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_rear.png (4.2s)
+05:18.203  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_barrel.png'
+[dlod  311.92s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\renders\T72B_MO_SE_500_barrel.png (4.6s)
+03:31:52 | INFO: Starting glTF 2.0 export
+03:31:52 | INFO: Extracting primitive: T72B_MO_SE_500_mesh
+03:31:52 | INFO: Primitives created: 1
+03:31:52 | INFO: Finished glTF 2.0 export in 0.00736546516418457 s
+
+
+FBX export starting... 'E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\round2\\meshopt\\lod_se_500\\lod_500.fbx'
+export finished in 0.0087 sec.
+[  312.0s] MO_SE_500 assembled tris=483 barrel=42 islands={'before': 7, 'after': 7, 'deleted_islands': 0, 'deleted_tris': 0} budget_ok=True
+KCODE_PROGRESS {"percent": 0, "message": "MO_SE_500"}
+[  312.0s] wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\meshopt\exp1_meshopt.json
+EXP1_OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

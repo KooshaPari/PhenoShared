@@ -1,0 +1,991 @@
+{
+ "tool": "round2_exp1_meshopt_2026_11_25.py",
+ "experiment": "break the 4,935-triangle Blender COLLAPSE floor with meshoptimizer",
+ "gltfpack": "tools\\gltfpack\\gltfpack.exe",
+ "gltfpack_version": "gltfpack 1.3",
+ "blender": "5.3.0",
+ "source": "assets/sketchfab/t72b_tank_only.glb",
+ "high_tris": 1300098,
+ "model_diag": 12.6043,
+ "welded_tris": 1300021,
+ "island_cleanup": {
+  "before": 451,
+  "after": 32,
+  "deleted_islands": 419,
+  "deleted_tris": 6315,
+  "threshold_pct": 1.0
+ },
+ "cleaned_tris": 1293706,
+ "barrel_src_tris": 50956,
+ "body_src_tris": 1242693,
+ "solidify": 0,
+ "input_parts": {
+  "body": "out\\t72b\\round2\\meshopt\\src\\body_clean.glb",
+  "barrel": "out\\t72b\\round2\\meshopt\\src\\barrel_clean.glb"
+ },
+ "input_attributes": "position + index only (no UV, no normals, no tangents)",
+ "rig": {
+  "camera_bbox_source": "HIGH",
+  "views": [
+   "34front",
+   "side",
+   "rear",
+   "barrel"
+  ],
+  "resolution": [
+   1280,
+   720
+  ],
+  "samples": 16,
+  "high_mean_luma": 0.2407,
+  "archived_high_check": {
+   "iou": 1.0,
+   "psnr_db": 99.0,
+   "luma_a": 0.2407,
+   "luma_b": 0.2407
+  }
+ },
+ "high_renders": [
+  "out\\t72b\\round2\\renders\\HIGH_34front.png",
+  "out\\t72b\\round2\\renders\\HIGH_side.png",
+  "out\\t72b\\round2\\renders\\HIGH_rear.png",
+  "out\\t72b\\round2\\renders\\HIGH_barrel.png"
+ ],
+ "levels": {
+  "MO_SA_10000": {
+   "target": 10000,
+   "mode": "sa",
+   "key": "MO_SA_10000",
+   "barrel": {
+    "budget": 400,
+    "result": {
+     "target": 400,
+     "out_tris": 400,
+     "ratio": 0.00784991,
+     "abs_err": 0
+    },
+    "attempts": [
+     {
+      "ratio": 0.00784991,
+      "out_tris": 400
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_10000.glb"
+   },
+   "body": {
+    "target": 9600,
+    "result": {
+     "target": 9600,
+     "out_tris": 9596,
+     "ratio": 0.007485014,
+     "abs_err": 4
+    },
+    "attempts": [
+     {
+      "ratio": 0.007725158,
+      "out_tris": 9908
+     },
+     {
+      "ratio": 0.007485014,
+      "out_tris": 9596
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_10000.glb"
+   },
+   "requested_total": 10000,
+   "summed_parts": 9996,
+   "hit_budget": true,
+   "imported_tris": 9777,
+   "welded_tris": 9777,
+   "islands_before_cleanup": 31,
+   "island_cleanup": {
+    "before": 31,
+    "after": 29,
+    "deleted_islands": 2,
+    "deleted_tris": 2
+   },
+   "tris": 9775,
+   "barrel_tris_final": 524,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_sa_10000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_sa_10000\\lod_10000.glb",
+    "glb_bytes": 761856,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_sa_10000\\lod_10000.fbx",
+    "fbx_bytes": 292428,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SA_5000": {
+   "target": 5000,
+   "mode": "sa",
+   "key": "MO_SA_5000",
+   "barrel": {
+    "budget": 220,
+    "result": {
+     "target": 220,
+     "out_tris": 210,
+     "ratio": 0.004420847,
+     "abs_err": 10
+    },
+    "attempts": [
+     {
+      "ratio": 0.00431745,
+      "out_tris": 202
+     },
+     {
+      "ratio": 0.004702174,
+      "out_tris": 234
+     },
+     {
+      "ratio": 0.004420847,
+      "out_tris": 210
+     },
+     {
+      "ratio": 0.004631364,
+      "out_tris": 234
+     },
+     {
+      "ratio": 0.004354273,
+      "out_tris": 207
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_5000.glb"
+   },
+   "body": {
+    "target": 4790,
+    "result": {
+     "target": 4790,
+     "out_tris": 4880,
+     "ratio": 0.003854532,
+     "abs_err": 90
+    },
+    "attempts": [
+     {
+      "ratio": 0.003854532,
+      "out_tris": 4880
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_5000.glb"
+   },
+   "requested_total": 5000,
+   "summed_parts": 5090,
+   "hit_budget": true,
+   "imported_tris": 4934,
+   "welded_tris": 4934,
+   "islands_before_cleanup": 21,
+   "island_cleanup": {
+    "before": 21,
+    "after": 21,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 4934,
+   "barrel_tris_final": 266,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_sa_5000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_sa_5000\\lod_5000.glb",
+    "glb_bytes": 384304,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_sa_5000\\lod_5000.fbx",
+    "fbx_bytes": 154972,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SA_2000": {
+   "target": 2000,
+   "mode": "sa",
+   "key": "MO_SA_2000",
+   "barrel": {
+    "budget": 100,
+    "result": {
+     "target": 100,
+     "out_tris": 119,
+     "ratio": 0.001962477,
+     "abs_err": 19
+    },
+    "attempts": [
+     {
+      "ratio": 0.001962477,
+      "out_tris": 119
+     },
+     {
+      "ratio": 0.001649141,
+      "out_tris": 126
+     },
+     {
+      "ratio": 0.001308842,
+      "out_tris": 121
+     },
+     {
+      "ratio": 0.001081687,
+      "out_tris": 125
+     },
+     {
+      "ratio": 0.00086535,
+      "out_tris": 122
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_2000.glb"
+   },
+   "body": {
+    "target": 1881,
+    "result": {
+     "target": 1881,
+     "out_tris": 1884,
+     "ratio": 0.001467615,
+     "abs_err": 3
+    },
+    "attempts": [
+     {
+      "ratio": 0.001513648,
+      "out_tris": 1940
+     },
+     {
+      "ratio": 0.001467615,
+      "out_tris": 1884
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_2000.glb"
+   },
+   "requested_total": 2000,
+   "summed_parts": 2003,
+   "hit_budget": true,
+   "imported_tris": 1910,
+   "welded_tris": 1910,
+   "islands_before_cleanup": 6,
+   "island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 1910,
+   "barrel_tris_final": 127,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_sa_2000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_sa_2000\\lod_2000.glb",
+    "glb_bytes": 149024,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_sa_2000\\lod_2000.fbx",
+    "fbx_bytes": 68812,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SA_1000": {
+   "target": 1000,
+   "mode": "sa",
+   "key": "MO_SA_1000",
+   "barrel": {
+    "budget": 60,
+    "result": {
+     "target": 60,
+     "out_tris": 118,
+     "ratio": 0.000565194,
+     "abs_err": 58
+    },
+    "attempts": [
+     {
+      "ratio": 0.001177486,
+      "out_tris": 125
+     },
+     {
+      "ratio": 0.000565194,
+      "out_tris": 118
+     },
+     {
+      "ratio": 0.000287387,
+      "out_tris": 119
+     },
+     {
+      "ratio": 0.000144901,
+      "out_tris": 119
+     },
+     {
+      "ratio": 7.3059e-05,
+      "out_tris": 120
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_1000.glb"
+   },
+   "body": {
+    "target": 882,
+    "result": {
+     "target": 882,
+     "out_tris": 887,
+     "ratio": 0.000709749,
+     "abs_err": 5
+    },
+    "attempts": [
+     {
+      "ratio": 0.000709749,
+      "out_tris": 887
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_1000.glb"
+   },
+   "requested_total": 1000,
+   "summed_parts": 1005,
+   "hit_budget": true,
+   "imported_tris": 889,
+   "welded_tris": 889,
+   "islands_before_cleanup": 3,
+   "island_cleanup": {
+    "before": 3,
+    "after": 3,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 889,
+   "barrel_tris_final": 123,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_sa_1000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_sa_1000\\lod_1000.glb",
+    "glb_bytes": 69692,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_sa_1000\\lod_1000.fbx",
+    "fbx_bytes": 38924,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SA_500": {
+   "target": 500,
+   "mode": "sa",
+   "key": "MO_SA_500",
+   "barrel": {
+    "budget": 45,
+    "result": {
+     "target": 45,
+     "out_tris": 122,
+     "ratio": 0.000315398,
+     "abs_err": 77
+    },
+    "attempts": [
+     {
+      "ratio": 0.000883115,
+      "out_tris": 126
+     },
+     {
+      "ratio": 0.000315398,
+      "out_tris": 122
+     },
+     {
+      "ratio": 0.000116335,
+      "out_tris": 123
+     },
+     {
+      "ratio": 4.2562e-05,
+      "out_tris": 122
+     },
+     {
+      "ratio": 1.5699e-05,
+      "out_tris": 122
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_500.glb"
+   },
+   "body": {
+    "target": 378,
+    "result": {
+     "target": 378,
+     "out_tris": 357,
+     "ratio": 0.000328201,
+     "abs_err": 21
+    },
+    "attempts": [
+     {
+      "ratio": 0.000304178,
+      "out_tris": 353
+     },
+     {
+      "ratio": 0.00032572,
+      "out_tris": 351
+     },
+     {
+      "ratio": 0.000350776,
+      "out_tris": 404
+     },
+     {
+      "ratio": 0.000328201,
+      "out_tris": 357
+     },
+     {
+      "ratio": 0.000347507,
+      "out_tris": 411
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_sa_500.glb"
+   },
+   "requested_total": 500,
+   "summed_parts": 479,
+   "hit_budget": true,
+   "imported_tris": 455,
+   "welded_tris": 455,
+   "islands_before_cleanup": 2,
+   "island_cleanup": {
+    "before": 2,
+    "after": 2,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 455,
+   "barrel_tris_final": 109,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_500_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_500_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_500_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SA_500_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_sa_500",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_sa_500\\lod_500.glb",
+    "glb_bytes": 35964,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_sa_500\\lod_500.fbx",
+    "fbx_bytes": 26988,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SE_10000": {
+   "target": 10000,
+   "mode": "se",
+   "key": "MO_SE_10000",
+   "barrel": {
+    "budget": 400,
+    "result": {
+     "target": 400,
+     "out_tris": 400,
+     "ratio": 0.00784991,
+     "abs_err": 0
+    },
+    "attempts": [
+     {
+      "ratio": 0.00784991,
+      "out_tris": 400
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_10000.glb"
+   },
+   "body": {
+    "target": 9600,
+    "result": {
+     "target": 9600,
+     "out_tris": 9596,
+     "ratio": 0.007485014,
+     "abs_err": 4
+    },
+    "attempts": [
+     {
+      "ratio": 0.007725158,
+      "out_tris": 9908
+     },
+     {
+      "ratio": 0.007485014,
+      "out_tris": 9596
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_10000.glb"
+   },
+   "requested_total": 10000,
+   "summed_parts": 9996,
+   "hit_budget": true,
+   "imported_tris": 9777,
+   "welded_tris": 9777,
+   "islands_before_cleanup": 31,
+   "island_cleanup": {
+    "before": 31,
+    "after": 29,
+    "deleted_islands": 2,
+    "deleted_tris": 2
+   },
+   "tris": 9775,
+   "barrel_tris_final": 524,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_se_10000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_se_10000\\lod_10000.glb",
+    "glb_bytes": 761856,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_se_10000\\lod_10000.fbx",
+    "fbx_bytes": 292396,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SE_5000": {
+   "target": 5000,
+   "mode": "se",
+   "key": "MO_SE_5000",
+   "barrel": {
+    "budget": 220,
+    "result": {
+     "target": 220,
+     "out_tris": 217,
+     "ratio": 0.00431745,
+     "abs_err": 3
+    },
+    "attempts": [
+     {
+      "ratio": 0.00431745,
+      "out_tris": 217
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_5000.glb"
+   },
+   "body": {
+    "target": 4783,
+    "result": {
+     "target": 4783,
+     "out_tris": 4876,
+     "ratio": 0.003848899,
+     "abs_err": 93
+    },
+    "attempts": [
+     {
+      "ratio": 0.003848899,
+      "out_tris": 4876
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_5000.glb"
+   },
+   "requested_total": 5000,
+   "summed_parts": 5093,
+   "hit_budget": true,
+   "imported_tris": 4941,
+   "welded_tris": 4941,
+   "islands_before_cleanup": 22,
+   "island_cleanup": {
+    "before": 22,
+    "after": 22,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 4941,
+   "barrel_tris_final": 281,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_se_5000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_se_5000\\lod_5000.glb",
+    "glb_bytes": 384852,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_se_5000\\lod_5000.fbx",
+    "fbx_bytes": 155452,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SE_2000": {
+   "target": 2000,
+   "mode": "se",
+   "key": "MO_SE_2000",
+   "barrel": {
+    "budget": 100,
+    "result": {
+     "target": 100,
+     "out_tris": 101,
+     "ratio": 0.002065766,
+     "abs_err": 1
+    },
+    "attempts": [
+     {
+      "ratio": 0.001962477,
+      "out_tris": 95
+     },
+     {
+      "ratio": 0.002065766,
+      "out_tris": 101
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_2000.glb"
+   },
+   "body": {
+    "target": 1899,
+    "result": {
+     "target": 1899,
+     "out_tris": 1935,
+     "ratio": 0.001528133,
+     "abs_err": 36
+    },
+    "attempts": [
+     {
+      "ratio": 0.001528133,
+      "out_tris": 1935
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_2000.glb"
+   },
+   "requested_total": 2000,
+   "summed_parts": 2036,
+   "hit_budget": true,
+   "imported_tris": 1958,
+   "welded_tris": 1958,
+   "islands_before_cleanup": 7,
+   "island_cleanup": {
+    "before": 7,
+    "after": 7,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 1958,
+   "barrel_tris_final": 118,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_se_2000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_se_2000\\lod_2000.glb",
+    "glb_bytes": 152288,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_se_2000\\lod_2000.fbx",
+    "fbx_bytes": 70652,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SE_1000": {
+   "target": 1000,
+   "mode": "se",
+   "key": "MO_SE_1000",
+   "barrel": {
+    "budget": 60,
+    "result": {
+     "target": 60,
+     "out_tris": 60,
+     "ratio": 0.001180438,
+     "abs_err": 0
+    },
+    "attempts": [
+     {
+      "ratio": 0.001177486,
+      "out_tris": 57
+     },
+     {
+      "ratio": 0.001239459,
+      "out_tris": 63
+     },
+     {
+      "ratio": 0.001180438,
+      "out_tris": 60
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_1000.glb"
+   },
+   "body": {
+    "target": 940,
+    "result": {
+     "target": 940,
+     "out_tris": 956,
+     "ratio": 0.000756422,
+     "abs_err": 16
+    },
+    "attempts": [
+     {
+      "ratio": 0.000756422,
+      "out_tris": 956
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_1000.glb"
+   },
+   "requested_total": 1000,
+   "summed_parts": 1016,
+   "hit_budget": true,
+   "imported_tris": 967,
+   "welded_tris": 967,
+   "islands_before_cleanup": 6,
+   "island_cleanup": {
+    "before": 6,
+    "after": 6,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 967,
+   "barrel_tris_final": 63,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_se_1000",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_se_1000\\lod_1000.glb",
+    "glb_bytes": 75036,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_se_1000\\lod_1000.fbx",
+    "fbx_bytes": 42252,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  },
+  "MO_SE_500": {
+   "target": 500,
+   "mode": "se",
+   "key": "MO_SE_500",
+   "barrel": {
+    "budget": 45,
+    "result": {
+     "target": 45,
+     "out_tris": 46,
+     "ratio": 0.000946194,
+     "abs_err": 1
+    },
+    "attempts": [
+     {
+      "ratio": 0.000883115,
+      "out_tris": 42
+     },
+     {
+      "ratio": 0.000946194,
+      "out_tris": 46
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_500.glb"
+   },
+   "body": {
+    "target": 454,
+    "result": {
+     "target": 454,
+     "out_tris": 459,
+     "ratio": 0.000356693,
+     "abs_err": 5
+    },
+    "attempts": [
+     {
+      "ratio": 0.000365336,
+      "out_tris": 465
+     },
+     {
+      "ratio": 0.000356693,
+      "out_tris": 459
+     }
+    ],
+    "file": "out\\t72b\\round2\\meshopt\\parts\\body_se_500.glb"
+   },
+   "requested_total": 500,
+   "summed_parts": 505,
+   "hit_budget": true,
+   "imported_tris": 483,
+   "welded_tris": 483,
+   "islands_before_cleanup": 7,
+   "island_cleanup": {
+    "before": 7,
+    "after": 7,
+    "deleted_islands": 0,
+    "deleted_tris": 0
+   },
+   "tris": 483,
+   "barrel_tris_final": 42,
+   "budget_ok": true,
+   "renders_clay": [
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_500_34front.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_500_side.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_500_rear.png",
+    "out\\t72b\\round2\\renders\\T72B_MO_SE_500_barrel.png"
+   ],
+   "export": {
+    "dir": "out\\t72b\\round2\\meshopt\\lod_se_500",
+    "glb": "out\\t72b\\round2\\meshopt\\lod_se_500\\lod_500.glb",
+    "glb_bytes": 37328,
+    "fbx": "out\\t72b\\round2\\meshopt\\lod_se_500\\lod_500.fbx",
+    "fbx_bytes": 28300,
+    "textures": [],
+    "texture_bytes": 0
+   }
+  }
+ },
+ "parts": {
+  "MO_SA_10000": {
+   "barrel": {
+    "target": 400,
+    "out_tris": 400,
+    "ratio": 0.00784991,
+    "abs_err": 0
+   },
+   "body": {
+    "target": 9600,
+    "out_tris": 9596,
+    "ratio": 0.007485014,
+    "abs_err": 4
+   },
+   "summed": 9996
+  },
+  "MO_SA_5000": {
+   "barrel": {
+    "target": 220,
+    "out_tris": 210,
+    "ratio": 0.004420847,
+    "abs_err": 10
+   },
+   "body": {
+    "target": 4790,
+    "out_tris": 4880,
+    "ratio": 0.003854532,
+    "abs_err": 90
+   },
+   "summed": 5090
+  },
+  "MO_SA_2000": {
+   "barrel": {
+    "target": 100,
+    "out_tris": 119,
+    "ratio": 0.001962477,
+    "abs_err": 19
+   },
+   "body": {
+    "target": 1881,
+    "out_tris": 1884,
+    "ratio": 0.001467615,
+    "abs_err": 3
+   },
+   "summed": 2003
+  },
+  "MO_SA_1000": {
+   "barrel": {
+    "target": 60,
+    "out_tris": 118,
+    "ratio": 0.000565194,
+    "abs_err": 58
+   },
+   "body": {
+    "target": 882,
+    "out_tris": 887,
+    "ratio": 0.000709749,
+    "abs_err": 5
+   },
+   "summed": 1005
+  },
+  "MO_SA_500": {
+   "barrel": {
+    "target": 45,
+    "out_tris": 122,
+    "ratio": 0.000315398,
+    "abs_err": 77
+   },
+   "body": {
+    "target": 378,
+    "out_tris": 357,
+    "ratio": 0.000328201,
+    "abs_err": 21
+   },
+   "summed": 479
+  },
+  "MO_SE_10000": {
+   "barrel": {
+    "target": 400,
+    "out_tris": 400,
+    "ratio": 0.00784991,
+    "abs_err": 0
+   },
+   "body": {
+    "target": 9600,
+    "out_tris": 9596,
+    "ratio": 0.007485014,
+    "abs_err": 4
+   },
+   "summed": 9996
+  },
+  "MO_SE_5000": {
+   "barrel": {
+    "target": 220,
+    "out_tris": 217,
+    "ratio": 0.00431745,
+    "abs_err": 3
+   },
+   "body": {
+    "target": 4783,
+    "out_tris": 4876,
+    "ratio": 0.003848899,
+    "abs_err": 93
+   },
+   "summed": 5093
+  },
+  "MO_SE_2000": {
+   "barrel": {
+    "target": 100,
+    "out_tris": 101,
+    "ratio": 0.002065766,
+    "abs_err": 1
+   },
+   "body": {
+    "target": 1899,
+    "out_tris": 1935,
+    "ratio": 0.001528133,
+    "abs_err": 36
+   },
+   "summed": 2036
+  },
+  "MO_SE_1000": {
+   "barrel": {
+    "target": 60,
+    "out_tris": 60,
+    "ratio": 0.001180438,
+    "abs_err": 0
+   },
+   "body": {
+    "target": 940,
+    "out_tris": 956,
+    "ratio": 0.000756422,
+    "abs_err": 16
+   },
+   "summed": 1016
+  },
+  "MO_SE_500": {
+   "barrel": {
+    "target": 45,
+    "out_tris": 46,
+    "ratio": 0.000946194,
+    "abs_err": 1
+   },
+   "body": {
+    "target": 454,
+    "out_tris": 459,
+    "ratio": 0.000356693,
+    "abs_err": 5
+   },
+   "summed": 505
+  }
+ },
+ "errors": []
+}

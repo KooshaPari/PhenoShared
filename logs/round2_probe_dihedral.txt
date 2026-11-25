@@ -1,0 +1,36 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+03:51:49 | INFO: Data are loaded, start creating Blender stuff
+03:51:49 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+03:51:50 | INFO: glTF import finished in 0.14s
+Warning: No mesh data to join
+Info: Removed 24463 vertices
+10000 {"as_shipped": {"edges": 320, "mean_deg": 18.69, "median_deg": 11.71, "frac_above_10": 0.5844, "frac_above_20": 0.3438, "frac_above_30": 0.225, "frac_above_45": 0.1094, "frac_above_60": 0.0312, "frac_above_90": 0.0}, "after_weld": {"edges": 14932, "mean_deg": 43.65, "median_deg": 36.8, "frac_above_10": 0.8223, "frac_above_20": 0.6885, "frac_above_30": 0.5726, "frac_above_45": 0.4186, "frac_above_60": 0.2847, "frac_above_90": 0.1087}}
+03:51:50 | INFO: Data are loaded, start creating Blender stuff
+03:51:50 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+03:51:50 | INFO: glTF import finished in 0.07s
+Warning: No mesh data to join
+Info: Removed 12324 vertices
+5000 {"as_shipped": {"edges": 142, "mean_deg": 19.12, "median_deg": 13.32, "frac_above_10": 0.5915, "frac_above_20": 0.3592, "frac_above_30": 0.2394, "frac_above_45": 0.0775, "frac_above_60": 0.0282, "frac_above_90": 0.0}, "after_weld": {"edges": 7456, "mean_deg": 50.8, "median_deg": 41.83, "frac_above_10": 0.8362, "frac_above_20": 0.7145, "frac_above_30": 0.609, "frac_above_45": 0.4748, "frac_above_60": 0.3602, "frac_above_90": 0.1795}}
+03:51:50 | INFO: Data are loaded, start creating Blender stuff
+03:51:50 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+03:51:50 | INFO: glTF import finished in 0.02s
+Warning: No mesh data to join
+Info: Removed 5041 vertices
+2000 {"as_shipped": {"edges": 44, "mean_deg": 25.55, "median_deg": 23.39, "frac_above_10": 0.6818, "frac_above_20": 0.5227, "frac_above_30": 0.3864, "frac_above_45": 0.2045, "frac_above_60": 0.0682, "frac_above_90": 0.0}, "after_weld": {"edges": 2979, "mean_deg": 61.06, "median_deg": 49.9, "frac_above_10": 0.8483, "frac_above_20": 0.7412, "frac_above_30": 0.6435, "frac_above_45": 0.5374, "frac_above_60": 0.4408, "frac_above_90": 0.2642}}
+03:51:50 | INFO: Data are loaded, start creating Blender stuff
+03:51:50 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+03:51:50 | INFO: glTF import finished in 0.02s
+Warning: No mesh data to join
+Info: Removed 2419 vertices
+1000 {"as_shipped": {"edges": 42, "mean_deg": 25.88, "median_deg": 20.3, "frac_above_10": 0.6667, "frac_above_20": 0.5, "frac_above_30": 0.3571, "frac_above_45": 0.2143, "frac_above_60": 0.0952, "frac_above_90": 0.0238}, "after_weld": {"edges": 1479, "mean_deg": 48.35, "median_deg": 39.63, "frac_above_10": 0.8174, "frac_above_20": 0.7032, "frac_above_30": 0.5889, "frac_above_45": 0.4632, "frac_above_60": 0.3266, "frac_above_90": 0.1508}}
+03:51:50 | INFO: Data are loaded, start creating Blender stuff
+03:51:50 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+03:51:50 | INFO: glTF import finished in 0.01s
+Warning: No mesh data to join
+Info: Removed 1163 vertices
+500 {"as_shipped": {"edges": 45, "mean_deg": 26.14, "median_deg": 23.39, "frac_above_10": 0.6889, "frac_above_20": 0.5333, "frac_above_30": 0.4, "frac_above_45": 0.2222, "frac_above_60": 0.0667, "frac_above_90": 0.0}, "after_weld": {"edges": 729, "mean_deg": 58.21, "median_deg": 48.07, "frac_above_10": 0.8299, "frac_above_20": 0.7188, "frac_above_30": 0.6351, "frac_above_45": 0.5281, "frac_above_60": 0.4225, "frac_above_90": 0.2442}}
+wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\round2\probe_dihedral.json
+DIHEDRAL_OK
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

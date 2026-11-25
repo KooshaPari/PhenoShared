@@ -1,0 +1,1214 @@
+[
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_10000\\lod_10000.glb",
+  "bytes": 5118292,
+  "sha256": "d52dc158def3b1df2bac919546741257ddadeae14b3cafcc0b24b5f4a672be58"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_col_5000\\lod_5000.glb",
+  "bytes": 4097128,
+  "sha256": "a2d6d9a449eb3195c184f96012f812c8d5f0489c459d19b847168204f087aa43"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_vox_10000\\lod_10000.glb",
+  "bytes": 5147448,
+  "sha256": "f8bd18a3b7175b74642bd8dfad415525bc2ffd9ab7aa3bb322f83dc9e5710eac"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_vox_5000\\lod_5000.glb",
+  "bytes": 3763976,
+  "sha256": "05f10ef449fb00f4d0de5f77b60db8f7f8f8b581ad1c92bb8bc2aa331ff34f82"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_vox_2000\\lod_2000.glb",
+  "bytes": 2897656,
+  "sha256": "6ae84bfb8f9ea1e729899a5c5d95795b413ecd0f7d07c3b63afa2fd52400469d"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_vox_1000\\lod_1000.glb",
+  "bytes": 3188724,
+  "sha256": "82c11dcf9074d9e9c442341fe510837bfe2089b1b1e89b02c4852e160080be78"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\lod_vox_500\\lod_500.glb",
+  "bytes": 3359916,
+  "sha256": "5bfca417291269514d95d246c171b463af573e7bd5f8745ddb49208d0e82022b"
+ },
+ {
+  "kind": "shipped",
+  "path": "metrics_after_fix_2026_11_24.json",
+  "bytes": 45640,
+  "sha256": "1a254426af1361004c3fbf780cd680cd5d631af64b2b885e3b8174bae16362bc"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\renders\\HIGH_34front.png",
+  "bytes": 407045,
+  "sha256": "e3ee4cabe1f034cc659b45e1fea3cb44b82d7d602a91f645947a65c8e075e339"
+ },
+ {
+  "kind": "shipped",
+  "path": "out\\t72b\\renders\\T72B_VOX_10000_34front.png",
+  "bytes": 389127,
+  "sha256": "5ec1770a91d5ebe1e5578df7c4685f924e8396ef93d499c1d873d1a4b72626d1"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\exp1_meshopt.json",
+  "bytes": 22689,
+  "sha256": "008f80c21fbf8bf5275db7f7f41869260c7301ad770a4ae81eb047c50b5ec474"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_10000\\lod_10000.glb",
+  "bytes": 761856,
+  "sha256": "a84cd820947854da5518d06b892ffc1510a637ec2dfa209fb0eada6f780ed249"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_1000\\lod_1000.glb",
+  "bytes": 69692,
+  "sha256": "9b4e6013b5a60aaf3fb151ba282f5df661483efffada7cbeac6b07c795d93e7d"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_2000\\lod_2000.glb",
+  "bytes": 149024,
+  "sha256": "2c901f2e95e1b14548f9ba53cb948e552dec45dc568d43970303f3fe2c74de2d"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_5000\\lod_5000.glb",
+  "bytes": 384304,
+  "sha256": "5e644356d5fee4995c5974c83af9f3c041fae3e5054be771404ac59aca6a1bc6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_sa_500\\lod_500.glb",
+  "bytes": 35964,
+  "sha256": "ccc8f5697af06aa7232118ff11ee18822ef4def8aad23209ca98b3d646e583e4"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_10000\\lod_10000.glb",
+  "bytes": 761856,
+  "sha256": "3f8aa9b0bb4ed5cc0558416a5539dde3f30fe49429531c6dd0ea2136861e3a72"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_1000\\lod_1000.glb",
+  "bytes": 75036,
+  "sha256": "9cf0db86a1b3568b1aa9defc845dd16a9326a55592facd620556f6ac771bfc52"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_2000\\lod_2000.glb",
+  "bytes": 152288,
+  "sha256": "f89a0acc9f6c2335bc90655b1bdc0f51f8e4c5bbbf99c707a68035ce20dc0f48"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_5000\\lod_5000.glb",
+  "bytes": 384852,
+  "sha256": "f65a00756b8a5ec363e42902e9d81885d6609fce10291dfd074b72806280f474"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\lod_se_500\\lod_500.glb",
+  "bytes": 37328,
+  "sha256": "c40a294d98727de20a952bb0d294ec645ba9153fd6bb7c0e9a84dd9bac3e741c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_1000.glb",
+  "bytes": 2132,
+  "sha256": "6e9404509fa3200366bd62ba42a5462f0112c37b12acc44dfd06e313d4236693"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_10000.glb",
+  "bytes": 6060,
+  "sha256": "ad1cb424d0d34b3d696f526d1e4ed5e31ffa2b8f47d1c06021f4786d1020ef71"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_2000.glb",
+  "bytes": 2140,
+  "sha256": "be013b9070e581faa3d6feff22269d7a367af6d3e976cac364f59d0e322b8024"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_500.glb",
+  "bytes": 2144,
+  "sha256": "9f47e09aa6b08eb99dd8e36127143e6574b5f259a8400e33cf34ef63b35c1392"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_sa_5000.glb",
+  "bytes": 3272,
+  "sha256": "068a87bddc4c51cfdd083d45cab008b5a5b96ffa2a8829a84d64712217139ec5"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_1000.glb",
+  "bytes": 1492,
+  "sha256": "8ee5f2f83e649726dcb4a8ffb073fbebb798a3e78eb7dccfbbe9b383129011d6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_10000.glb",
+  "bytes": 6048,
+  "sha256": "85bc6ad41fab9a7e2518522058c4b3adfb4e5d8b356a570e4f9b342d040c9a9a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_2000.glb",
+  "bytes": 2080,
+  "sha256": "d3d55e1fbc7ac602116214b42548b3ca0ec73c7b2506e6491f6f08fe0b1f6106"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_500.glb",
+  "bytes": 1312,
+  "sha256": "98503bdcd9597a82ee4eeb8f08e2a9e962b92c27cef4b803d88f807384315168"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\barrel_se_5000.glb",
+  "bytes": 3596,
+  "sha256": "0ecddf48ecaf9e9090f49e314b00800a207f1928217c6dee06f83e9791bbedfb"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_sa_1000.glb",
+  "bytes": 9864,
+  "sha256": "c5ed2b96295a893162f1bdc5b144a10b5a428f4d2f08348c5c5162c77baa7e68"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_sa_10000.glb",
+  "bytes": 116012,
+  "sha256": "3e3d17060c8593173c00176a09c999967b4c7938ad56eab5f3f8a6665c709f3c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_sa_2000.glb",
+  "bytes": 22928,
+  "sha256": "2db042a06aae338b6b65604485fdc9810745fc2e8cc1cafde1d94706b13cd38c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_sa_500.glb",
+  "bytes": 4820,
+  "sha256": "a04e95d15ad50237548f835801c0038a7489427a0b28a333e83da066a5c0d2ab"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_sa_5000.glb",
+  "bytes": 59096,
+  "sha256": "5ba5a2bd732202f05385a480bec71bf6343238b2c2ab7fdd031703f2f3b520f9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_se_1000.glb",
+  "bytes": 12100,
+  "sha256": "c2bb2c6029f0080320ec4573b60cadea28a83e629cacff6ef286bdee104bbe92"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_se_10000.glb",
+  "bytes": 116012,
+  "sha256": "3e3d17060c8593173c00176a09c999967b4c7938ad56eab5f3f8a6665c709f3c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_se_2000.glb",
+  "bytes": 23788,
+  "sha256": "72ea328c6091dc35ca412d86143fa4596d401e0aa7141df0b42c6b98b1a8fa91"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_se_500.glb",
+  "bytes": 6300,
+  "sha256": "538f57e73d1f944e75cd5686966e8b79c42d46867e98a0fb542d037f9310e2ca"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\meshopt\\parts\\body_se_5000.glb",
+  "bytes": 59048,
+  "sha256": "ea05fefe01d818af70aa29eeba5d1181fd7e3987b4bd050c0ce492aa70a2a4ae"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_AUTO180.glb",
+  "bytes": 628160,
+  "sha256": "7001f46c5f428ac04b438f22bfef91de6161defeeaad422e003b0da51091d63e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_AUTO30.glb",
+  "bytes": 817720,
+  "sha256": "6729ed7dbc0a7031573f3509d2b65ef70a46cb1ea154b78334bb66438bcabc9c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_10000_XFER.glb",
+  "bytes": 954440,
+  "sha256": "705e0d9acdabd020656a96989bc9392719aae32cb96de19d154bca24c3dbddc6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_AUTO180.glb",
+  "bytes": 65372,
+  "sha256": "3199251db9875c94e3c3dd1bf5459199d3f52d76b7b0fea1a8a0c505a27a4a32"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_AUTO30.glb",
+  "bytes": 83652,
+  "sha256": "fd5e44d805860d22a6e5a7677640ecacf523301f1eaa1fcd52c5bd9730996f4a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_1000_XFER.glb",
+  "bytes": 95532,
+  "sha256": "a1b4108b8b68d1f65b833c944398eba9acf6302c832a0ed00a53bc850f37d9fa"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_AUTO180.glb",
+  "bytes": 151336,
+  "sha256": "938fb48196e80c2ab774503d95cc7182b8c3dff68bdf9ac56e4152b0f5be9efd"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_AUTO30.glb",
+  "bytes": 179980,
+  "sha256": "daa074a17ef3256485eaf3d6eed897aa4f8ecf9fe239b78d39cd07db8cfc7776"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_2000_XFER.glb",
+  "bytes": 209540,
+  "sha256": "80a565a0a09ed92c8b4f524985ccf8b7a7d79a4855967e1502b0de5c7798b27c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_AUTO180.glb",
+  "bytes": 341176,
+  "sha256": "8d8136e21a928ed55905afd8f034498c9d8542d971929b49f9c2d6cf5c55e55e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_AUTO30.glb",
+  "bytes": 426180,
+  "sha256": "84140d598da4b62e0ede18c9f2f037d56659ff7d0fc43b16ae397c59ada941fb"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_5000_XFER.glb",
+  "bytes": 494864,
+  "sha256": "34f03cbf13741940f8d24898a7cbb5c539bc991bf7696ac913424b3ca985f320"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_AUTO180.glb",
+  "bytes": 37364,
+  "sha256": "0dc277e50b4862999fb2d4a45c7891ceda9f8f826da36e37295d669b98678ee6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_AUTO30.glb",
+  "bytes": 45052,
+  "sha256": "b9d90c2ac3619878ced1500fc5fd2a03774f0bb6421f129aa4fa6d69ac8bd661"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\glb\\T72B_VOX_500_XFER.glb",
+  "bytes": 50332,
+  "sha256": "3eec36a2e8c07c7aeb75a5ba2bcd3d12efc084cc595f06a97984512eac9b5dbc"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\HIGH_34front.png",
+  "bytes": 407045,
+  "sha256": "f542e9b530709c246939b2d018c9f82c83127ca1e7be527fb4024c7dccd35095"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\HIGH_barrel.png",
+  "bytes": 407538,
+  "sha256": "8245e6325fdcfce68b6eb2805960c3997b605964614fbe7d086994a4f9ab62f6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\HIGH_rear.png",
+  "bytes": 381754,
+  "sha256": "34cea67b423d78726783aa882433a2ba9803830d6662aeb1c77f388acf43d14a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\HIGH_side.png",
+  "bytes": 449993,
+  "sha256": "a5160902fc743a0a4716d7a9fa33a697935f875a555d900edd4c639e5fb84539"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_34front.png",
+  "bytes": 383244,
+  "sha256": "4744e014e878fd930a87721b8341f46c6e880cddb200a6a0551e00de9d283934"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_barrel.png",
+  "bytes": 378046,
+  "sha256": "59ba12219d4d02b4cd0a047b53d4c6e56bc8faa032609487315ea1c0ad543868"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_rear.png",
+  "bytes": 356478,
+  "sha256": "62df6390777ae704fc64027b39856de593f80feb2ca1980d98a5adb40236b568"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO180_side.png",
+  "bytes": 428258,
+  "sha256": "6d4b1af6962734917a8512f35838cb0a79ccaca4beeac3bf307ee3deea5e2d38"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_34front.png",
+  "bytes": 385545,
+  "sha256": "f992b14c10b2790df6d51b2b651c60ac8c3e07b61a2e56156f3f5ef78874a942"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_barrel.png",
+  "bytes": 382956,
+  "sha256": "3616f775d6cd496625f00581b78b9546d828b972d2c5009464686c1ccdefd155"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_rear.png",
+  "bytes": 359495,
+  "sha256": "fd4bb1ff307ed1eab5b65a638db5bae78274fb6cba9f22d0b4d20af59430e9a7"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_AUTO30_side.png",
+  "bytes": 431110,
+  "sha256": "6e7b9e23f33b85245b1743123b727ef9c62ff7a89215d6e2d1702b334df09b81"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_34front.png",
+  "bytes": 389073,
+  "sha256": "13cfdd72a0006aea1be6e7d77d746b95c8da05c1312c0d2335772d467aa5f65b"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_barrel.png",
+  "bytes": 385228,
+  "sha256": "3e4c1ebb9b47b1519f01c719daa0a7848d0e02d3fc45e5f0b9def1f14a98acd2"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_rear.png",
+  "bytes": 361404,
+  "sha256": "5fdc72b9f1bd10d6ecdeb65421b3afa316c9655472a32c838abdc746ec4dd4ff"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_CTL_side.png",
+  "bytes": 431567,
+  "sha256": "fa0a254a3db1b18b11ef9db0d4844329b648dfc72225ff185b2e162af0baaea0"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_34front.png",
+  "bytes": 396117,
+  "sha256": "8effdc0d2abc4ab0b59888268a81dbd96b3236a7f569f1f74fb53ffd92df6b72"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_barrel.png",
+  "bytes": 390410,
+  "sha256": "474efc72ba17a1930259024680210d77af07649ca9a592dca3f41ca7d96de309"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_rear.png",
+  "bytes": 368835,
+  "sha256": "f816f10235d3f070e21febde7e86111aeb18ce6ee19538305e225f30eb7c0c07"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_10000_XFER_side.png",
+  "bytes": 436039,
+  "sha256": "4eb4137dc938b65d685901a3aa13918b16c8b12ffb8364d85138f60a89bff1a4"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_34front.png",
+  "bytes": 369421,
+  "sha256": "aceeb098696e72117151c15ab7531bd340cba318997c3b024374dab485129141"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_barrel.png",
+  "bytes": 364312,
+  "sha256": "c38485b4a7da47b05cfb1f254f12b2337ca628b4075911f0e55ef1406bf688a4"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_rear.png",
+  "bytes": 336282,
+  "sha256": "e0ad9237c05f8d69b60dcad224e045c9f6a08f6e519c0e2dda340baf09cf19a0"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO180_side.png",
+  "bytes": 418172,
+  "sha256": "cdd7efa08f2cd55e09f6ee799d071e435359a0f60f9c314eb0e3f29b80857445"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_34front.png",
+  "bytes": 369782,
+  "sha256": "09c75b73d831087e05c86b780245e6028bb14babb52df99b86b67d7789d8faa9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_barrel.png",
+  "bytes": 365745,
+  "sha256": "e29ae6585606cc1db66080342721c8399a7bad1425ec8238ea555f1f5388bbab"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_rear.png",
+  "bytes": 335443,
+  "sha256": "11d3d9ea66bb1c1044c06f76795baaa99f61df302a7a51fee88bf7f85ddaec5d"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_AUTO30_side.png",
+  "bytes": 418687,
+  "sha256": "6bd847743745598da3e3fd961fe2680f0a76a3d9a62085716a12a32c7dad9b52"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_34front.png",
+  "bytes": 373832,
+  "sha256": "ddad6cf44bc945d45c41a4264cb43b75f5e7ad39e6eb1dd7d8080993c55d3a22"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_barrel.png",
+  "bytes": 369382,
+  "sha256": "5a423959c10066b68074daf7946cd7107bf11812f165f01347018da40e8ed7fa"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_rear.png",
+  "bytes": 338923,
+  "sha256": "9ed83ef1dd031b5dd15ce47b8e5448dd53c1f196dbc4af173ec12b3299a3278a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_CTL_side.png",
+  "bytes": 421030,
+  "sha256": "7d8e997b802860b82871d1a73a758a71b092ac16c6bf6437628a8425b6a1ddbb"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_34front.png",
+  "bytes": 378854,
+  "sha256": "1f3a0d4d7c842978121bbedf005b4bfd34832010de12ff3f81621bb528669aac"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_barrel.png",
+  "bytes": 374691,
+  "sha256": "bf3aa49ed8013afb5d2308ef480a24fcb5d008697c9105995a94d1c19a87f703"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_rear.png",
+  "bytes": 347113,
+  "sha256": "0442c0854af9decf4ed90032be18a6e8de7bd9259ece6723adc6c4d24808b56c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_1000_XFER_side.png",
+  "bytes": 422471,
+  "sha256": "7860fbba6f0a4d217d3d9e55d1a1ddf7fc5e8a6d609b23035ef34f77d6cb369e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_34front.png",
+  "bytes": 379058,
+  "sha256": "0072546ef26ca9ac542ad039cc978bc548d3312c5a2d97d4942d11ffd160e8d9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_barrel.png",
+  "bytes": 371636,
+  "sha256": "0b5cc83e1d98ad3321d1c32ca240f1d1d0f7d59e78ef1944ea30bfb8ab138057"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_rear.png",
+  "bytes": 340496,
+  "sha256": "b5fdc8318ac7c2836b9285dd84bc4b6c9e43d6ac5239b09328f83b31768c6aa9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO180_side.png",
+  "bytes": 424354,
+  "sha256": "3153f446d6d1f54667285b3e1c3a16169be41dfbfb5f2c88d1016285e41152bd"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_34front.png",
+  "bytes": 374954,
+  "sha256": "1142f1efdd681ecbdb98517b403bec8f21a8500439d9ce0d09433bfacabe4802"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_barrel.png",
+  "bytes": 369138,
+  "sha256": "21bbe5e771fe70b325ada6c11d4c96b50535a0ef087aeb1658dffd4e43b26758"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_rear.png",
+  "bytes": 336318,
+  "sha256": "61578301e412713690eece37abca07922a42421e4513610db414b804285a135a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_AUTO30_side.png",
+  "bytes": 416170,
+  "sha256": "c6e49204dde392f9c21b65749d3d33ea07f61c4c241cd52a5731918c73c41fc6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_34front.png",
+  "bytes": 378546,
+  "sha256": "cfd3c342f1af812b093496cca859d949ed70138ef9598eaa29dbce7b963679d4"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_barrel.png",
+  "bytes": 370938,
+  "sha256": "6483009a60467a0cd39ef0015f13a3c111c9a4043b2fe15fa9ea9ca2e98008dc"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_rear.png",
+  "bytes": 339275,
+  "sha256": "e2be254358a0984be31d31badad9b61b1a9dfbb89f5a48507c0ac995dc31b4fc"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_CTL_side.png",
+  "bytes": 420797,
+  "sha256": "f04c0b000dcdc425255c3a5c3e8c9de7b4318c5190ffb5d3b2f6522b5e534cdd"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_34front.png",
+  "bytes": 392202,
+  "sha256": "51bc5b916b8e37a606cc8255188443cece19953564e56a0171f15bcb5d710d2f"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_barrel.png",
+  "bytes": 381540,
+  "sha256": "1849141ac973f5cd1314cd070b49e8f88a442b1d854017055ba75aa777d5153b"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_rear.png",
+  "bytes": 350526,
+  "sha256": "36094eb5ddc19d96a8d3fb08082bbbeeb37a9c19bad6e2abf3b10367244835a9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_2000_XFER_side.png",
+  "bytes": 435719,
+  "sha256": "93f5d68e09b59c4bfb0e28f37d4930b8cfea48ccd677f860ae9d048c0b3418d2"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_34front.png",
+  "bytes": 378698,
+  "sha256": "669e7a53d0968faaeecbbcf078cb4182feed9e575f26679b1d23ac451eb6e770"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_barrel.png",
+  "bytes": 374245,
+  "sha256": "a72589abc91a823d7522954873360a1b6f4d6f98e76aac1bc2970e906f58cff7"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_rear.png",
+  "bytes": 352299,
+  "sha256": "c4604df7b21b92f352f4db063dbe911f1239cbcf1b3f8337b500e4a5aeefa7a2"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO180_side.png",
+  "bytes": 428539,
+  "sha256": "735060a4d3f8eeb5e386d0ae65522b15325206a06dedaa3851ea15ad60c92808"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_34front.png",
+  "bytes": 379171,
+  "sha256": "ca5df77161bda2a3f125c2810f21ff937c5ccde43fd41eea6f10422e7f28e4be"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_barrel.png",
+  "bytes": 376365,
+  "sha256": "d376fd1183d823407297aaffdb5ee89999cefc671e19bbbe2cb68e94d662c30f"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_rear.png",
+  "bytes": 353288,
+  "sha256": "9fcd3b759c3eb63d92dc6a672fab498e6b0a95f2b5bb4fcb40eecb154a29900d"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_AUTO30_side.png",
+  "bytes": 425901,
+  "sha256": "f362aa9f8b244ad918125ac303c2462010e0a565b7a62c0527e5dd50c05a3c69"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_34front.png",
+  "bytes": 382094,
+  "sha256": "359d51a6bae8ceeff223bea3a8e9d42036064ee3ed0f152937b822d648899e77"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_barrel.png",
+  "bytes": 379743,
+  "sha256": "b433d8440efa19b16982552de9f6d9a87d580158b3ef219e82a10d129d71069e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_rear.png",
+  "bytes": 354895,
+  "sha256": "fe8c233e5430d6570e85f6b85a4e7a89f46bca73c55e84c28a089d7d73632add"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_CTL_side.png",
+  "bytes": 426582,
+  "sha256": "41eb6f45b21968ddd8ccf2fb96885a2bea176183e85d64b864e967cf9717ca1f"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_34front.png",
+  "bytes": 391958,
+  "sha256": "e79887e4f06336d09f2094371a13fe0a03b469956ad3f9ea1d6b5940114223ae"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_barrel.png",
+  "bytes": 387620,
+  "sha256": "0aaf8b5eab3b3537fc076fd6ec664d707b679b1e0d0de4f2d3177c8390a6f159"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_rear.png",
+  "bytes": 365080,
+  "sha256": "08327ba6b896a44a94e56fadd311fb17a3a0788e2d2298d7735edda6bd008aaa"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_5000_XFER_side.png",
+  "bytes": 438955,
+  "sha256": "3eb8b31df4763d8c8088931c6455fd67abc10c47455ebdf2692e9ec1112b156e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_34front.png",
+  "bytes": 363122,
+  "sha256": "6db38a8630d24eb40541c548458bd5a485b3d2f8cdcc359481ed0138ae1fa38f"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_barrel.png",
+  "bytes": 358188,
+  "sha256": "9c7359c7c31d83297111f51dbfe630f33164a1596517640a51e60448ac79926c"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_rear.png",
+  "bytes": 330381,
+  "sha256": "eb9664168531a1c7454518baa683ce759b5698bffd3be69f161cf0343bc8c986"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO180_side.png",
+  "bytes": 407725,
+  "sha256": "6f0089f6fc4cf770910d5f3736c0f3ab9f2caf767e98686c36069398f942a3f5"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_34front.png",
+  "bytes": 361431,
+  "sha256": "539319651145b976da98d5c244cc0cac7f57527c0175719651a031bde17bbb21"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_barrel.png",
+  "bytes": 357599,
+  "sha256": "5fbf24f66b4771879a944bcc0eff518d4e00b766696b6fe59eaeab7ab083a347"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_rear.png",
+  "bytes": 327449,
+  "sha256": "f37d1fe6d8fa013b1c802243c1a65c80b6eba33ee4a99e58e2b71c0bb57606f8"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_AUTO30_side.png",
+  "bytes": 402600,
+  "sha256": "d15366df6faa1a71d62c509f47100b50ffbe88f358d88e3b6b0ba69d9dfa9c64"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_34front.png",
+  "bytes": 364494,
+  "sha256": "9eba79ccdf87756e4c8bcde69ede671203a5b6595cf69dfe4b38eac2e8271d25"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_barrel.png",
+  "bytes": 361461,
+  "sha256": "ebfc2c2e4a37a12ad5c79b6222908e66418a2282e22c7ffd229f484737a2248b"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_rear.png",
+  "bytes": 329885,
+  "sha256": "0e0f4204f0bd7c1c0dec4463324ece8134ad46f7d1800150483bd1bca91a5185"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_CTL_side.png",
+  "bytes": 404735,
+  "sha256": "215636efb12a0a6975a33bd780ae6f71c8eeb609e8e6591a6e9a299a05d1db32"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_34front.png",
+  "bytes": 371557,
+  "sha256": "c9e75824dbdb382378a27b682c426d821b951444b68cd379dfd474290d9e0490"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_barrel.png",
+  "bytes": 364840,
+  "sha256": "ae834adcacb536dcdcdd7737f21caa14da184aa4cc86c72fb8b36883d12ceaf3"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_rear.png",
+  "bytes": 339616,
+  "sha256": "d0f3d24aceb2c99c5ea5379f06a1fb7d14cc5beb9be858f96afc09ee6312d9ed"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\normals\\renders\\T72B_VOX_500_XFER_side.png",
+  "bytes": 414480,
+  "sha256": "145cc1a7e8f92a3f6e8f278bf964dd257c9f2c5a5e285cea3614b97e621bd09e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\HIGH_34front.png",
+  "bytes": 407045,
+  "sha256": "cc2d214371fe5dfcd231f845b4ee96b69631cffa7f5b74094aa8e6941b417b9e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\HIGH_barrel.png",
+  "bytes": 407538,
+  "sha256": "481613dcabceb79c80f6cd9850381fe0e1f272fbe16bb806d7374171a92be754"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\HIGH_rear.png",
+  "bytes": 381754,
+  "sha256": "f6889d7b246b1f562ef68111ea68529307c63e718e338b5ca58f3235ef095985"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\HIGH_side.png",
+  "bytes": 449993,
+  "sha256": "a5aabcd24d745aca6a91572933ef6d6e7f10510646b73e2d369d3b6efd9321b0"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_34front.png",
+  "bytes": 394605,
+  "sha256": "1591ec5b3d62f66422d33c0e70f02db9e36d70afbc1c39db655aea34b4847856"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_barrel.png",
+  "bytes": 393729,
+  "sha256": "c4ee10253b82b8cbdc168083f79e92c14ed2c444c09fd6e568baaea4e00c58fe"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_rear.png",
+  "bytes": 365933,
+  "sha256": "b880cb7d75ee36c993fffa7770ef8bd9a971711091d8de6718d428e16f467cd9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_10000_side.png",
+  "bytes": 436956,
+  "sha256": "a75a7c34db993bbb48cc2e3d6806845a5100f02c4d6888bae2f0ddc2c64d52c5"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_34front.png",
+  "bytes": 364988,
+  "sha256": "6cc827a4c3809ea87429540204ce5b880bcd2369000d27e0ccff631de09030b4"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_barrel.png",
+  "bytes": 363120,
+  "sha256": "2592c0eb642859c3de36b44fb8ea85169a3919a781d3b62c80ba56d95ba74f41"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_rear.png",
+  "bytes": 326826,
+  "sha256": "c9dd59f1e680d9e47586de2dc54ec83c6f3012af080cb005efae1dc8054e4d6a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_1000_side.png",
+  "bytes": 398406,
+  "sha256": "dc2501ced77fc12ef150b4ddcafe727972c071f5b3a0e383467aa3e7875cdc2a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_34front.png",
+  "bytes": 372871,
+  "sha256": "506ae21abc3d70e76e6768b7be84f081fe1df7c0fa4792ebe01d005e85b2e9a1"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_barrel.png",
+  "bytes": 370171,
+  "sha256": "19de7829dd4f3d54621535adbcf637aae578db45544acd600e7af3327b16652e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_rear.png",
+  "bytes": 340948,
+  "sha256": "e6bd7ed0eb401288cdd0609627d71a2224eaca2bb59fb7c23719a0771c5ebf65"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_2000_side.png",
+  "bytes": 413148,
+  "sha256": "2203e05f801b6e824f84732825f24d8bf6e6dfa2ecf78ac9c65555d1348cf372"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_34front.png",
+  "bytes": 386575,
+  "sha256": "2d2639c6d8da5168cccf10b41d74a85abb87854cdc124c3f0aa959eec924b6bb"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_barrel.png",
+  "bytes": 383840,
+  "sha256": "0dc28d85ff09d5b0c7ace53bb41e64606b3cf5c9998858ac9c81d72a08209841"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_rear.png",
+  "bytes": 355499,
+  "sha256": "117469bf328b1bf1c6b2bf264efdbc747cab7fc6de3c86a38c49e177331069fc"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_5000_side.png",
+  "bytes": 425978,
+  "sha256": "a56e6fa50237dba7f8a2ceb3f61981fce41d637fa7325b49c3ae7bb33126c97e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_500_34front.png",
+  "bytes": 351734,
+  "sha256": "cd34ac04774fe43b9eb083e99c60634a9f3edd2774192a7fa7ab3c4421c536c6"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_500_barrel.png",
+  "bytes": 348672,
+  "sha256": "7b4e3e1feadd370ffbaec8efbcfa5c86b0bd6726cde03b7e03c50fbbdad2117d"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_500_rear.png",
+  "bytes": 305129,
+  "sha256": "b6735633df2b859f246d9f0eca3ae7ff6308abfce7de8cf50aa16532d92abc81"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SA_500_side.png",
+  "bytes": 390860,
+  "sha256": "5711e6baeb10b5c5e837875aed7eab71e8fec7eaf91aa1f3e43b20c79f7c5070"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_34front.png",
+  "bytes": 394750,
+  "sha256": "f48d1441a4cdc10b4241ee971143e68b2d79fb16acf4720b7d9c3699088a966e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_barrel.png",
+  "bytes": 393779,
+  "sha256": "5c56b6b88637ddb6efd4ff83aec529b6429f3a15f45dd9f8279e7394981ec383"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_rear.png",
+  "bytes": 365893,
+  "sha256": "b0f24d9388efe6eab774b8097b28e5a9f8a23473d58629f4792a4606ba8c25f8"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_10000_side.png",
+  "bytes": 436854,
+  "sha256": "b6b0ba367e13451e1f6bd135a1fdff129d266f430559c8ffeb565c68e545e9c9"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_34front.png",
+  "bytes": 366919,
+  "sha256": "84da87cd131e918f9a2376a099ba1af694b13085848a97b68ab92504c19b25ab"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_barrel.png",
+  "bytes": 359085,
+  "sha256": "8586807f12c76831ac59f68f89b61d0514bc0e073579efed6b79904bee093614"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_rear.png",
+  "bytes": 333392,
+  "sha256": "9ddd9ae8cc5b5b391465468c4dfef1c42ba00e3a09625bae427d8cdd9a66c9b1"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_1000_side.png",
+  "bytes": 404479,
+  "sha256": "da7fdec04b525eb74cc2925861eab83d497e82167573a00697d3be004d48c3c1"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_34front.png",
+  "bytes": 372935,
+  "sha256": "1c47a3bcf728ec3a62777fcacac2bbe5638c7f864c3309dc514af7bf6032586e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_barrel.png",
+  "bytes": 367488,
+  "sha256": "7b5d4cd8ee286b9736b083141878b733530b80795a159a28595c512fdbd19a94"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_rear.png",
+  "bytes": 340647,
+  "sha256": "6df3c3c6438196a75f5d9a65d8c3eeb60c75b54764de276bc058cb7e5c06537b"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_2000_side.png",
+  "bytes": 410603,
+  "sha256": "9378a29ff8705113a945eff4b29864e51eae7dd24de18255af622e468fded505"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_34front.png",
+  "bytes": 385813,
+  "sha256": "421b7564aeac2a8febb1002ff0999bc34c1ed86c32d88d2eef3e9da6fcafb93a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_barrel.png",
+  "bytes": 384841,
+  "sha256": "458e55be0e0c67ceb1244acd279201515583a8b171984fa783cf57eb0b9bd596"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_rear.png",
+  "bytes": 356210,
+  "sha256": "8be8b49294579006819aabc719380a29df463b00cac67127816457f53a4d5f8a"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_5000_side.png",
+  "bytes": 425983,
+  "sha256": "518ad35bf46d5f83da6c4f0ce9da42c1cb50ab5d78b66b17a25d99892709e98e"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_500_34front.png",
+  "bytes": 352470,
+  "sha256": "8cdfa7eb410a86e30f422dc3940e6df5dac870699e81443fc67c253933e82ffc"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_500_barrel.png",
+  "bytes": 344152,
+  "sha256": "8059249971099a709a79a800dbd85448beaf6475afdf24884c15f908e67ef756"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_500_rear.png",
+  "bytes": 313870,
+  "sha256": "e7e24b40f16727d2a9c56bb4847d2a18ebc4e77ba948a93e33bb52220188d1ca"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\renders\\T72B_MO_SE_500_side.png",
+  "bytes": 385856,
+  "sha256": "61034ebafd64cfbd96427a861ffce54121048368310809e998392e53478424fe"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\exp1_manifest.json",
+  "bytes": 2025,
+  "sha256": "1258c25856cbb0fce275c633b977311a2e381bc716d4e8a4ac776fe7d2801160"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\exp2_manifest.json",
+  "bytes": 3155,
+  "sha256": "b9e6cded5bb7d148bf856baa82060eedede5404c67b9cb1fed44999c24c1d594"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\metrics_round2_exp1.json",
+  "bytes": 65040,
+  "sha256": "64efeb5241a88aca80ea1ae8d561c2eca932c544ecc42d1931d89d1fb4d55e7d"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\metrics_round2_exp2.json",
+  "bytes": 129171,
+  "sha256": "aa5679c5e02966eea8e70657fcd1e965d3ecbd2367e4b4198b166e17f35cadb8"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\probe_dihedral.json",
+  "bytes": 2701,
+  "sha256": "a03d5add219a2d6509b0b916c779b9535be9303613e7c444141c8d05d812d9b5"
+ },
+ {
+  "kind": "new",
+  "path": "out\\t72b\\round2\\probe_normal_delta.json",
+  "bytes": 8585,
+  "sha256": "cf3208547aeb21be96262f085ed6aad574be58f20038ff4b89ad8a25c5c71826"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\round2_exp1_meshopt_2026_11_25.py",
+  "bytes": 18796,
+  "sha256": "71eaf092bc33928d69b43d311222a749e8cc8fa4440017d4285f1670e420404d"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\round2_exp2_normals_2026_11_25.py",
+  "bytes": 12992,
+  "sha256": "f9af34a66bdf9c4f342ecd5069a730d7e06c17c96f4a43be51117eabbe5f3004"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\metrics_round2_2026_11_25.py",
+  "bytes": 1942,
+  "sha256": "f1d911825f4ee71957bc8708f584d9f637a5efd42b5ea10f588ce426b7937f23"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\round2_manifest_2026_11_25.py",
+  "bytes": 2352,
+  "sha256": "0358b5af842c5e81dcb183a0a43ee6d5d9100defd3dd8e60d72d70c78d4c4599"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\round2_tables_2026_11_25.py",
+  "bytes": 4907,
+  "sha256": "cf6c894f59a2879031c2952b2c572794dc3b75b9f23409068b9565f5b10a7732"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\round2_probe_2026_11_25.py",
+  "bytes": 2474,
+  "sha256": "19f4147334007db12ae8852463a99715de8dfc0b38ba1c1984ef6702cfe9d99f"
+ },
+ {
+  "kind": "new",
+  "path": "pipeline\\round2_probe_dihedral_2026_11_25.py",
+  "bytes": 2797,
+  "sha256": "4726ae940caabf2c35b69665ae7aa4bede11222dcb1884cf6f4ddfacecfe4d0b"
+ },
+ {
+  "kind": "new",
+  "path": "logs\\round2_exp1.txt",
+  "bytes": 23478,
+  "sha256": "b2833d26ca43c8c679499086ccdc94229b506a7154e081bf6d25fba95f47faa3"
+ },
+ {
+  "kind": "new",
+  "path": "logs\\round2_exp2.txt",
+  "bytes": 34276,
+  "sha256": "d1d952157eada39ac35c0822d0edbaa8d81871c929abd32c72f5f88cf1b0c23a"
+ },
+ {
+  "kind": "new",
+  "path": "logs\\round2_counts_exp1.txt",
+  "bytes": 3461,
+  "sha256": "ad73652db2cd3853caba4dbe594639c3f3f33f9c9c7f03f7e5eacf0f7879f84e"
+ },
+ {
+  "kind": "new",
+  "path": "logs\\round2_counts_exp2.txt",
+  "bytes": 3847,
+  "sha256": "a6d9fd748264eb698b506412d9bb81f6b2c02620f7b11180d48cffd74159486f"
+ },
+ {
+  "kind": "new",
+  "path": "logs\\round2_probe_dihedral.txt",
+  "bytes": 3671,
+  "sha256": "e2e1e69b0a047f95802fa7e72445ccbc759ae5023f111a7b4fc40e260e441930"
+ }
+]

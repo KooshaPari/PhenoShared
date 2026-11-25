@@ -1,0 +1,49 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+03:55:58 | INFO: Data are loaded, start creating Blender stuff
+03:55:58 | INFO: Blender create Mesh node T72B_VOX_10000_mesh.001
+03:55:58 | INFO: glTF import finished in 0.14s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=9999	verts_drawn=18913	unique_tris=9999	unique_verts=18913
+03:55:58 | INFO: Data are loaded, start creating Blender stuff
+03:55:58 | INFO: Blender create Mesh node T72B_VOX_10000_mesh.002
+03:55:58 | INFO: glTF import finished in 0.11s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_10000_AUTO180.glb	objects=1	unique_meshes=1	tris_drawn=9999	verts_drawn=14174	unique_tris=9999	unique_verts=14174
+03:55:59 | INFO: Data are loaded, start creating Blender stuff
+03:55:59 | INFO: Blender create Mesh node T72B_VOX_10000_mesh.003
+03:55:59 | INFO: glTF import finished in 0.12s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_10000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=9999	verts_drawn=22331	unique_tris=9999	unique_verts=22331
+03:55:59 | INFO: Data are loaded, start creating Blender stuff
+03:55:59 | INFO: Blender create Mesh node T72B_VOX_5000_mesh.001
+03:55:59 | INFO: glTF import finished in 0.06s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_5000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=4998	verts_drawn=9875	unique_tris=4998	unique_verts=9875
+03:55:59 | INFO: Data are loaded, start creating Blender stuff
+03:55:59 | INFO: Blender create Mesh node T72B_VOX_5000_mesh.003
+03:55:59 | INFO: glTF import finished in 0.06s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_5000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=4998	verts_drawn=11592	unique_tris=4998	unique_verts=11592
+03:55:59 | INFO: Data are loaded, start creating Blender stuff
+03:55:59 | INFO: Blender create Mesh node T72B_VOX_2000_mesh.001
+03:55:59 | INFO: glTF import finished in 0.02s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_2000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=1998	verts_drawn=4170	unique_tris=1998	unique_verts=4170
+03:55:59 | INFO: Data are loaded, start creating Blender stuff
+03:55:59 | INFO: Blender create Mesh node T72B_VOX_2000_mesh.003
+03:55:59 | INFO: glTF import finished in 0.03s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_2000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=1998	verts_drawn=4909	unique_tris=1998	unique_verts=4909
+03:56:00 | INFO: Data are loaded, start creating Blender stuff
+03:56:00 | INFO: Blender create Mesh node T72B_VOX_1000_mesh.001
+03:56:00 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_1000_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=998	verts_drawn=1912	unique_tris=998	unique_verts=1912
+03:56:00 | INFO: Data are loaded, start creating Blender stuff
+03:56:00 | INFO: Blender create Mesh node T72B_VOX_1000_mesh.003
+03:56:00 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_1000_XFER.glb	objects=1	unique_meshes=1	tris_drawn=998	verts_drawn=2209	unique_tris=998	unique_verts=2209
+03:56:00 | INFO: Data are loaded, start creating Blender stuff
+03:56:00 | INFO: Blender create Mesh node T72B_VOX_500_mesh.001
+03:56:00 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_500_AUTO30.glb	objects=1	unique_meshes=1	tris_drawn=498	verts_drawn=1022	unique_tris=498	unique_verts=1022
+03:56:00 | INFO: Data are loaded, start creating Blender stuff
+03:56:00 | INFO: Blender create Mesh node T72B_VOX_500_mesh.003
+03:56:00 | INFO: glTF import finished in 0.01s
+RESULT	out\t72b\round2\normals\glb\T72B_VOX_500_XFER.glb	objects=1	unique_meshes=1	tris_drawn=498	verts_drawn=1154	unique_tris=498	unique_verts=1154
+DONE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
