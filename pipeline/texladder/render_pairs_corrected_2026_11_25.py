@@ -72,6 +72,9 @@ def import_joined(path, name):
         bpy.ops.object.join()
     obj = bpy.context.view_layer.objects.active
     obj.name = name
+    obj.data.materials.clear()
+    obj.data.materials.append(CLAY)
+    obj.active_material = CLAY
     obj.data.calc_loop_triangles()
     return obj
 
@@ -133,6 +136,9 @@ diag = float((mx - mn).length)
 log("HIGH diag=%.4f", diag)
 cam, ctr, ext, lights = dlod.setup_rig(mn, mx, 1280, 720, 1.0)
 rargs = SimpleNamespace(render_samples=16)
+HIGH.data.materials.clear()
+HIGH.data.materials.append(CLAY)
+HIGH.active_material = CLAY
 hp = dlod.render_views(HIGH, os.path.join(REND, "HIGH"), cam, ctr, ext, rargs, 1280, 720, views=VIEWS)
 luma = dlod.mean_luma(hp[0])
 new_sha = sha256(hp[0])
@@ -152,7 +158,16 @@ bpy.data.objects.remove(HIGH, do_unlink=True)
 
 # ---------------------------------------------------------------- LOD pairs
 for name, src_rel, new_rel in LEVELS:
-    obj = import_joined(os.path.join(ROOT, new_rel), name)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(ROOT, new_rel))
+    objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    if len(objs) > 1:
+        bpy.ops.object.join()
+    obj = bpy.context.view_layer.objects.active
+    obj.name = name
+    obj.data.calc_loop_triangles()
     node = image_node(obj)
     assert node is not None, "%s: no normal-map image node" % name
     # Replace the imported material only after keeping a reference to the image
