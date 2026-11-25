@@ -1,0 +1,53 @@
+{
+ "levels": {
+  "COL_10000": {
+   "uv_sum_area": 0.005726,
+   "raster_coverage": 0.005661,
+   "inside_black": 0.0,
+   "outside_black": 0.3775,
+   "inside_mean_z": 0.7915
+  },
+  "COL_5000": {
+   "uv_sum_area": 0.007651,
+   "raster_coverage": 0.007587,
+   "inside_black": 0.0,
+   "outside_black": 0.4837,
+   "inside_mean_z": 0.7164
+  },
+  "VOX_10000": {
+   "uv_sum_area": 0.009446,
+   "raster_coverage": 0.009424,
+   "inside_black": 0.0001,
+   "outside_black": 0.5033,
+   "inside_mean_z": 0.1847
+  },
+  "VOX_5000": {
+   "uv_sum_area": 0.019797,
+   "raster_coverage": 0.01979,
+   "inside_black": 0.0,
+   "outside_black": 0.6123,
+   "inside_mean_z": 0.1896
+  },
+  "VOX_2000": {
+   "uv_sum_area": 0.042406,
+   "raster_coverage": 0.042284,
+   "inside_black": 0.0,
+   "outside_black": 0.6495,
+   "inside_mean_z": 0.1425
+  },
+  "VOX_1000": {
+   "uv_sum_area": 0.197647,
+   "raster_coverage": 0.196343,
+   "inside_black": 0.0001,
+   "outside_black": 0.6542,
+   "inside_mean_z": 0.2992
+  },
+  "VOX_500": {
+   "uv_sum_area": 0.274008,
+   "raster_coverage": 0.272401,
+   "inside_black": 0.001,
+   "outside_black": 0.5915,
+   "inside_mean_z": 0.2988
+  }
+ }
+}

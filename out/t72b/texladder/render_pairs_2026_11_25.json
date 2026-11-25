@@ -1,0 +1,230 @@
+{
+ "tool": "pipeline/texladder/render_pairs_2026_11_25.py",
+ "blender": "5.3.0",
+ "rig": "dlod.setup_rig + dlod.frame_camera, camera bbox from HIGH, clips",
+ "resolution": [
+  1280,
+  720
+ ],
+ "samples": 16,
+ "views": [
+  "34front",
+  "side",
+  "rear",
+  "barrel"
+ ],
+ "levels": {
+  "COL_10000": {
+   "glb": "out/t72b/lod_10000/lod_10000.glb",
+   "target_dim": 1024,
+   "tris": 9935,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\COL_10000_normal_2048.png",
+     "map_sha256": "160a46548a77841bc9aa6e4513cc3ce59b861e238e4cd736da871dc5c9fb6fa9",
+     "files": [
+      "out\\t72b\\texladder\\renders\\COL_10000_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\COL_10000_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\COL_10000_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\COL_10000_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2776
+    },
+    "tex1024": {
+     "map": "out\\t72b\\texladder\\maps\\COL_10000_normal_1024.png",
+     "map_sha256": "e4fe65cf38458833c5c59781e3b1ecdcd27a6f2fe607a834eb7ef6570cad17b1",
+     "files": [
+      "out\\t72b\\texladder\\renders\\COL_10000_tex1024_34front.png",
+      "out\\t72b\\texladder\\renders\\COL_10000_tex1024_side.png",
+      "out\\t72b\\texladder\\renders\\COL_10000_tex1024_rear.png",
+      "out\\t72b\\texladder\\renders\\COL_10000_tex1024_barrel.png"
+     ],
+     "mean_luma_34front": 0.2826
+    }
+   }
+  },
+  "COL_5000": {
+   "glb": "out/t72b/lod_col_5000/lod_5000.glb",
+   "target_dim": 1024,
+   "tris": 4937,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\COL_5000_normal_2048.png",
+     "map_sha256": "0234508b4a60f581379ffd12d313a818b44a77a9181aa82198b4ae2784110ded",
+     "files": [
+      "out\\t72b\\texladder\\renders\\COL_5000_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\COL_5000_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\COL_5000_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\COL_5000_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2573
+    },
+    "tex1024": {
+     "map": "out\\t72b\\texladder\\maps\\COL_5000_normal_1024.png",
+     "map_sha256": "a88c2ef340b074d0495a2481edce5f91b828b63aecec7911a504654b5de397e4",
+     "files": [
+      "out\\t72b\\texladder\\renders\\COL_5000_tex1024_34front.png",
+      "out\\t72b\\texladder\\renders\\COL_5000_tex1024_side.png",
+      "out\\t72b\\texladder\\renders\\COL_5000_tex1024_rear.png",
+      "out\\t72b\\texladder\\renders\\COL_5000_tex1024_barrel.png"
+     ],
+     "mean_luma_34front": 0.2635
+    }
+   }
+  },
+  "VOX_10000": {
+   "glb": "out/t72b/lod_vox_10000/lod_10000.glb",
+   "target_dim": 1024,
+   "tris": 9999,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\VOX_10000_normal_2048.png",
+     "map_sha256": "e3a3a6c91274f7faf60c1accd946dc23da00418e7141fe2e43ac902342f4a7db",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2823
+    },
+    "tex1024": {
+     "map": "out\\t72b\\texladder\\maps\\VOX_10000_normal_1024.png",
+     "map_sha256": "0333eada33c0631c74ecefe56ae658aa50127979ef0797e002b4ca298c555ec0",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex1024_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex1024_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex1024_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_10000_tex1024_barrel.png"
+     ],
+     "mean_luma_34front": 0.2879
+    }
+   }
+  },
+  "VOX_5000": {
+   "glb": "out/t72b/lod_vox_5000/lod_5000.glb",
+   "target_dim": 1024,
+   "tris": 4998,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\VOX_5000_normal_2048.png",
+     "map_sha256": "77f90ade32b46d12bcae75c827d8149c2d764f6d3016c0b6b388de89f0dd13cb",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2818
+    },
+    "tex1024": {
+     "map": "out\\t72b\\texladder\\maps\\VOX_5000_normal_1024.png",
+     "map_sha256": "e220fae40f1c753e877d1e09c4f1d2c158aec5be98b832102180bf8968731767",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex1024_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex1024_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex1024_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_5000_tex1024_barrel.png"
+     ],
+     "mean_luma_34front": 0.2875
+    }
+   }
+  },
+  "VOX_2000": {
+   "glb": "out/t72b/lod_vox_2000/lod_2000.glb",
+   "target_dim": 512,
+   "tris": 1998,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\VOX_2000_normal_2048.png",
+     "map_sha256": "16574ec91b6bcde5ee3440926208aeefa5856798ae4d7d4c59f287bcf6fc86eb",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2741
+    },
+    "tex512": {
+     "map": "out\\t72b\\texladder\\maps\\VOX_2000_normal_512.png",
+     "map_sha256": "f795749a35d073dcd60dc88000d6642a5c6c4031b483f8a42478b02c20d3c23e",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex512_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex512_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex512_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_2000_tex512_barrel.png"
+     ],
+     "mean_luma_34front": 0.2825
+    }
+   }
+  },
+  "VOX_1000": {
+   "glb": "out/t72b/lod_vox_1000/lod_1000.glb",
+   "target_dim": 512,
+   "tris": 998,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\VOX_1000_normal_2048.png",
+     "map_sha256": "5bc21050dbc8f539e25eafd6a97c928ab312ca872fe453ee6a0bae63adcdd51a",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2805
+    },
+    "tex512": {
+     "map": "out\\t72b\\texladder\\maps\\VOX_1000_normal_512.png",
+     "map_sha256": "d9212b4e43a3d170afc3473749dac93c1683218d7d9bb8fbcb18882e6d57620e",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex512_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex512_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex512_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_1000_tex512_barrel.png"
+     ],
+     "mean_luma_34front": 0.2888
+    }
+   }
+  },
+  "VOX_500": {
+   "glb": "out/t72b/lod_vox_500/lod_500.glb",
+   "target_dim": 256,
+   "tris": 498,
+   "renders": {
+    "tex2048": {
+     "map": "out\\t72b\\texladder\\maps2048\\VOX_500_normal_2048.png",
+     "map_sha256": "0e360a60165c414b1181da9faa73ac20ad8771c76f7b761c971da194528938d2",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_500_tex2048_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_500_tex2048_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_500_tex2048_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_500_tex2048_barrel.png"
+     ],
+     "mean_luma_34front": 0.2797
+    },
+    "tex256": {
+     "map": "out\\t72b\\texladder\\maps\\VOX_500_normal_256.png",
+     "map_sha256": "4189a23168371ca36946bb3ca162fa2b260b77676a70c1e8a265262f4e16d1d0",
+     "files": [
+      "out\\t72b\\texladder\\renders\\VOX_500_tex256_34front.png",
+      "out\\t72b\\texladder\\renders\\VOX_500_tex256_side.png",
+      "out\\t72b\\texladder\\renders\\VOX_500_tex256_rear.png",
+      "out\\t72b\\texladder\\renders\\VOX_500_tex256_barrel.png"
+     ],
+     "mean_luma_34front": 0.2913
+    }
+   }
+  }
+ },
+ "high": {
+  "render_34front": "out\\t72b\\texladder\\renders\\HIGH_34front.png",
+  "mean_luma": 0.2407,
+  "archived": "out\\t72b\\renders\\HIGH_34front.png",
+  "archived_sha256": "e3ee4cabe1f034cc659b45e1fea3cb44b82d7d602a91f645947a65c8e075e339",
+  "new_sha256": "5e4ae167e492c4d0b9ba46c52ed8508dcb0395420eccc9d16aaea5fd02f95d75",
+  "byte_identical_to_archived": false,
+  "diag": 12.6043
+ }
+}

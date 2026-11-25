@@ -1,0 +1,95 @@
+{
+ "levels": [
+  {
+   "level": "COL_10000",
+   "glb": "out/t72b/lod_10000/lod_10000.glb",
+   "tris": 9935,
+   "surface_area": 152.3507,
+   "uv_area": 0.0057,
+   "uv_per_surface": 3.8e-05,
+   "texel_per_tri_2048": 2.42,
+   "texel_per_tri_lod": 0.6,
+   "lod_dim": 1024,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  },
+  {
+   "level": "COL_5000",
+   "glb": "out/t72b/lod_col_5000/lod_5000.glb",
+   "tris": 4937,
+   "surface_area": 157.4063,
+   "uv_area": 0.0077,
+   "uv_per_surface": 4.9e-05,
+   "texel_per_tri_2048": 6.5,
+   "texel_per_tri_lod": 1.63,
+   "lod_dim": 1024,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  },
+  {
+   "level": "VOX_10000",
+   "glb": "out/t72b/lod_vox_10000/lod_10000.glb",
+   "tris": 9999,
+   "surface_area": 225.1022,
+   "uv_area": 0.0094,
+   "uv_per_surface": 4.2e-05,
+   "texel_per_tri_2048": 3.96,
+   "texel_per_tri_lod": 0.99,
+   "lod_dim": 1024,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  },
+  {
+   "level": "VOX_5000",
+   "glb": "out/t72b/lod_vox_5000/lod_5000.glb",
+   "tris": 4998,
+   "surface_area": 220.007,
+   "uv_area": 0.0198,
+   "uv_per_surface": 9e-05,
+   "texel_per_tri_2048": 16.61,
+   "texel_per_tri_lod": 4.15,
+   "lod_dim": 1024,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  },
+  {
+   "level": "VOX_2000",
+   "glb": "out/t72b/lod_vox_2000/lod_2000.glb",
+   "tris": 1998,
+   "surface_area": 205.6283,
+   "uv_area": 0.0424,
+   "uv_per_surface": 0.000206,
+   "texel_per_tri_2048": 89.02,
+   "texel_per_tri_lod": 5.56,
+   "lod_dim": 512,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  },
+  {
+   "level": "VOX_1000",
+   "glb": "out/t72b/lod_vox_1000/lod_1000.glb",
+   "tris": 998,
+   "surface_area": 152.5174,
+   "uv_area": 0.1976,
+   "uv_per_surface": 0.001296,
+   "texel_per_tri_2048": 830.65,
+   "texel_per_tri_lod": 51.92,
+   "lod_dim": 512,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  },
+  {
+   "level": "VOX_500",
+   "glb": "out/t72b/lod_vox_500/lod_500.glb",
+   "tris": 498,
+   "surface_area": 148.7453,
+   "uv_area": 0.274,
+   "uv_per_surface": 0.001842,
+   "texel_per_tri_2048": 2307.77,
+   "texel_per_tri_lod": 36.06,
+   "lod_dim": 256,
+   "map_bytes_2048": null,
+   "map_bytes_lod": null
+  }
+ ]
+}

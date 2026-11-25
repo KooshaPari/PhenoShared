@@ -1,0 +1,176 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _aligned_free
+05:01:20 | INFO: Data are loaded, start creating Blender stuff
+05:01:20 | INFO: Blender create Mesh node Model_material2_0
+05:01:25 | INFO: glTF import finished in 4.59s
+[    4.9s] HIGH tris=1300098 diag=12.6043
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\texladder\render_pairs_2026_11_25.py:67: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:19.688  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_34front.png'
+[dlod   18.50s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_34front.png (7.7s)
+00:26.766  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_side.png'
+[dlod   25.57s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_side.png (7.1s)
+00:33.703  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_rear.png'
+[dlod   32.50s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_rear.png (6.9s)
+00:41.016  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_barrel.png'
+[dlod   39.82s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\HIGH_barrel.png (7.3s)
+[   39.9s] HIGH luma 0.2407 (target 0.2407) sha 5e4ae167e492c4d0 archived_sha e3ee4cabe1f034cc
+05:02:00 | INFO: Data are loaded, start creating Blender stuff
+05:02:00 | INFO: Blender create Mesh node T72B_10000_mesh
+05:02:00 | INFO: glTF import finished in 0.14s
+E:\koosh\Agents\scratch\cs2-decimation-proof\pipeline\texladder\render_pairs_2026_11_25.py:95: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not mat or not mat.use_nodes:
+00:48.860  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_34front.png'
+[dlod   47.66s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_34front.png (7.0s)
+00:55.375  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_side.png'
+[dlod   54.18s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_side.png (6.5s)
+01:01.797  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_rear.png'
+[dlod   60.60s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_rear.png (6.4s)
+01:09.750  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_barrel.png'
+[dlod   68.55s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex2048_barrel.png (7.9s)
+[   68.6s] COL_10000 tex2048 luma34=0.2776
+01:20.781  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_34front.png'
+[dlod   79.59s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_34front.png (10.6s)
+01:28.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_side.png'
+[dlod   87.35s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_side.png (7.8s)
+01:35.110  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_rear.png'
+[dlod   93.91s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_rear.png (6.6s)
+01:43.360  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_barrel.png'
+[dlod  102.16s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_10000_tex1024_barrel.png (8.3s)
+[  102.2s] COL_10000 tex1024 luma34=0.2826
+KCODE_PROGRESS {"percent": null, "message": "COL_10000"}
+05:03:02 | INFO: Data are loaded, start creating Blender stuff
+05:03:02 | INFO: Blender create Mesh node T72B_COL_5000_mesh
+05:03:03 | INFO: glTF import finished in 0.09s
+01:50.781  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_34front.png'
+[dlod  109.58s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_34front.png (6.8s)
+01:58.641  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_side.png'
+[dlod  117.44s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_side.png (7.9s)
+02:08.031  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_rear.png'
+[dlod  126.84s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_rear.png (9.4s)
+02:21.063  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_barrel.png'
+[dlod  139.86s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex2048_barrel.png (13.0s)
+[  140.0s] COL_5000 tex2048 luma34=0.2573
+02:29.078  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_34front.png'
+[dlod  147.88s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_34front.png (7.6s)
+02:36.172  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_side.png'
+[dlod  154.97s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_side.png (7.1s)
+02:43.453  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_rear.png'
+[dlod  162.26s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_rear.png (7.3s)
+02:50.703  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_barrel.png'
+[dlod  169.51s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\COL_5000_tex1024_barrel.png (7.2s)
+[  169.6s] COL_5000 tex1024 luma34=0.2635
+KCODE_PROGRESS {"percent": null, "message": "COL_5000"}
+05:04:10 | INFO: Data are loaded, start creating Blender stuff
+05:04:10 | INFO: Blender create Mesh node T72B_VOX_10000_mesh
+05:04:10 | INFO: glTF import finished in 0.17s
+02:58.594  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_34front.png'
+[dlod  177.40s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_34front.png (7.1s)
+03:10.844  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_side.png'
+[dlod  189.69s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_side.png (12.3s)
+03:22.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_rear.png'
+[dlod  201.06s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_rear.png (11.4s)
+03:36.985  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_barrel.png'
+[dlod  215.78s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex2048_barrel.png (14.7s)
+[  216.5s] VOX_10000 tex2048 luma34=0.2823
+03:52.047  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_34front.png'
+[dlod  230.85s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_34front.png (13.0s)
+04:02.188  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_side.png'
+[dlod  241.00s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_side.png (10.1s)
+04:09.656  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_rear.png'
+[dlod  248.46s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_rear.png (7.5s)
+04:17.063  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_barrel.png'
+[dlod  255.86s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_10000_tex1024_barrel.png (7.4s)
+[  256.0s] VOX_10000 tex1024 luma34=0.2879
+KCODE_PROGRESS {"percent": null, "message": "VOX_10000"}
+05:05:38 | INFO: Data are loaded, start creating Blender stuff
+05:05:38 | INFO: Blender create Mesh node T72B_VOX_5000_mesh
+05:05:38 | INFO: glTF import finished in 0.12s
+04:27.047  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_34front.png'
+[dlod  265.86s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_34front.png (7.1s)
+04:33.781  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_side.png'
+[dlod  272.58s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_side.png (6.7s)
+04:39.969  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_rear.png'
+[dlod  278.78s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_rear.png (6.2s)
+04:47.531  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_barrel.png'
+[dlod  286.34s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex2048_barrel.png (7.6s)
+[  286.5s] VOX_5000 tex2048 luma34=0.2818
+04:55.391  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_34front.png'
+[dlod  294.19s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_34front.png (6.7s)
+05:01.828  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_side.png'
+[dlod  300.64s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_side.png (6.4s)
+05:08.016  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_rear.png'
+[dlod  306.82s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_rear.png (6.2s)
+05:14.672  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_barrel.png'
+[dlod  313.47s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_5000_tex1024_barrel.png (6.6s)
+[  313.5s] VOX_5000 tex1024 luma34=0.2875
+KCODE_PROGRESS {"percent": null, "message": "VOX_5000"}
+05:06:35 | INFO: Data are loaded, start creating Blender stuff
+05:06:35 | INFO: Blender create Mesh node T72B_VOX_2000_mesh
+05:06:35 | INFO: glTF import finished in 0.04s
+05:23.438  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_34front.png'
+[dlod  322.24s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_34front.png (6.4s)
+05:30.360  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_side.png'
+[dlod  329.17s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_side.png (6.9s)
+05:37.516  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_rear.png'
+[dlod  336.32s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_rear.png (7.2s)
+05:44.516  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_barrel.png'
+[dlod  343.31s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex2048_barrel.png (7.0s)
+[  343.4s] VOX_2000 tex2048 luma34=0.2741
+05:51.016  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_34front.png'
+[dlod  349.81s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_34front.png (5.9s)
+05:57.422  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_side.png'
+[dlod  356.23s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_side.png (6.4s)
+06:03.328  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_rear.png'
+[dlod  362.13s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_rear.png (5.9s)
+06:10.469  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_barrel.png'
+[dlod  369.28s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_2000_tex512_barrel.png (7.2s)
+[  369.4s] VOX_2000 tex512 luma34=0.2825
+KCODE_PROGRESS {"percent": null, "message": "VOX_2000"}
+05:07:31 | INFO: Data are loaded, start creating Blender stuff
+05:07:31 | INFO: Blender create Mesh node T72B_VOX_1000_mesh
+05:07:31 | INFO: glTF import finished in 0.02s
+06:19.203  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_34front.png'
+[dlod  378.01s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_34front.png (6.3s)
+06:25.844  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_side.png'
+[dlod  384.65s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_side.png (6.6s)
+06:32.344  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_rear.png'
+[dlod  391.15s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_rear.png (6.5s)
+06:39.047  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_barrel.png'
+[dlod  397.86s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex2048_barrel.png (6.7s)
+[  397.9s] VOX_1000 tex2048 luma34=0.2805
+06:46.063  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_34front.png'
+[dlod  404.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_34front.png (6.5s)
+06:52.985  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_side.png'
+[dlod  411.78s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_side.png (6.9s)
+06:59.063  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_rear.png'
+[dlod  417.87s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_rear.png (6.1s)
+07:05.500  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_barrel.png'
+[dlod  424.31s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_1000_tex512_barrel.png (6.4s)
+[  424.3s] VOX_1000 tex512 luma34=0.2888
+KCODE_PROGRESS {"percent": null, "message": "VOX_1000"}
+05:08:25 | INFO: Data are loaded, start creating Blender stuff
+05:08:25 | INFO: Blender create Mesh node T72B_VOX_500_mesh
+05:08:25 | INFO: glTF import finished in 0.01s
+07:15.203  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_34front.png'
+[dlod  434.01s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_34front.png (6.3s)
+07:22.328  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_side.png'
+[dlod  441.13s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_side.png (7.1s)
+07:31.375  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_rear.png'
+[dlod  450.17s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_rear.png (9.0s)
+07:37.844  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_barrel.png'
+[dlod  456.65s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex2048_barrel.png (6.5s)
+[  456.8s] VOX_500 tex2048 luma34=0.2797
+07:44.250  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_34front.png'
+[dlod  463.05s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_34front.png (6.1s)
+07:51.547  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_side.png'
+[dlod  470.35s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_side.png (7.3s)
+07:58.188  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_rear.png'
+[dlod  477.00s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_rear.png (6.6s)
+08:04.641  render           | Saved: 'E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_barrel.png'
+[dlod  483.45s] render E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\renders\VOX_500_tex256_barrel.png (6.5s)
+[  483.5s] VOX_500 tex256 luma34=0.2913
+KCODE_PROGRESS {"percent": null, "message": "VOX_500"}
+[  483.5s] wrote E:\koosh\Agents\scratch\cs2-decimation-proof\out\t72b\texladder\render_pairs_2026_11_25.json
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,22 @@
+COL_10000    uv sum area 0.0057  raster coverage 0.0057
+   inside  n=  23746 black 0.0000 meanZ +0.791
+   outside n=4170558 black 0.3775 meanZ +0.041
+COL_5000     uv sum area 0.0077  raster coverage 0.0076
+   inside  n=  31821 black 0.0000 meanZ +0.716
+   outside n=4162483 black 0.4837 meanZ -0.152
+VOX_10000    uv sum area 0.0094  raster coverage 0.0094
+   inside  n=  39528 black 0.0001 meanZ +0.185
+   outside n=4154776 black 0.5033 meanZ -0.377
+VOX_5000     uv sum area 0.0198  raster coverage 0.0198
+   inside  n=  83004 black 0.0000 meanZ +0.190
+   outside n=4111300 black 0.6123 meanZ -0.525
+VOX_2000     uv sum area 0.0424  raster coverage 0.0423
+   inside  n= 177350 black 0.0000 meanZ +0.143
+   outside n=4016954 black 0.6495 meanZ -0.566
+VOX_1000     uv sum area 0.1976  raster coverage 0.1963
+   inside  n= 823522 black 0.0001 meanZ +0.299
+   outside n=3370782 black 0.6542 meanZ -0.558
+VOX_500      uv sum area 0.2740  raster coverage 0.2724
+   inside  n=1142531 black 0.0010 meanZ +0.299
+   outside n=3051773 black 0.5915 meanZ -0.457
+wrote out\t72b\texladder\uv_raster.json
