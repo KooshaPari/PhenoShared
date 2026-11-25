@@ -27,12 +27,16 @@ func runServe(args []string) error {
 	useLuna := fs.Bool("luna", false, "fall back to GPT-6-Luna over Codex OAuth when exhausted")
 	lunaAuth := fs.String("luna-auth", defaultLunaAuth(), "Codex OAuth credential file")
 	lunaModel := fs.String("luna-model", "gpt-6-luna", "model used for the Luna fallback")
+	useClaude := fs.Bool("claude", false, "enable the Claude subscription Messages bridge")
+	claudeAuth := fs.String("claude-auth", defaultClaudeAuth(), "Claude OAuth credential file, with jcode auth.json fallback")
+	claudeModel := fs.String("claude-model", proxy.DefaultClaudeModel, "model used for the Claude fallback")
+	claudeMaxConcurrency := fs.Int("claude-max-concurrency", 4, "concurrent Claude Messages requests per credential")
 	freeAlias := fs.String("free-alias", "free", "virtual model alias; provider aliases include openrouter-free, nv-free, and kg-free")
 	freeModels := fs.String("free-models", "",
 		"comma-separated models the free alias may resolve to; empty discovers provider-marked free models upstream")
 	stickyTTL := fs.Duration("sticky-ttl", 12*time.Hour, "how long a session keeps its pinned key and model")
-	priority := fs.String("priority", "ocgo,minimax,openrouter,nvidia,kilo,luna",
-		"fallback order: pooled families, then the luna OAuth login")
+	priority := fs.String("priority", "ocgo,minimax,openrouter,nvidia,kilo,claude,luna",
+		"fallback order: pooled families, then the claude and luna OAuth logins")
 	sessionCap := fs.Int("session-cap", 3,
 		"concurrently active sessions a provider accepts before new sessions go elsewhere")
 	if err := fs.Parse(args); err != nil {
@@ -69,6 +73,14 @@ func runServe(args []string) error {
 			fmt.Printf("ocgo serve: luna -> %s via Codex OAuth\n", *lunaModel)
 		}
 	}
+	if *useClaude {
+		claude, err := proxy.LoadClaude(*claudeAuth, *claudeModel, version, *claudeMaxConcurrency)
+		if err != nil {
+			return fmt.Errorf("claude fallback unavailable: %w", err)
+		}
+		server.Claude = claude
+		fmt.Printf("ocgo serve: claude -> %s via subscription OAuth (max concurrency %d)\n", *claudeModel, *claudeMaxConcurrency)
+	}
 
 	for name, count := range counts {
 		fmt.Printf("ocgo serve: %s %d key(s)\n", name, count)
@@ -94,4 +106,12 @@ func defaultLunaAuth() string {
 		return ".jcode/openai-auth.json"
 	}
 	return filepath.Join(home, ".jcode", "openai-auth.json")
+}
+
+func defaultClaudeAuth() string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ".claude/.credentials.json"
+	}
+	return filepath.Join(home, ".claude", ".credentials.json")
 }

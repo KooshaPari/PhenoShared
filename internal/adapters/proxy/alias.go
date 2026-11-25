@@ -47,29 +47,38 @@ func (s *Server) FreeAliasCandidates(ctx context.Context, family string, request
 	return append([]string(nil), s.freeCache...)
 }
 
+// filterFreeModels keeps the ids a configured --free-models list offers for a family. The
+// ids the upstream has retired are dropped here too: an operator list must not reintroduce a
+// model the upstream has deprecated.
 func filterFreeModels(models []string, family string) []string {
-	var eligible []string
-	for _, model := range models {
-		switch family {
-		case "ocgo":
-			if strings.HasSuffix(model, "-free") {
-				eligible = append(eligible, model)
-			}
-		case "openrouter":
-			if strings.HasSuffix(model, ":free") {
-				eligible = append(eligible, model)
-			}
-		case "nvidia":
-			if isNVIDIAChatModel(model) {
-				eligible = append(eligible, model)
-			}
-		case "kilo":
-			if model == "kilo-auto/free" || strings.HasSuffix(model, ":free") {
-				eligible = append(eligible, model)
-			}
-		}
+	switch family {
+	case "ocgo":
+		// The ocgo free tier is the `-free` id suffix.
+		return domain.FreeModelIDs(models)
+	case "openrouter":
+		return domain.Dedupe(liveModels(models, func(model string) bool {
+			return strings.HasSuffix(model, ":free")
+		}))
+	case "nvidia":
+		return domain.Dedupe(liveModels(models, isNVIDIAChatModel))
+	case "kilo":
+		return domain.Dedupe(liveModels(models, func(model string) bool {
+			return model == "kilo-auto/free" || strings.HasSuffix(model, ":free")
+		}))
 	}
-	return domain.Dedupe(eligible)
+	return nil
+}
+
+// liveModels keeps the ids that satisfy keep and drops the ones the upstream has retired.
+func liveModels(models []string, keep func(string) bool) []string {
+	var out []string
+	for _, model := range models {
+		if domain.IsRetiredModel(model) || !keep(model) {
+			continue
+		}
+		out = append(out, model)
+	}
+	return out
 }
 
 func freeAliasFamily(model, configured string) (string, bool) {
@@ -87,17 +96,26 @@ func freeAliasFamily(model, configured string) (string, bool) {
 	}
 }
 
+// freeModelsFromCatalogue lists the provider's own free models for an alias. Each family has
+// its own free contract, and the ids the upstream has retired are never offered.
 func (s *Server) freeModelsFromCatalogue(ctx context.Context, family string) []string {
 	models := s.catalogue(ctx, family)
-	var out []string
-	for _, model := range models {
-		if (family == "openrouter" && strings.HasSuffix(model, ":free")) ||
-			(family == "nvidia" && isNVIDIAChatModel(model)) ||
-			family == "kilo" {
-			out = append(out, model)
-		}
+	switch family {
+	case "ocgo":
+		// The ocgo catalogue is the free tier itself: every `-free` id, minus the retired ones.
+		return domain.FreeModelIDs(models)
+	case "openrouter":
+		// :free is the OpenRouter contract for a no-cost model.
+		return domain.Dedupe(liveModels(models, func(model string) bool {
+			return strings.HasSuffix(model, ":free")
+		}))
+	case "nvidia":
+		return domain.Dedupe(liveModels(models, isNVIDIAChatModel))
+	case "kilo":
+		// The catalogue already carries the provider's free markers for this family.
+		return domain.Dedupe(liveModels(models, func(string) bool { return true }))
 	}
-	return domain.Dedupe(out)
+	return nil
 }
 
 // catalogue lists model ids from the upstream /v1/models endpoint using a ready pool key.
