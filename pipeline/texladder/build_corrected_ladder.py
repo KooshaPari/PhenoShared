@@ -82,7 +82,7 @@ def main():
         raw, js, binc = read_glb(os.path.join(ROOT, rel))
         assert len(js["images"]) == 1 and len(js["textures"]) == 1, name
         bvi = js["images"][0]["bufferView"]
-        assert bvi == len(js["bufferViews"]) - 1, (name, "image not last bufferView")
+        assert bvi == len(js["bufferViews"]) - 1 or bvi == 0, (name, "unexpected image bufferView")
         bv = js["bufferViews"][bvi]
         start = bv.get("byteOffset", 0)
         shipped_png = binc[start:start + bv["byteLength"]]
@@ -147,6 +147,17 @@ def main():
         for i, oldbv in enumerate(orig_js["bufferViews"]):
             nb = js2["bufferViews"][i]
             if i == bvi:
+                continue
+            if i != bvi and oldbv.get("extensions", {}).get("EXT_meshopt_compression", {}).get("buffer") == 0:
+                ext0 = oldbv["extensions"]["EXT_meshopt_compression"]
+                ext1 = nb["extensions"]["EXT_meshopt_compression"]
+                assert ext1["byteOffset"] == ext0["byteOffset"] + delta
+                assert ext1["byteLength"] == ext0["byteLength"]
+                payload = binc2[ext1["byteOffset"]:ext1["byteOffset"] + ext1["byteLength"]]
+                orig_payload = orig_bin[ext0["byteOffset"]:ext0["byteOffset"] + ext0["byteLength"]]
+                assert payload == orig_payload
+                assert nb.get("byteOffset", 0) == oldbv.get("byteOffset", 0)
+                assert nb["byteLength"] == oldbv["byteLength"]
                 continue
             if oldbv.get("buffer", 0) == 0 and oldbv.get("byteOffset", 0) >= image_end:
                 assert nb["byteOffset"] == oldbv["byteOffset"] + delta
