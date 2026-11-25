@@ -497,3 +497,7 @@ chain-of-custody gaps a human must close. Attribution is required before publish
   a constant grey `baseColorFactor` and bind the baked normal map only on `normalTexture`. See
   `TEXTURE_LADDER_2026-11-24.md` and `logs/texladder_albedo_truth_rerun.txt`. No texture was
   invented to preserve an earlier interpretation.
+- 2026-11-25: replaced the false byte-identical texture-ladder report with the genuinely
+  downsampled `out/t72b/texladder2` ladder, validation, normal-map legality, frozen-rig paired
+  renders, and measured visual cost. The old report claimed 19,732,864 bytes saved; the corrected
+  measured saving is 4,085,956 bytes (35.1%). See `TEXTURE_LADDER_FAILURE_DIAGNOSIS_2026-11-25.md`.
