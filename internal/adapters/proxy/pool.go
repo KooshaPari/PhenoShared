@@ -267,11 +267,12 @@ func (p *Pool) RecordHeal(key *Key) {
 	key.Healed++
 }
 
-// KeyStatus is the JSON view of one key.
+// KeyStatus is the JSON view of one key. It deliberately carries no credential material:
+// no value, prefix, suffix, length, or masked fragment. ID is an opaque SHA-256 fingerprint
+// that cannot be inverted, so operators can still tell keys apart in the pool view.
 type KeyStatus struct {
 	Name            string  `json:"name"`
 	ID              string  `json:"id"`
-	Key             string  `json:"key"`
 	State           string  `json:"state"`
 	CooldownSeconds float64 `json:"cooldownSeconds"`
 	Strikes         int     `json:"strikes"`
@@ -281,7 +282,7 @@ type KeyStatus struct {
 	LastStatus      int     `json:"lastStatus"`
 }
 
-// Snapshot masks every credential and reports the current state.
+// Snapshot reports the current state of every key without exposing any credential material.
 func (p *Pool) Snapshot() []KeyStatus {
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -295,7 +296,7 @@ func (p *Pool) Snapshot() []KeyStatus {
 			remaining = key.CooldownUntil.Sub(now).Seconds()
 		}
 		out = append(out, KeyStatus{
-			Name: key.Name, ID: key.ID, Key: Mask(key.Value), State: state,
+			Name: key.Name, ID: key.ID, State: state,
 			CooldownSeconds: remaining, Strikes: key.Strikes, OK: key.OK,
 			Fail: key.Fail, Healed: key.Healed, LastStatus: key.LastStatus,
 		})
@@ -303,12 +304,13 @@ func (p *Pool) Snapshot() []KeyStatus {
 	return out
 }
 
-// Mask hides the secret part of a credential.
+// Mask reduces a credential to at most a 4-character tail. Nothing else about the value is
+// revealed: no prefix, no length, no middle. Very short values reveal nothing at all.
 func Mask(value string) string {
-	if len(value) <= 14 {
-		return value[:min(4, len(value))] + "…"
+	if len(value) <= 4 {
+		return "…"
 	}
-	return value[:10] + "…" + value[len(value)-4:]
+	return "…" + value[len(value)-4:]
 }
 
 func classify(status int) string {

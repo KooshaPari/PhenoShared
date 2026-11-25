@@ -74,12 +74,17 @@ func withUpstreams(t *testing.T, urls map[string]string) {
 	})
 }
 
+// testClientKey is the bearer the shared test servers require; production reads a real token
+// from a restricted file. Obviously fake.
+const testClientKey = "test-client-key-not-real"
+
 func newTestServer(keys staticKeys, priority ...string) *Server {
 	server := New(keys)
 	server.MaxAttempts = 2
 	server.Priority = priority
 	server.SessionID = "ocgo-test-session"
 	server.Heal = false
+	server.ClientKey = testClientKey
 	return server
 }
 
@@ -95,6 +100,7 @@ func postChat(t *testing.T, server *Server, model string) *httptest.ResponseReco
 	}
 	req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(string(body)))
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+testClientKey)
 	rec := httptest.NewRecorder()
 	server.Handler().ServeHTTP(rec, req)
 	return rec

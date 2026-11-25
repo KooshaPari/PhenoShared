@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/subtle"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -112,6 +113,16 @@ func (s *Server) Handler() http.Handler {
 
 func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
+
+	// Every endpoint is gated, including health and reload: once a client key is configured
+	// nothing is reachable without the bearer token. This keeps /reload from being a bypass and
+	// keeps the whole surface, not just /pool, from leaking or mutating state unauthenticated.
+	if !s.authorised(r) {
+		s.writeJSON(w, http.StatusUnauthorized, map[string]any{
+			"error": map[string]string{"message": "invalid pool client key", "type": "auth_error"}})
+		return
+	}
+
 	if _, err := s.Sync(ctx); err != nil {
 		s.Logger.Printf("sync: %v", err)
 	}
@@ -125,10 +136,6 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		})
 		return
 	case "/pool", "/pools", "/pool/status":
-		if !s.authorised(r) {
-			s.writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "client key required"})
-			return
-		}
 		pools := map[string][]KeyStatus{}
 		for name, pool := range s.Pools {
 			pools[name] = pool.Snapshot()
@@ -144,12 +151,6 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		s.writeJSON(w, http.StatusOK, map[string]any{"reloaded": true, "families": counts})
-		return
-	}
-
-	if !s.authorised(r) {
-		s.writeJSON(w, http.StatusUnauthorized, map[string]any{
-			"error": map[string]string{"message": "invalid pool client key", "type": "auth_error"}})
 		return
 	}
 
@@ -415,13 +416,19 @@ func (s *Server) counts() map[string]int {
 	return out
 }
 
+// authorised reports whether the request carries the configured client key. It fails closed:
+// with no key configured, nothing is authorised. serve refuses to start without a key, so this
+// only matters for a misconfigured server. Comparison is constant-time.
 func (s *Server) authorised(r *http.Request) bool {
 	if s.ClientKey == "" {
-		return true
+		return false
 	}
 	header := r.Header.Get("Authorization")
 	token := strings.TrimSpace(strings.TrimPrefix(header, "Bearer "))
-	return token == s.ClientKey || r.Header.Get("x-ocgo-pool-key") == s.ClientKey
+	if subtle.ConstantTimeCompare([]byte(token), []byte(s.ClientKey)) == 1 {
+		return true
+	}
+	return subtle.ConstantTimeCompare([]byte(r.Header.Get("x-ocgo-pool-key")), []byte(s.ClientKey)) == 1
 }
 
 // resolve maps the incoming path onto a family and its upstream path.

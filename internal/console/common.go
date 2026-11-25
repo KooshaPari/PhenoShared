@@ -69,16 +69,16 @@ func buildApp(envPath string, sessionDirs []string) *app.App {
 
 // Snapshot is one collected frame.
 type Snapshot struct {
-	Addr     string
-	Now      time.Time
-	Health   map[string]any
+	Addr      string
+	Now       time.Time
+	Health    map[string]any
 	HealthErr error
-	Pool     map[string]any
-	PoolErr  error
-	Keys     []domain.KeyUsage
-	UsageErr error
-	Reports  []app.ProviderReport
-	BurnErr  error
+	Pool      map[string]any
+	PoolErr   error
+	Keys      []domain.KeyUsage
+	UsageErr  error
+	Reports   []app.ProviderReport
+	BurnErr   error
 }
 
 func normalizeAddr(addr string) string {
@@ -92,10 +92,31 @@ func normalizeAddr(addr string) string {
 	return strings.TrimRight(addr, "/")
 }
 
-func fetchJSON(ctx context.Context, url string, out any) error {
+// poolToken resolves the client bearer token the pool requires. It prefers OCGO_POOL_KEY in the
+// environment, then the shared key file the service reads (C:\Users\koosh\.ocgo\client-key on
+// Windows, ~/.ocgo/client-key elsewhere). It returns "" when none is configured.
+func poolToken() string {
+	if v := strings.TrimSpace(os.Getenv("OCGO_POOL_KEY")); v != "" {
+		return v
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	data, err := os.ReadFile(filepath.Join(home, ".ocgo", "client-key"))
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(data))
+}
+
+func fetchJSON(ctx context.Context, url, token string, out any) error {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return err
+	}
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
 	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -116,14 +137,15 @@ func fetchJSON(ctx context.Context, url string, out any) error {
 func Collect(ctx context.Context, envPath, addr string, sessionDirs []string) Snapshot {
 	addr = normalizeAddr(addr)
 	snap := Snapshot{Addr: addr, Now: time.Now().UTC()}
+	token := poolToken()
 	var health map[string]any
-	if err := fetchJSON(ctx, addr+"/healthz", &health); err != nil {
+	if err := fetchJSON(ctx, addr+"/healthz", token, &health); err != nil {
 		snap.HealthErr = err
 	} else {
 		snap.Health = health
 	}
 	var pool map[string]any
-	if err := fetchJSON(ctx, addr+"/pool", &pool); err != nil {
+	if err := fetchJSON(ctx, addr+"/pool", token, &pool); err != nil {
 		snap.PoolErr = err
 	} else {
 		snap.Pool = pool
@@ -206,7 +228,7 @@ func Format(s Snapshot) []string {
 			for _, e := range arr {
 				m, _ := e.(map[string]any)
 				keyName, _ := m["name"].(string)
-				masked, _ := m["key"].(string)
+				ident, _ := m["id"].(string)
 				state, _ := m["state"].(string)
 				cd, _ := m["cooldownSeconds"].(float64)
 				bar := ""
@@ -234,7 +256,7 @@ func Format(s Snapshot) []string {
 				if state == "cooling" {
 					extra = fmt.Sprintf("  cooldown %.0fs", cd)
 				}
-				lines = append(lines, fmt.Sprintf("  %-20s  %-14s  [%-7s]  %-7s  %s%s", keyName, masked, name, state, bar, extra))
+				lines = append(lines, fmt.Sprintf("  %-20s  %-14s  [%-7s]  %-7s  %s%s", keyName, ident, name, state, bar, extra))
 			}
 		}
 	}
