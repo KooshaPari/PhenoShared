@@ -1,0 +1,156 @@
+{
+  "schema": "workboard/1",
+  "title": "Workboard (fixture)",
+  "generated_at_utc": "2026-11-24T08:00:00Z",
+  "sources": [
+    {
+      "id": "hc",
+      "label": "hc core",
+      "verdict": "PASS",
+      "observed_at": "2026-11-24T08:00:00Z",
+      "stale_after_s": 86400,
+      "evidence": "fixture: core 0.1.22, holder none"
+    },
+    {
+      "id": "routes",
+      "label": "routes",
+      "verdict": "PASS",
+      "observed_at": "2026-11-24T08:00:00Z",
+      "stale_after_s": 86400,
+      "evidence": "fixture: 1 healthy route"
+    },
+    {
+      "id": "dagrun",
+      "label": "dagrun",
+      "verdict": "PASS",
+      "observed_at": "2026-11-24T08:00:00Z",
+      "stale_after_s": 60,
+      "evidence": "fixture: last status read is older than its window"
+    },
+    {
+      "id": "todos",
+      "label": "todos",
+      "verdict": "UNKNOWN",
+      "observed_at": "2026-11-24T08:00:00Z",
+      "stale_after_s": 900,
+      "evidence": "fixture: not read in this slice"
+    }
+  ],
+  "cards": [
+    {
+      "id": "wb-101",
+      "title": "Attestation is offered, but the agent's work is still unverified",
+      "source": { "kind": "board", "ref": "fixture" },
+      "lane": "agent_check",
+      "cells": {
+        "machine": {
+          "verdict": "PASS",
+          "cmd": "fixture: import resolution probe",
+          "evidence": "check passed",
+          "observed_at": "2026-11-24T08:00:00Z"
+        },
+        "agent": {
+          "verified_by_machine": false,
+          "claim": "wrote the file",
+          "evidence_ref": "no artifact named"
+        },
+        "human": {
+          "attested": true,
+          "actor": "operator",
+          "at": "2026-11-24T08:01:00Z",
+          "statement": "looks right to me"
+        }
+      }
+    },
+    {
+      "id": "wb-102",
+      "title": "A card imported from an export that carried no machine verdict",
+      "source": { "kind": "board", "ref": "fixture" },
+      "lane": "machine_check",
+      "cells": {
+        "machine": { "verdict": "UNKNOWN", "evidence": "no command recorded" },
+        "agent": { "verified_by_machine": false, "claim": "done" },
+        "human": { "attested": false }
+      }
+    },
+    {
+      "id": "wb-103",
+      "title": "The machine check failed after a human had already attested",
+      "source": { "kind": "board", "ref": "fixture" },
+      "lane": "blocked",
+      "cells": {
+        "machine": {
+          "verdict": "FAIL",
+          "cmd": "fixture: negative control",
+          "evidence": "1 assertion failed",
+          "observed_at": "2026-11-24T08:02:00Z"
+        },
+        "agent": { "verified_by_machine": true, "claim": "fixed", "evidence_ref": "run 2" },
+        "human": {
+          "attested": true,
+          "actor": "operator",
+          "at": "2026-11-24T08:02:30Z",
+          "statement": "approved before the re-run"
+        }
+      }
+    },
+    {
+      "id": "wb-104",
+      "title": "Machine and agent both checked; nobody has attested",
+      "source": { "kind": "board", "ref": "fixture" },
+      "lane": "human_attest",
+      "cells": {
+        "machine": {
+          "verdict": "PASS",
+          "cmd": "fixture: tsc --noEmit",
+          "evidence": "no diagnostics",
+          "observed_at": "2026-11-24T08:03:00Z"
+        },
+        "agent": {
+          "verified_by_machine": true,
+          "claim": "types are clean",
+          "evidence_ref": "run 3"
+        },
+        "human": { "attested": false }
+      }
+    },
+    {
+      "id": "wb-105",
+      "title": "All three cells agree",
+      "source": { "kind": "board", "ref": "fixture" },
+      "lane": "done",
+      "credential_ref": "none",
+      "cells": {
+        "machine": {
+          "verdict": "PASS",
+          "cmd": "fixture: node test/board.test.mjs",
+          "evidence": "all assertions passed",
+          "observed_at": "2026-11-24T08:04:00Z"
+        },
+        "agent": { "verified_by_machine": true, "claim": "tests pass", "evidence_ref": "run 4" },
+        "human": {
+          "attested": true,
+          "actor": "operator",
+          "at": "2026-11-24T08:05:00Z",
+          "statement": "accepted"
+        }
+      }
+    },
+    {
+      "id": "wb-106",
+      "title": "A PASS nobody re-checked inside its freshness window",
+      "source": { "kind": "board", "ref": "fixture" },
+      "lane": "machine_check",
+      "cells": {
+        "machine": {
+          "verdict": "STALE",
+          "cmd": "fixture: read at 08:00",
+          "evidence": "last observation is past its window",
+          "observed_at": "2026-11-24T06:00:00Z"
+        },
+        "agent": { "verified_by_machine": false, "claim": "still green" },
+        "human": { "attested": false }
+      }
+    }
+  ]
+}
