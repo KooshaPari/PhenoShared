@@ -50,6 +50,9 @@ type Server struct {
 
 	client  *http.Client
 	reloads atomic.Int64
+	// syncs counts attempts, including failures, so a test can tell a refused
+	// admin request (no attempt) from a reload that ran (one attempt).
+	syncs atomic.Int64
 
 	freeMu    sync.Mutex
 	freeCache []string
@@ -85,6 +88,7 @@ func New(keys ports.KeySource) *Server {
 
 // Sync re-reads the key source and refreshes every pool.
 func (s *Server) Sync(ctx context.Context) (map[string]int, error) {
+	s.syncs.Add(1)
 	refs, err := s.Keys.Discover(ctx)
 	if err != nil {
 		return nil, err
@@ -113,8 +117,30 @@ func (s *Server) Handler() http.Handler {
 
 func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	if _, err := s.Sync(ctx); err != nil {
-		s.Logger.Printf("sync: %v", err)
+
+	// Admin routes can force a resync, so entitlement is decided before any sync
+	// runs. Checking it after the sync on entry let an unauthenticated caller from
+	// any address make the pool re-read its key source by asking for /reload.
+	admin := adminPaths[r.URL.Path]
+	if admin && !s.adminAllowed(r) {
+		s.writeJSON(w, http.StatusForbidden, map[string]string{
+			"error": "admin route: loopback caller or the pool client key required"})
+		return
+	}
+	// An unentitled caller learns nothing about the admin surface, so entitlement is
+	// decided before the verb is judged; a wrong verb is 405 only for a caller that
+	// could have used it.
+	if r.URL.Path == "/reload" && r.Method != http.MethodPost {
+		s.methodNotAllowed(w, http.MethodPost)
+		return
+	}
+
+	// An ordinary request refreshes the pools it is about to use. Admin routes read
+	// state or resync on their own, so a second sync here would only double the work.
+	if !admin {
+		if _, err := s.Sync(ctx); err != nil {
+			s.Logger.Printf("sync: %v", err)
+		}
 	}
 
 	switch r.URL.Path {
@@ -143,6 +169,11 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		if !s.adminAllowed(r) {
 			s.writeJSON(w, http.StatusForbidden, map[string]string{
 				"error": "admin route: loopback caller or the pool client key required"})
+			return
+		}
+		// Kept here as well as in route: /reload is the one admin route that writes.
+		if r.Method != http.MethodPost {
+			s.methodNotAllowed(w, http.MethodPost)
 			return
 		}
 		counts, err := s.Sync(ctx)
@@ -769,6 +800,23 @@ func parseRetryAfter(value string) time.Duration {
 		}
 	}
 	return 0
+}
+
+// adminPaths is the route set whose entitlement is decided before any sync runs. It is built
+// once: the switch below matches these paths exactly, so the check and the routing cannot drift.
+var adminPaths = map[string]bool{
+	"/pool":        true,
+	"/pools":       true,
+	"/pool/status": true,
+	"/reload":      true,
+}
+
+// methodNotAllowed answers a call that reached an admin route with the wrong verb. It names the
+// allowed method in the header HTTP requires and keeps the JSON shape the other refusals use.
+func (s *Server) methodNotAllowed(w http.ResponseWriter, allow string) {
+	w.Header().Set("Allow", allow)
+	s.writeJSON(w, http.StatusMethodNotAllowed, map[string]string{
+		"error": "method not allowed: use " + allow})
 }
 
 func (s *Server) writeJSON(w http.ResponseWriter, status int, payload any) {
