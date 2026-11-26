@@ -24,7 +24,7 @@
 // cannot be read keeps its row and says why.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { appHome, exec, home, readTextFile, run, theme } from "herdr";
+import { appHome, checking, exec, home, readTextFile, run, theme } from "herdr";
 import { DISCOVERY, buildRegistry, parseDiscovery } from "./appcenter.js";
 import {
   emptyLine,
@@ -68,6 +68,10 @@ export default class Appcenter extends View {
     this.at = 0;
     /** @type {Task} the poll, so it can be cancelled when the copy closes */
     this.poll = null;
+    // `herdr-app check` runs init() for real but never waits for spawned work,
+    // so a read or the poll started here would only be stranded. The
+    // synchronous render, from the reading state above, is what check proves.
+    if (checking()) return;
     this.load(cx);
     this.poll = cx.timer.every(REFRESH_MS, (cx) => this.load(cx));
   }

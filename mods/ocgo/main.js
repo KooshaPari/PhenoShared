@@ -19,7 +19,7 @@
 // in words, and the pane is never blank.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { exec, home, theme } from "herdr";
+import { checking, exec, home, theme } from "herdr";
 import {
   barPct,
   parseBurn,
@@ -105,6 +105,10 @@ export default class Ocgo extends View {
     this.loaded = false;
     /** @type {Task} the poll, so it can be cancelled when the copy closes */
     this.poll = null;
+    // `herdr-app check` runs init() for real but never waits for spawned work,
+    // so a read or the poll started here would only be stranded. The
+    // synchronous render, from the reading state above, is what check proves.
+    if (checking()) return;
     this.load(cx);
     this.poll = cx.timer.every(REFRESH_MS, (cx) => this.load(cx));
   }
