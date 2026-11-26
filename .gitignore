@@ -36,8 +36,10 @@ out/t72b/baseline_2026_11_24_before_fix/
 # matched directories only and would not have caught `recon/repolist.json`.
 /recon/
 
-# Blender backup files. `out/epic_body/work.blend1` is already tracked from an
-# earlier commit and gitignore cannot untrack it; this rule only stops new ones.
+# Blender backup files. `out/epic_body/work.blend1` was tracked from an earlier
+# commit (32,214,353 bytes, the largest file in the repo) and was removed from
+# the index on 2026-11-26 without deleting the working-tree copy. This rule
+# keeps new Blender autosaves out; history is deliberately unchanged.
 *.blend1
 
 # Literal `%B%` directory left by a cmd `%VAR%` expansion bug. Not a real path;
