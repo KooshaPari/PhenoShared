@@ -67,6 +67,9 @@ func TestAdminRoutesGuard(t *testing.T) {
 		{"remote no key pools", http.MethodGet, "/pools", remotePeer, "", "", "", http.StatusForbidden},
 		{"remote no key status", http.MethodGet, "/pool/status", remotePeer, "", "", "", http.StatusForbidden},
 		{"remote reload", http.MethodPost, "/reload", remotePeer, "", "", "", http.StatusForbidden},
+		// Entitlement is judged before the verb, so a wrong method from an unentitled
+		// caller is still 403: the 405 surface is for callers who could have used it.
+		{"remote get reload", http.MethodGet, "/reload", remotePeer, "", "", "", http.StatusForbidden},
 		{"remote wrong bearer", http.MethodGet, "/pool", remotePeer, clientKey, "Bearer nope", "", http.StatusForbidden},
 		{"remote bearer when server has no key", http.MethodGet, "/pool", remotePeer, "", "Bearer anything", "", http.StatusForbidden},
 		{"remote empty pool key header", http.MethodGet, "/pool", remotePeer, "", "", "", http.StatusForbidden},
@@ -102,8 +105,8 @@ func TestAdminRoutesGuard(t *testing.T) {
 }
 
 // TestReloadGuardRefusesBeforeWork proves the guard is not cosmetic: a refused reload must not
-// resync the pool. route() syncs once on entry, so an allowed reload is exactly one extra read
-// of the key source and a refused one is none.
+// resync the pool. The gate runs before any sync on entry, so an allowed reload is exactly one
+// read of the key source and a refused one is none.
 func TestReloadGuardRefusesBeforeWork(t *testing.T) {
 	cases := []struct {
 		name   string
@@ -111,8 +114,8 @@ func TestReloadGuardRefusesBeforeWork(t *testing.T) {
 		want   int
 		syncs  int
 	}{
-		{"loopback reload resyncs", loopbackPeer, http.StatusOK, 2},
-		{"remote reload does not resync", remotePeer, http.StatusForbidden, 1},
+		{"loopback reload resyncs", loopbackPeer, http.StatusOK, 1},
+		{"remote reload does not resync", remotePeer, http.StatusForbidden, 0},
 	}
 
 	for _, tc := range cases {
@@ -131,6 +134,85 @@ func TestReloadGuardRefusesBeforeWork(t *testing.T) {
 			}
 			if got := keys.calls(); got != tc.syncs {
 				t.Errorf("key source read %d times, want %d (a refused reload must not resync)", got, tc.syncs)
+			}
+		})
+	}
+}
+
+// TestAdminGateRunsBeforeSync is the regression guard for the gate order: a refused admin call
+// must not make the pool read its key source at all, and only a POST may reload. The address
+// is not the point, the attempt count is: syncs counts every Sync the server started.
+func TestAdminGateRunsBeforeSync(t *testing.T) {
+	const (
+		gateLoopback = "127.0.0.1:1234"
+		gateRemote   = "100.112.143.99:1234"
+	)
+	cases := []struct {
+		name      string
+		method    string
+		path      string
+		remote    string
+		want      int
+		wantAllow string
+		syncs     int64
+	}{
+		{"remote reload is refused before any sync", http.MethodPost, "/reload", gateRemote, http.StatusForbidden, "", 0},
+		{"loopback reload syncs once", http.MethodPost, "/reload", gateLoopback, http.StatusOK, "", 1},
+		{"loopback get reload is not a reload", http.MethodGet, "/reload", gateLoopback, http.StatusMethodNotAllowed, http.MethodPost, 0},
+		{"remote pool is refused before any sync", http.MethodGet, "/pool", gateRemote, http.StatusForbidden, "", 0},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			keys := &countingKeys{keys: staticKeys{{Name: "OC_A_API_KEY", Value: "sample-key-value", Provider: "ocgo"}}}
+			server := New(keys)
+			server.Priority = []string{"ocgo"}
+
+			req := httptest.NewRequest(tc.method, tc.path, nil)
+			req.RemoteAddr = tc.remote
+			rec := httptest.NewRecorder()
+			server.Handler().ServeHTTP(rec, req)
+
+			if rec.Code != tc.want {
+				t.Fatalf("%s %s from %s = %d, want %d; body=%s",
+					tc.method, tc.path, tc.remote, rec.Code, tc.want, rec.Body.String())
+			}
+			if got := rec.Header().Get("Allow"); got != tc.wantAllow {
+				t.Errorf("Allow = %q, want %q", got, tc.wantAllow)
+			}
+			if got := server.syncs.Load(); got != tc.syncs {
+				t.Errorf("%s %s started %d syncs, want %d", tc.method, tc.path, got, tc.syncs)
+			}
+			// The counter above is the claim; the key source is the evidence behind it.
+			if got := int64(keys.calls()); got != tc.syncs {
+				t.Errorf("key source read %d times, want %d", got, tc.syncs)
+			}
+		})
+	}
+}
+
+// TestReloadRejectsEveryNonPostMethod closes the verb surface rather than checking one verb: the
+// method guard must not depend on which wrong method a caller happens to pick.
+func TestReloadRejectsEveryNonPostMethod(t *testing.T) {
+	for _, method := range []string{http.MethodGet, http.MethodHead, http.MethodPut, http.MethodPatch, http.MethodDelete, http.MethodOptions} {
+		t.Run(method, func(t *testing.T) {
+			keys := &countingKeys{keys: staticKeys{{Name: "OC_A_API_KEY", Value: "sample-key-value", Provider: "ocgo"}}}
+			server := New(keys)
+			server.Priority = []string{"ocgo"}
+
+			req := httptest.NewRequest(method, "/reload", nil)
+			req.RemoteAddr = loopbackPeer
+			rec := httptest.NewRecorder()
+			server.Handler().ServeHTTP(rec, req)
+
+			if rec.Code != http.StatusMethodNotAllowed {
+				t.Fatalf("%s /reload = %d, want 405; body=%s", method, rec.Code, rec.Body.String())
+			}
+			if got := rec.Header().Get("Allow"); got != http.MethodPost {
+				t.Errorf("Allow = %q, want %q", got, http.MethodPost)
+			}
+			if got := server.syncs.Load(); got != 0 {
+				t.Errorf("%s /reload started %d syncs, want 0", method, got)
 			}
 		})
 	}
