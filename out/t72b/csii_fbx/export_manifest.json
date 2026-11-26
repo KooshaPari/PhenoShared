@@ -1,0 +1,79 @@
+[
+  {
+    "source": "out/t72b/candidate/meshopt_se_10000.glb",
+    "fbx": "T72B.fbx",
+    "status": "exported",
+    "source_triangles": 9775,
+    "source_objects": 1,
+    "source_materials": [
+      "MAT_CLAY"
+    ],
+    "fbx_bytes": 343196
+  },
+  {
+    "source": "out/t72b/candidate/meshopt_se_5000.glb",
+    "fbx": "T72B_LOD1.fbx",
+    "status": "exported",
+    "source_triangles": 4941,
+    "source_objects": 1,
+    "source_materials": [
+      "MAT_CLAY"
+    ],
+    "fbx_bytes": 181420
+  },
+  {
+    "source": "out/t72b/candidate/meshopt_se_2000.glb",
+    "fbx": "T72B_LOD2.fbx",
+    "status": "exported",
+    "source_triangles": 1958,
+    "source_objects": 1,
+    "source_materials": [
+      "MAT_CLAY"
+    ],
+    "fbx_bytes": 81260
+  },
+  {
+    "source": "out/t72b/candidate/meshopt_se_1000.glb",
+    "fbx": "T72B_LOD3.fbx",
+    "status": "exported",
+    "source_triangles": 967,
+    "source_objects": 1,
+    "source_materials": [
+      "MAT_CLAY"
+    ],
+    "fbx_bytes": 47820
+  },
+  {
+    "source": "out/t72b/candidate/voxel_500.glb",
+    "fbx": "T72B_LOD4.fbx",
+    "status": "exported",
+    "source_triangles": 498,
+    "source_objects": 1,
+    "source_materials": [
+      "mat_T72B_VOX_500"
+    ],
+    "fbx_bytes": 108892
+  },
+  {
+    "source": "out/t72b/gltfpack/t72b_10k.glb",
+    "fbx": "T72B_SHIPPED_10K.fbx",
+    "status": "exported",
+    "source_triangles": 9999,
+    "source_objects": 1,
+    "source_materials": [
+      "mat_T72B_VOX_10000"
+    ],
+    "fbx_bytes": 2029516
+  },
+  {
+    "source": "out/t72b/lod_col_5000/lod_5000.glb",
+    "fbx": "T72B_SHIPPED_COL_5000.fbx",
+    "status": "exported",
+    "source_triangles": 4937,
+    "source_objects": 1,
+    "source_materials": [
+      "mat_T72B_COL_5000"
+    ],
+    "fbx_bytes": 1103580
+  }
+]
