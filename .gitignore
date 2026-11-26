@@ -1,0 +1,16 @@
+dist/
+ocgo.exe
+*.b64
+
+# build artifacts
+*.exe
+*.exe.new
+*~
+
+# runtime logs, probe output, captured manual test output
+*.log
+*.err
+*.out
+probe*.txt
+tray_test.txt
+watch_test.txt
