@@ -20,7 +20,7 @@ We prepared FBX files that follow the naming and layout conventions observed in 
 
 ## Observed game conventions
 
-The scoped enumeration of `ExampleAssets` found 208 files: 111 `.png`, 66 `.fbx`, and 31 `.json`. A full-install search also found 66 `.fbx` files. The earlier expectation of 686 FBX files was not supported by the filesystem.
+The scoped enumeration of `ExampleAssets` found 208 files: 111 `.png`, 66 `.fbx`, and 31 `.json`. A full-install search also found 66 `.fbx` files, and the install measured 97,695,568,238 bytes over 4,925 files. The earlier figure of 686 example FBX meshes was a counting error, not a sample used to derive these conventions.
 
 Observed top-level example folders include:
 

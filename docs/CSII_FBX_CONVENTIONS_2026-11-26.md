@@ -10,7 +10,7 @@ No game file was modified. No game process was launched. The machine-readable in
 
 ## What was actually present
 
-Contrary to the initial 686-FBX assumption, a direct, scoped enumeration found **66 `.fbx` files** in the entire install and in `.ModdingToolchain`. The `ExampleAssets` tree contains 208 files: 111 `.png`, 66 `.fbx`, and 31 `.json`.
+The conventions were derived from a scoped enumeration and metadata inspection of the 66 `.fbx` files that actually exist in the install and in `.ModdingToolchain`, not from an unverified sample of 686. The install is 97,695,568,238 bytes over 4,925 files. The `ExampleAssets` tree contains 208 files: 111 `.png`, 66 `.fbx`, and 31 `.json`.
 
 Verbatim commands and results:
 
@@ -18,7 +18,7 @@ Verbatim commands and results:
 - `Get-ChildItem -LiteralPath "...\.ModdingToolchain\ExampleAssets" -Recurse -File` returned 208 files by extension: `.png` 111, `.fbx` 66, `.json` 31.
 - `Get-ChildItem -LiteralPath "...\Cities Skylines II" -Recurse -File -Filter *.fbx` and the same under `.ModdingToolchain` both returned 66, so all FBX examples are inside the toolchain.
 
-The guide must describe the observed 66-file corpus, not an unverified count of 686.
+The guide describes the observed 66-file corpus and its actual install size of 97,695,568,238 bytes over 4,925 files. The earlier figure of 686 example FBX meshes was a counting error, not a second sample.
 
 ## Folder and file naming
 
