@@ -256,8 +256,22 @@ type KeyStatus struct {
 	LastStatus      int     `json:"lastStatus"`
 }
 
-// Snapshot masks every credential and reports the current state.
-func (p *Pool) Snapshot() []KeyStatus {
+// RedactedKey is what the HTTP admin surface reports instead of a credential. A prefix and
+// suffix are still key material: ten known characters plus four is enough to confirm a guess,
+// and the pair also fingerprints the key. HTTP callers get nothing back.
+const RedactedKey = "<redacted>"
+
+// Snapshot masks every credential and reports the current state. The mask keeps a readable
+// hint so a terminal operator can tell two entries apart; it is for local rendering only.
+func (p *Pool) Snapshot() []KeyStatus { return p.snapshot(Mask) }
+
+// SnapshotRedacted is Snapshot with no key material at all, for the HTTP admin surface.
+func (p *Pool) SnapshotRedacted() []KeyStatus {
+	return p.snapshot(func(string) string { return RedactedKey })
+}
+
+// snapshot builds the JSON view, delegating how a credential is displayed to maskKey.
+func (p *Pool) snapshot(maskKey func(string) string) []KeyStatus {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	now := time.Now()
@@ -270,7 +284,7 @@ func (p *Pool) Snapshot() []KeyStatus {
 			remaining = key.CooldownUntil.Sub(now).Seconds()
 		}
 		out = append(out, KeyStatus{
-			Name: key.Name, ID: key.ID, Key: Mask(key.Value), State: state,
+			Name: key.Name, ID: key.ID, Key: maskKey(key.Value), State: state,
 			CooldownSeconds: remaining, Strikes: key.Strikes, OK: key.OK,
 			Fail: key.Fail, Healed: key.Healed, LastStatus: key.LastStatus,
 		})
