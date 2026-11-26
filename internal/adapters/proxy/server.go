@@ -4,11 +4,13 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/subtle"
 	"encoding/json"
 	"fmt"
 	"io"
 	"log"
 	"math/rand"
+	"net"
 	"net/http"
 	"strconv"
 	"strings"
@@ -124,19 +126,25 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		})
 		return
 	case "/pool", "/pools", "/pool/status":
-		if !s.authorised(r) {
-			s.writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "client key required"})
+		if !s.adminAllowed(r) {
+			s.writeJSON(w, http.StatusForbidden, map[string]string{
+				"error": "admin route: loopback caller or the pool client key required"})
 			return
 		}
 		pools := map[string][]KeyStatus{}
 		for name, pool := range s.Pools {
-			pools[name] = pool.Snapshot()
+			pools[name] = pool.SnapshotRedacted()
 		}
 		s.writeJSON(w, http.StatusOK, map[string]any{
 			"defaultFamily": s.DefaultFamily, "reloads": s.reloads.Load(), "pools": pools,
 		})
 		return
 	case "/reload":
+		if !s.adminAllowed(r) {
+			s.writeJSON(w, http.StatusForbidden, map[string]string{
+				"error": "admin route: loopback caller or the pool client key required"})
+			return
+		}
 		counts, err := s.Sync(ctx)
 		if err != nil {
 			s.writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
@@ -401,13 +409,71 @@ func (s *Server) counts() map[string]int {
 	return out
 }
 
+// authorised is the proxy gate: it decides whether a request may be forwarded upstream.
+// With no client key configured the pool serves whoever reaches it, which is the behaviour
+// every existing worker depends on, so it is unchanged here.
 func (s *Server) authorised(r *http.Request) bool {
 	if s.ClientKey == "" {
 		return true
 	}
+	return s.keyMatches(r)
+}
+
+// adminAllowed gates the admin surface (/pool, /pools, /pool/status, /reload). Those routes
+// read and mutate pool state rather than serve a chat completion, so being on the loopback
+// interface is the owner's own-machine entitlement and a matching client key is the operator
+// acting from elsewhere. Anything else is refused: a non-loopback caller that presents no
+// usable key must not be able to enumerate or reload the pool.
+func (s *Server) adminAllowed(r *http.Request) bool {
+	if remoteIsLoopback(r.RemoteAddr) {
+		return true
+	}
+	return s.keyMatches(r)
+}
+
+// keyMatches reports whether the request presents the configured client key. A pool with no
+// client key configured has no key to match, so nothing matches it: the empty string is not a
+// credential.
+func (s *Server) keyMatches(r *http.Request) bool {
+	if s.ClientKey == "" {
+		return false
+	}
+	// Either header entitles the caller on its own, so a client that sends both still works.
+	if token := bearerToken(r); token != "" && constantTimeEqual(token, s.ClientKey) {
+		return true
+	}
+	return constantTimeEqual(r.Header.Get("x-ocgo-pool-key"), s.ClientKey)
+}
+
+// bearerToken is the Authorization bearer value, or "" when the header is absent or not a bearer.
+func bearerToken(r *http.Request) string {
 	header := r.Header.Get("Authorization")
-	token := strings.TrimSpace(strings.TrimPrefix(header, "Bearer "))
-	return token == s.ClientKey || r.Header.Get("x-ocgo-pool-key") == s.ClientKey
+	if len(header) < 7 || !strings.EqualFold(header[:7], "bearer ") {
+		return ""
+	}
+	return strings.TrimSpace(header[7:])
+}
+
+// constantTimeEqual compares two secrets without leaking where they differ.
+func constantTimeEqual(got, want string) bool {
+	return subtle.ConstantTimeCompare([]byte(got), []byte(want)) == 1
+}
+
+// remoteIsLoopback reports whether the TCP peer is this machine. The check is on the peer the
+// kernel reports, not on the listen address, so a pool bound with -addr 0.0.0.0:8791 is still
+// safe and a proxied request cannot claim loopback by header. An unparsable or empty peer is
+// treated as remote, which fails closed.
+func remoteIsLoopback(remoteAddr string) bool {
+	host := remoteAddr
+	if h, _, err := net.SplitHostPort(remoteAddr); err == nil {
+		host = h
+	}
+	host = strings.Trim(host, "[]")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 // resolve maps the incoming path onto a family and its upstream path.
