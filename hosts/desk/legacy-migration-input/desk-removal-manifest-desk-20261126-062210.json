@@ -1,0 +1,138 @@
+{
+    "manifest_kind":  "desk-legacy-herdr-install-manifest",
+    "subject":  "Legacy Herdr 0.9.5 install on KOOSHAPARI-DESK, installed AFTER operator retirement directive; removed by the removal+tombstone lane",
+    "generated_utc":  "2026-11-26T14:22:12.6618095Z",
+    "generated_local":  "2026-11-26 06:22:12",
+    "host":  "KOOSHAPARI-DESK",
+    "hash_algorithm":  "SHA-256",
+    "file_count_total":  9,
+    "byte_total":  29142293,
+    "install_timestamp_local":  {
+                                    "herdr-lifecycle":  "2026-11-26 00:53:19",
+                                    ".herdr":  "2026-11-26 00:49:30"
+                                },
+    "preserved_copy_roots":  [
+                                 "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\herdr-dotdir-PRESERVED-20261126",
+                                 "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\desk-herdr-install-preserved-20261126"
+                             ],
+    "raw_content_dir":  "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\raw-content-20261126-062210",
+    "files":  [
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\install.lock",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\install.lock",
+                      "length_bytes":  0,
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "last_write_utc":  "2026-11-26T08:49:30.4673270Z",
+                      "last_write_local":  "2026-11-26 00:49:30",
+                      "creation_utc":  "2026-11-26T08:49:30.4673270Z",
+                      "creation_local":  "2026-11-26 00:49:30",
+                      "raw_content_saved":  "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\raw-content-20261126-062210\\.herdr__packages_standalone_install.lock"
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\arm64\\OpenConsole.exe",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\arm64\\OpenConsole.exe",
+                      "length_bytes":  1120056,
+                      "sha256":  "ed7622fd0d3bedc9ab9f122f5e58edf0def9e7999224f52dd395ba9f54edbe09",
+                      "last_write_utc":  "2026-10-14T23:06:12.0000000Z",
+                      "last_write_local":  "2026-10-14 16:06:12",
+                      "creation_utc":  "2026-11-26T08:51:16.6331082Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  null
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\conpty.dll",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\conpty.dll",
+                      "length_bytes":  109920,
+                      "sha256":  "39fba2713e2495117b1591ae8c32a3b904bea7aa66069cf7815e2844c76d75d8",
+                      "last_write_utc":  "2026-10-14T23:06:12.0000000Z",
+                      "last_write_local":  "2026-10-14 16:06:12",
+                      "creation_utc":  "2026-11-26T08:51:16.6481727Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  null
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\herdr-conpty.json",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\herdr-conpty.json",
+                      "length_bytes":  450,
+                      "sha256":  "c8f499ad82c568e737d6bc7d0b583e3785d2f43af3d2c0cebb856076690533f5",
+                      "last_write_utc":  "2026-10-14T23:06:12.0000000Z",
+                      "last_write_local":  "2026-10-14 16:06:12",
+                      "creation_utc":  "2026-11-26T08:51:16.6501899Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\raw-content-20261126-062210\\.herdr__packages_standalone_releases_0.9.5-x86_64-pc-windows-msvc_conpty_herdr-conpty.json"
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\x64\\OpenConsole.exe",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\conpty\\x64\\OpenConsole.exe",
+                      "length_bytes":  1066296,
+                      "sha256":  "b7fd936c2668b87b9ecf7b3366dc6568afc1c6f981874cba3e955a1c35cf8160",
+                      "last_write_utc":  "2026-10-14T23:06:12.0000000Z",
+                      "last_write_local":  "2026-10-14 16:06:12",
+                      "creation_utc":  "2026-11-26T08:51:16.6572274Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  null
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\herdr.exe",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\herdr.exe",
+                      "length_bytes":  26821120,
+                      "sha256":  "cd877c8744296f4a38a2703bf13cf11728973649ec54959959c4587ffe5368b2",
+                      "last_write_utc":  "2026-10-14T23:06:10.0000000Z",
+                      "last_write_local":  "2026-10-14 16:06:10",
+                      "creation_utc":  "2026-11-26T08:51:16.6662748Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  null
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\THIRD-PARTY-NOTICES\\Microsoft.Windows.Console.ConPTY-LICENSE.txt",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\THIRD-PARTY-NOTICES\\Microsoft.Windows.Console.ConPTY-LICENSE.txt",
+                      "length_bytes":  1116,
+                      "sha256":  "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b",
+                      "last_write_utc":  "2026-10-14T22:57:22.0000000Z",
+                      "last_write_local":  "2026-10-14 15:57:22",
+                      "creation_utc":  "2026-11-26T08:51:16.7595344Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\raw-content-20261126-062210\\.herdr__packages_standalone_releases_0.9.5-x86_64-pc-windows-msvc_THIRD-PARTY-NOTICES_Microsoft.Windows.Console.ConPTY-LICENSE.txt"
+                  },
+                  {
+                      "tree":  ".herdr",
+                      "root":  "C:\\Users\\koosh\\.herdr",
+                      "relative_path":  "packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\THIRD-PARTY-NOTICES\\Microsoft.Windows.Console.ConPTY-NOTICE.md",
+                      "absolute_path":  "C:\\Users\\koosh\\.herdr\\packages\\standalone\\releases\\0.9.5-x86_64-pc-windows-msvc\\THIRD-PARTY-NOTICES\\Microsoft.Windows.Console.ConPTY-NOTICE.md",
+                      "length_bytes":  23176,
+                      "sha256":  "e7fbaadee6ab20c28b87730a510ee5f5815d8fb4bd88d1d54d282dc2a74c0726",
+                      "last_write_utc":  "2026-10-14T22:57:22.0000000Z",
+                      "last_write_local":  "2026-10-14 15:57:22",
+                      "creation_utc":  "2026-11-26T08:51:16.7605340Z",
+                      "creation_local":  "2026-11-26 00:51:16",
+                      "raw_content_saved":  "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\raw-content-20261126-062210\\.herdr__packages_standalone_releases_0.9.5-x86_64-pc-windows-msvc_THIRD-PARTY-NOTICES_Microsoft.Windows.Console.ConPTY-NOTICE.md"
+                  },
+                  {
+                      "tree":  "herdr-lifecycle",
+                      "root":  "C:\\Users\\koosh\\AppData\\Local\\herdr-lifecycle",
+                      "relative_path":  "server-hidden.vbs",
+                      "absolute_path":  "C:\\Users\\koosh\\AppData\\Local\\herdr-lifecycle\\server-hidden.vbs",
+                      "length_bytes":  159,
+                      "sha256":  "2cf126ed9e3573252b38fccf1444403cc873a61c46ad4402f36be6eebfcf7c35",
+                      "last_write_utc":  "2026-11-26T08:53:19.9826623Z",
+                      "last_write_local":  "2026-11-26 00:53:19",
+                      "creation_utc":  "2026-11-26T08:53:19.9821621Z",
+                      "creation_local":  "2026-11-26 00:53:19",
+                      "raw_content_saved":  "C:\\Users\\koosh\\Agents\\scratch\\herdr-parity-20261124\\raw-content-20261126-062210\\herdr-lifecycle__server-hidden.vbs"
+                  }
+              ]
+}
