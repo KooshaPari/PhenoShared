@@ -17,7 +17,7 @@
 // make the boundary visible.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, Input, InputState } from "gpui-base";
-import { theme } from "herdr";
+import { checking, theme } from "herdr";
 import {
   FIELDS,
   DELIVERY,
@@ -72,6 +72,11 @@ export default class Handoff extends View {
     this.drafts = {};
     /** @type {Record<string, any>} */
     this.inputs = {};
+    // `herdr-app check` runs init() for real, so the retained input states are
+    // started only in a live window. A check still renders from the replay,
+    // and each row falls back to its committed value, which is the same path a
+    // failed host call already takes.
+    if (checking()) return;
     for (const f of FIELDS) {
       if (f.kind === "text") this.input("field:" + f.name, this.ledger.fields[f.name] ?? "");
     }
