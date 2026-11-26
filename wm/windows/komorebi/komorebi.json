@@ -1,0 +1,79 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+  "stackbar": {
+    "height": 30,
+    "mode": "OnStack"
+  },
+  "border": true,
+  "default_container_padding": 4,
+  "default_workspace_padding": 4,
+  "cross_monitor_move_behaviour": "Insert",
+  "window_hiding_behaviour": "Cloak",
+  "ignore_rules": [
+    {
+      "kind": "Exe",
+      "id": "SystemSettings.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "SystemSettings",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "Shell_Dialog",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "Taskmgr.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "TaskManagerWindow",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Title",
+      "id": "PictureInPicture",
+      "matching_strategy": "Contains"
+    },
+    {
+      "kind": "Class",
+      "id": "#32770",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "32770",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "Chrome_WidgetWin_2",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "MsoSplash",
+      "matching_strategy": "Equals"
+    }
+  ],
+  "monitors": [
+    {
+      "workspaces": [
+        { "name": "1", "layout": "BSP" },
+        { "name": "2", "layout": "VerticalStack" },
+        { "name": "3", "layout": "HorizontalStack" },
+        { "name": "4", "layout": "RightMainVerticalStack" },
+        { "name": "5", "layout": "Rows" },
+        { "name": "6", "layout": "Grid" },
+        { "name": "7", "layout": "BSP" },
+        { "name": "8", "layout": "BSP" },
+        { "name": "9", "layout": "BSP" }
+      ]
+    }
+  ]
+}
