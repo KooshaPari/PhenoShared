@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "ssh": [
+    {
+      "id": "6cba6dd4062768dc6a0e4f0adf3d2e11",
+      "label": "kooshas-laptop",
+      "target": "kooshapari@100.112.14.98",
+      "session": "default",
+      "enabled": true
+    }
+  ]
+}

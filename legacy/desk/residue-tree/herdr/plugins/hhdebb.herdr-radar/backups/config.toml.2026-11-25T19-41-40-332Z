@@ -1,0 +1,97 @@
+onboarding = false
+
+[ui.toast]
+delivery = "system"
+
+[ui]
+
+status_indicators = "symbols"
+agent_panel_sort = "priority"
+sidebar_width = 30
+
+# Ordered right-aligned status entries. Syntax proved from herdr v0.9.5
+# docs/next/website/src/content/docs/configuration.mdx (types: zoom, hostname,
+# datetime, text, command; datetime uses strftime).
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "hostname" },
+  { type = "datetime", format = "%H:%M" },
+]
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[keys]
+prefix = "ctrl+alt+a"
+open_worktree = "prefix+shift+o"
+previous_agent = "prefix+["
+next_agent = "prefix+]"
+
+# >>> config-finish: user tables
+[worktrees]
+directory = 'E:\koosh\Agents\worktrees'
+
+[session]
+resume_agents_on_restore = true
+startup_per_agent_delay_ms = 250
+
+[remote]
+manage_ssh_config = true
+# <<< config-finish: user tables
+
+# >>> config-finish: plugin action bindings
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "Toggle reviewr panel"
+
+[[keys.command]]
+key = "prefix+shift+a"
+type = "plugin_action"
+command = "herdr-agent-grid.open"
+description = "Open agent grid"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "annotate.capture"
+description = "Capture annotation"
+
+[[keys.command]]
+key = "prefix+shift+s"
+type = "plugin_action"
+command = "annotate.send-archive"
+description = "Send annotation archive"
+
+[[keys.command]]
+key = "prefix+j"
+type = "plugin_action"
+command = "attention.jump.next"
+description = "Jump to next attention item"
+
+[[keys.command]]
+key = "prefix+,"
+type = "plugin_action"
+command = "hhdebb.herdr-radar.settings"
+description = "Open radar settings"
+
+[[keys.command]]
+key = "prefix+shift+u"
+type = "plugin_action"
+command = "herdr-agent-quota-win.open-dashboard-split"
+description = "Open quota dashboard split"
+
+[[keys.command]]
+key = "prefix+shift+y"
+type = "plugin_action"
+command = "koosh.quota-guard.check"
+description = "Check quota now"
+
+[[keys.command]]
+key = "prefix+shift+f"
+type = "plugin_action"
+command = "koosh.fanout.run"
+description = "Fan out tasks"
+# <<< config-finish: plugin action bindings

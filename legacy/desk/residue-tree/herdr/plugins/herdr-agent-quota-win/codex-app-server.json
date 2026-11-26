@@ -1,0 +1,220 @@
+{
+  "provider": "codex",
+  "source": "codex-app-server",
+  "fetched_at_unix": 1795474094,
+  "windows": [
+    {
+      "kind": "weekly",
+      "used_percent": 9.0,
+      "remaining_percent": 91.0,
+      "resets_at": 1795866863
+    }
+  ],
+  "context": {
+    "used_percent": 60.99546436285097,
+    "cache": {
+      "fresh_input_tokens": 1170387,
+      "read_tokens": 56931968,
+      "creation_tokens": 0,
+      "hit_percent": 97.98564619282644,
+      "ttl_seconds": 1800,
+      "last_activity_unix": 1795393406,
+      "session_totals": {
+        "fresh_input_tokens": 1170387,
+        "read_tokens": 56931968,
+        "creation_tokens": 0,
+        "hit_percent": 97.98564619282644
+      },
+      "session_id": "sha256:session:f2aa0ad6cdf44fbeafebf4cc1f06305573673bb611d9671941b60b9c9beb638a",
+      "transcript_offset": 0
+    }
+  },
+  "model": "gpt-6.1-sol",
+  "session_models": {
+    "sha256:session:2b623b64260993d7b5039f38768c39d9369277ade02804c4f95ccbb8edc7d066": "gpt-6.1-sol",
+    "sha256:session:3fb37fc3075b9457cb3330a08f43021549a5828166fbeac59ef65ca6815f1e09": "gpt-6-luna",
+    "sha256:session:97c09b593332ace25b422d7cfd84f06fc0c1271ab4374824d7d4460353185588": "gpt-6.1-terra",
+    "sha256:session:a43937e8b24299871f5f072a3fe06acd0a8edfa81105597235b8bb48e11cbaf7": "gpt-6-luna",
+    "sha256:session:ae32df7b56777dc6ee0fb3df6bb3f27b0278488b11f836ff3de549b525d27bed": "gpt-6.1-terra",
+    "sha256:session:af64b39f33b7a9c138ed03be0553a4c78c26a9bb8861772cad4aab8c4b6e9117": "gpt-6.1-terra",
+    "sha256:session:bdaf56fc4434a3267f33a73e48048dc9aa437c15b98921e4bb6e436ecec1279f": "gpt-6-luna",
+    "sha256:session:c13670f64337055e41c15540497fb035da1cb59dad2de152b80af1c4451047f8": "gpt-6.1-terra",
+    "sha256:session:d6c57b6530bd34a40815fb58a2adc2d27c2f8f5ef004478456330ba562c64158": "gpt-6.1-terra",
+    "sha256:session:f2aa0ad6cdf44fbeafebf4cc1f06305573673bb611d9671941b60b9c9beb638a": "gpt-6.1-sol"
+  },
+  "session_contexts": {
+    "sha256:session:2b623b64260993d7b5039f38768c39d9369277ade02804c4f95ccbb8edc7d066": {
+      "used_percent": 40.969978401727865,
+      "cache": {
+        "fresh_input_tokens": 762026,
+        "read_tokens": 32996736,
+        "creation_tokens": 0,
+        "hit_percent": 97.74273120560522,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794727997,
+        "session_totals": {
+          "fresh_input_tokens": 762026,
+          "read_tokens": 32996736,
+          "creation_tokens": 0,
+          "hit_percent": 97.74273120560522
+        },
+        "session_id": "sha256:session:2b623b64260993d7b5039f38768c39d9369277ade02804c4f95ccbb8edc7d066",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:97c09b593332ace25b422d7cfd84f06fc0c1271ab4374824d7d4460353185588": {
+      "used_percent": 59.45226781857451,
+      "cache": {
+        "fresh_input_tokens": 13273345,
+        "read_tokens": 2033980160,
+        "creation_tokens": 0,
+        "hit_percent": 99.35165112832472,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794796190,
+        "session_totals": {
+          "fresh_input_tokens": 13273345,
+          "read_tokens": 2033980160,
+          "creation_tokens": 0,
+          "hit_percent": 99.35165112832472
+        },
+        "session_id": "sha256:session:97c09b593332ace25b422d7cfd84f06fc0c1271ab4374824d7d4460353185588",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:a43937e8b24299871f5f072a3fe06acd0a8edfa81105597235b8bb48e11cbaf7": {
+      "used_percent": 11.568181818181818,
+      "cache": {
+        "fresh_input_tokens": 40696,
+        "read_tokens": 38656,
+        "creation_tokens": 0,
+        "hit_percent": 48.714588164129445,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1795340400,
+        "session_totals": {
+          "fresh_input_tokens": 40696,
+          "read_tokens": 38656,
+          "creation_tokens": 0,
+          "hit_percent": 48.714588164129445
+        },
+        "session_id": "sha256:session:a43937e8b24299871f5f072a3fe06acd0a8edfa81105597235b8bb48e11cbaf7",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:ae32df7b56777dc6ee0fb3df6bb3f27b0278488b11f836ff3de549b525d27bed": {
+      "used_percent": 7.729373650107991,
+      "cache": {
+        "fresh_input_tokens": 47953,
+        "read_tokens": 47488,
+        "creation_tokens": 0,
+        "hit_percent": 49.75639400257751,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794690261,
+        "session_totals": {
+          "fresh_input_tokens": 47953,
+          "read_tokens": 47488,
+          "creation_tokens": 0,
+          "hit_percent": 49.75639400257751
+        },
+        "session_id": "sha256:session:ae32df7b56777dc6ee0fb3df6bb3f27b0278488b11f836ff3de549b525d27bed",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:af64b39f33b7a9c138ed03be0553a4c78c26a9bb8861772cad4aab8c4b6e9117": {
+      "used_percent": 11.281425485961122,
+      "cache": {
+        "fresh_input_tokens": 64801,
+        "read_tokens": 267520,
+        "creation_tokens": 0,
+        "hit_percent": 80.50047995763133,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794688746,
+        "session_totals": {
+          "fresh_input_tokens": 64801,
+          "read_tokens": 267520,
+          "creation_tokens": 0,
+          "hit_percent": 80.50047995763133
+        },
+        "session_id": "sha256:session:af64b39f33b7a9c138ed03be0553a4c78c26a9bb8861772cad4aab8c4b6e9117",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:bdaf56fc4434a3267f33a73e48048dc9aa437c15b98921e4bb6e436ecec1279f": {
+      "used_percent": 48.31576673866091,
+      "cache": {
+        "fresh_input_tokens": 12169573,
+        "read_tokens": 1457817600,
+        "creation_tokens": 0,
+        "hit_percent": 99.17213066729256,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794796172,
+        "session_totals": {
+          "fresh_input_tokens": 12169573,
+          "read_tokens": 1457817600,
+          "creation_tokens": 0,
+          "hit_percent": 99.17213066729256
+        },
+        "session_id": "sha256:session:bdaf56fc4434a3267f33a73e48048dc9aa437c15b98921e4bb6e436ecec1279f",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:c13670f64337055e41c15540497fb035da1cb59dad2de152b80af1c4451047f8": {
+      "used_percent": 15.616630669546437,
+      "cache": {
+        "fresh_input_tokens": 3973136,
+        "read_tokens": 996052224,
+        "creation_tokens": 0,
+        "hit_percent": 99.60269647561738,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794794636,
+        "session_totals": {
+          "fresh_input_tokens": 3973136,
+          "read_tokens": 996052224,
+          "creation_tokens": 0,
+          "hit_percent": 99.60269647561738
+        },
+        "session_id": "sha256:session:c13670f64337055e41c15540497fb035da1cb59dad2de152b80af1c4451047f8",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:d6c57b6530bd34a40815fb58a2adc2d27c2f8f5ef004478456330ba562c64158": {
+      "used_percent": 11.604103671706262,
+      "cache": {
+        "fresh_input_tokens": 115548,
+        "read_tokens": 829824,
+        "creation_tokens": 0,
+        "hit_percent": 87.7775098056638,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1794665633,
+        "session_totals": {
+          "fresh_input_tokens": 115548,
+          "read_tokens": 829824,
+          "creation_tokens": 0,
+          "hit_percent": 87.7775098056638
+        },
+        "session_id": "sha256:session:d6c57b6530bd34a40815fb58a2adc2d27c2f8f5ef004478456330ba562c64158",
+        "transcript_offset": 0
+      }
+    },
+    "sha256:session:f2aa0ad6cdf44fbeafebf4cc1f06305573673bb611d9671941b60b9c9beb638a": {
+      "used_percent": 60.99546436285097,
+      "cache": {
+        "fresh_input_tokens": 1170387,
+        "read_tokens": 56931968,
+        "creation_tokens": 0,
+        "hit_percent": 97.98564619282644,
+        "ttl_seconds": 1800,
+        "last_activity_unix": 1795393406,
+        "session_totals": {
+          "fresh_input_tokens": 1170387,
+          "read_tokens": 56931968,
+          "creation_tokens": 0,
+          "hit_percent": 97.98564619282644
+        },
+        "session_id": "sha256:session:f2aa0ad6cdf44fbeafebf4cc1f06305573673bb611d9671941b60b9c9beb638a",
+        "transcript_offset": 0
+      }
+    }
+  },
+  "session_windows": {},
+  "account_id": "sha256:account:ca6f5cfd7bb66c9d825f75224ca83577709118db3f3c59226f9dff013f998ac0"
+}
