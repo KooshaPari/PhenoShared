@@ -1,0 +1,519 @@
+[
+  {
+    "fbx": "T72B.fbx",
+    "source_glb": "out/t72b/candidate/meshopt_se_10000.glb",
+    "fbx_bytes": 343196,
+    "source": {
+      "objects": 1,
+      "triangles": 9775,
+      "bounds_xyz": [
+        10.803411,
+        5.481323,
+        3.476807
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 9775,
+      "bounds_xyz": [
+        10.803412,
+        5.481324,
+        3.476809
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      1e-06,
+      1e-06,
+      2e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 0,
+    "normal_map_fbx_count": 0,
+    "flag": null
+  },
+  {
+    "fbx": "T72B_LOD1.fbx",
+    "source_glb": "out/t72b/candidate/meshopt_se_5000.glb",
+    "fbx_bytes": 181420,
+    "source": {
+      "objects": 1,
+      "triangles": 4941,
+      "bounds_xyz": [
+        10.791574,
+        5.481321,
+        3.414398
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 4941,
+      "bounds_xyz": [
+        10.791575,
+        5.481321,
+        3.4144
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      1e-06,
+      0.0,
+      2e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 0,
+    "normal_map_fbx_count": 0,
+    "flag": null
+  },
+  {
+    "fbx": "T72B_LOD2.fbx",
+    "source_glb": "out/t72b/candidate/meshopt_se_2000.glb",
+    "fbx_bytes": 81260,
+    "source": {
+      "objects": 1,
+      "triangles": 1958,
+      "bounds_xyz": [
+        10.791574,
+        5.481321,
+        3.374878
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 1958,
+      "bounds_xyz": [
+        10.791575,
+        5.481321,
+        3.37488
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      1e-06,
+      0.0,
+      2e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 0,
+    "normal_map_fbx_count": 0,
+    "flag": null
+  },
+  {
+    "fbx": "T72B_LOD3.fbx",
+    "source_glb": "out/t72b/candidate/meshopt_se_1000.glb",
+    "fbx_bytes": 47820,
+    "source": {
+      "objects": 1,
+      "triangles": 967,
+      "bounds_xyz": [
+        10.791574,
+        5.481321,
+        3.394699
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 967,
+      "bounds_xyz": [
+        10.791575,
+        5.481321,
+        3.394701
+      ],
+      "materials": [
+        {
+          "name": "MAT_CLAY",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL"
+          ],
+          "images": [],
+          "normal_map_images": []
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      1e-06,
+      0.0,
+      2e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 0,
+    "normal_map_fbx_count": 0,
+    "flag": null
+  },
+  {
+    "fbx": "T72B_LOD4.fbx",
+    "source_glb": "out/t72b/candidate/voxel_500.glb",
+    "fbx_bytes": 108844,
+    "source": {
+      "objects": 1,
+      "triangles": 498,
+      "bounds_xyz": [
+        10.904825,
+        5.570783,
+        3.435394
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_500",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL",
+            "TEX_IMAGE",
+            "UVMAP"
+          ],
+          "images": [
+            {
+              "name": "T72B_VOX_500_normal",
+              "filepath": "",
+              "resolved": "",
+              "exists": false,
+              "packed": true
+            }
+          ],
+          "normal_map_images": [
+            {
+              "name": "T72B_VOX_500_normal",
+              "filepath": "",
+              "resolved": "",
+              "exists": false,
+              "packed": true
+            }
+          ]
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 498,
+      "bounds_xyz": [
+        10.904826,
+        5.570783,
+        3.435396
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_500",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL",
+            "TEX_IMAGE"
+          ],
+          "images": [
+            {
+              "name": "T72B_VOX_500_normal",
+              "filepath": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_500_normal.png",
+              "resolved": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_500_normal.png",
+              "exists": true,
+              "packed": false
+            }
+          ],
+          "normal_map_images": [
+            {
+              "name": "T72B_VOX_500_normal",
+              "filepath": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_500_normal.png",
+              "resolved": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_500_normal.png",
+              "exists": true,
+              "packed": false
+            }
+          ]
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      1e-06,
+      0.0,
+      2e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 1,
+    "normal_map_fbx_count": 1,
+    "flag": null
+  },
+  {
+    "fbx": "T72B_SHIPPED_10K.fbx",
+    "source_glb": "out/t72b/gltfpack/t72b_10k.glb",
+    "fbx_bytes": 2029468,
+    "source": {
+      "objects": 1,
+      "triangles": 9999,
+      "bounds_xyz": [
+        10.858589,
+        5.529708,
+        3.492273
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_10000",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "MAPPING",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL",
+            "TEX_IMAGE",
+            "UVMAP"
+          ],
+          "images": [
+            {
+              "name": "T72B_VOX_10000_normal",
+              "filepath": "",
+              "resolved": "",
+              "exists": false,
+              "packed": true
+            }
+          ],
+          "normal_map_images": [
+            {
+              "name": "T72B_VOX_10000_normal",
+              "filepath": "",
+              "resolved": "",
+              "exists": false,
+              "packed": true
+            }
+          ]
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 9999,
+      "bounds_xyz": [
+        10.858589,
+        5.529708,
+        3.492274
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_VOX_10000",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "MAPPING",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL",
+            "TEX_COORD",
+            "TEX_IMAGE"
+          ],
+          "images": [
+            {
+              "name": "T72B_VOX_10000_normal",
+              "filepath": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_10000_normal.png",
+              "resolved": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_10000_normal.png",
+              "exists": true,
+              "packed": false
+            }
+          ],
+          "normal_map_images": [
+            {
+              "name": "T72B_VOX_10000_normal",
+              "filepath": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_10000_normal.png",
+              "resolved": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_VOX_10000_normal.png",
+              "exists": true,
+              "packed": false
+            }
+          ]
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      0.0,
+      0.0,
+      1e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 1,
+    "normal_map_fbx_count": 1,
+    "flag": null
+  },
+  {
+    "fbx": "T72B_SHIPPED_COL_5000.fbx",
+    "source_glb": "out/t72b/lod_col_5000/lod_5000.glb",
+    "fbx_bytes": 1103532,
+    "source": {
+      "objects": 1,
+      "triangles": 4937,
+      "bounds_xyz": [
+        10.825722,
+        5.487664,
+        3.315714
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_COL_5000",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL",
+            "TEX_IMAGE",
+            "UVMAP"
+          ],
+          "images": [
+            {
+              "name": "T72B_COL_5000_normal",
+              "filepath": "",
+              "resolved": "",
+              "exists": false,
+              "packed": true
+            }
+          ],
+          "normal_map_images": [
+            {
+              "name": "T72B_COL_5000_normal",
+              "filepath": "",
+              "resolved": "",
+              "exists": false,
+              "packed": true
+            }
+          ]
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "reimported_fbx": {
+      "objects": 1,
+      "triangles": 4937,
+      "bounds_xyz": [
+        10.825723,
+        5.487664,
+        3.315716
+      ],
+      "materials": [
+        {
+          "name": "mat_T72B_COL_5000",
+          "node_types": [
+            "BSDF_PRINCIPLED",
+            "NORMAL_MAP",
+            "OUTPUT_MATERIAL",
+            "TEX_IMAGE"
+          ],
+          "images": [
+            {
+              "name": "T72B_COL_5000_normal",
+              "filepath": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_COL_5000_normal.png",
+              "resolved": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_COL_5000_normal.png",
+              "exists": true,
+              "packed": false
+            }
+          ],
+          "normal_map_images": [
+            {
+              "name": "T72B_COL_5000_normal",
+              "filepath": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_COL_5000_normal.png",
+              "resolved": "E:\\koosh\\Agents\\scratch\\cs2-decimation-proof\\out\\t72b\\csii_fbx\\textures\\T72B_COL_5000_normal.png",
+              "exists": true,
+              "packed": false
+            }
+          ]
+        }
+      ],
+      "bound_box_source": "evaluated object bounding-box corners in world space"
+    },
+    "triangle_delta": 0,
+    "bounds_delta_xyz": [
+      1e-06,
+      0.0,
+      2e-06
+    ],
+    "material_names_match": true,
+    "normal_map_source_count": 1,
+    "normal_map_fbx_count": 1,
+    "flag": null
+  }
+]
