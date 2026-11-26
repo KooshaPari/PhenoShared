@@ -3,6 +3,7 @@ package proxy
 import (
 	"math/rand"
 	"testing"
+	"time"
 
 	"ocgo/internal/ports"
 )
@@ -89,7 +90,9 @@ func TestPlacementFallsBackToPriorityWhenAllCapped(t *testing.T) {
 }
 
 func TestActiveByProviderCountsFreshPinsOnly(t *testing.T) {
-	sticky := NewSticky(1)
+	// A real TTL, not 1: the argument is a time.Duration, so NewSticky(1) is a one-nanosecond
+	// lifetime and every pin expires before it can be counted.
+	sticky := NewSticky(time.Hour)
 	sticky.PinProvider("a", "ocgo")
 	sticky.PinProvider("b", "ocgo")
 	sticky.PinProvider("c", "minimax")
