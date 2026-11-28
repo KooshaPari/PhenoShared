@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (eleven failure modes worth recording)
+## Method notes (twelve failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -92,6 +92,26 @@ compute anything from the number.**
    parse time; a `Start-Process -PassThru` returning an empty `ExitCode` so a successful `ssh` was
    labelled FAIL. Each time the label was wrong while the underlying data was fine. Trust the
    measurement, verify the label.
+
+12. **A probe must be characterised on BOTH paths.** One known-reachable target and one
+   known-unreachable target, same command, same budget, both timed, both numbers published. A
+   single-path characterisation cannot distinguish a tight budget from a broken transport. Worked
+   example from this report: wrapper→reachable **1,182 ms** (success) versus wrapper→unreachable
+   **20,035 ms** (no answer). That pair is what makes a 20 s budget adequate rather than suspect.
+   The error it corrected was a real one: the failing path was measured, the succeeding path was
+   assumed, and the two differed by a factor of about thirty.
+
+### Instrument defects and their remedies (all four hit this session)
+
+| Defect | Symptom | Remedy |
+| --- | --- | --- |
+| PowerShell automatic variables used as parameter names | parameter silently receives nothing; command runs with an **empty argument list** and returns confident nonsense (four `NO_ANSWER` results in 6–319 ms) | never parameterise as `$Args`, `$Input`, `$Error`, `$Host`, `$PID`, `$Matches`, `$PSItem`, `$_`, `$true`, `$false`, `$null`; use a prefix convention such as `$pTarget`, and guard explicitly for an empty argument list |
+| `Start-Process -PassThru` without waiting | `ExitCode` is **empty**, so a comparison against 0 binarises a third state into "failure" | use `-Wait`, or `$p.WaitForExit(); $p.ExitCode`, or `System.Diagnostics.Process` with `RedirectStandardOutput` and read `ExitCode` after `WaitForExit()` |
+| Stale SSH mux control socket | `ControlSocket C:\Users\koosh\.ssh\cm-kooshapari@100.112.143.99:22 already exists, disabling multiplexing`. The stale socket is the **nixos** one, so **every** wrapper call to **any** host first tries a dead nixos socket, gets `Connection reset by peer`, disables multiplexing and pays a fresh connection. This is why the error text appears even on a successful call | pass `-o ControlMaster=no -o ControlPath=none` at the call site — the documented estate wrapper already uses this pair, so the defect is a call site that omitted it |
+| Provider-path existence checks | `Test-Path` on `HKLM:\…\TaskCache\Tree\<name>` returns `True` unconditionally | use `reg query` on the hive path and a **verified live** positive control |
+
+The common thread across all four: **each failed silently and produced a confident-looking result.**
+That is why every one of them needed a known-answer control rather than more careful reading.
 
 ---
 
