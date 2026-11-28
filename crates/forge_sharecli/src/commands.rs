@@ -399,7 +399,10 @@ fn parse_http_body(response: &[u8]) -> Result<&[u8], CliError> {
             "relay returned malformed HTTP response".into(),
         ));
     };
-    let head = std::str::from_utf8(&response[..split])
+    let head = response
+        .get(..split)
+        .ok_or_else(|| CliError::Serve("relay response header range out of bounds".into()))?;
+    let head = std::str::from_utf8(head)
         .map_err(|e| CliError::Serve(format!("relay response header utf8: {e}")))?;
     if !head.starts_with("HTTP/1.1 2") {
         return Err(CliError::Serve(format!(
@@ -407,7 +410,9 @@ fn parse_http_body(response: &[u8]) -> Result<&[u8], CliError> {
             head.lines().next().unwrap_or("unknown status")
         )));
     }
-    Ok(&response[split + 4..])
+    response
+        .get(split + 4..)
+        .ok_or_else(|| CliError::Serve("relay response body offset out of bounds".into()))
 }
 
 fn parse_publish_response(response: &[u8]) -> Result<usize, CliError> {
