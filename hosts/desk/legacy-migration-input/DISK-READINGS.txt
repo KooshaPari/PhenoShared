@@ -161,6 +161,34 @@ There is also a selection effect in the opposite direction: samples cluster when
 moments and under-samples quiet ones, so `MIN` in particular is biased **upward** — the true floor is
 probably lower than any observed `MIN`.
 
+**And the effect is worse than uniform under-sampling, because the wake trigger is itself
+correlated with the quantity being measured.** A queued tick drains when a human types, and a human
+typing is a moment when the session is **not** doing heavy work. So the observations of the LOW end
+were drawn from precisely the moments least likely to represent it — the quiet phases were caught
+because someone happened to type, not because the sampler happened to fire. The series is not merely
+irregular; it is **self-selected in the wrong direction at both ends**.
+
+That is the worst kind of bias for a threshold rule, because it **passes inspection**: a floor
+computed from an optimistic `MIN` looks conservative, and nothing in the series announces that its
+low-end samples were chosen by the thing being measured.
+
+### The direction, stated precisely
+
+**The observed minimum of 478,433,099,776 is an UPPER BOUND on the true minimum, not the minimum.**
+The volume most likely went lower during hours when nobody was looking, and would not have been
+recorded.
+
+Consequence, and this is the part a future reader needs: an envelope computed from an
+**under-estimated span** is too tight at the bottom and too permissive at the top, so a
+`threshold − k × span` floor derived from these readings would sit **higher** than the true safe
+floor — and would therefore **warn too late, not too early**. Every error in this direction makes the
+rule look *safer* than it is. That is why the phrase "the lowest we saw was 478 GB" must never be
+written without "and that figure is a ceiling on the low-water mark".
+
+This does not add risk, because the default is already *not to adopt*. It is recorded in the same
+clause because a future reader may restore the rule without re-reading the caveats.
+
+
 ### What must exist first
 
 **A host-clock sampler**: a sampler whose interval does not depend on session wake — a Windows
