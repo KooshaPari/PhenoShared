@@ -37,7 +37,7 @@ gh api repos/KooshaPari/herdr-fleet/git/blobs/<blob>
 | `hosts/desk/legacy-migration-input/REPORT-IDENTITY.txt` | `b03e5b58` | Identity pins + generation appendix |
 | `hosts/desk/legacy-migration-input/RESIDUE-PRESTATE-mac-nixos-20261128.md` | `66566f69` | Residue pre-state + GC-root resolution + exact procedure |
 | `hosts/desk/legacy-migration-input/DISK-READINGS.txt` | `8c1f7b35` | Disk series, bias analysis, "no sampler, no rule" |
-| `docs/FLEET-TICK-DISCIPLINE.md` | `0a6b37ed` | Absence-shaped failure, arm-first, due-time defect |
+| `docs/FLEET-TICK-DISCIPLINE.md` | `7931491b` | Absence-shaped failure, arm-first, due-time defect, queued-run tell |
 | `hosts/desk/legacy-migration-input/LEDGER-WBS-PERT-20261128.md` | `efae60dc` | WBS / PERT-DAG / intent ledger |
 | `hosts/desk/legacy-migration-input/tombstone-desk-legacy-install.md` | `8572e7a4` | Tombstone: the 0.9.5 install and its removal |
 | `hosts/desk/legacy-migration-input/tombstone-expanded-removal-20261126.txt` | `e2db49c4` | Tombstone: expanded targets + residue tree |

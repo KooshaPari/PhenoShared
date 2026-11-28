@@ -23,12 +23,18 @@
   USAGE
   =====
     pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1
+    pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1 -Fix
     pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1 -RepoRoot C:\path\to\repo
+
+  -Fix rewrites stale short hashes from HEAD and reports each change. It never adds, removes or
+  invents a row. An index entry whose path is no longer tracked stays a hard FAILURE that -Fix will
+  not paper over, because a vanished file is a real defect requiring a human decision.
 #>
 
 [CmdletBinding()]
 param(
-  [string] $RepoRoot = (Split-Path -Parent (Split-Path -Parent $PSCommandPath))
+  [string] $RepoRoot = (Split-Path -Parent (Split-Path -Parent $PSCommandPath)),
+  [switch] $Fix
 )
 
 $ErrorActionPreference = 'Stop'
@@ -77,6 +83,40 @@ Write-Output ("hash_MISMATCH=" + $bad.Count)
 Write-Output ("path_NOT_IN_REPO=" + $missing.Count)
 foreach ($b in $bad)     { Write-Output ('  MISMATCH ' + $b) }
 foreach ($p in $missing) { Write-Output ('  NOT_TRACKED ' + $p) }
+
+# --- repair: rewrite stale short hashes from HEAD ---
+# Only touches rows whose path IS tracked and whose hash has drifted. It never deletes a row, never
+# adds a row, and never invents a path: an entry whose file no longer exists stays a hard failure,
+# because that is a real defect a human must resolve.
+if ($Fix -and $bad.Count -gt 0) {
+  $lines = [IO.File]::ReadAllLines($indexPath)
+  $fixed = 0
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    $m = [regex]::Match($lines[$i], '^\|\s*`([^`]+)`\s*\|\s*`([0-9a-f]{8})`\s*\|')
+    if (-not $m.Success) { continue }
+    $path  = $m.Groups[1].Value.Trim()
+    $short = $m.Groups[2].Value.Trim()
+    if (-not $truth.ContainsKey($path)) { continue }
+    $full = $truth[$path]
+    if ($full.StartsWith($short)) { continue }
+    $new = $full.Substring(0,8)
+    $lines[$i] = $lines[$i].Replace('`' + $short + '`', '`' + $new + '`')
+    Write-Output ('  FIXED ' + $path + '  ' + $short + ' -> ' + $new)
+    $fixed++
+  }
+  if ($fixed -gt 0) {
+    [IO.File]::WriteAllLines($indexPath, $lines)
+    Write-Output ('fixed_rows=' + $fixed)
+    Write-Output 'Re-run without -Fix to confirm CLEAN, then commit INDEX.md.'
+  }
+  # path-not-tracked entries are deliberately NOT repaired
+  if ($missing.Count -gt 0) {
+    Write-Output ('  UNREPAIRABLE: ' + $missing.Count + ' index path(s) are not tracked at HEAD; resolve by hand')
+    $fail = 1
+  } else {
+    $fail = 0
+  }
+}
 
 # --- check 2: decision headings ---
 $txt = [IO.File]::ReadAllText($indexPath)
