@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (ten failure modes worth recording)
+## Method notes (eleven failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -74,6 +74,24 @@ provenance and treats it as provenance:
 
 The single fix that covers all five: **state the instrument, the author and the instant, or do not
 compute anything from the number.**
+
+9. **An unreachable host is not a down host when your own transport is down.** Every "unreachable",
+   "refused" or "no route" claim inherits that doubt while the local transport is degraded, and it
+   carries an obligation: re-test every host declared unreachable once the transport recovers, and
+   record which were fine all along. Without that retest the fleet acquires a false history of
+   failures.
+
+10. **A slow failure path is not the same as slow success.** A wrapper measured at 42.9 s on a
+   *failing* target was concluded to be ~28 s slower than direct SSH in general, and further
+   concluded to defeat a 20 s probe on *healthy* hosts. Measured on a reachable host the overhead was
+   0.4–0.5 s and the probe was fine. Both conclusions were wrong. Measure the path you are reasoning
+   about, not the other one.
+
+11. **An instrument can report failure on success, and success on absence.** Three instances in one
+   session: a `Test-Path` returning `True` for keys that do not exist; a `%errorlevel%` expanded at
+   parse time; a `Start-Process -PassThru` returning an empty `ExitCode` so a successful `ssh` was
+   labelled FAIL. Each time the label was wrong while the underlying data was fine. Trust the
+   measurement, verify the label.
 
 ---
 
