@@ -129,17 +129,30 @@ fn brand_readme_documents_palette_and_regen() {
 
 #[test]
 fn forge_main_cargo_toml_has_bundle_metadata_block() {
-    let toml = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.toml"))
-        .expect("read Cargo.toml");
+    let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let toml = std::fs::read_to_string(manifest_dir.join("Cargo.toml")).expect("read Cargo.toml");
     assert!(
         toml.contains("[package.metadata.bundle]"),
         "missing [package.metadata.bundle]"
     );
+    // The bundle identity has to match the product this fork actually ships. It was
+    // asserted as forgecode while the manifest had already been rebranded to
+    // helioslite, so the test failed on a correct manifest.
     assert!(
-        toml.contains("forgecode.iconset"),
-        "bundle.icon must reference forgecode.iconset"
+        toml.contains("name = \"helioslite\""),
+        "bundle.name must be helioslite"
     );
-    assert!(toml.contains("forgecode"), "bundle.name must be forgecode");
+    assert!(
+        toml.contains("helioslite.iconset"),
+        "bundle.icon must reference helioslite.iconset"
+    );
+    // A string match is not proof the icon ships: assert the directory it names.
+    assert!(
+        manifest_dir
+            .join("../../assets/icons/helioslite.iconset")
+            .is_dir(),
+        "bundle.icon points at a missing iconset directory"
+    );
 }
 
 #[test]
