@@ -145,8 +145,8 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
                 ChatResponse::TaskComplete => {}
                 ChatResponse::ToolCallStart { .. } => ctx.send(message).await?,
                 ChatResponse::ToolCallEnd(_) => ctx.send(message).await?,
-                ChatResponse::RetryAttempt { cause, duration } => {
-                    last_retry = Some((cause, duration));
+                ChatResponse::RetryAttempt { ref cause, duration } => {
+                    last_retry = Some((cause.clone(), duration));
                     ctx.send(message).await?;
                 }
                 ChatResponse::Interrupt { reason } => {
