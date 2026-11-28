@@ -170,7 +170,11 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
                     .append(Element::new("output").text(output)),
             ))
         } else {
-            empty_output_error(last_retry.as_ref().map(|(cause, duration)| (cause, *duration)))
+            empty_output_error(
+                last_retry
+                    .as_ref()
+                    .map(|(cause, duration)| (cause, *duration)),
+            )
         }
     }
 
@@ -229,18 +233,17 @@ mod tests {
     fn empty_output_without_retry_is_empty_tool_response() {
         let error = empty_output_error(None).unwrap_err();
 
-        assert!(error.downcast_ref::<super::Error>().is_some_and(|error| {
-            matches!(error, super::Error::EmptyToolResponse)
-        }));
+        assert!(
+            error
+                .downcast_ref::<super::Error>()
+                .is_some_and(|error| { matches!(error, super::Error::EmptyToolResponse) })
+        );
     }
 
     #[test]
     fn retry_metadata_survives_to_empty_output() {
         let cause = Cause::from(&anyhow::anyhow!("rate limited"));
-        let retry = ChatResponse::RetryAttempt {
-            cause,
-            duration: Duration::from_secs(1),
-        };
+        let retry = ChatResponse::RetryAttempt { cause, duration: Duration::from_secs(1) };
         let mut last_retry = None;
         if let ChatResponse::RetryAttempt { cause, duration } = retry {
             last_retry = Some((cause, duration));
