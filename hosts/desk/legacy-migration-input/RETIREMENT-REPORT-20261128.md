@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (thirteen failure modes worth recording)
+## Method notes (fourteen failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -118,6 +118,30 @@ compute anything from the number.**
    **And the reason the control is mandatory:** without it, **an outage and a routing change look
    identical**. The only thing that separated them here was `10.0.0.6` answering on the LAN while
    `github.com` would not resolve.
+
+14. **A pre-registered outcome set can be non-exclusive, and that forces a false single answer.**
+   *(Sibling of note 11: note 11 is a wrong label on correct data; this is a wrong partition over
+   correct data. Both produce a confident single answer from evidence that does not support one.)*
+   A lane pre-registered four outcomes for an intermittent error and **three were simultaneously
+   true** — folder absent, no config reference, telemetry names the id. The criteria assumed the
+   outcomes partitioned the space; they did not, so the discipline forced an answer that could not
+   exist. Pre-registration buys protection against reinterpretation **only within the partition you
+   assumed**, and a criterion set that assumes exclusivity converts "I do not know the shape of the
+   answer" into "the answer must be one of these four" — a false binary wearing the clothes of
+   rigour. **The check before registering outcomes:** can two of these be true at the same time, and
+   if so what does that state mean? Same remedy as note 11: before reporting a verdict, ask what the
+   raw fields would show if the verdict were false, and whether they could show two at once.
+   **Implementation — pre-registration needs a PARTITION ASSERTION, not just an outcome list.**
+   Before measuring, state whether the outcomes are mutually exclusive; if they are not, define the
+   reporting form as a SET. Concretely:
+   - *mutually exclusive* → report one branch, as usual;
+   - *overlapping* → report which predicates fired, e.g. `OUTCOMES=[2,3,4]`, and **never collapse
+     that to "branch 3 fired"**.
+   With the second form, three-simultaneously-true is a valid result rather than a discipline
+   failure, and the temptation to pick the tidiest branch disappears because the format has no slot
+   for a single winner. The deeper point: **pre-registration protects against moving the goalposts,
+   not against an incomplete space.** It guarantees you will not reinterpret after seeing data, and
+   it guarantees nothing about whether your categories can hold the answer.
 
 ### Instrument defects and their remedies (all four hit this session)
 
@@ -440,6 +464,12 @@ write): error presence correlates with an app start or refresh event rather than
 by name**. Including them would generate repeat alerts for a condition with no corresponding folder
 and no confirmed cause, and — per Method note 11 — would be alerting on a verdict label rather than
 on a measurement.
+
+**The exclusion carries an expiry, deliberately:** *`mod` errors excluded from alerting as of
+2026-11-28; re-check 2026-12-28, and if they have not recurred by then record them as historical.*
+Two reasons. An unexplained symptom that recurs with no impact is a **different fact** from one that
+never recurs, and an exclusion with no expiry becomes indistinguishable from a rule nobody remembers
+writing.
 
 ### RECOVERY AND THE NOTE 9 RETEST — discharged 2026-11-28T07:42Z
 
