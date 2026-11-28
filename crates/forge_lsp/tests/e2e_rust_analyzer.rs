@@ -42,7 +42,13 @@ const TRIVIAL_LIB_RS: &str = "pub fn add(a: i32, b: i32) -> i32 { a + b }\n";
 // developer machine and longer on a loaded CI runner. The budget is generous
 // so a slow runner does not look like a hang; a genuinely stuck server still
 // trips it.
-const E2E_BUDGET: Duration = Duration::from_secs(90);
+// 150s in lockstep with cli_definition.rs's retry deadline and the nextest
+// override in .config/nextest.toml. A cold, CPU-starved runner (the nightly
+// runs the whole workspace suite in parallel) can keep rust-analyzer
+// answering `content modified` (-32801) past 90s — runs 35996603815 and
+// 36132727849 failed at a 90s budget; the green run 36239433886 passed only
+// when the runner had headroom.
+const E2E_BUDGET: Duration = Duration::from_secs(150);
 
 /// Locate a working `rust-analyzer` on the current host. Returns the
 /// binary's path on success, `None` otherwise.
@@ -76,9 +82,47 @@ fn find_rust_analyzer() -> Option<std::path::PathBuf> {
     // Verify the candidate responds to `--version`. A rustup shim for
     // a missing component answers "Unknown binary ..." and exits
     // non-zero; we want to treat that as "not installed" rather than
-    // as a broken LSP round-trip.
-    let probe = std::process::Command::new(&candidate)
-        .arg("--version")
+    // as a broken LSP round-trip. Routed through the portable spawner so
+    // a `.cmd`/`.bat` shim (should one ever resolve here) still runs.
+    let probe = forge_lsp::spawn::build_command(Path::new(&candidate), &["--version"])
+        .output()
+        .ok()?;
+    if !probe.status.success() {
+        return None;
+    }
+
+    Some(std::path::PathBuf::from(candidate))
+}
+
+/// Locate a spawnable `typescript-language-server` on the current host.
+///
+/// `Server::with_defaults` spawns *both* `rust-analyzer` and
+/// `typescript-language-server` during the handshake, so the round-trip can
+/// only run when both are actually executable. On Windows npm installs a
+/// `typescript-language-server.cmd` shim; `where` finds it (PATHEXT-aware) and
+/// `forge_lsp::spawn::build_command` runs it through `cmd /C`, so both the
+/// probe below and the production spawner can execute it. The test therefore
+/// runs the real round-trip on Windows with npm-installed prereqs, and only
+/// skips when a server is genuinely absent.
+fn find_typescript_language_server() -> Option<std::path::PathBuf> {
+    let cmd = if cfg!(windows) { "where" } else { "which" };
+    let output = std::process::Command::new(cmd)
+        .arg("typescript-language-server")
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let stdout = output.stdout.to_str_lossy();
+    let candidate = stdout
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty())?
+        .to_string();
+
+    // Same two-stage probe as `find_rust_analyzer`; routed through the
+    // portable spawner so a Windows `.cmd` shim runs via `cmd /C`.
+    let probe = forge_lsp::spawn::build_command(Path::new(&candidate), &["--version"])
         .output()
         .ok()?;
     if !probe.status.success() {
@@ -91,12 +135,18 @@ fn find_rust_analyzer() -> Option<std::path::PathBuf> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn e2e_definition_round_trip_against_real_rust_analyzer() {
     // ----------------------------------------------------------------
-    // Skip path — rust-analyzer not on PATH. Print the documented
-    // message and exit successfully so CI stays green on minimal
-    // build agents.
+    // Skip path — a required language server is not runnable here.
+    // `Server::with_defaults` spawns both `rust-analyzer` and
+    // `typescript-language-server`, so the round-trip needs both. Print
+    // the documented message and exit successfully so CI stays green on
+    // minimal build agents.
     // ----------------------------------------------------------------
     if find_rust_analyzer().is_none() {
         eprintln!("e2e: skipping, rust-analyzer not on PATH");
+        return;
+    }
+    if find_typescript_language_server().is_none() {
+        eprintln!("e2e: skipping, typescript-language-server not runnable");
         return;
     }
 
@@ -177,11 +227,27 @@ async fn e2e_definition_round_trip_against_real_rust_analyzer() {
             let deadline =
                 std::time::Instant::now() + E2E_BUDGET.saturating_sub(Duration::from_secs(10));
             let locations = loop {
-                let locations = server
-                    .definition(Path::new("src/lib.rs"), query_position.clone())
-                    .map_err(|e| format!("definition request failed: {e}"))?;
-                if !locations.is_empty() || std::time::Instant::now() >= deadline {
-                    break locations;
+                let attempt = server.definition(Path::new("src/lib.rs"), query_position);
+                match attempt {
+                    Ok(locs) => {
+                        if !locs.is_empty() || std::time::Instant::now() >= deadline {
+                            break locs;
+                        }
+                    }
+                    Err(e) if std::time::Instant::now() < deadline => {
+                        // A cold rust-analyzer still loading the project can
+                        // answer with transient errors while its VFS churns —
+                        // observed as `content modified` (code -32801) on the
+                        // nightly runner (run 35996603815). The LSP spec says
+                        // the client drops and retries ContentModified, and
+                        // cli_definition.rs already retries transient CLI
+                        // errors the same way. Only a past-deadline error is
+                        // reported verbatim below.
+                        eprintln!("transient definition error ({e}); retrying");
+                    }
+                    Err(e) => {
+                        return Err(format!("definition request failed: {e}"));
+                    }
                 }
                 std::thread::sleep(Duration::from_millis(250));
             };

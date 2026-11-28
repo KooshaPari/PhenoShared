@@ -8,7 +8,9 @@
 //! This module defines:
 //!   * the JSON-RPC message envelope (request / response / notification),
 //!   * a small trait [`LspClient`] so the providers can be unit-tested
-//!     against a fake (see `tests/fixtures.rs`),
+//!     against a fake (each provider's `#[cfg(test)]` module holds its
+//!     own `MockLspClient` test double — see
+//!     `crate::definition::tests` for the scripted-sequence variant),
 //!   * a real implementation [`ProcessLspClient`] that spawns a
 //!     subprocess and reads/writes framed JSON over its stdio, used
 //!     by [`crate::hover`], [`crate::definition`], and
@@ -20,12 +22,14 @@
 
 use std::io::{Read, Write};
 use std::path::Path;
-use std::process::{Child, Command, Stdio};
+use std::process::{Child, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, Weak};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+
+use crate::spawn::build_command;
 
 // ---------------------------------------------------------------------------
 // JSON-RPC envelope
@@ -183,9 +187,8 @@ impl ProcessLspClient {
     /// Spawn the binary at `bin` with `args`. The child's stdio is piped
     /// for JSON-RPC framing.
     pub fn spawn(bin: &Path, args: &[&str], name: &'static str) -> Result<Self, String> {
-        let mut cmd = Command::new(bin);
-        cmd.args(args)
-            .stdin(Stdio::piped())
+        let mut cmd = build_command(bin, args);
+        cmd.stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null());
         let mut child = cmd
@@ -455,8 +458,9 @@ pub struct TextDocumentIdentifier {
     pub uri: String,
 }
 
-/// LSP `Position` — 0-based line and UTF-16 column.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+/// LSP `Position` — 0-based line and UTF-16 column. `Copy`: an 8-byte
+/// value type that retry loops re-send by value.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Position {
     pub line: u32,
     pub character: u32,
