@@ -31,7 +31,7 @@ byte-count reconciliation) live in this README, never inside the manifest.
 
 ## Credential gate
 
-credential gate: high-confidence secret forms (sk-, pk-, ghp_, github_pat_, AKIA, xox, JWT, BEGIN PRIVATE KEY) = 0 files; assigned-value scan = 22 hits, all false positives (the word 'token' used as a TUI colour token in herdr-radar statusline config backups, e.g. token = "#a1b2c3"); hermes.toml mentions 'sudo password' only as a UI string-match rule for blocking a dangerous command, not a stored password. Residue tree text is safe to commit as text except herdr-validator.exe.
+credential gate: high-confidence secret-form files (sk-, pk-, ghp_, github_pat_, AKIA, xox, JWT, BEGIN PRIVATE KEY) = 0. An assigned-value scan reports 22 files / 80 assignment occurrences, counted by two different scans of the same text; every hit is in the same false-positive class (the word 'token' used as a TUI colour token in herdr-radar statusline config backups, e.g. token = "#a1b2c3"). `hermes.toml`'s 'sudo password' is a UI string-match rule only, not a stored password. Residue tree text is safe to commit as text except herdr-validator.exe.
 
 ### Independent re-scan note (2026-11-26, this lane)
 
@@ -107,12 +107,44 @@ session**, which makes the facade task the more dangerous of the two. Its target
 absent today, so it is dormant in the present state; but **importing it after restoring those
 paths would re-arm legacy behaviour.**
 
-**Not importable.** The recorded pre-removal definition is text evidence only:
+The two legacy task definitions (`HerdrServerMedium`, `herdr-facade`) are ABSENT NOW (`schtasks /query /tn` exits 1 for both; no task file exists under `C:\Windows\System32\Tasks`). They were recorded NOT FOUND when the removal lane enumerated launch surfaces. Whether either pre-existed on this host is UNRECORDED. Re-registration remains PROHIBITED by operator directive, and any extracted copy is contraband.
 
-legacy logon trigger definition removed from scheduled tasks on 2026-11-26; the pre-removal definition is recorded here as text and is NOT importable from the backup path.
+The pre-removal definition is recorded here as text for evidentiary purposes. It remains
+syntactically usable with `schtasks /create /xml` if extracted, so re-registration is
+**PROHIBITED by operator directive** rather than impossible by construction.
+
+Note the distinction once, because it governs this whole repository: policy prohibition and
+technical impossibility are different protections, and evidence preservation almost always
+weakens the second while relying on the first.
 
 The five other task XMLs belong to live, unrelated tasks. They are **not** removal targets and
 are **not** described as removed anywhere in this repository.
+
+## Re-exposure vectors
+
+Two committed artifacts can re-arm legacy Herdr if imported. Both are Task Scheduler XML
+definitions captured 2026-11-24 07:08 and both are syntactically valid and importable.
+
+| Artifact | Task Scheduler URI | Import command |
+| --- | --- | --- |
+| `task-backups/herdr-facade-20261114-0708.xml` | `\herdr-facade` | `schtasks /create /tn \herdr-facade /xml <path>` |
+| `task-backups/HerdrServerMedium-20261114-0708.xml` | `\HerdrServerMedium` | `schtasks /create /tn \HerdrServerMedium /xml <path>` |
+
+Facts a reader needs:
+- Repository access implies the ability to re-arm legacy Herdr. This repository is private
+  (`KooshaPari/herdr-fleet`, `visibility=PRIVATE`), which is one control, not a guarantee.
+- Import alone is INERT. Both tasks reference scripts that are absent today:
+  `C:\Users\koosh\AppData\Local\herdr-facade\facade.mjs` (facade task) and
+  `C:\Users\koosh\AppData\Local\herdr-lifecycle\server-hidden.vbs` (ServerMedium task).
+  Both paths were confirmed absent after removal. Re-arming legacy Herdr requires BOTH
+  importing the definition AND recreating the referenced script. The second step is the
+  observable one.
+- These XMLs are present in commit 51dd829f686821d70e457d006cfd49c5f610535b and remain
+  retrievable from that commit's history. Moving or reformatting a later copy does not remove
+  them from history. The operator directive prohibition - not the file format or the storage
+  location - is the control that prevents re-registration.
+- Standing prohibition: legacy Herdr must not be reinstalled, restarted, re-registered or run
+  on any host. See `OPERATOR-DIRECTIVE-legacy-herdr-retired.md`.
 
 ## Related records
 
