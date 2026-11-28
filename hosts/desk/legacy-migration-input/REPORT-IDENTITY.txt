@@ -8,7 +8,7 @@ committed blob does not.
 
 ## hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md
 
-**Generation: 13** (current pin). Superseded pins are kept in the appendix below rather than
+**Generation: 14** (current pin). Superseded pins are kept in the appendix below rather than
 replaced, so a reader quoting an older blob can map their quote to "superseded at generation N"
 rather than finding the file simply no longer contains it. A rolling pin with no history becomes a
 moving target.
@@ -19,12 +19,12 @@ the report blob therefore does not advance the generation. That distinction is w
 
 | Property | Value |
 | --- | --- |
-| Commit | `ddb32452ca77c0d5f232672b06e97c08d8e39fa0` |
-| Git blob SHA-1 (as committed) | `73d4c3d359d50d06653ceb9521751474f877e085` |
-| SHA-256 of blob bytes | `6625e46b3024e1fe9e2e3d86b493260ba9eb758ac7b281986f1351b20872003a` |
-| Blob size | 43,631 bytes |
-| Lines (newline count) | 650 |
-| Lines (including final unterminated line) | 650 |
+| Commit | `e719c9a346a68569478df7c0b406749ec944c31e` |
+| Git blob SHA-1 (as committed) | `b151d3ccec1fc11dacf3d9dfa3de6f1fa6cc36b9` |
+| SHA-256 of blob bytes | `42482f734616240499a15c368855bd8d6dd521a6ed2501a173defbb5154ccec1` |
+| Blob size | 43,862 bytes |
+| Lines (newline count) | 653 |
+| Lines (including final unterminated line) | 653 |
 | Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
 
 ### Generation appendix (all report generations, never deleted)
@@ -43,7 +43,8 @@ the report blob therefore does not advance the generation. That distinction is w
 | G10 | `9e4ff8f` | `63a2b2f71c290fbcc80d09811bb7290bf9cf21ed` | 589 | `b99962a2c19fe6f6ff8cb8a8362d18773792650b6262e0eea35177acf4d691cb` | **SUPERSEDED** |
 | G11 | `875c48e` | `212818adf2fcd9946962eb21ce69a86019656c8f` | 630 | `378ed1bf927cad2b47206ecc24f77732f4051bad8bef843718a9e66407168013` | **SUPERSEDED** |
 | G12 | `d7514b5` | `9718b14ec2ab42b399d826cda4fe32df53bb746a` | 650 | `ada30a7fc55e8e78d2e7efee69794b749f9fc3ececd520392786e8fa582aa238` | **SUPERSEDED** |
-| G13 | `ddb3245` | `73d4c3d359d50d06653ceb9521751474f877e085` | 650 | `6625e46b3024e1fe9e2e3d86b493260ba9eb758ac7b281986f1351b20872003a` | **CURRENT** |
+| G13 | `ddb3245` | `73d4c3d359d50d06653ceb9521751474f877e085` | 650 | `6625e46b3024e1fe9e2e3d86b493260ba9eb758ac7b281986f1351b20872003a` | **SUPERSEDED** |
+| G14 | `e719c9a` | `b151d3ccec1fc11dacf3d9dfa3de6f1fa6cc36b9` | 653 | `42482f734616240499a15c368855bd8d6dd521a6ed2501a173defbb5154ccec1` | **CURRENT** |
 
 Commit `b6c9ef7` re-pinned identity and commit `cca8cf0` added the billing finding; neither changed
 the report blob, so neither advances the report generation.
