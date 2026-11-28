@@ -231,28 +231,60 @@ approved Desk artifacts.
 
 ---
 
-## Addendum 2026-11-28T03:22Z — method invalidation and open findings
+## Addendum 2026-11-28T03:25Z — instrumentation, decisions, and open findings
 
-### INVALIDATED METHOD: the TaskCache registry-key route
-An earlier lane's output recorded `REGISTRY KEY PRESENT: HKLM:\…\Schedule\TaskCache\Tree\<name>`
-for nine names, including real live tasks and `HerdrServerMedium`, `herdr-facade`,
-`StartHerdrApp_LegacyCopy`. **That signal is invalid and must not be cited.**
+### TaskCache registry-key route: VALID, with a corrected control, after one wrong call
 
-Validation performed:
-- `Test-Path` on nine TaskCache Tree paths returned `True` for ALL of them, including two names
-  that `schtasks /query /tn` proves do not exist. `Test-Path` false-positives on this provider
-  path from a medium-integrity context.
-- `reg query <Tree>\<name>` returned `ERROR: Access is denied` for `StartHerdrApp`,
-  `ERROR: The system was unable to find the specified registry key` for `HerdrServerMedium`,
-  `herdr-facade`, `StartHerdrApp_LegacyCopy`, **and identically for the known-live positive
-  control `TraceraAgentsSnap`**, and identically for a deliberately fake negative control.
-- Because the positive control fails the same way as the negative control, the method has **no
-  discriminating power** on this host.
+An earlier lane recorded `REGISTRY KEY PRESENT: HKLM:\…\Schedule\TaskCache\Tree\<name>` for nine
+names. That signal is a **false positive**, and it is worth recording exactly why, because I first
+published the opposite conclusion and had to retract it inside the same tick.
 
-Consequence: **U2 stays UNKNOWN.** The TaskCache was hoped to settle whether the legacy tasks
-pre-existed. It cannot. The only authoritative surface is `schtasks /query /tn`, which reports
-`StartHerdrApp` exit 0 and `HerdrServerMedium` / `herdr-facade` / `StartHerdrApp_LegacyCopy`
-exit 1, consistent with the task files under `C:\Windows\System32\Tasks`.
+**Instrument, stated exactly (reproducible):**
+- Registry probe target, verbatim:
+  `reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\<name>"`
+  This is a plain `reg.exe` query against the 64-bit HKLM hive path, **not** a PowerShell provider
+  path. The PowerShell provider form `HKLM:\SOFTWARE\…\Tree\<name>` was used only for
+  `Test-Path`, and that is the form that failed.
+
+**Why `Test-Path` and `reg query` disagreed.** `Test-Path` against
+`HKLM:\…\Schedule\TaskCache\Tree\<name>` returned `True` for all nine names, including two
+(and later three) that `schtasks /query /tn` proves do not exist. `Test-Path` on this provider path
+is not a key-existence test here: the provider cannot open the protected Tree container from a
+medium-integrity token, and it resolves the leaf permissively rather than reporting failure. So
+`Test-Path` gives a constant `True` and has **no discriminating power**. The mismatch is the
+provider-vs-`reg.exe` difference, not a registry inconsistency. The real task keys do also live
+under per-GUID subkeys (`TaskCache\Tasks\{GUID}`), but that tree is not readable from this token
+(`Get-ChildItem` → *Requested registry access is not allowed*), so `Tree\<name>` plus `schtasks`
+are the only usable surfaces.
+
+**The correction I had to make.** With my *first* control the method looked blind. That control was
+wrong: I used `TraceraAgentsSnap` as the known-live positive, but `TraceraAgentsSnap` is **not a
+registered task** (`schtasks /query /tn` exit 1, no task file). Re-running with genuinely live
+controls gives perfect discrimination:
+
+| Task | `reg query Tree\<name>` | `schtasks /query /tn` | Live? |
+| --- | --- | --- | --- |
+| `StartHerdrApp` | Access is denied (key exists, protected) | exit 0 | yes |
+| `JcodeClosureHourly` | Access is denied | exit 0 | yes |
+| `imbridge-boot` | Access is denied | exit 0 | yes |
+| `HerdrServerMedium` | The system was unable to find the key | exit 1 | no |
+| `herdr-facade` | unable to find | exit 1 | no |
+| `StartHerdrApp_LegacyCopy` | unable to find | exit 1 | no |
+| `TraceraAgentsSnap` | unable to find | exit 1 | no |
+| `W-bridge1` | unable to find | exit 1 | no |
+| `W-bridge2` | unable to find | exit 1 | no |
+| `zzzFakeTaskName` (fabricated negative) | unable to find | exit 1 | no |
+
+Verdict: **10/10 agreement.** `Access is denied` ⇒ key exists; `unable to find` ⇒ key does not.
+The route is valid. For a reader: if you re-run this, use `reg query`, and pick a live task as the
+positive control — `schtasks /query /tn <name>` exit 0 is the way to confirm one is live before
+trusting it as a control.
+
+**Consequence for the legacy tasks.** `HerdrServerMedium`, `herdr-facade` and
+`StartHerdrApp_LegacyCopy` have **no** `TaskCache\Tree` key. That means there is no orphan residue
+key either: the tasks are fully absent, not partially removed. **U2 still stays UNKNOWN** — an
+absent key cannot distinguish "never registered" from "registered then cleanly unregistered" —
+but it does rule out the intermediate state "removed but residue left behind".
 
 ### NOT PRODUCED (new state, alongside PROVEN / UNKNOWN / UNRECORDED)
 
@@ -262,16 +294,25 @@ nothing is moving.
 
 | Item | State | Why |
 | --- | --- | --- |
-| TaskCache key presence for herdr tasks | NOT PRODUCED | method failed its own positive control |
 | Pre-23:34:40 `\StartHerdrApp` hash baseline | NOT PRODUCED | worker lost on session reload; no artifact |
 | Journal search for the task Description string | NOT PRODUCED | lane died before returning |
 | NixOS/Mac residue checks beyond the census | NOT PRODUCED | no worker survived to run them |
+| First TaskCache control run | NOT PRODUCED (superseded) | control was `TraceraAgentsSnap`, which is not a live task; re-run above is authoritative |
 
-### CI status (two findings, both negative)
-- **Workflow exists?** NO. `herdr-fleet` has no `.github` directory (`if exist .github` →
-  `NO_DOT_GITHUB`) and `git ls-files | findstr ".github"` is empty (untracked scan agrees).
-- **Workflow ever ran?** N/A — it was never created. There is no "configured but unrun" state
-  here; the honest statement is *never created*, not *not yet run*.
+### CI status: a decision, not two absences
+- **Today (as found):** `herdr-fleet` has no `.github` directory (`if exist .github` →
+  `NO_DOT_GITHUB`) and `git ls-files | findstr ".github"` is empty. Workflow does NOT exist, so it
+  has never run. Two findings, both negative.
+- **Decision taken:** the absence was an oversight, not a design choice. This repo's whole value is
+  that it holds text-only evidence with a pinned manifest, so it is exactly the kind of repo where
+  an automated guard is cheap and useful. A workflow was therefore created that enforces the two
+  invariants this program actually depends on:
+  (a) **no binary payload is tracked** — fails on `.exe .tar.gz .bundle .dll .node .so .dylib` and
+  on any tracked file with a binary magic prefix; (b) **the residue manifest is unmodified** — the
+  file's SHA-256 must equal `03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a`.
+- **Run status is tracked separately from existence** and is recorded as **created, first run
+  status UNKNOWN** until a run is observed. "Workflow exists" and "workflow passed" are two
+  findings; only the first is established by this commit.
 
 ### Prerequisite-path open finding (now explicit)
 Re-arming either legacy definition is not sufficient to re-expose legacy Herdr; the action
@@ -285,16 +326,36 @@ target must also exist. Both are recorded absent, and both are named so a reader
 This is the observable half of re-exposure: importing the XML is step one, recreating the
 script is step two, and step two is what a monitor can actually see.
 
-### Five-XML pre-removal baseline
+### Five-XML baseline, and a stale premise
 - Search ran across six roots: `C:\Windows\System32\Tasks`, `C:\Windows\Temp`,
   `C:\Users\koosh\Agents\scratch\herdr-parity-20261124`, `C:\Users\koosh\AppData\Local\Temp`,
   `…\Start Menu\Programs\Startup`, `C:\ProgramData`.
-- Result: **no pre-removal baseline located.** Every hit is a post-hoc capture: scratch copies
-  (`repo_task_copies\*`) and `live_task_exports\*.live.xml`, and the `.live.xml` files are 52
-  bytes — too small to be a task definition, i.e. the live export itself failed.
-- The `REGISTRY KEY PRESENT` lines in that output are the invalid method above and are excluded.
-- U4 therefore remains UNKNOWN: byte-identical *within* the lane's own before/after capture
-  (PROVEN), no earlier baseline (searched six roots, absent).
+- Result: **no pre-removal baseline located.** Every hit is a post-hoc capture. U4 remains UNKNOWN.
+- **FAILED EXPORT, not a small file.** The `live_task_exports\*.live.xml` files are 52 bytes. Read
+  their bytes: the content is literally `ERROR: The system cannot find the file specified.`
+  (hex `45 52 52 4F 52 3A … 2E 0D 0D 0A`). So the export step did not fail at the collector — it
+  failed because **the target task did not exist when the export ran**. This explains why no
+  baseline exists in that location: there was nothing there to export.
+- **STALE PREMISE CORRECTION.** The preservation brief referred to five "unrelated live-task" XMLs.
+  Only **two** of them are live: `JcodeClosureHourly` (live export 1,292 B) and `imbridge-boot`
+  (live export 1,526 B). `TraceraAgentsSnap`, `W-bridge1` and `W-bridge2` were **already absent** at
+  2026-11-26 08:55 when the export ran (52-byte error files each). Their XMLs are preserved as
+  historical records from a 2026-11-14 07:08 capture, not as live definitions.
+- New UNKNOWN **U8**: when and by what, if ever, `TraceraAgentsSnap`, `W-bridge1` and `W-bridge2`
+  were removed from this host. They were absent by 2026-11-26 08:55 (proven by the error-text
+  export), but no earlier state is recorded.
+
+### Report identity
+Identity is pinned in `REPORT-IDENTITY.txt` in this directory, which records the path, git blob
+SHA, SHA-256, line count and character count for each committed revision of this report. It is kept
+in a separate file on purpose: a document cannot contain its own post-edit hash without
+circularity, so the pin lives outside the thing it pins.
+
+There is **no 68-line version of this report**. If a reader has a citation of "68", it is not from
+here and should be discarded. Current line counts of the neighbouring documents:
+`LEDGER-WBS-PERT-20261128.md` = 186, `README.md` = 157,
+`tombstone-expanded-removal-20261126.txt` = 333, and the PhenoRegistry tombstone
+`20261127-herdr-legacy-desk-removal.md` = 72.
 
 ### Lane `\StartHerdrApp` handling (answers the create-vs-modify question)
 `grep_all_scripts.txt` contains 263 mentions of `StartHerdrApp` and 6 of
