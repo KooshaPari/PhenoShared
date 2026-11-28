@@ -115,6 +115,9 @@ compute anything from the number.**
    Two consequences worth carrying: a fleet count taken over a broken path **undercounts** the hosts
    behind it, and any tool that prefers the tailnet for a host whose LAN path is healthy will report
    a live host as unreachable — the same error class as note 12, arrived at by a different route.
+   **And the reason the control is mandatory:** without it, **an outage and a routing change look
+   identical**. The only thing that separated them here was `10.0.0.6` answering on the LAN while
+   `github.com` would not resolve.
 
 ### Instrument defects and their remedies (all four hit this session)
 
