@@ -52,6 +52,29 @@ Where a claim is a negative, it states the scope searched and the count, and dis
    method is a document fault, to be resolved by stating the method, not by preferring the later
    number.
 
+8. **A delta computed across sources is not a delta.** A figure attributed to "the last reading"
+   was compared against another lane's figure from a different sampling instant, and the result was
+   reported as an internal contradiction in one message. It was not: it was two series differenced
+   against each other. The number also travelled without its owning lane named, which is the same
+   attribution failure as note 1, one level up. Both were retracted. Before differencing two
+   numbers, establish that they share an instrument, a volume and an author.
+
+### The family these belong to
+
+Notes 1, 6, 7 and 8 are one shape, not four accidents. Each takes an artefact that *looks* like
+provenance and treats it as provenance:
+
+| Instance | Looks like | Actually is |
+| --- | --- | --- |
+| A rate from one pair (note 7) | a trend | two samples |
+| A delta across methods (note 4/7) | a comparison | two instruments |
+| A delta across lanes (note 8) | a contradiction | two series, two authors |
+| A colour without an annotation (note 6) | an outcome | the system never reached one |
+| A confidence marker (note 1) | provenance | a label someone typed |
+
+The single fix that covers all five: **state the instrument, the author and the instant, or do not
+compute anything from the number.**
+
 ---
 
 ## PROVEN

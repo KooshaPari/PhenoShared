@@ -32,10 +32,11 @@ Both positive. Space was being **released**, not consumed, during that sample.
 | UTC | Instrument | Free bytes | GiB | Note |
 | --- | --- | --- | --- | --- |
 | (prior lane) | `Get-PSDrive C` | 495,544,528,896 | 461.5 | inherited baseline, not measured this session |
-| 2026-11-28T02:38Z | `Get-PSDrive C` | 522,051,440,640 | 486.2 | measured this session |
-| 2026-11-28T03:20:55Z | `Get-PSDrive C` | 484,981,673,984 | 451.7 | measured this session |
-| 2026-11-28T03:30Z | **cross-lane, instrument not stated** | 479,624,249,344 | 446.7 | supplied by the Butterfly lane |
-| 2026-11-28T03:39:25Z | `Get-PSDrive C` | 481,983,279,104 | 448.8 | measured this session |
+| 2026-11-28T02:38Z | `Get-PSDrive C` | 522,051,440,640 | 486.2 | measured this session (dolphin) |
+| 2026-11-28T03:20Z | `Get-PSDrive C` (same instrument, different instant — see below) | 485,118,025,728 | 451.8 | **lane `mosquito`**, quoted via butterfly; attribution corrected |
+| 2026-11-28T03:20:55Z | `Get-PSDrive C` | 484,981,673,984 | 451.7 | measured this session (dolphin) |
+| 2026-11-28T03:30Z | **lane `mosquito`, instrument not stated** | 479,624,249,344 | 446.7 | attribution corrected: this is NOT butterfly's number |
+| 2026-11-28T03:39:25Z | `Get-PSDrive C` | 481,983,279,104 | 448.8 | measured this session (dolphin) |
 | 2026-11-28T03:50:28Z | PSDrive + CIM paired | R1 + 85,348,352 | — | delta only; absolutes not captured |
 | 2026-11-28T03:51:57Z | `Get-PSDrive C` / CIM | 494,909,390,848 / 494,909,382,656 | 460.9 | measured this session |
 
@@ -48,6 +49,23 @@ Both positive. Space was being **released**, not consumed, during that sample.
 - Both of those are larger than any plausible steady-state consumption, which points at **large
   transient temp / build / clone churn** on this host, not a leak. `Temp` root alone held
   570,395,002 bytes at 03:51:57Z, and git operations on two large repositories ran throughout.
+
+**A CROSS-SOURCE DELTA THAT WAS NOT A CONTRADICTION (retracted twice).** Two lanes produced
+485,118,025,728 and 484,981,673,984 about one minute apart. That gap is **136,351,744 bytes**, and
+it is fully explained by measured churn: the 90-second paired sample released 85,348,352 bytes, i.e.
+**0.94 MB/s**, at which rate 136 MB takes under 2.5 minutes. So the two series are the same
+instrument at different instants, not different methods.
+
+A separate claim, that 481,983,279,104 was "an increase of 2.36 GB" over 479,624,249,344, was a
+delta computed **across lanes and across sampling instants**. It was reported as an internal
+contradiction in one message. It was not. Both figures are correct readings of a moving quantity at
+different moments, and differencing them is meaningless. That comparison is withdrawn here, and the
+failure shape is recorded as Method note 8.
+
+**Attribution correction.** 479,624,249,344 and 485,118,025,728 originate from lane `mosquito`, not
+from the Butterfly lane that relayed them. They were relayed without their owning lane named, which
+is the same attribution failure as a confidence marker without provenance. Recorded with ownership
+here so the series cannot float free again.
 
 **RETRACTION.** An earlier message from this lane said C: was "falling ~2.8 GiB per 17 min" and
 implied a monotonic decline. That was a **single negative delta between two samples taken across a
