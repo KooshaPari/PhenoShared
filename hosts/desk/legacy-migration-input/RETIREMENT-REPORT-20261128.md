@@ -228,3 +228,80 @@ approved Desk artifacts.
   threshold. E: free: 3,107,887,206,400 bytes.
 - Per policy, new bulky work belongs on E: and relocation should be initiated. No relocation was
   performed in this task; a relocation plan requires explicit authorization and a contention window.
+
+---
+
+## Addendum 2026-11-28T03:22Z — method invalidation and open findings
+
+### INVALIDATED METHOD: the TaskCache registry-key route
+An earlier lane's output recorded `REGISTRY KEY PRESENT: HKLM:\…\Schedule\TaskCache\Tree\<name>`
+for nine names, including real live tasks and `HerdrServerMedium`, `herdr-facade`,
+`StartHerdrApp_LegacyCopy`. **That signal is invalid and must not be cited.**
+
+Validation performed:
+- `Test-Path` on nine TaskCache Tree paths returned `True` for ALL of them, including two names
+  that `schtasks /query /tn` proves do not exist. `Test-Path` false-positives on this provider
+  path from a medium-integrity context.
+- `reg query <Tree>\<name>` returned `ERROR: Access is denied` for `StartHerdrApp`,
+  `ERROR: The system was unable to find the specified registry key` for `HerdrServerMedium`,
+  `herdr-facade`, `StartHerdrApp_LegacyCopy`, **and identically for the known-live positive
+  control `TraceraAgentsSnap`**, and identically for a deliberately fake negative control.
+- Because the positive control fails the same way as the negative control, the method has **no
+  discriminating power** on this host.
+
+Consequence: **U2 stays UNKNOWN.** The TaskCache was hoped to settle whether the legacy tasks
+pre-existed. It cannot. The only authoritative surface is `schtasks /query /tn`, which reports
+`StartHerdrApp` exit 0 and `HerdrServerMedium` / `herdr-facade` / `StartHerdrApp_LegacyCopy`
+exit 1, consistent with the task files under `C:\Windows\System32\Tasks`.
+
+### NOT PRODUCED (new state, alongside PROVEN / UNKNOWN / UNRECORDED)
+
+An item whose worker died, or whose only evidence is an invalid method, is **NOT PRODUCED**.
+It is not "pending" and it is not "in flight"; reporting it as either reads as progress when
+nothing is moving.
+
+| Item | State | Why |
+| --- | --- | --- |
+| TaskCache key presence for herdr tasks | NOT PRODUCED | method failed its own positive control |
+| Pre-23:34:40 `\StartHerdrApp` hash baseline | NOT PRODUCED | worker lost on session reload; no artifact |
+| Journal search for the task Description string | NOT PRODUCED | lane died before returning |
+| NixOS/Mac residue checks beyond the census | NOT PRODUCED | no worker survived to run them |
+
+### CI status (two findings, both negative)
+- **Workflow exists?** NO. `herdr-fleet` has no `.github` directory (`if exist .github` →
+  `NO_DOT_GITHUB`) and `git ls-files | findstr ".github"` is empty (untracked scan agrees).
+- **Workflow ever ran?** N/A — it was never created. There is no "configured but unrun" state
+  here; the honest statement is *never created*, not *not yet run*.
+
+### Prerequisite-path open finding (now explicit)
+Re-arming either legacy definition is not sufficient to re-expose legacy Herdr; the action
+target must also exist. Both are recorded absent, and both are named so a reader can re-check:
+
+| Task | Required path | Expected state | Verified |
+| --- | --- | --- | --- |
+| `herdr-facade` | `C:\Users\koosh\AppData\Local\herdr-facade\facade.mjs` | ABSENT | PROVEN absent (post-removal probe) |
+| `HerdrServerMedium` | `C:\Users\koosh\AppData\Local\herdr-lifecycle\server-hidden.vbs` | ABSENT | PROVEN absent (159-byte stub removed) |
+
+This is the observable half of re-exposure: importing the XML is step one, recreating the
+script is step two, and step two is what a monitor can actually see.
+
+### Five-XML pre-removal baseline
+- Search ran across six roots: `C:\Windows\System32\Tasks`, `C:\Windows\Temp`,
+  `C:\Users\koosh\Agents\scratch\herdr-parity-20261124`, `C:\Users\koosh\AppData\Local\Temp`,
+  `…\Start Menu\Programs\Startup`, `C:\ProgramData`.
+- Result: **no pre-removal baseline located.** Every hit is a post-hoc capture: scratch copies
+  (`repo_task_copies\*`) and `live_task_exports\*.live.xml`, and the `.live.xml` files are 52
+  bytes — too small to be a task definition, i.e. the live export itself failed.
+- The `REGISTRY KEY PRESENT` lines in that output are the invalid method above and are excluded.
+- U4 therefore remains UNKNOWN: byte-identical *within* the lane's own before/after capture
+  (PROVEN), no earlier baseline (searched six roots, absent).
+
+### Lane `\StartHerdrApp` handling (answers the create-vs-modify question)
+`grep_all_scripts.txt` contains 263 mentions of `StartHerdrApp` and 6 of
+`StartHerdrApp_LegacyCopy`. The `StartHerdrApp` mentions are read/verify calls only —
+`Get-ScheduledTask -TaskName 'StartHerdrApp'` for PROTECT and positive-control checks, and
+`Export-ScheduledTask -TaskName 'StartHerdrApp'`. **No lane recipe registers it.**
+`StartHerdrApp_LegacyCopy` does not exist now (schtasks exit 1, no task file). So:
+no copy task existed before 23:34:40, and no lane recipe names the HC task.
+Honest closure line: **PowerShell task API registration, writer unrecorded.**
+
