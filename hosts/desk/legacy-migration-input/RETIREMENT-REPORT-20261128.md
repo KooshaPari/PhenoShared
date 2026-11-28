@@ -143,6 +143,12 @@ compute anything from the number.**
    not against an incomplete space.** It guarantees you will not reinterpret after seeing data, and
    it guarantees nothing about whether your categories can hold the answer.
 
+### Stopping criterion for this method section
+
+**Stop adding notes when the marginal note costs more clarity than it buys.** Fourteen notes that are
+read beat twenty that are skimmed; a method section has the same failure mode as a test suite that
+grows past what anyone runs. This section stops at fourteen.
+
 ### Instrument defects and their remedies (all four hit this session)
 
 | Defect | Symptom | Remedy |

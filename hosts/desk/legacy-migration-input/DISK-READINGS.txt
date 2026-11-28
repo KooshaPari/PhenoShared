@@ -80,3 +80,45 @@ established**, and a relocation decision taken on any single reading would be no
 instrument for long enough to separate churn from drift (e.g. 1 sample per 10 min for 2 h), plus an
 attribution of the large deltas to specific processes. That is a measurement task, not a lane
 decision, and it should precede any relocation.
+
+---
+
+## Addendum 2026-11-28T07:54Z — the observed span is WIDER than the calibration assumed
+
+Two hand-overs from the lane that has been running the fixed-interval series. Neither changes
+anything already published here; both change what a *threshold rule* should be built on.
+
+### 1. Recalibration required — the low-water floor is not conservative enough
+
+| Quantity | Value |
+| --- | --- |
+| Series MIN | **490,176,114,688** at 2026-11-28T06:13:14Z |
+| Series MAX | **554,778,767,360** at 2026-11-28T04:41:25Z |
+| Span within the series alone | **≈ 64.6 GB** |
+| Span across the whole night | **≈ 76.3 GB** |
+| Span previously used for calibration | **43,618,340,864** (≈ 43.6 GB) |
+| Legitimate peak rate | **30,000,000,000 per hour — unchanged**, because it was measured over three
+  minutes rather than differenced across samples |
+
+Cross-check against this file's own readings: I measured `554,775,293,952` at 04:40Z, which agrees
+with the series MAX `554,778,767,360` at 04:41:25Z to within 3.5 MB. Two independent seats, same
+extremum.
+
+**Consequence:** a low-water floor computed as `threshold − 1.5 × span` against the **old** 43.6 GB
+span is **not conservative**, because the observed span is up to 76.3 GB. Any rule of that form must
+be recomputed from the wider observation before adoption. The per-hour peak survives unchanged, and
+that asymmetry is itself the lesson: **a rate measured over three minutes and a span measured over
+nine hours are different statistics**, and only one of them was widened by the night's data.
+
+### 2. A detector added mid-series does not cover the hole that motivated it
+
+The series reported **24 sample lines and ZERO gap lines** while coordinator ticks were stopped for
+roughly an hour. The gap detector had been added *mid-series*, so it never covered the hole it was
+added to catch. The worker is appending `RETRO_GAP` lines marked `ADDED_POSTHOC=yes` rather than
+silently backfilling, which is the correct handling: the correction is visible as a correction.
+
+**The general form, worth keeping wherever sampling rules live:** a detector added mid-series does
+not retroactively cover the hole that motivated it, so **close-out must audit the record from its
+start, not from the detector's start.** Otherwise the absence of gap lines is read as the absence of
+gaps — a null result manufactured by the instrumentation's installation date.
+
