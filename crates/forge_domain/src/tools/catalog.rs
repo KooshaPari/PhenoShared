@@ -80,6 +80,7 @@ pub struct TaskInput {
     /// by the agent in parallel. Provide sufficient context and specific
     /// requirements to enable the agent to understand and execute the work
     /// accurately.
+    #[serde(deserialize_with = "crate::tools::task_input::deserialize_tasks")]
     pub tasks: Vec<String>,
 
     /// The ID of the specialized agent to delegate to (e.g., "forge", "muse",
@@ -1227,7 +1228,7 @@ mod tests {
     use serde_json::{Map, Value};
     use strum::IntoEnumIterator;
 
-    use super::Shell;
+    use super::{Shell, TaskInput};
     use crate::{ToolCatalog, ToolKind, ToolName};
 
     fn canonical_json(value: Value) -> Value {
@@ -1252,6 +1253,62 @@ mod tests {
         let actual = ToolKind::Remove.name();
         let expected = ToolName::new("remove");
         assert_eq!(actual, expected);
+    }
+
+    fn task_input(tasks: Value) -> Result<TaskInput, serde_json::Error> {
+        serde_json::from_value(serde_json::json!({
+            "tasks": tasks,
+            "agent_id": "forge",
+        }))
+    }
+
+    #[test]
+    fn deserialize_tasks_bare_string() {
+        let input = task_input(Value::String("investigate the failing test".into())).unwrap();
+        assert_eq!(input.tasks, vec!["investigate the failing test"]);
+    }
+
+    #[test]
+    fn deserialize_tasks_string_array() {
+        let input = task_input(serde_json::json!(["first task", "second task"])).unwrap();
+        assert_eq!(input.tasks, vec!["first task", "second task"]);
+    }
+
+    #[test]
+    fn deserialize_tasks_object_array_with_description() {
+        let input = task_input(serde_json::json!([
+            {"description": "first task", "extra": "ignored"},
+            {"prompt": "second task"}
+        ]))
+        .unwrap();
+        assert_eq!(input.tasks, vec!["first task", "second task"]);
+    }
+
+    #[test]
+    fn deserialize_tasks_object_array_without_known_key() {
+        let input = task_input(serde_json::json!([
+            {"title": "alpha", "detail": "beta"}
+        ]))
+        .unwrap();
+        assert_eq!(input.tasks, vec!["beta alpha"]);
+    }
+
+    #[test]
+    fn deserialize_tasks_top_level_object() {
+        let input = task_input(serde_json::json!({"text": "single task"})).unwrap();
+        assert_eq!(input.tasks, vec!["single task"]);
+    }
+
+    #[test]
+    fn deserialize_tasks_rejects_empty_array() {
+        let error = task_input(serde_json::json!([])).unwrap_err();
+        assert!(error.to_string().contains("tasks"));
+    }
+
+    #[test]
+    fn deserialize_tasks_rejects_empty_strings() {
+        let error = task_input(serde_json::json!(["", "  "])).unwrap_err();
+        assert!(error.to_string().contains("tasks"));
     }
 
     #[test]
