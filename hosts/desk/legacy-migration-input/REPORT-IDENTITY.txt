@@ -57,15 +57,24 @@ with no runner is **not evaluated**, which is not the same as pending and not th
 | 1. Workflow file **exists** | **YES** — `.github/workflows/evidence-guard.yml`, added in `c255110` |
 | 2. Actions enabled on repo | **YES** — `gh api repos/KooshaPari/herdr-fleet/actions/permissions` → `{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}` |
 | 3. Workflow **triggered** | **YES** — push events, runs `46102841725` (`c255110`) and `46103254178` (`3599c8c`) |
-| 4. Job **evaluated** | **NO — NOT EVALUATED.** `status=queued`, `conclusion=` empty, `runner_name=` empty, queued since 2026-11-28T03:26:16Z (>7 min) |
-| 5. Workflow **passed** | **NO** — an unevaluated job cannot pass |
+| 4. Job **evaluated** | **NO — NEVER STARTED.** `conclusion=failure` but the job was not started: GitHub annotation reads *"The job was not started because recent account payments have failed or your spending limit needs to be increased."* |
+| 5. Workflow **passed** | **NO** — and cannot be, until billing is resolved |
 
-Diagnosis: workflow valid and triggered, but no runner assigned. `queued` with empty `runner_name`
-on a private repository normally means hosted-runner minutes are unavailable (billing or spend
-limit), not a workflow defect. This is a fourth state that the earlier taxonomy missed: not *never
-existed*, not *configured but unrun*, not *ran successfully* — **exists, triggered, NOT EVALUATED**.
-That state is dangerous precisely because it looks like protection: a reader who sees a green tick
-somewhere else on the PR will assume this guard ran.
+**This is the single most misleading state in the whole program, and it is worth naming carefully.**
+`conclusion=failure` does **not** mean the evidence guard found a problem. It means the job never
+started, because of an account-level billing/spending-limit block. A reader who sees a red X will
+take it for a content failure; a reader who sees a green tick elsewhere will take it for protection.
+Both readings are wrong. The correct reading: **exists, triggered, NEVER EVALUATED, blocked on billing.**
+
+Diagnosis, with the exact GitHub annotation quoted: the workflow is valid and triggered, but no
+runner is assigned because **account billing is blocking it**. Run `46103927756` (`2329c0c`)
+completed in 3m9s with `conclusion=failure` and this annotation verbatim:
+
+> The job was not started because recent account payments have failed or your spending limit needs
+> to be increased. Please check the 'Billing & plans' section in your settings
+
+So the four-state taxonomy needs a fifth nuance: `conclusion=failure` **with the job never started**
+is a *scheduler* failure, not a *check* failure. It must not be reported as "the guard failed".
 
 ### Because the runner cannot start, the control logic was validated locally instead
 
