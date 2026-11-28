@@ -5,9 +5,13 @@
 //! KWin actuator implementations.
 
 pub mod actuator;
+pub mod rules;
+pub mod solver;
 pub mod types;
 
 pub use actuator::{ActuatorError, Capabilities, WmActuator};
+pub use rules::{AppRule, RuleError, RuleSet, WindowProfile};
+pub use solver::{solve, SolveError, SolveResult, MAX_CLAMP_ITERATIONS};
 pub use types::{
     AxisProfile, MitosisPlan, MonitorId, Rect, SteerOverride, WmEvent, WindowId, WindowNode,
     WorkspaceId,
