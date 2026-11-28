@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (twelve failure modes worth recording)
+## Method notes (thirteen failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
