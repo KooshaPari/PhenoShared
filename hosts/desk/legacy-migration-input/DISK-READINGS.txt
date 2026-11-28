@@ -122,3 +122,55 @@ not retroactively cover the hole that motivated it, so **close-out must audit th
 start, not from the detector's start.** Otherwise the absence of gap lines is read as the absence of
 gaps — a null result manufactured by the instrumentation's installation date.
 
+---
+
+## Addendum 2026-11-28T10:07Z — the sampler does not exist, so the threshold rule must not be adopted
+
+This supersedes the assumption behind both addenda above, and it is the reason **the default is NOT
+to adopt a threshold rule.**
+
+### The sampling cadence was never real
+
+The series was intended as **one sample per 15 minutes**, driven by the agent heartbeat. But the
+heartbeat is **queue-until-wake**: a due tick in an idle session is queued and delivered only when
+something wakes the session. Measured tonight across three lanes and four wakes:
+
+| Lane | Due | Delivered | Human keystroke in the same turn |
+| --- | --- | --- | --- |
+| butterfly | 08:11:22 | 10:02 | payload provably unconsumed |
+| mosquito | 04:39:44 | 05:47:56.099 | 05:47:56.099 |
+| mosquito | 08:13:16 | 10:02:39.179 | 10:02:39.179 |
+| dolphin | 08:02:51 | 10:03:20.316 | 10:02:46.605 |
+
+So the actual sampling interval is **"whenever the session wakes"**, not 15 minutes. **The
+15-minute sampler does not exist**, and a series allegedly taken at that cadence is a series of
+irregular samples whose spacing is a function of session activity.
+
+### Consequence for the rule
+
+Any figure derived from that cadence is arithmetic on a sampler that does not exist:
+
+- a **per-hour rate** computed from the nominal 15-minute spacing is unsupported;
+- a **span** (MIN/MAX) is still a real observation of the quantity, but it is a range over irregular
+  samples, so it cannot be converted into a per-hour or per-day envelope;
+- a **`threshold − k × span` floor** inherits the same defect, because its span term came from an
+  irregular series while its intended meaning assumes regular sampling.
+
+There is also a selection effect in the opposite direction: samples cluster when the session is
+**active**, and activity is when disk churn is highest. The series therefore over-samples high-churn
+moments and under-samples quiet ones, so `MIN` in particular is biased **upward** — the true floor is
+probably lower than any observed `MIN`.
+
+### What must exist first
+
+**A host-clock sampler**: a sampler whose interval does not depend on session wake — a Windows
+scheduled task writing to a file, or a long-running process, with its own log independent of any
+agent turn. Only then is a fixed-interval series real, and only then can a span or a rate be
+computed.
+
+**Until that exists: DO NOT ADOPT a threshold rule, and set no default floor.** The correct posture
+is "measured range 478–555 GB, irregularly sampled, no rate established, no rule adopted." Adopting
+a rule calibrated on a nonexistent sampler would be worse than having no rule, because it would look
+like arithmetic.
+
+

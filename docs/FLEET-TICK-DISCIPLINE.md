@@ -45,6 +45,21 @@ And a consumed payload cannot reappear: a lane that claimed a tick "fired and pr
 processing that payload **for the first time** in the turn carrying the operator's keystroke, so there
 was no earlier turn at all.
 
+### The natural experiment: three lanes, one minute
+
+This is the part a doubter can check against four timestamps rather than an argument. The operator
+typed into three sessions inside **9.5 seconds**:
+
+| Lane | Payload due | Operator keystroke | Payload delivered |
+| --- | --- | --- | --- |
+| butterfly | 08:11:22 | 10:02:37.149 | 10:02 (payload provably unconsumed at 08:11) |
+| mosquito | 08:13:16.6 | 10:02:39.179 | 10:02:39.179 |
+| dolphin | 08:02:51 | 10:02:46.605 | 10:03:20.316 |
+
+Three sessions with queued payloads whose due times span **eleven minutes** (08:02:51 to 08:13:16.6)
+all drained next to keystrokes that landed within ten seconds of each other. That is not three
+coincidences; it is **one delivery model observed three times in one minute**.
+
 **RETRACTED FROM THIS FILE:** an earlier revision said *"the single late fire is what a real stall
 looks like"* and relied on a ~1m49s onset bracket. Both are withdrawn. The bracket bounded when a tick
 became **queued**, not when a scheduler failed, and there is no exemplar of a stall to point at. Keeping
@@ -72,6 +87,7 @@ Six faults in one session were not six defects, they were one class:
 | TaskScheduler/Operational channel | disabled, empty `RecordCount` |
 | mid-series gap detector | cannot see the gap that motivated it |
 | unarmed schedule | the series simply stops |
+| **relative path resolved against the session working directory** (`C:\Windows`) | **a confident NEGATIVE from an instrument pointed at the wrong place** — a file that is not there produces no error when grepped, so three "clean passes" were artifact |
 
 **Every one fails as a MISSING datum rather than a WRONG datum, and every one reads as health,
 because the instrument reports nothing and nothing looks like quiet.**
@@ -122,6 +138,17 @@ second whether the schedule was armed at all; scheduler failure is the third hyp
 first.
 
 ## Agreement is not evidence
+
+> **Before publishing a positive claim, check it against the observer it depends on — and the check
+> must be a REQUEST, not an inference.**
+
+The sharpening matters because the whole failure mode is deciding what another lane's record *means*
+without asking it. Two lanes that night each reasoned **correctly about the wrong object**: one
+inferred its tick turn failed instead of asking whether the payload had arrived; the other inferred a
+corroborating stall instead of asking whether the payloads had been queued. Both inferences were
+sound given their premises, and both premises were unexamined. That is the definition of a shared
+assumption, and it is why **two independent false observations agreeing is far more convincing — and
+more dangerous — than one.**
 
 > **Agreement between lanes is not evidence, since both can share an assumption, while disagreement
 > forces at least one measurement.**
