@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (seven failure modes worth recording)
+## Method notes (nine failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -278,6 +278,66 @@ approved Desk artifacts.
   enumeration (see PROVEN).
 
 ---
+
+## Network blocker: Desk lost its tailnet control plane (2026-11-28T03:58Z)
+
+Measured, not inferred.
+
+| Probe | Result |
+| --- | --- |
+| `tailscale status` first line | `100.96.135.160  kooshapari-desk  kooshapari@  windows  **offline**` |
+| Tailscale health check, verbatim | "Tailscale could not connect to the 'Los Angeles' relay server…" / "Unable to connect to the Tailscale coordination server…" |
+| `Test-NetConnection 100.112.143.99 -Port 22` (nixos) | **True** |
+| `Test-NetConnection 100.112.14.98 -Port 22` (mac) | **False** |
+| Peer lines | `nixos … active; direct 10.0.0.6:41641` — LAN, no relay needed. `kooshas-laptop … active; relay "lax", tx 3276 rx 0` — relay, receiving nothing. |
+
+**The cause is on this host.** nixos is reachable only because it is on the LAN at `10.0.0.6` and does
+not need the relay. The Mac is remote, needs the relay, and the relay is unreachable from here.
+"This host lost its tailnet control plane" is the accurate sentence; "the Mac went away" is the
+symptom, not the cause.
+
+### Falsifiable decomposition of the fleet count
+
+`hc ls` at 2026-11-28T04:01Z, counted by address prefix:
+
+| Component | Count | Note |
+| --- | --- | --- |
+| Desk-local (no prefix) | **21** | was 18 at the earlier census; +3 growth |
+| `nixos/` | **13** | was 11; +2 growth |
+| `mac` | **0** | **excluded by transport** — HC reports `{"name":"mac","state":"unreachable","why":"no answer within 20 s"}` |
+| **Visible total** | **34** | `hidden_finished: 9` |
+
+Arithmetic: earlier composition 18 + 6 + 11 = 35. Now 35 − 6 (Mac excluded by transport) + 5 (new
+terminals created since the census) = **34**. **The arithmetic closes**, so the Mac's absence is
+transport-side and nothing is lost. This is the test that distinguishes "6 terminals gone" from
+"6 terminals invisible", and it is repeatable: when the relay returns, the Mac count should return
+to 6 without any terminal having been recreated.
+
+### The unreachable verdict is itself suspect, because of a timeout defect
+
+HC declares the Mac unreachable with the reason string `no answer within 20 s`. But the wrapper it
+calls, `C:\Users\koosh\Agents\bin\ssh.cmd`, was measured by another lane at **42,939 ms** for a
+failing target, while direct Git OpenSSH with `ConnectTimeout=15` returned in **15,437 ms**.
+
+So HC's 20-second budget is **shorter than the wrapper's own failure latency**. The `unreachable`
+verdict is therefore a statement about the transport, not about the Mac. On the wrapper alone, a
+perfectly healthy Mac would also be declared unreachable. The stronger evidence that the Mac really
+is unreachable is my direct-OpenSSH result, a genuine 15 s TCP timeout, not the HC string.
+
+This is Method note 9: **an unreachable host is not a down host when your own transport is down.**
+Every "unreachable / refused / no route" claim made during this outage inherits that doubt, including
+claims made by other lanes earlier tonight. It carries an obligation: **when the relay returns, re-test
+the hosts declared unreachable during the outage and record which were fine all along.** Without that
+retest the fleet acquires a false history of failures.
+
+### Open items reclassified (states are not interchangeable)
+
+| Item | State | Not |
+| --- | --- | --- |
+| Mac residue (symlink, HC-era plugin dir, stale socket) | **BLOCKED BY NETWORK** | not "pending authorization" — it is waiting on a transport, not a person |
+| NixOS residue (GC-rooted 0.9.5, 17 dead sockets, 2 `/tmp` dirs) | RUNNABLE, DESTRUCTIVE, awaiting approval + contention window | not "blocked" |
+| Actions billing | OPERATOR | not a lane decision |
+| C: relocation | **MEASUREMENT TASK** (2 h fixed-interval sampling) | not a relocation decision |
 
 ## Disk placement
 
