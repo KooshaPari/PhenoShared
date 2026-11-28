@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (nine failure modes worth recording)
+## Method notes (ten failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -313,16 +313,41 @@ transport-side and nothing is lost. This is the test that distinguishes "6 termi
 "6 terminals invisible", and it is repeatable: when the relay returns, the Mac count should return
 to 6 without any terminal having been recreated.
 
-### The unreachable verdict is itself suspect, because of a timeout defect
+### Transport timings, measured on both paths (corrects an earlier claim)
 
-HC declares the Mac unreachable with the reason string `no answer within 20 s`. But the wrapper it
-calls, `C:\Users\koosh\Agents\bin\ssh.cmd`, was measured by another lane at **42,939 ms** for a
-failing target, while direct Git OpenSSH with `ConnectTimeout=15` returned in **15,437 ms**.
+**RETRACTED CLAIM.** This report previously stated that HC's 20-second budget is shorter than the
+wrapper's failure latency and therefore that "a perfectly healthy Mac would also be declared
+unreachable". **That was wrong.** Both earlier timings were taken against a *failing* target, and the
+success path was never measured. Two lanes then measured it independently:
 
-So HC's 20-second budget is **shorter than the wrapper's own failure latency**. The `unreachable`
-verdict is therefore a statement about the transport, not about the Mac. On the wrapper alone, a
-perfectly healthy Mac would also be declared unreachable. The stronger evidence that the Mac really
-is unreachable is my direct-OpenSSH result, a genuine 15 s TCP timeout, not the HC string.
+| Path | Wrapper `ssh.cmd` | Direct Git `ssh.exe` | Result |
+| --- | --- | --- | --- |
+| → nixos (**reachable**, LAN) | **1,182 ms** (this lane) / **1,236 ms** (mosquito lane) | **765 ms** / 711 ms | success, `stdout = nixos` |
+| → mac (**unreachable**) | **20,035 ms** (killed at a 20 s test budget) / 42,939 ms (mosquito, unbounded) | **15,174 ms** `Connection timed out` at `ConnectTimeout=15` / 15,437 ms | failure |
+
+So wrapper overhead on a **reachable** host is roughly **0.4–0.5 s**, not 28 s. The ~42.9 s figure
+appears **only on the failure path** and is retry / connect-timeout behaviour. **HC's 20-second budget
+is therefore adequate for reachable hosts and does not produce false negatives.** The Mac verdict is
+correct; the HC reason string is merely uninformative.
+
+**The real defects, which do exist:**
+
+1. **Slow failure reporting.** A failing target takes ~42.9 s while the message says "no answer
+   within 20 s". The budget and the reported cause disagree.
+2. **A stale SSH mux control socket.** On a *reachable* host the wrapper prints, verbatim:
+   `mux_client_request_session: read from master failed: Connection reset by peer` and
+   `ControlSocket C:\Users\koosh\.ssh\cm-kooshapari@100.112.143.99:22 already exists, disabling
+   multiplexing`. So every call fails mux and pays a fresh connection. Fixable, with a clear cause.
+
+**Companion to Method note 9, from this correction:** *a slow failure path is not the same as slow
+success.* Conflating the two made the wrapper look 28 s worse than it is, and produced a false
+conclusion about HC's discrimination.
+
+**A second instrument artifact, recorded because it is the same class.** The corrected harness
+labelled both successful calls `result=FAIL` because `Start-Process -PassThru` returned an **empty
+`ExitCode`**, while `stdout` clearly contained `nixos`. The timings and stdout in this table are
+valid; that pass/fail label is not. An instrument that reports failure on success is the same shape
+as a `Test-Path` that reports presence on absence.
 
 This is Method note 9: **an unreachable host is not a down host when your own transport is down.**
 Every "unreachable / refused / no route" claim made during this outage inherits that doubt, including
