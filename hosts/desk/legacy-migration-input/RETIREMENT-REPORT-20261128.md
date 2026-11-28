@@ -397,6 +397,47 @@ claims made by other lanes earlier tonight. It carries an obligation: **when the
 the hosts declared unreachable during the outage and record which were fine all along.** Without that
 retest the fleet acquires a false history of failures.
 
+### RECOVERY AND THE NOTE 9 RETEST — discharged 2026-11-28T07:42Z
+
+The transport recovered. The retest obligation written into Method note 9 is now discharged with a
+hard measurement rather than an inference.
+
+| Probe | During outage (04:04–04:40Z) | After recovery (07:41Z) |
+| --- | --- | --- |
+| `tailscale status` desk line | `windows offline` | `windows -` (up) |
+| nixos LAN `10.0.0.6:22` | OPEN | OPEN |
+| nixos tailnet `100.112.143.99:22` | TIMEOUT | TIMEOUT (still) |
+| Mac `100.112.14.98:22` | TIMEOUT | **OPEN** |
+| `git ls-remote` to GitHub | `Could not resolve host: github.com` | resolved, `remote == local` |
+
+**The Mac was never down.** Measured directly:
+
+```
+$ ssh mac 'hostname; uptime; sysctl -n kern.boottime'
+Kooshas-Laptop.local
+23:42  up 8 days, 30 mins, 1 user, load averages: 17.22 14.46 15.15
+{ sec = 1795158719, usec = 650693 } Thu Nov 19 23:11:59 2026
+```
+
+Boot time `2026-11-19T23:11:59`, uptime **8 days**. The outage window was roughly 3.5 hours inside
+that span, so **the Mac did not reboot and did not go down**. Every "Mac unreachable" verdict during
+the outage was a statement about this host's transport, exactly as note 9 required us to suspect.
+
+Two further observations from the outage:
+
+1. **The failure was wider than Tailscale.** At 04:40Z `git ls-remote` failed with
+   `Could not resolve host: github.com`, i.e. **DNS/WAN resolution was also broken**, while the LAN
+   address `10.0.0.6` stayed reachable throughout. So the correct characterisation is "LAN up, WAN
+   and tailnet down", not "Tailscale down". A `match=False` on the repo during that window was a
+   **transport failure, not a divergence** — the remote simply could not be read.
+2. **The nixos tailnet address is still TIMEOUT after recovery** while its LAN address is OPEN. So
+   that one path has not healed, and it remains a transport fact about this host, not a statement
+   about nixos.
+
+The episode therefore yields the general rule already implied by note 9 but now demonstrated twice:
+**"match=False" and "unreachable" are transport verdicts until a second, differently-routed probe
+confirms otherwise.**
+
 ### Note 9 confirmed empirically, within the hour it was written (2026-11-28T04:18Z)
 
 The outage deepened: at 04:04Z nixos was reachable, by 04:18Z its **tailnet** address was not.
