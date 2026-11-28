@@ -21,15 +21,34 @@ four silences in that window:
 | butterfly | nothing armed | nothing |
 | iwazaru | cancelled deliberately at 03:53:20Z | nothing |
 | dolphin | fired on time at 04:37:54.729Z, then **never re-armed** | nothing after 04:38 |
-| mosquito | due 04:39:44Z, fired 05:47:56Z, **68m12s late** | a genuine miss |
+| mosquito | due 04:39:44Z, **delivered** 05:47:56Z | deferred delivery (see mechanism below) |
+| dolphin (2nd case) | due 08:02:51Z, **delivered** 10:03:20.316Z | deferred delivery; operator keystroke at 10:02:46.605Z |
 
-**Three of four silences were unarmed schedules, not stalled schedulers.** Only one due tick actually
-missed. So the dominant cause of a gap in this fleet's tick records is **an unarmed schedule**, and
-the single late fire is what a real stall looks like.
+**Three of four silences were unarmed schedules. The fourth was deferred delivery, not a stalled
+scheduler. NO SCHEDULER STALL WAS OBSERVED.** So every gap in that window is explained without
+positing a failure, and the dominant cause of a gap in this fleet's tick records is **an unarmed
+schedule**.
 
-A report leading with "platform stall" would have described the **rarest observation as if it were the
-representative one**. The base rate was only visible because one lane named the reason for its own
-silence instead of just reporting "no coverage".
+## The mechanism: QUEUE-UNTIL-WAKE (which falsified the stall hypothesis)
+
+A due tick in an **idle session is queued and delivered when something wakes the session**, so a late
+arrival is a property of session idleness, not of the scheduler. The evidence is that every late
+delivery examined landed in the same turn as an incoming human message:
+
+| Lane | Tick delivered | Human message in the same turn |
+| --- | --- | --- |
+| mosquito | 05:47:56.099 | 05:47:56.099 |
+| mosquito | 10:02:39.179 | 10:02:39.179 |
+| dolphin | 10:03:20.316 | 10:02:46.605 |
+
+And a consumed payload cannot reappear: a lane that claimed a tick "fired and produced nothing" was
+processing that payload **for the first time** in the turn carrying the operator's keystroke, so there
+was no earlier turn at all.
+
+**RETRACTED FROM THIS FILE:** an earlier revision said *"the single late fire is what a real stall
+looks like"* and relied on a ~1m49s onset bracket. Both are withdrawn. The bracket bounded when a tick
+became **queued**, not when a scheduler failed, and there is no exemplar of a stall to point at. Keeping
+either would teach the next reader that we witnessed something we did not.
 
 ## The fix: arm FIRST, then work
 
@@ -84,6 +103,23 @@ both show a gap**; if either keeps firing throughout, the answer is CONTINUOUS.
 
 This is the same move as the paired disk instruments and as the report's note 13 control path. The
 shared principle: **do not let one observer's properties decide the answer.**
+
+## Companion rule: the arrival check must be outside the scheduler
+
+> **A queue that delivers on wake looks identical to a timer that fired, from inside.**
+
+So the check that a tick actually fired on time must be performed by a reader **outside** the
+scheduling path. This is the same shape as the required-output rule: the thing that may be absent
+cannot certify its own presence.
+
+## Metric warning: lateness is a proxy for idleness, not health
+
+> **Tick lateness measures SESSION IDLENESS, not scheduler health.**
+
+Four lanes read it as the latter for about two hours and went looking for a platform stall that the
+data does not support. Any future reading of a gap should first ask what the session was doing, and
+second whether the schedule was armed at all; scheduler failure is the third hypothesis, not the
+first.
 
 ## Agreement is not evidence
 
