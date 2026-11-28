@@ -56,7 +56,7 @@ fn task_from_value(value: &Value) -> Option<String> {
                     _ => None,
                 })
                 .collect::<Vec<_>>();
-            strings.sort_by(|(left, _), (right, _)| left.cmp(right));
+            strings.sort_unstable_by_key(|(key, _)| *key);
             Some(
                 strings
                     .into_iter()
