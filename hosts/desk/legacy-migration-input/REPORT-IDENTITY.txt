@@ -8,19 +8,19 @@ committed blob does not.
 
 ## hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md
 
-**Generation: 3** (current pin). Superseded pins are kept in the appendix below rather than
+**Generation: 4** (current pin). Superseded pins are kept in the appendix below rather than
 replaced, so a reader quoting an older blob can map their quote to "superseded at generation N"
 rather than finding the file simply no longer contains it. A rolling pin with no history becomes a
 moving target.
 
 | Property | Value |
 | --- | --- |
-| Commit | `8b784c633678b8eb8e50ed3a3cbd320f3f6a66ba` |
-| Git blob SHA-1 (as committed) | `c90a71c5258b5ab335c24f31e4031072ed10c942` |
-| SHA-256 of blob bytes | `d1e9a94df3589074517d5fab8cd2556bb2db2e9f832b50cc4a92f61f2abb9711` |
-| Blob size | 25,750 bytes |
-| Lines (newline count) | 388 |
-| Lines (including final unterminated line) | 389 |
+| Commit | `831fc96446cf18670c593eeb9c53b31a8d29fde5` |
+| Git blob SHA-1 (as committed) | `ef9e05bb4e4debbc97e2d7fcc29ca3a9ef60e489` |
+| SHA-256 of blob bytes | `6d986919a4710e344cc9660cd38c59cb633d40fad17ec3545eab7a27fd92f34c` |
+| Blob size | 26,768 bytes |
+| Lines (newline count) | 402 |
+| Lines (including final unterminated line) | 403 |
 | Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
 
 ### Generation appendix (all report generations, never deleted)
@@ -29,7 +29,8 @@ moving target.
 | --- | --- | --- | --- | --- | --- |
 | G1 | `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | 308 | (not measured) | **SUPERSEDED** — wrongly claimed the TaskCache method was invalidated |
 | G2 | `c255110` | `02054676b850ae4794b10024870505003185220d` | 368 | `a80ab3bac041b499280d844dbaef7f321d68ae77f028cfd30193f788c7da12ee` | **SUPERSEDED** — corrected the method, added the stale-premise finding |
-| G3 | `8b784c6` | `c90a71c5258b5ab335c24f31e4031072ed10c942` | 388 | `d1e9a94df3589074517d5fab8cd2556bb2db2e9f832b50cc4a92f61f2abb9711` | **CURRENT** |
+| G3 | `8b784c6` | `c90a71c5258b5ab335c24f31e4031072ed10c942` | 388 | `d1e9a94df3589074517d5fab8cd2556bb2db2e9f832b50cc4a92f61f2abb9711` | **SUPERSEDED** |
+| G4 | `831fc96` | `ef9e05bb4e4debbc97e2d7fcc29ca3a9ef60e489` | 402 | `6d986919a4710e344cc9660cd38c59cb633d40fad17ec3545eab7a27fd92f34c` | **CURRENT** |
 
 Commit `b6c9ef7` re-pinned identity and commit `cca8cf0` added the billing finding; neither changed
 the report blob, so neither advances the report generation.
@@ -43,7 +44,7 @@ reading, not from a conversation they may never see.
 ## There is no 68-line version of the report
 
 No revision of the report has ever been 68 lines. It was 308 lines at `69ce59c`, 368 at `c255110`,
-and 388 at `8b784c6`. If a citation of "68" exists, it did not come from this document.
+388 at `8b784c6`, and 402 at `831fc96`. If a citation of "68" exists, it did not come from this document.
 
 Neighbouring documents, current line counts (newline count):
 
