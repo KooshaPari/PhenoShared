@@ -27,6 +27,37 @@ Deferred:
 * Full `SteerOverride` geometry application, TTL expiry and focus state are deferred to a later tier. This phase consumes only the first override's `window` as the focused-pane exclusion for split selection.
 * Native Windows/macOS/KWin actuators and the telemetry/GUI/ML tiers remain Phase 3-6 scope.
 
+## Phase 3 status
+
+Phase 3 (overflow cascade + workspace mitosis) is implemented in
+`src/affinity.rs`, `src/mitosis.rs`, and `src/overflow.rs`:
+
+* Weighted affinity graph combining focus co-transitions (weight 1.0),
+  shared `parent_pid` spawn lineage (0.75), and precomputed cosine similarity
+  (0.5). No ONNX dependency is added in this phase; embeddings are Phase 5.
+* Overflow cascade dispatch order: weighted split, selective axis clamp,
+  outer-tab collapse, then mitosis. Actions are actuator-agnostic data only;
+  no UI or window movement is performed.
+* **Balancing algorithm: size-constrained Kernighan-Lin (balanced KL).**
+  The graph is seeded with its strongest-affinity pair, grown to exactly
+  `ceil(N/2)` nodes, then refined by pairwise swaps that strictly reduce cut
+  weight while preserving the exact `ceil/floor` sizes (5/4 at N=9).
+* **Stoer-Wagner is explicitly rejected.** Its global minimum cut isolates a
+  single low-affinity window, recreating the exact `8+1` failure mode this
+  phase exists to prevent. Balanced KL cannot produce a singleton side, and a
+  regression test asserts that a deliberately isolated-but-largest node is
+  never cut off alone.
+* Hysteresis merge at ratio 0.68: workspaces coalesce only below 68% of a
+  single workspace's capacity (refused at 0.70, allowed at 0.60).
+* `Unsatisfiable` marker returned when no readable split exists because every
+  pane is at its floor.
+
+Deferred:
+
+* Native actuators, telemetry/GUI, semantic embeddings (Phase 5), and actual
+  window movement remain later-phase scope. Outer-tab collapse emits a plan
+  only; in-app tab preservation is validated by rules, not by UI.
+
 ## Platform direction
 
 * Windows will use a native Win32 actuator (`SetWindowPos`), with the WM
