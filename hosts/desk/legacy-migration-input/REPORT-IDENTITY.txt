@@ -44,16 +44,45 @@ Neighbouring documents, current line counts (newline count):
 
 ## CI (`evidence-guard`)
 
-The workflow exists, and existence and success are recorded as separate facts.
+Existence, triggering, and success are recorded as three separate facts, because collapsing them is
+how "a workflow file exists" gets mistaken for "the control works".
 
 | Fact | State |
 | --- | --- |
-| Workflow file exists | YES — `.github/workflows/evidence-guard.yml`, added in `c255110` |
-| Has it been triggered | YES — push event on `c255110` |
-| Run id | `46102841725` |
-| Run status at pinning time | **queued** (2026-11-28T03:26:16Z) |
-| Has it ever PASSED | **UNKNOWN** — queued is not passed |
+| Workflow file exists | **YES** — `.github/workflows/evidence-guard.yml`, added in `c255110` |
+| Actions enabled on the repo | **YES** — `gh api repos/.../actions/permissions` → `{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}` |
+| Has it been triggered | **YES** — push events; runs `46102841725` (`c255110`) and `46103254178` (`3599c8c`) |
+| Job state | `status=queued`, `conclusion=`, `runner_name=` **empty**, queued since 2026-11-28T03:26:16Z |
+| Runner assigned | **NO** — none after >7 minutes |
+| Has it PASSED in CI | **NO / UNKNOWN** — a queued job with no runner is not a pass |
 
-So the honest current statement is: *workflow created, first run queued, outcome not yet observed.*
-This is distinct from the three earlier states that were wrongly conflated: "never existed",
-"configured but unrun", and "ran successfully".
+Diagnosis: the workflow is valid and triggered, but no runner is assigned. `queued` with an empty
+`runner_name` on a private repository normally means hosted-runner minutes are unavailable (billing
+or spend limit), not a workflow defect. Distinct from all three earlier conflations: *never existed*,
+*configured but unrun*, and *ran successfully* — this one is *exists, triggered, cannot start*.
+
+### Because the runner cannot start, the control logic was validated locally instead
+
+Run with Git Bash on the same commit, all four steps plus a **negative control**:
+
+```
+STEP 1 forbidden extensions : PASS (no forbidden extensions tracked)
+STEP 2 binary magic         : PASS (files_scanned=239, no binary magic)
+STEP 3 manifest sha256      : MATCH
+                              expected=03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a
+                              actual  =03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a
+STEP 4 task definitions     : PASS (both preserved XMLs present)
+NEGATIVE CONTROL            : synthetic ELF magic=7f454c46 -> detector FIRED
+                              ("method has discriminating power")
+```
+
+The negative control matters more than the passes: it proves the detector is **not blind**. Without
+it, four PASSes would be indistinguishable from a check that always returns PASS — which is exactly
+the failure mode already caught twice in this program (the TaskCache `Test-Path` constant-`True`,
+and the `%errorlevel%` parse-time expansion).
+
+Validation script: `E:\koosh\Agents\scratch\herdr-parity-20261124\coordinator\validate-evidence-guard.sh`
+
+So the honest current statement is: **control logic proven locally; CI execution blocked on runner
+availability.** Converting the second half to PROVEN requires hosted-runner minutes or a self-hosted
+runner.
