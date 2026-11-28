@@ -397,6 +397,43 @@ claims made by other lanes earlier tonight. It carries an obligation: **when the
 the hosts declared unreachable during the outage and record which were fine all along.** Without that
 retest the fleet acquires a false history of failures.
 
+### Note 9 confirmed empirically, within the hour it was written (2026-11-28T04:18Z)
+
+The outage deepened: at 04:04Z nixos was reachable, by 04:18Z its **tailnet** address was not.
+
+| Probe (04:18Z) | Result |
+| --- | --- |
+| `10.0.0.6:22` — nixos **LAN** address, TcpClient | **OPEN** |
+| `100.112.143.99:22` — nixos **tailnet** address, TcpClient | **TIMEOUT** |
+| `ssh nixos` (resolves to the tailnet address) | `Connection timed out` after 10 s |
+| `100.112.14.98:22` — Mac | TIMEOUT |
+
+**nixos is alive and serving SSH.** Only the tailnet path to it is dead. Had I reported
+"nixos unreachable" from the `ssh nixos` result, I would have recorded a healthy host as down —
+the exact error Method note 9 forbids. The LAN probe is the control, and it refutes the
+conclusion the tailnet probe invites.
+
+Practical consequence: the NixOS residue item is **not network-blocked** — it is reachable at
+`10.0.0.6`. It remains blocked on *authorization and a contention window*, which is a different
+state. The Mac remains genuinely blocked, because no LAN path to it exists from here.
+
+### Instrument failure: `powershell` (5.1) went silent-zero mid-session
+
+At 2026-11-28T04:16Z, `powershell.exe` began returning **exit code 0 with empty output** for every
+invocation, including `Write-Output 'ALIVE'` and even `exit 7` (which returned 0). `pwsh`
+(PowerShell 7.6.10) continued to work normally, and `cmd` builtins worked, so this was specific to
+Windows PowerShell 5.1.
+
+This matters because it is the same failure class as every other instrument defect tonight, and the
+worst instance of it: **an instrument that returns success and produces nothing**. Missing
+measurements then read as null results rather than as instrument death. Several heartbeat checks
+appeared to return "no data" when the tool had in fact died.
+
+Remedy applied: all tick scripts now run under `pwsh`, and each asserts its own instrument identity
+(`ps_version` and `exe`) as its first output, so a silent substitution cannot pass unnoticed.
+`Test-NetConnection` was replaced with a raw `TcpClient` helper for portability, and **every**
+reachability claim now requires the LAN-vs-tailnet control above.
+
 ### Open items reclassified (states are not interchangeable)
 
 | Item | State | Not |
