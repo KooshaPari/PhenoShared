@@ -88,6 +88,7 @@ Six faults in one session were not six defects, they were one class:
 | mid-series gap detector | cannot see the gap that motivated it |
 | unarmed schedule | the series simply stops |
 | **relative path resolved against the session working directory** (`C:\Windows`) | **a confident NEGATIVE from an instrument pointed at the wrong place** — a file that is not there produces no error when grepped, so three "clean passes" were artifact |
+| GitHub Actions run with `status=queued`, `runner_id=0`, `steps=0` | **looks like work pending, is zero work done.** Measured 2026-11-28T12:21Z on runs `46143840689` and `46143998389`: `started_at` set, `completed_at` empty, `runner_id=0`, `steps=0`, and `updated_at == created_at` for both. A `queued` run that never updates has never been scheduled to a runner. **The tell is `updated_at == created_at`**, not the status word. |
 
 **Every one fails as a MISSING datum rather than a WRONG datum, and every one reads as health,
 because the instrument reports nothing and nothing looks like quiet.**
