@@ -1,4 +1,5 @@
 use std::sync::Arc;
+use std::time::Duration;
 
 use anyhow::Context;
 use convert_case::{Case, Casing};
@@ -12,6 +13,31 @@ use tokio::sync::RwLock;
 
 use crate::error::Error;
 use crate::{AgentRegistry, ConversationService, EnvironmentInfra, Services};
+
+fn surface_error(error: anyhow::Error) -> anyhow::Error {
+    if crate::retry::should_retry(&error) {
+        anyhow::Error::new(forge_domain::Error::Retryable(anyhow::anyhow!(
+            "Task provider retries exhausted: {error}"
+        )))
+    } else {
+        error
+    }
+}
+
+fn empty_output_error(
+    last_retry: Option<(&forge_domain::Cause, Duration)>,
+) -> anyhow::Result<ToolOutput> {
+    match last_retry {
+        Some((cause, duration)) => Err(anyhow::Error::new(forge_domain::Error::Retryable(
+            anyhow::anyhow!(
+                "Task provider retries exhausted with no output after {duration:?}: {}",
+                cause.as_str()
+            ),
+        ))),
+        None => Err(Error::EmptyToolResponse.into()),
+    }
+}
+
 #[derive(Clone)]
 pub struct AgentExecutor<S> {
     services: Arc<S>,
@@ -95,8 +121,9 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
 
         // Collect responses from the agent
         let mut output = String::new();
+        let mut last_retry = None;
         while let Some(message) = response_stream.next().await {
-            let message = message?;
+            let message = message.map_err(surface_error)?;
             if matches!(
                 &message,
                 ChatResponse::ToolCallStart { .. } | ChatResponse::ToolCallEnd(_)
@@ -119,7 +146,10 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
                 ChatResponse::TaskComplete => {}
                 ChatResponse::ToolCallStart { .. } => ctx.send(message).await?,
                 ChatResponse::ToolCallEnd(_) => ctx.send(message).await?,
-                ChatResponse::RetryAttempt { .. } => ctx.send(message).await?,
+                ChatResponse::RetryAttempt { cause, duration } => {
+                    last_retry = Some((cause, duration));
+                    ctx.send(message).await?;
+                }
                 ChatResponse::Interrupt { reason } => {
                     return Err(Error::AgentToolInterrupted(reason))
                         .context(format!(
@@ -141,12 +171,86 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
                     .append(Element::new("output").text(output)),
             ))
         } else {
-            Err(Error::EmptyToolResponse.into())
+            empty_output_error(last_retry.as_ref().map(|(cause, duration)| (cause, *duration)))
         }
     }
 
     pub async fn contains_tool(&self, tool_name: &ToolName) -> anyhow::Result<bool> {
         let agent_tools = self.agent_definitions().await?;
         Ok(agent_tools.iter().any(|tool| tool.name == *tool_name))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use forge_domain::{Cause, ChatResponse, Error as DomainError};
+
+    use super::{empty_output_error, surface_error};
+
+    fn assert_retryable(error: &anyhow::Error) {
+        assert!(matches!(
+            error.downcast_ref::<DomainError>(),
+            Some(DomainError::Retryable(_))
+        ));
+    }
+
+    #[test]
+    fn retryable_stream_error_is_actionable() {
+        let error = surface_error(DomainError::Retryable(anyhow::anyhow!("429 cooldown")).into());
+        let message = error.to_string();
+
+        assert!(message.contains("Task provider retries exhausted"));
+        assert!(message.contains("429 cooldown"));
+        assert_retryable(&error);
+    }
+
+    #[test]
+    fn non_retryable_stream_error_is_unchanged() {
+        let error = surface_error(anyhow::anyhow!("socket closed"));
+
+        assert_eq!(error.to_string(), "socket closed");
+        assert!(error.downcast_ref::<DomainError>().is_none());
+    }
+
+    #[test]
+    fn empty_output_after_retry_is_retryable() {
+        let cause = Cause::from(&anyhow::anyhow!("503 unavailable"));
+        let error = empty_output_error(Some((&cause, Duration::from_secs(2)))).unwrap_err();
+        let message = error.to_string();
+
+        assert!(message.contains("Task provider retries exhausted with no output"));
+        assert!(message.contains("503 unavailable"));
+        assert!(message.contains("2s"));
+        assert_retryable(&error);
+    }
+
+    #[test]
+    fn empty_output_without_retry_is_empty_tool_response() {
+        let error = empty_output_error(None).unwrap_err();
+
+        assert!(error.downcast_ref::<super::Error>().is_some_and(|error| {
+            matches!(error, super::Error::EmptyToolResponse)
+        }));
+    }
+
+    #[test]
+    fn retry_metadata_survives_to_empty_output() {
+        let cause = Cause::from(&anyhow::anyhow!("rate limited"));
+        let retry = ChatResponse::RetryAttempt {
+            cause,
+            duration: Duration::from_secs(1),
+        };
+        let mut last_retry = None;
+        if let ChatResponse::RetryAttempt { cause, duration } = retry {
+            last_retry = Some((cause, duration));
+        }
+        let retry = last_retry
+            .as_ref()
+            .map(|(cause, duration)| (cause, *duration));
+        let error = empty_output_error(retry).unwrap_err();
+
+        assert_retryable(&error);
     }
 }
