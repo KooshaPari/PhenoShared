@@ -68,7 +68,7 @@ carries Status + Evidence. Status vocabulary: `DONE / DONE-PARTIAL / OPEN / BLOC
 | --- | --- | --- | --- |
 | P7.1 | Correct the three false claims | DONE | README tightened to ABSENT NOW / NOT FOUND / UNRECORDED / PROHIBITED |
 | P7.2 | Credential-gate wording reconciliation | DONE | 22 files / 80 occurrences, one false-positive class |
-| P7.3 | Final PROVEN/HYPOTHESIS/UNKNOWN report | DONE | `RETIREMENT-REPORT-20261128.md`, 7 explicit unknowns |
+| P7.3 | Final PROVEN/HYPOTHESIS/UNKNOWN report | DONE | `RETIREMENT-REPORT-20261128.md`, 8 explicit unknowns |
 | P7.4 | Commit + push report | DONE | `be24d8c` == remote |
 
 ### P8 — Deferred (needs authorization)
@@ -140,7 +140,7 @@ Each entry: **intent** → what was actually executed → outcome class.
 | I1 | Retire legacy Herdr; preserve migration inputs in GitHub | P1, P2, P3 | DONE, verified by re-fetch |
 | I2 | Preserve HC and the `\StartHerdrApp` successor untouched | no HC writes; task hash recorded | DONE |
 | I3 | Publish accurate PhenoRegistry tombstones | P6 | DONE |
-| I4 | Produce PROVEN/HYPOTHESIS/UNKNOWN report with explicit unknown count | P7.3 | DONE, 7 unknowns |
+| I4 | Produce PROVEN/HYPOTHESIS/UNKNOWN report with explicit unknown count | P7.3 | DONE, 8 unknowns |
 | I5 | "Continue autonomously, keep the plan current" | swarm coordination across 16 lanes, 3 reloads | DONE |
 | I6 | "These archives: policy-compliant as-is?" | P5 | ANSWERED: no — binaries present; withheld |
 | I7 | Investigate the 23:34:40 `\StartHerdrApp` write | P4.1, P4.6, P4.5 | CLASS proven, IDENTITY unknown |
@@ -175,10 +175,10 @@ Each entry: **intent** → what was actually executed → outcome class.
   stale HC socket.
 - **A3.** C: relocation (494,926,233,600 B free, below the 500,000,000,000 B threshold).
 
-### Genuine unknowns that closure cannot remove (7)
+### Genuine unknowns that closure cannot remove (8)
 U1 registrant identity · U2 legacy-task pre-existence · U3 validator absence beyond 3 scopes ·
 U4 five task-XML pre-removal baseline · U5 NixOS declaration root cause · U6 `--version`
-invocation details · U7 two incomplete sweeps.
+invocation details · U7 two incomplete sweeps · U8 removal of three already-absent task XMLs.
 
 ### Residual risk after closure
 - TaskScheduler/Operational remains DISABLED. Until enabled, any future task-registration

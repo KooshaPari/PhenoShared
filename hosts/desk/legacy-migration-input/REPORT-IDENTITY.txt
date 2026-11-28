@@ -10,12 +10,12 @@ committed blob does not.
 
 | Property | Value |
 | --- | --- |
-| Commit | `c255110e0ebdd781743fc7c29667e1ffa1e4bbeb` |
-| Git blob SHA-1 (as committed) | `02054676b850ae4794b10024870505003185220d` |
-| SHA-256 of blob bytes | `a80ab3bac041b499280d844dbaef7f321d68ae77f028cfd30193f788c7da12ee` |
-| Blob size | 24,055 bytes |
-| Lines (newline count) | 368 |
-| Lines (including final unterminated line) | 369 |
+| Commit | `8b784c633678b8eb8e50ed3a3cbd320f3f6a66ba` |
+| Git blob SHA-1 (as committed) | `c90a71c5258b5ab335c24f31e4031072ed10c942` |
+| SHA-256 of blob bytes | `d1e9a94df3589074517d5fab8cd2556bb2db2e9f832b50cc4a92f61f2abb9711` |
+| Blob size | 25,750 bytes |
+| Lines (newline count) | 388 |
+| Lines (including final unterminated line) | 389 |
 | Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
 
 ### Correction history (both retracted inside the same tick)
@@ -24,17 +24,18 @@ committed blob does not.
 | --- | --- | --- |
 | `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | Addendum published claiming the TaskCache method was INVALIDATED. That claim was wrong; the positive control used (`TraceraAgentsSnap`) was not a live task. |
 | `c255110` | `02054676b850ae4794b10024870505003185220d` | Replaced with the corrected finding: the method is VALID, 10/10 agreement with `schtasks`, when the control is a genuinely live task. Also corrected the stale "five live-task XMLs" premise and recorded the 52-byte exports as target-absent, not collector-failure. |
+| `8b784c6` | `c90a71c5258b5ab335c24f31e4031072ed10c942` | Added the control-provenance method rule ("who verifies the control"), the fourth CI state NOT EVALUATED, U8 (three of the five "live" XMLs were already absent), and a re-runnable negative-control fixture. |
 
 Both blob hashes are recorded deliberately. **Quotes of `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535`
-are retracted text** — that is the `69ce59c` blob, which claimed the TaskCache method was
-invalidated. The current text is `02054676b850ae4794b10024870505003185220d` at `c255110`. Cite the
-latter; discard the former. This line exists so that anyone already holding the wrong quote learns it
-from the file they are reading, not from a conversation they may never see.
+and of `02054676b850ae4794b10024870505003185220d` are both superseded text.** The current report is
+`c90a71c5258b5ab335c24f31e4031072ed10c942` at `8b784c6`. Cite the latter; discard the two earlier ones.
+This line exists so that anyone already holding a wrong quote learns it from the file they are
+reading, not from a conversation they may never see.
 
 ## There is no 68-line version of the report
 
-No revision of the report has ever been 68 lines. The report was 308 lines at `69ce59c` and 368
-lines at `c255110`. If a citation of "68" exists, it did not come from this document.
+No revision of the report has ever been 68 lines. It was 308 lines at `69ce59c`, 368 at `c255110`,
+and 388 at `8b784c6`. If a citation of "68" exists, it did not come from this document.
 
 Neighbouring documents, current line counts (newline count):
 
