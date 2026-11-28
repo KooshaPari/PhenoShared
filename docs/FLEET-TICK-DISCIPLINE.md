@@ -107,6 +107,25 @@ tell you if it did.
 **Minimum version, costs nothing:** each tick names the next expected tick time in its own output, so
 a stalled series is visible to anyone reading the swarm list, even a human glancing at it.
 
+### A SELF-REPORTED DUE TIME IS NOT THE ACTUAL DUE TIME
+
+The required-output rule above works only if the number printed is real. Measured
+2026-11-28T11:56Z: a tick was delivered at 11:43:12.737, the successor was **computed** as
+`11:43:12 + 15 min = 11:58:12` and written into the task text — but the arm call did not actually
+execute until **11:50:01**, so the schedule the system created was due **12:05:01.199**. The stated
+due time was wrong by **409 seconds**, and the only way this was caught was reading the schedule back
+(`schedule list`) and comparing it to the figure I had written.
+
+The failure is the same family again: a **computed** value recorded as if it were a **measured** one.
+The tick was late by 407.7 s, and the discrepancy in the successor's due time was 409.2 s — near
+identical, because both are the same unmeasured interval between delivery and my next tool call.
+
+**Fix, applied:** after arming, **read the schedule back and quote the due time the system returned**,
+not a time derived from when the tick arrived. If the read-back is not performed, the
+`NEXT EXPECTED TICK` line is an intention, not a fact, and an external reader checking it will
+believe the series broke when it did not.
+
+
 **Reserve note on arming two slots ahead:** that improves survival probability and does nothing for
 detection. Two armed slots means a stall takes **two** missed fires to become visible, which is the
 wrong direction on the axis that matters. Do not let it substitute for the deadline.
