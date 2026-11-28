@@ -66,9 +66,9 @@ No socket or fixture directory remains to delete.
 
 ### What remains genuinely UNKNOWN
 
-| Question | Why unresolved |
-| --- | --- |
-| **Which GC roots pin `herdr-0.9.5`?** | 11 `profile-*-link` entries exist. My reference test (`profile-manifest` grep, or `ls \| grep herdr`) found **none** naming `herdr-0.9.5` — but that test is insufficient, because the package may sit in a *transitive* closure rather than directly in the profile's top level. Determining this needs `nix-store -q --references` walked to closure depth. **UNVERIFIED, not disproven** |
+**RESOLVED 2026-11-28T12:09Z — see the addendum below.** The question was left open here because the
+narrow test was insufficient; the depth-aware test has now answered it, and the answer **reproduces the
+census's figure of 5 GC roots**, which makes the GC-root count the one census claim that was correct.
 
 `~/.local/bin/herdr` is ABSENT; `herdr-core` on PATH is **`hc 0.1.22`** (current).
 `~/.config/herdr` and `~/.config/herdr-core` are both ABSENT.
@@ -88,3 +88,58 @@ cleanup would have been: it turns a three-part destructive task into a one-line 
 with an unresolved GC-root question in front of it.
 
 No writes were made on either host. No socket, file, directory, service or store path was touched.
+
+---
+
+## Addendum 2026-11-28T12:09Z — the GC-root question is RESOLVED (5 roots, proven)
+
+Read-only analysis via `nix-store` (`/run/current-system/sw/bin/nix-store`). No write, no delete.
+
+### The authoritative answer: exactly 5 GC roots
+
+`nix-store -q --roots /nix/store/7096k4awrllkwxfd6k54sandb6ffpyfm-herdr-0.9.5`
+
+| Root link | Points at |
+| --- | --- |
+| `profile-19-link` | `/nix/store/ifjlx14gq6kgncs42k1axrqb254sj2sy-profile` |
+| `profile-15-link` | `/nix/store/4xihqhghrvhxdyywhcm8pi6mys0g36v1-profile` |
+| `profile-18-link` | `/nix/store/1jv03w2apxxq5z2nfg61jln8xfv34f77-profile` |
+| `profile-16-link` | `/nix/store/7j329lbd3k20f5cy8l3gf87y7n2f0xy1-profile` |
+| `profile-17-link` | `/nix/store/cnhwlk4z780qar034gjgb99brn6bi8cc-profile` |
+
+`nix-store -q --referrers` returns exactly those same **5** profile store paths — a clean one-to-one
+match, so the roots are direct referrers rather than incidental closure members.
+
+**All five are under `/home/kooshapari/.local/state/nix/profiles/` — user profiles, not system ones**,
+so this is user-level pinning and reachable without root.
+
+### My earlier narrow test was wrong, and this corrects it
+
+The pre-state above reported "none found" from a `profile-manifest` grep plus a top-level `ls`. The
+depth-aware test — `nix-store -q --tree <link> | grep <store-hash>` — finds **`PROFILE_CLOSURE_HITS=5`**.
+So that "none" was an **insufficient instrument**, not an absence, and the census's figure of
+**5 GC roots was correct all along** — the only one of the census's four NixOS claims that reproduced.
+
+### Consequence: plain `nix-collect-garbage` will NOT remove it
+
+`nix-store --gc --print-dead` filtered for this path returns **0** lines. The path is **live**, reachable
+from those five roots. So this is not a one-line delete:
+
+1. The path is **31M** (`du -sh`).
+2. To collect it, the five **profile generations** that reference it must first be removed or replaced
+   (`nix-env --delete-generations`, or updating those profiles so `herdr-0.9.5` leaves their closure),
+   after which `nix-collect-garbage` would take it.
+3. `nix-store --delete --ignore-liveness` would remove it directly but is **explicitly not
+   recommended**: it breaks the profiles that reference it and can leave the generation set
+   inconsistent.
+
+**Positive control:** `nix-store -q --roots` against a known-live `bash` store path exited 0 and returned
+roots, so the tooling enumerates correctly and "5" is a measurement, not a failure artifact.
+
+### Net effect on the operator decision
+
+The approval is no longer "delete a store path". It is **"remove 5 user profile generations that pin
+`herdr-0.9.5`, then collect garbage"** — a different and larger action than the census implied, with a
+known **31M** outcome and no root requirement. That is a materially better-informed decision than either
+the census or my first pre-state provided.
+
