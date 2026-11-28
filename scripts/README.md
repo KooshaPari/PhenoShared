@@ -43,20 +43,43 @@ So the index is **audited rather than trusted**.
 
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1 -Fix
 ```
 
-Checks three things and exits non-zero on any failure:
+### `malformed_hash_rows` — why a silent skip was a defect
+
+The row regex used to accept only a strict `8 lowercase hex` form and **silently skip** anything else.
+A row with doubled backticks therefore disappeared from the audit while it still printed
+`RESULT=CLEAN`. A two-row table reported `index_table_rows=1` and passed.
+
+That is the programme's own defect class — absence reported as health — sitting inside the checker.
+Malformed rows are now counted, named, and treated as failure. A vanished artefact can no longer hide
+behind a typo.
+
+### `test-audit-index.ps1` — the audit is tested, not assumed
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\test-audit-index.ps1
+```
+
+A checker that can only say CLEAN is a false-negative machine. This harness builds throwaway git
+repositories, injects one defect per case, and asserts the audit detects it: wrong hash, dropped
+decision heading, vanished reading-order target, untracked table path, malformed hash row, and `-Fix`
+repair. It also runs a CLEAN control so the detector is not merely always-fail.
+
+Last run: **17/17 assertions passed, `RESULT=ALL_CASES_BEHAVED_AS_REQUIRED`.** Live index:
+`hash_matches=12`, `malformed_hash_rows=0`, `RESULT=CLEAN`.
+
+### What it checks
 
 1. every `| path | hash |` row in `INDEX.md` — the path is tracked at HEAD, and the short hash is a
    prefix of the actual blob hash;
 2. every decision heading **A–E** is present, so a decision cannot be silently dropped;
-3. every reading-order target resolves on disk.
+3. every reading-order target resolves on disk;
+4. no row looks like a hash row without parsing as one (`malformed_hash_rows`).
 
-Last run: **12/12 hashes matched, 0 mismatches, 0 untracked paths, all 5 decisions present,
-all 7 reading-order targets present → `RESULT=CLEAN`.**
-
-This is the repo's one self-check that does not need CI, which matters because CI has never been able
-to run here (see `INDEX.md` decision C).
+It exits non-zero on any of those failing. This is the repo's one self-check that does not need CI,
+which matters because CI has never been able to run here (see `INDEX.md` decision C).
 
 ---
 

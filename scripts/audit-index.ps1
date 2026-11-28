@@ -59,10 +59,19 @@ Write-Output ("tracked_files=" + $truth.Count)
 $rows = 0; $ok = 0
 $bad = New-Object System.Collections.Generic.List[string]
 $missing = New-Object System.Collections.Generic.List[string]
+$unparsed = New-Object System.Collections.Generic.List[string]
 
 foreach ($line in [IO.File]::ReadAllLines($indexPath)) {
   $m = [regex]::Match($line, '^\|\s*`([^`]+)`\s*\|\s*`([0-9a-f]{8})`\s*\|')
-  if (-not $m.Success) { continue }
+  if (-not $m.Success) {
+    # SILENT SKIP IS THE DEFECT. A row whose second column is a hex-looking token but which does not
+    # match the strict 8-lowercase-hex form used to be ignored entirely, so a typo (doubled backticks,
+    # uppercase, a 9-character hash) made an artefact vanish from the audit while it still reported
+    # CLEAN. Measured 2026-11-28: a fixture row with doubled backticks produced index_table_rows=1
+    # and RESULT=CLEAN for a two-row table. Such rows are now counted and treated as a failure.
+    if ($line -match '^\|\s*`[^`]+`\s*\|\s*`+[0-9a-fA-F]+`+\s*\|') { $unparsed.Add($line) }
+    continue
+  }
   $rows++
   $path  = $m.Groups[1].Value.Trim()
   $short = $m.Groups[2].Value.Trim()
@@ -77,12 +86,16 @@ foreach ($line in [IO.File]::ReadAllLines($indexPath)) {
   }
 }
 
+if ($unparsed.Count -gt 0) { $fail = 1 }
+
 Write-Output ("index_table_rows=" + $rows)
 Write-Output ("hash_matches=" + $ok)
 Write-Output ("hash_MISMATCH=" + $bad.Count)
 Write-Output ("path_NOT_IN_REPO=" + $missing.Count)
-foreach ($b in $bad)     { Write-Output ('  MISMATCH ' + $b) }
-foreach ($p in $missing) { Write-Output ('  NOT_TRACKED ' + $p) }
+Write-Output ("malformed_hash_rows=" + $unparsed.Count)
+foreach ($b in $bad)      { Write-Output ('  MISMATCH ' + $b) }
+foreach ($p in $missing)  { Write-Output ('  NOT_TRACKED ' + $p) }
+foreach ($u in $unparsed) { Write-Output ('  MALFORMED_ROW ' + $u.Trim() + '   <-- looks like a hash row but is not `path` | `8hex`') }
 
 # --- repair: rewrite stale short hashes from HEAD ---
 # Only touches rows whose path IS tracked and whose hash has drifted. It never deletes a row, never
