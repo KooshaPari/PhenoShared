@@ -1,5 +1,33 @@
 # herdr-fleet
 
+> ## ⚠️ DEPRECATED — THIS README DESCRIBES A RETIRED PRODUCT AND MUST NOT BE FOLLOWED
+>
+> **Legacy Herdr 0.9.5 was retired by operator directive on 2026-11-26T07:26:46.559Z**
+> ("kill all legacy herdr or dupl hc" / "uninstall legacy herdr from all devices"). Its artifacts have
+> been removed from all three hosts and the removal is preserved in this repository.
+>
+> **The instructions below install legacy Herdr 0.9.5 on `mac` and `nixos`.** Running `install.sh`,
+> `rollout.sh` or `verify.sh` from this directory would **re-install the retired product** and undo the
+> retirement. Specifically:
+>
+> - `./install.sh` and `./rollout.sh` deploy `herdr 0.9.5`, the TUI config, and integrations;
+> - the nixos path uses `nix profile install github:herdrdev/herdr/v0.9.5`, which is **exactly** the
+>   command that would re-create the store path the cleanup is trying to remove.
+>
+> **Treat `install.sh`, `rollout.sh` and `verify.sh` as CONTRABAND, not as tools.** They are retained
+> only as a historical record of what the fleet looked like before retirement. Whether to quarantine or
+> delete them is an **open operator decision** (see `INDEX.md`).
+>
+> **Read [`INDEX.md`](INDEX.md) instead** for the current state of the fleet, the evidence report, the
+> preserved residue, and the open decisions.
+>
+> Current Herdr work uses the **HC** product line (`herdr-core` / `herdr-app`, v0.1.22) only.
+>
+> ---
+>
+> Everything below this line is the **pre-retirement** document, unaltered. It is preserved as
+> evidence of the previous state, not as instruction.
+
 Apply the desk's Herdr setup to the other machines (`mac`, `nixos`), and keep it in git so it is
 reproducible rather than hand-tuned per host.
 
