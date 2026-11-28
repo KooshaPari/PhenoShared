@@ -714,3 +714,164 @@ async fn test_complete_when_empty_todos() {
         "Should have TaskComplete when no todos exist"
     );
 }
+
+/// Behavioural proof that a delegated (`task` tool) failure survives the whole
+/// trip back to the calling model with its retry classification intact.
+///
+/// The nested run is a real `Orchestrator` whose provider fails retryably, so
+/// both the retry event and the exhausted-retry error are produced by
+/// production code rather than hand-built. That stream is then consumed by the
+/// production `collect_agent_output`, and its error is handed to a real caller
+/// `Orchestrator` as the `task` tool result.
+#[tokio::test]
+async fn test_task_tool_surfaces_retry_classification() {
+    let retry_config = || forge_config::RetryConfig {
+        initial_backoff_ms: 1,
+        min_delay_ms: 1,
+        backoff_factor: 1,
+        max_attempts: 1,
+        status_codes: vec![429, 500, 502, 503, 504, 408, 522, 520, 529],
+        max_delay_secs: None,
+        suppress_errors: false,
+    };
+
+    // 1. Nested (delegated) agent: a real orchestrator whose provider keeps
+    //    failing with a retryable error until the retries are exhausted.
+    let mut nested = TestContext::default().mock_chat_error_messages(vec![
+        "HTTP 429 Too Many Requests (attempt 1)".to_string(),
+        "HTTP 429 Too Many Requests (attempt 2)".to_string(),
+    ]);
+    nested.config.retry = Some(retry_config());
+
+    let nested_error = nested
+        .run("do the delegated work")
+        .await
+        .expect_err("a nested run whose provider keeps failing must fail");
+
+    let nested_responses = std::mem::take(&mut nested.output.chat_responses);
+    let retry_events = nested_responses
+        .iter()
+        .filter_map(|response| response.as_ref().ok())
+        .filter(|response| matches!(response, ChatResponse::RetryAttempt { .. }))
+        .count();
+    assert_eq!(
+        retry_events, 1,
+        "the nested run must surface its retry attempt to its consumer"
+    );
+    assert!(
+        crate::retry::should_retry(&nested_error),
+        "the nested provider failure must stay classified as retryable: {nested_error:#}"
+    );
+
+    // 2. Consume exactly what a caller's stream would carry: the retry event
+    //    followed by the exhausted-retry failure.
+    let mut stream = tokio_stream::iter(
+        nested_responses
+            .into_iter()
+            .chain(std::iter::once(Err(nested_error))),
+    );
+    let tool_ctx = forge_domain::ToolCallContext::new(forge_domain::Metrics::default());
+    let surfaced = crate::agent_executor::collect_agent_output(
+        &tool_ctx,
+        &forge_domain::AgentId::FORGE,
+        "do the delegated work",
+        forge_domain::ConversationId::generate(),
+        &mut stream,
+    )
+    .await
+    .expect_err("an exhausted nested run must not become a successful tool output");
+
+    assert!(
+        matches!(
+            surfaced.downcast_ref::<forge_domain::Error>(),
+            Some(forge_domain::Error::Retryable(_))
+        ),
+        "the task tool error must stay retryable, got: {surfaced:#}"
+    );
+    assert!(
+        !matches!(
+            surfaced.downcast_ref::<crate::error::Error>(),
+            Some(crate::error::Error::EmptyToolResponse)
+        ),
+        "the surfaced error must not be an opaque empty-output error: {surfaced:#}"
+    );
+    let surfaced_text = format!("{surfaced:#}");
+    assert!(
+        surfaced_text.contains("Task provider retries exhausted"),
+        "error must name the retry exhaustion: {surfaced_text}"
+    );
+    assert!(
+        surfaced_text.contains("429"),
+        "error must carry the provider cause: {surfaced_text}"
+    );
+
+    // 3. A real caller orchestrator receives that error as the `task` result.
+    let task_call = ToolCallFull::new("task").arguments(ToolCallArguments::from(json!({
+        "agent_id": "forge",
+        "task": "do the delegated work"
+    })));
+    let mut ctx = TestContext::default()
+        .mock_tool_call_responses(vec![(
+            task_call.clone(),
+            ToolResult::from(task_call.clone()).failure(surfaced),
+        )])
+        .mock_assistant_responses(vec![
+            ChatCompletionMessage::assistant(Content::full("Delegating"))
+                .tool_calls(vec![task_call.clone().into()]),
+            ChatCompletionMessage::assistant(Content::full("Recovered after the sub-agent failed"))
+                .finish_reason(FinishReason::Stop),
+        ]);
+    ctx.config.retry = Some(retry_config());
+
+    ctx.run("Delegate this work").await.unwrap();
+
+    // The `task` tool is an agent tool, so its outcome reaches the caller as a
+    // tool result in the conversation rather than as a ToolCallStart/End event.
+    let conversation = ctx
+        .output
+        .conversation_history
+        .last()
+        .expect("the caller run must persist its conversation");
+    let messages = conversation
+        .context
+        .as_ref()
+        .expect("the caller conversation must carry a context")
+        .messages
+        .clone();
+
+    let task_result = messages
+        .iter()
+        .filter_map(|message| message.as_tool_result())
+        .find(|result| result.name.as_str() == "task")
+        .expect("the caller's context must carry the task tool result");
+
+    assert!(
+        task_result.is_error(),
+        "the failed task must reach the caller as an error tool result, got: {task_result:?}"
+    );
+
+    let task_text = task_result
+        .output
+        .values
+        .iter()
+        .filter_map(|value| value.as_str())
+        .collect::<Vec<_>>()
+        .join("\n");
+    assert!(
+        task_text.contains("Task provider retries exhausted"),
+        "the tool result must carry the retry classification: {task_text}"
+    );
+    assert!(
+        task_text.contains("429"),
+        "the tool result must carry the provider cause: {task_text}"
+    );
+
+    let caller_continued = messages
+        .iter()
+        .filter_map(|message| message.content())
+        .any(|content| content.contains("Recovered after the sub-agent failed"));
+    assert!(
+        caller_continued,
+        "the caller's model must continue after the sub-agent failure"
+    );
+}
