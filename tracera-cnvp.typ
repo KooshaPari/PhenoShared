@@ -130,34 +130,38 @@
   That path is the closest next viable product, because it needs no new feature,
   no new decision from anyone, and no hosted infrastructure.
 
-  #grid(columns: (1fr, 1fr), gutter: 10pt)[
-    #block(inset: 10pt, radius: 2pt, fill: mist)[
+  #grid(columns: (1fr, 1fr), gutter: 10pt,
+    block(inset: 10pt, radius: 2pt, fill: mist)[
       #text(size: 8.4pt, weight: "bold", fill: navy)[Already built]
       #v(3pt)
       #set text(size: 8.6pt)
       - `crates/tracera-server` — the shipped API surface
-      - `frontend/` — React 19 + bun, dependencies installed
+      - `blast-radius`, `coverage-matrix`, `impact`, `confidence` — already routed
+      - `frontend/apps/` — React 19 + bun: web, desktop, tauri, os-service
       - `docker-compose.yml` — postgres plus server, two services
+      - on-device tier — boots on `sqlite::memory:`, zero services
       - `deploy/selfhost/` — Caddy + WorkOS ingress design
-      - palette, icon and favicon already drawn
-    ]
-    #block(inset: 10pt, radius: 2pt, fill: rgb("#fdf6ec"))[
+    ],
+    block(inset: 10pt, radius: 2pt, fill: rgb("#fdf6ec"))[
       #text(size: 8.4pt, weight: "bold", fill: amber)[Not yet proven]
       #v(3pt)
       #set text(size: 8.6pt)
-      - build proven 2026-11-28 02:46Z (`cargo check -p tracera-server`, 5m 19s, rc 0)
-      - no local boot recorded end to end
+      - one authenticated ingest (`X-Idempotency-Key` plus a revision payload)
+      - no production web view fetches those endpoints — one test file does
       - live smoke red since 2026-11-26
       - Cloudflare Access setup red (2026-11-28 02:05Z)
       - open PR queue is CI hygiene, not product
-    ]
-  ]
+    ],
+  )
 
   #note[
-    *M0's first observation is now made.* `cargo check -p tracera-server` completed in
-    *5m 19s* with rc 0 on 2026-11-28 02:46Z, under a `nix`-supplied toolchain, with no
-    missing system dependency. The remaining M0 cost is boot plus one ingest, not a
-    dependency hunt — which is why the local tier is stated in hours.
+    *Measured on 2026-11-28, not assumed.* `cargo check -p tracera-server` rc 0 in *5m 19s*;
+    `cargo build` rc 0 in 11m 49s; the binary *boots in under one second*, applies its own
+    SQLite migrations with `DATABASE_URL=sqlite::memory:` and *no external service at all*,
+    and then answers `/health` *200* and `/ready` *200* (backend `sqlite`, frontend
+    `disabled`). An unauthenticated write to `/api/v1/blast-radius` returns *403*. The
+    ingress boundary and the on-device tier both already work in the shipped binary. What
+    remains for M0 is one authenticated ingest, not a dependency hunt.
   ]
 
   #h2[The open queue tells you what the team is actually doing]
@@ -338,8 +342,8 @@
       cell[#text(fill: white, weight: "bold", size: 8.2pt)[Delivers]],
       cell[#text(fill: white, weight: "bold", size: 8.2pt)[Falsifier — what would kill it]],
     ),
-    [*M0*], [28-29 Nov], [build proof *done* (5m 19s, rc 0); still owed: one-command boot, sample ingest, `/ready` green locally], [the boot needs a service the compose file cannot supply on this host, or ingest has no working path],
-    [*M1*], [29 Nov - 1 Dec], [the four surfaces read-only over real API data; step 8 passes], [the API exposes no blast-radius or coverage endpoint, so two of the four surfaces have nothing to read],
+    [*M0*], [28-29 Nov], [build, boot and refusal *done* (rc 0, listening \<1s, `/health` and `/ready` 200, unauth write 403); still owed: one authenticated ingest], [the authenticated ingest path needs a revision payload the importer cannot produce from a real source, which would make the on-device tier read-only],
+    [*M1*], [29 Nov - 1 Dec], [the four surfaces read-only over real API data; step 8 passes], [the web app already ignores every one of these endpoints, so the work is client-side: `blast-radius`, `coverage-matrix`, `impact` and `confidence` all exist server-side and are fetched by nothing but a test file],
     [*M2*], [1-3 Dec], [ingress boundary live, write refused without credentials, live smoke green], [the operator declines the credential, and Tier 1 stays unreachable],
     [*M3*], [3-6 Dec], [CI queue drained below a day of work, deploys routine], [the queue regrows faster than it drains, which the last 173-run backlog suggests is possible],
   )
@@ -347,11 +351,11 @@
   #v(5pt)
   #h2[What M0 costs, concretely]
 
-  Three observations, one of them now made:
+  Three observations, two of them now made:
 
-  + *done* — `cargo check -p tracera-server` rc 0 in 5m 19s, `nix` toolchain, 2026-11-28 02:46Z;
-  + a boot of that binary answering `/health` and `/ready` on loopback;
-  + one ingest, one query, one rendered node.
+  + *done* — `cargo check` rc 0 in 5m 19s, `cargo build` rc 0 in 11m 49s, `nix` toolchain;
+  + *done* — boot with `sqlite::memory:`, zero external services, `/health` 200, `/ready` 200 in under a second;
+  + one authenticated ingest, then one query and one rendered node.
 
   None of these is a feature. All three are *proof*, and proof is the only thing
   standing between the repository and a person's screen.
@@ -400,9 +404,10 @@
   #set text(size: 7.6pt, fill: slate)
   [*Method note.* Durations are derived from measured cadence, not estimated by
   feel. Cells that could not be measured are written as UNKNOWN rather than
-  guessed. The M0 build proof completed while this document was being typeset
-  (`cargo check -p tracera-server`, 5m 19s, rc 0, 2026-11-28 02:46Z) and the ladder
-  reflects the measured result, not the expectation it replaced.]
+  guessed. The M0 build, boot and refusal probes were run against the real binary while
+  this document was being typeset (2026-11-28 02:46-03:02Z), and the ladder reflects the
+  measured results, not the expectations they replaced. Where a probe *changed* the
+  document — the API gap in M1 — the corrected claim is the one printed.]
 ]
 
 // ---------------------------------------------------------------- 7
@@ -428,7 +433,12 @@
     [access setup], [`gh run list --branch main`], [failure 2026-11-28T02:05Z],
     [open PR character], [`gh pr list --state open`], [7 of 10 newest are CI or dependency hygiene],
     [local toolchain], [`command -v cargo rustc bun docker`], [`cargo` and `rustc` absent; supplied via `nix shell`; `bun` and `docker` present],
-    [build proof], [`nix shell ... --command cargo check -p tracera-server`], [rc 0, 5m 19s, 2026-11-28 02:46Z; no missing system dependency],
+    [build proof], [`nix shell ... --command cargo build -p tracera-server`], [rc 0, 11m 49s; `cargo check` rc 0, 5m 19s],
+    [local boot], [`DATABASE_URL=sqlite::memory: TRACERA_ALLOW_MISSING_FRONTEND=1 TRACERA_BIND_ADDR=127.0.0.1:18080 tracera-server`], [listening in under 1s, SQLite migrations applied, no external service needed],
+    [health and ready], [`curl /health`, `curl /ready`], [200 both, `backend=sqlite`, `frontend=disabled`],
+    [ingress refusal], [`curl -XPOST /api/v1/blast-radius` without token], [403],
+    [surface endpoints], [`grep -n 'route("/api/v1' crates/tracera-server/src/router.rs`], [`blast-radius`, `coverage-matrix`, `impact`, `confidence`, `governance/spec-check`, `ingest/agileplus` all present],
+    [who consumes them], [`grep -rl blast-radius frontend/apps`], [one test file; no production view],
     [pdf toolchain], [`nix shell nixpkgs#typst`], [`typst 0.15.1`],
   )
 
