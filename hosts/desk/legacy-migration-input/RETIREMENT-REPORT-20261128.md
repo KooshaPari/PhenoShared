@@ -523,6 +523,34 @@ Two further observations from the outage:
    it**, and any tool that prefers the tailnet for nixos will report a **healthy host as
    unreachable** — the same error class as note 12, arrived at by a different route.
 
+### Later correction (2026-11-28T10:21Z): the LAN control address itself went stale
+
+At 10:19Z the two paths **swapped**: nixos **tailnet** `100.112.143.99:22` became **OPEN** while
+`10.0.0.6:22` became **TIMEOUT**. Neither is a statement about nixos, and the resolution is that the
+**address moved**:
+
+```
+$ ssh nixos 'ip -o -4 addr show scope global'
+enp10s0    inet 192.168.1.11/24   ... dynamic
+wlp8s0     inet 192.168.1.9/24    ... dynamic
+tailscale0 inet 100.112.143.99/32 ... forever
+```
+
+- nixos is now at **`192.168.1.11`** (wired) and **`192.168.1.9`** (Wi-Fi); both `:22` are **OPEN**.
+- **`10.0.0.6` no longer belongs to nixos.** It timed out because the address is gone, not the host.
+- Desk is **dual-homed**: `10.0.0.50` on *Ethernet 2* and `192.168.1.7` on *Wi-Fi 2*, plus
+  `100.96.135.160` on Tailscale. So two distinct "LAN" paths exist from this host and they can
+  diverge without anything failing.
+
+**The lesson, and it is Method note 4 applied to a control address:** `10.0.0.6` had been carried
+since 03:58Z on the strength of a *single* `tailscale status` line and was never re-verified. **A
+control's own status must be established by an independent instrument**, and an address is a control
+that expires. The independent instrument here was `ip -o -4 addr` **inside** nixos, which turned
+"LAN path broken" into "address changed" — the difference between a fault and a stale assumption.
+
+Practical correction for any reader: reach nixos at **`100.112.143.99`** (tailnet),
+**`192.168.1.11`**, or **`192.168.1.9`**. Do **not** use `10.0.0.6`.
+
 The episode therefore yields the general rule already implied by note 9 but now demonstrated twice:
 **"match=False" and "unreachable" are transport verdicts until a second, differently-routed probe
 confirms otherwise.**
