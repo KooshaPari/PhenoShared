@@ -411,6 +411,36 @@ claims made by other lanes earlier tonight. It carries an obligation: **when the
 the hosts declared unreachable during the outage and record which were fine all along.** Without that
 retest the fleet acquires a false history of failures.
 
+### Instrument classification: `herdr-app` is a transport probe, not a defect list
+
+Its error field tracks transport state and must not be read as a defect list. Classification, from a
+bounded read-only check run by another lane at 2026-11-28T07:51Z:
+
+| Component | Verdict |
+| --- | --- |
+| `layout nixos cannot reach ssh.cmd … no answer within 20 s` | **genuine transport signal.** It is co-extensive with the one path still broken (nixos tailnet TIMEOUT while LAN OPEN), and the companion `layout mac` error **disappeared on recovery**. |
+| `mod ocgo`, `mod appcenter` | **not a defect list.** No corresponding folder exists, no config references them, and they are intermittent. |
+
+The four measured facts behind the mod verdict:
+
+1. `AppData\Roaming\herdr-app\mods\ocgo` — **ABSENT**
+2. `AppData\Roaming\herdr-app\mods\appcenter` — **ABSENT**
+3. `C:\Users\koosh\.config\herdr-app` — **ABSENT**; mod directory count on the live tree is **40**
+4. `Select-String` over `herdr-app\*.json` for `ocgo`/`appcenter` — **no matches**; but
+   `telemetry\today.json` **does mention `ocgo`**
+
+So the names are not sourced from the folders the app appears to check. **No mechanism is claimed**:
+telemetry mentions `ocgo`, but the errors also *vanished* at 02:49Z and 03:36Z and *returned* by
+05:48Z with no telemetry edit in between, so telemetry cannot be sufficient on its own. The current
+record is four facts and an unexplained intermittent trigger, which is deliberately preferred to a
+story that fits only two of them. Hypothesis, untested because it needs an app lifecycle change (a
+write): error presence correlates with an app start or refresh event rather than with steady state.
+
+**Operational consequence:** anyone tuning alerting on that field should **exclude the `mod` errors
+by name**. Including them would generate repeat alerts for a condition with no corresponding folder
+and no confirmed cause, and — per Method note 11 — would be alerting on a verdict label rather than
+on a measurement.
+
 ### RECOVERY AND THE NOTE 9 RETEST — discharged 2026-11-28T07:42Z
 
 The transport recovered. The retest obligation written into Method note 9 is now discharged with a
