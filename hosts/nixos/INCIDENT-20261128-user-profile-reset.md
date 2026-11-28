@@ -126,12 +126,81 @@ lane — explicitly counts `cargo/rustc`, warns "do not reclaim while builds run
 space falling under that load. The build pressure is therefore **not** evidence that the reporter's
 statement is false, and it is not attributed here to the reporting lane.
 
-## UNKNOWN — cannot be settled from this lane
+### 9. The home directory was NOT wiped — it is populated and actively written
 
+This is the finding that changes the severity, and it is the reason the word "damage" should not be
+carried forward unqualified.
+
+```
+ls -la /home/kooshapari   ->  33 top-level entries, total 392
+```
+
+Present and recent: `AGENTS.md` (252,761 B, 05:00), `CodeProjects/` (05:20), `.cargo/` (05:39),
+`.config/` (05:04), `.jcode/` (05:35), `.kcode/` (05:40), `.cache/` (05:03), `builds/` (05:32) plus
+seven `builds-pr*` trees from 04:25 to 04:58, `KCode/`, `Library/`, `herdr-fleet-kit/`.
+
+A wiped or restored-from-scratch home does not look like this. Writes are landing **now**, minutes
+apart, which means the account and its filesystem state are in use while the profile is being rebuilt.
+
+### 10. `.gitconfig` exists but lacks only the credential helper
+
+```
+-rw-r--r-- 160 B  Nov 28 05:16  /home/kooshapari/.gitconfig
+git config --list --show-origin
+  user.name=KooshaPari
+  user.email=kooshapari@users.noreply.github.com
+  safe.directory=*
+  init.defaultbranch=main
+  pull.ff=only
+  merge.ff=false
+```
+
+Six keys present, **`credential.helper` absent**. That single omission fully explains "every push
+hangs on a missing credential helper". It is a **missing key in a 160-byte skeleton**, not a lost
+file, and not a deleted directory.
+
+`~/.config/git/config` does not exist, so `~/.gitconfig` is the only source — consistent with the
+`--show-origin` output above.
+
+**The repair for this symptom is one config key, not a restore from backup.**
+
+### 11. No parallel profile retains the old generations
+
+```
+/nix/var/nix/profiles/per-user/kooshapari/   -> No such file or directory
+~/.local/state/home-manager                  -> No such file or directory
+```
+
+So there is no old-style per-user profile holding the pre-reset generation history, and no
+home-manager state directory either. The generations 1–23 recorded before the reset are **not
+recoverable from another profile path**. Home-manager is not managing this profile, so this is plain
+`nix-env`/`nix profile` territory and the repair is a repopulating install, not a home-manager switch.
+
+### 12. The signature is a fresh bootstrap, not a deletion
+
+Put together, the writes cluster within about three minutes:
+
+| Local (UTC−8) | UTC | Write |
+| --- | --- | --- |
+| 05:15:47 | 13:15:47 | profile generation 1 |
+| 05:16 | 13:16 | `.gitconfig` written, 160 B, minimal |
+| 05:17:14 | 13:17:14 | profile generation 2 (current) |
+
+A fresh minimal `.gitconfig` appearing **between** two freshly created profile generations is the
+shape of a **provisioning/bootstrap run**, not of a deletion: something re-created a skeleton user
+environment. That is also why `git` and `gh` resolve through `~/.nix-profile/bin` while the profile
+is thin, and why the credential helper is missing — a bootstrap that never configured it.
+
+This remains an inference about *shape*. It does not name the actor, and it is labelled as an
+inference rather than a proven fact.
+
+## UNKNOWN — cannot be settled from this lane
 1. **Who or what recreated the user profile.** The user journal has **no entries** for the window
    (`journalctl --user --since '2026-11-28 12:20:00'` → `-- No entries --`), so persistent user
-   journaling is not capturing it. Attribution would need the system journal or `nix-daemon` logs,
-   which require root. Not attempted: elevation is an operator action here.
+   journaling is not capturing it. The system journal is not readable by this account either:
+   `id` returns `groups=users,wheel,networkmanager,input,podman,uinput` — **no `systemd-journal`
+   group**. So attribution needs `sudo`, and elevation is declined here rather than unavailable by
+   accident. This is a bounded negative: the evidence exists and this lane cannot read it.
 2. **Whether generations 1–14/20–23 were deliberately deleted or the profile directory was removed
    and recreated.** The `profiles` dir mtime is 05:18 local (13:18 UTC) and `~/.local/state/nix` is
    05:04 local (13:04 UTC), which brackets the event but does not name the actor.
@@ -171,5 +240,7 @@ that host is actively rebuilding the profile, not merely sitting damaged.
    user journal, which is empty.
 3. Treat the profile as **recreated, not pruned**: the repair is to repopulate the profile, not to
    restore individual generations.
-4. Leave `/nix/store/7096k4aw…-herdr-0.9.5` alone. It is still present, still pinned by nothing after
+4. The push hang is a **one-key fix**, not a restore: add `credential.helper` to the existing
+   `~/.gitconfig`. Everything else in that file is intact.
+5. Leave `/nix/store/7096k4aw…-herdr-0.9.5` alone. It is still present, still pinned by nothing after
    the reset, and still a separate gated decision.
