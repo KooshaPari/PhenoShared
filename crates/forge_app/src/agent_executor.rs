@@ -1,5 +1,4 @@
 use std::sync::Arc;
-use std::time::Duration;
 
 use anyhow::Context;
 use convert_case::{Case, Casing};
@@ -21,20 +20,6 @@ pub(crate) fn surface_error(error: anyhow::Error) -> anyhow::Error {
         )))
     } else {
         error
-    }
-}
-
-pub(crate) fn empty_output_error(
-    last_retry: Option<(&forge_domain::Cause, Duration)>,
-) -> anyhow::Result<ToolOutput> {
-    match last_retry {
-        Some((cause, duration)) => Err(anyhow::Error::new(forge_domain::Error::Retryable(
-            anyhow::anyhow!(
-                "Task provider retries exhausted with no output after {duration:?}: {}",
-                cause.as_str()
-            ),
-        ))),
-        None => Err(Error::EmptyToolResponse.into()),
     }
 }
 
@@ -133,11 +118,11 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
 /// Consumes a nested agent's response stream and produces the tool output that
 /// is returned to the calling model.
 ///
-/// Retry events are forwarded to the caller's UI and remembered, so that a
-/// completion that produced no output is reported as an actionable retryable
-/// error carrying the cause and duration rather than an opaque empty response.
-/// A stream error is classified with [`surface_error`] so retryable provider
-/// failures stay retryable instead of being flattened.
+/// Retry events are forwarded to the caller's UI. A stream error is classified
+/// with [`surface_error`] so retryable provider failures stay retryable instead
+/// of being flattened. An empty successful completion is reported as an opaque
+/// empty response, since a transient retry that later succeeded must not be
+/// misclassified as retry exhaustion.
 pub(crate) async fn collect_agent_output(
     ctx: &ToolCallContext,
     agent_id: &AgentId,
@@ -146,7 +131,6 @@ pub(crate) async fn collect_agent_output(
     response_stream: &mut (impl futures::Stream<Item = anyhow::Result<ChatResponse>> + Unpin),
 ) -> anyhow::Result<ToolOutput> {
     let mut output = String::new();
-    let mut last_retry = None;
     while let Some(message) = response_stream.next().await {
         let message = message.map_err(surface_error)?;
         if matches!(
@@ -171,8 +155,7 @@ pub(crate) async fn collect_agent_output(
             ChatResponse::TaskComplete => {}
             ChatResponse::ToolCallStart { .. } => ctx.send(message).await?,
             ChatResponse::ToolCallEnd(_) => ctx.send(message).await?,
-            ChatResponse::RetryAttempt { ref cause, duration } => {
-                last_retry = Some((cause.clone(), duration));
+            ChatResponse::RetryAttempt { .. } => {
                 ctx.send(message).await?;
             }
             ChatResponse::Interrupt { reason } => {
@@ -196,21 +179,17 @@ pub(crate) async fn collect_agent_output(
                 .append(Element::new("output").text(output)),
         ))
     } else {
-        empty_output_error(
-            last_retry
-                .as_ref()
-                .map(|(cause, duration)| (cause, *duration)),
-        )
+        Err(Error::EmptyToolResponse.into())
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use std::time::Duration;
+    use pretty_assertions::assert_eq;
 
-    use forge_domain::{Cause, ChatResponse, Error as DomainError};
+    use forge_domain::Error as DomainError;
 
-    use super::{empty_output_error, surface_error};
+    use super::surface_error;
 
     fn assert_retryable(error: &anyhow::Error) {
         assert!(matches!(
@@ -235,44 +214,5 @@ mod tests {
 
         assert_eq!(error.to_string(), "socket closed");
         assert!(error.downcast_ref::<DomainError>().is_none());
-    }
-
-    #[test]
-    fn empty_output_after_retry_is_retryable() {
-        let cause = Cause::from(&anyhow::anyhow!("503 unavailable"));
-        let error = empty_output_error(Some((&cause, Duration::from_secs(2)))).unwrap_err();
-        let message = error.to_string();
-
-        assert!(message.contains("Task provider retries exhausted with no output"));
-        assert!(message.contains("503 unavailable"));
-        assert!(message.contains("2s"));
-        assert_retryable(&error);
-    }
-
-    #[test]
-    fn empty_output_without_retry_is_empty_tool_response() {
-        let error = empty_output_error(None).unwrap_err();
-
-        assert!(
-            error
-                .downcast_ref::<super::Error>()
-                .is_some_and(|error| { matches!(error, super::Error::EmptyToolResponse) })
-        );
-    }
-
-    #[test]
-    fn retry_metadata_survives_to_empty_output() {
-        let cause = Cause::from(&anyhow::anyhow!("rate limited"));
-        let retry = ChatResponse::RetryAttempt { cause, duration: Duration::from_secs(1) };
-        let mut last_retry = None;
-        if let ChatResponse::RetryAttempt { cause, duration } = retry {
-            last_retry = Some((cause, duration));
-        }
-        let retry = last_retry
-            .as_ref()
-            .map(|(cause, duration)| (cause, *duration));
-        let error = empty_output_error(retry).unwrap_err();
-
-        assert_retryable(&error);
     }
 }
