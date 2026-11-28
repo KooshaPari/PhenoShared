@@ -1,0 +1,99 @@
+<#
+  audit-index.ps1 — verify that INDEX.md's published hashes match the repository
+
+  WHY THIS EXISTS
+  ===============
+  INDEX.md tells a reader to verify files by fetching a blob from GitHub by hash. That is only useful
+  if the hashes IN the index are correct. An index with a wrong hash is worse than no index: it looks
+  authoritative and sends a reader to the wrong object — a confident false positive, which is the exact
+  defect class this programme catalogued.
+
+  So the index is audited rather than trusted.
+
+  WHAT IT CHECKS
+  ==============
+  1. Every `| \`path\` | \`shorthash\` |` row in INDEX.md:
+       - the path is tracked in the repo at HEAD;
+       - the short hash is a prefix of the actual blob hash at HEAD.
+  2. Every decision heading A–E is present (so a decision cannot be silently dropped from the index).
+  3. Every reading-order target resolves on disk.
+
+  EXIT CODES: 0 clean, 1 any mismatch / untracked path / missing decision / missing target.
+
+  USAGE
+  =====
+    pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1
+    pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1 -RepoRoot C:\path\to\repo
+#>
+
+[CmdletBinding()]
+param(
+  [string] $RepoRoot = (Split-Path -Parent (Split-Path -Parent $PSCommandPath))
+)
+
+$ErrorActionPreference = 'Stop'
+
+if (-not (Test-Path -LiteralPath $RepoRoot)) { Write-Output ('REPO_ROOT_MISSING: ' + $RepoRoot); exit 1 }
+Set-Location $RepoRoot
+
+$indexPath = Join-Path $RepoRoot 'INDEX.md'
+if (-not (Test-Path -LiteralPath $indexPath)) { Write-Output 'INDEX_MISSING'; exit 1 }
+
+$fail = 0
+
+# --- truth: every tracked file -> full blob hash at HEAD ---
+$truth = @{}
+foreach ($line in (& git ls-tree -r --format='%(objectname) %(path)' HEAD)) {
+  $parts = $line -split ' ', 2
+  if ($parts.Count -eq 2) { $truth[$parts[1]] = $parts[0] }
+}
+Write-Output ("tracked_files=" + $truth.Count)
+
+# --- check 1: hash rows ---
+$rows = 0; $ok = 0
+$bad = New-Object System.Collections.Generic.List[string]
+$missing = New-Object System.Collections.Generic.List[string]
+
+foreach ($line in [IO.File]::ReadAllLines($indexPath)) {
+  $m = [regex]::Match($line, '^\|\s*`([^`]+)`\s*\|\s*`([0-9a-f]{8})`\s*\|')
+  if (-not $m.Success) { continue }
+  $rows++
+  $path  = $m.Groups[1].Value.Trim()
+  $short = $m.Groups[2].Value.Trim()
+
+  if (-not $truth.ContainsKey($path)) { $missing.Add($path); $fail = 1; continue }
+
+  $full = $truth[$path]
+  if ($full.StartsWith($short)) { $ok++ }
+  else {
+    $fail = 1
+    $bad.Add($path + '  index=' + $short + '  actual=' + $full.Substring(0,8) + '  full=' + $full)
+  }
+}
+
+Write-Output ("index_table_rows=" + $rows)
+Write-Output ("hash_matches=" + $ok)
+Write-Output ("hash_MISMATCH=" + $bad.Count)
+Write-Output ("path_NOT_IN_REPO=" + $missing.Count)
+foreach ($b in $bad)     { Write-Output ('  MISMATCH ' + $b) }
+foreach ($p in $missing) { Write-Output ('  NOT_TRACKED ' + $p) }
+
+# --- check 2: decision headings ---
+$txt = [IO.File]::ReadAllText($indexPath)
+foreach ($d in @('A','B','C','D','E')) {
+  $present = $txt -match ('### ' + $d + '\.')
+  Write-Output ("decision_" + $d + "_present=" + $present)
+  if (-not $present) { $fail = 1 }
+}
+
+# --- check 3: reading-order targets resolve ---
+Write-Output '--- reading-order targets ---'
+foreach ($m in [regex]::Matches($txt, '\|\s*\d+\s*\|\s*`([^`]+)`\s*\|')) {
+  $p = $m.Groups[1].Value.Trim()
+  $exists = Test-Path -LiteralPath (Join-Path $RepoRoot $p)
+  Write-Output ('  exists=' + $exists + '  ' + $p)
+  if (-not $exists) { $fail = 1 }
+}
+
+Write-Output ('RESULT=' + $(if ($fail -eq 0) { 'CLEAN' } else { 'FAILED' }))
+exit $fail

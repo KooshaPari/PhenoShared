@@ -1,5 +1,33 @@
 # `scripts/` — host-clock instruments
 
+## `audit-index.ps1`
+
+`INDEX.md` tells a reader to verify files by **fetching a blob from GitHub by hash**. That only works
+if the hashes *in the index* are right — and an index with a wrong hash is worse than no index, because
+it looks authoritative and sends a reader to the wrong object. That is a confident false positive, the
+exact defect class this programme catalogued.
+
+So the index is **audited rather than trusted**.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\audit-index.ps1
+```
+
+Checks three things and exits non-zero on any failure:
+
+1. every `| path | hash |` row in `INDEX.md` — the path is tracked at HEAD, and the short hash is a
+   prefix of the actual blob hash;
+2. every decision heading **A–E** is present, so a decision cannot be silently dropped;
+3. every reading-order target resolves on disk.
+
+Last run: **12/12 hashes matched, 0 mismatches, 0 untracked paths, all 5 decisions present,
+all 7 reading-order targets present → `RESULT=CLEAN`.**
+
+This is the repo's one self-check that does not need CI, which matters because CI has never been able
+to run here (see `INDEX.md` decision C).
+
+---
+
 ## `disk-sampler.ps1`
 
 The disk threshold question in this programme could not be answered because **the sampler did not
