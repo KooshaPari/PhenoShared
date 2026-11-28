@@ -24,6 +24,12 @@ const USER_PROMPT: &str = r#"
 pub struct TestContext {
     pub mock_tool_call_responses: Vec<(ToolCallFull, ToolResult)>,
     pub mock_assistant_responses: Vec<ChatCompletionMessage>,
+    /// Inject provider-level chat errors for scripted failure scenarios.
+    ///
+    /// Each entry is consumed by `Runner::chat_agent` (in FIFO order) BEFORE
+    /// any scripted assistant message, so a test can script a provider that
+    /// fails (e.g. with a retryable HTTP 429) on its first attempt(s).
+    pub mock_chat_error_messages: Vec<String>,
     pub mock_shell_outputs: Vec<ShellOutput>,
     pub templates: HashMap<String, String>,
     pub files: Vec<File>,
@@ -52,6 +58,7 @@ impl Default for TestContext {
             output: TestOutput::default(),
             current_time: Local::now(),
             mock_assistant_responses: Default::default(),
+            mock_chat_error_messages: Default::default(),
             mock_tool_call_responses: Default::default(),
             mock_shell_outputs: Default::default(),
             templates: Default::default(),

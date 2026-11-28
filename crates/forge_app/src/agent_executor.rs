@@ -14,7 +14,7 @@ use tokio::sync::RwLock;
 use crate::error::Error;
 use crate::{AgentRegistry, ConversationService, EnvironmentInfra, Services};
 
-fn surface_error(error: anyhow::Error) -> anyhow::Error {
+pub(crate) fn surface_error(error: anyhow::Error) -> anyhow::Error {
     if crate::retry::should_retry(&error) {
         anyhow::Error::new(forge_domain::Error::Retryable(anyhow::anyhow!(
             "Task provider retries exhausted: {error}"
@@ -24,7 +24,7 @@ fn surface_error(error: anyhow::Error) -> anyhow::Error {
     }
 }
 
-fn empty_output_error(
+pub(crate) fn empty_output_error(
     last_retry: Option<(&forge_domain::Cause, Duration)>,
 ) -> anyhow::Result<ToolOutput> {
     match last_retry {
@@ -118,39 +118,64 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
             )
             .await?;
 
-        // Collect responses from the agent
-        let mut output = String::new();
-        let mut last_retry = None;
-        while let Some(message) = response_stream.next().await {
-            let message = message.map_err(surface_error)?;
-            if matches!(
-                &message,
-                ChatResponse::ToolCallStart { .. } | ChatResponse::ToolCallEnd(_)
-            ) {
-                output.clear();
-            }
-            match message {
-                ChatResponse::TaskMessage { ref content } => match content {
-                    ChatResponseContent::ToolInput(_) => ctx.send(message).await?,
-                    ChatResponseContent::ToolOutput(_) => {}
-                    ChatResponseContent::Markdown { text, partial } => {
-                        if *partial {
-                            output.push_str(text);
-                        } else {
-                            output = text.to_string();
-                        }
+        // Collect responses from the agent, classifying nested provider
+        // failures as actionable retry metadata instead of an opaque message.
+        collect_agent_output(ctx, &agent_id, &task, conversation.id, &mut response_stream).await
+    }
+
+    pub async fn contains_tool(&self, tool_name: &ToolName) -> anyhow::Result<bool> {
+        let agent_tools = self.agent_definitions().await?;
+        Ok(agent_tools.iter().any(|tool| tool.name == *tool_name))
+    }
+}
+
+/// Consumes a nested agent's response stream and produces the tool output that
+/// is returned to the calling model.
+///
+/// Retry events are forwarded to the caller's UI and remembered, so that a
+/// completion that produced no output is reported as an actionable retryable
+/// error carrying the cause and duration rather than an opaque empty response.
+/// A stream error is classified with [`surface_error`] so retryable provider
+/// failures stay retryable instead of being flattened.
+pub(crate) async fn collect_agent_output(
+    ctx: &ToolCallContext,
+    agent_id: &AgentId,
+    task: &str,
+    conversation_id: ConversationId,
+    response_stream: &mut (impl futures::Stream<Item = anyhow::Result<ChatResponse>> + Unpin),
+) -> anyhow::Result<ToolOutput> {
+    let mut output = String::new();
+    let mut last_retry = None;
+    while let Some(message) = response_stream.next().await {
+        let message = message.map_err(surface_error)?;
+        if matches!(
+            &message,
+            ChatResponse::ToolCallStart { .. } | ChatResponse::ToolCallEnd(_)
+        ) {
+            output.clear();
+        }
+        match message {
+            ChatResponse::TaskMessage { ref content } => match content {
+                ChatResponseContent::ToolInput(_) => ctx.send(message).await?,
+                ChatResponseContent::ToolOutput(_) => {}
+                ChatResponseContent::Markdown { text, partial } => {
+                    if *partial {
+                        output.push_str(text);
+                    } else {
+                        output = text.to_string();
                     }
-                },
-                ChatResponse::TaskReasoning { .. } => {}
-                ChatResponse::TaskComplete => {}
-                ChatResponse::ToolCallStart { .. } => ctx.send(message).await?,
-                ChatResponse::ToolCallEnd(_) => ctx.send(message).await?,
-                ChatResponse::RetryAttempt { ref cause, duration } => {
-                    last_retry = Some((cause.clone(), duration));
-                    ctx.send(message).await?;
                 }
-                ChatResponse::Interrupt { reason } => {
-                    return Err(Error::AgentToolInterrupted(reason))
+            },
+            ChatResponse::TaskReasoning { .. } => {}
+            ChatResponse::TaskComplete => {}
+            ChatResponse::ToolCallStart { .. } => ctx.send(message).await?,
+            ChatResponse::ToolCallEnd(_) => ctx.send(message).await?,
+            ChatResponse::RetryAttempt { ref cause, duration } => {
+                last_retry = Some((cause.clone(), duration));
+                ctx.send(message).await?;
+            }
+            ChatResponse::Interrupt { reason } => {
+                return Err(Error::AgentToolInterrupted(reason))
                         .context(format!(
                             "Tool call to '{}' failed.\n\
                              Note: This is an AGENTIC tool (powered by an LLM), not a traditional function.\n\
@@ -158,29 +183,23 @@ impl<S: Services + EnvironmentInfra<Config = forge_config::ForgeConfig>> AgentEx
                              This is typically caused by model limitations, prompt issues, or reaching safety limits.",
                             agent_id.as_str()
                         ));
-                }
             }
         }
-        if !output.is_empty() {
-            // Create tool output
-            Ok(ToolOutput::ai(
-                conversation.id,
-                Element::new("task_completed")
-                    .attr("task", &task)
-                    .append(Element::new("output").text(output)),
-            ))
-        } else {
-            empty_output_error(
-                last_retry
-                    .as_ref()
-                    .map(|(cause, duration)| (cause, *duration)),
-            )
-        }
     }
-
-    pub async fn contains_tool(&self, tool_name: &ToolName) -> anyhow::Result<bool> {
-        let agent_tools = self.agent_definitions().await?;
-        Ok(agent_tools.iter().any(|tool| tool.name == *tool_name))
+    if !output.is_empty() {
+        // Create tool output
+        Ok(ToolOutput::ai(
+            conversation_id,
+            Element::new("task_completed")
+                .attr("task", task)
+                .append(Element::new("output").text(output)),
+        ))
+    } else {
+        empty_output_error(
+            last_retry
+                .as_ref()
+                .map(|(cause, duration)| (cause, *duration)),
+        )
     }
 }
 
