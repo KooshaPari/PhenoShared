@@ -143,3 +143,58 @@ The approval is no longer "delete a store path". It is **"remove 5 user profile 
 known **31M** outcome and no root requirement. That is a materially better-informed decision than either
 the census or my first pre-state provided.
 
+---
+
+## Addendum 2026-11-28T12:11Z — the exact procedure, and it is SAFE for the live environment
+
+Second read-only probe, to verify the mechanism I had asserted loosely. It confirms `nix-env`, rules out
+home-manager, and shows the change does not touch the running system.
+
+### Mechanism: classic `nix-env` generations — NOT home-manager
+
+| Check | Result |
+| --- | --- |
+| `nix-env --list-generations -p ~/.local/state/nix/profiles/profile` | lists **generations 1–23**, generation **23 current** (exit 0) |
+| `command -v home-manager` | **not found** (exit 1) |
+| `~/.local/state/home-manager` | ABSENT |
+| `~/.local/state/nix/profiles/home-manager*` | ABSENT |
+| `/nix/var/nix/profiles/per-user/kooshapari/` | empty/absent |
+
+So these are plain `nix-env` profile generations. `nix-env --delete-generations` **is** the right tool;
+my earlier phrasing was correct in mechanism but the earlier addendum's "remove 5 profile generations"
+was vaguer than it needed to be.
+
+### The live environment does NOT depend on it
+
+| Check | Result |
+| --- | --- |
+| `nix-env -q` (current profile) | **1** package, and **no herdr** in it |
+| `~/.local/state/nix/profiles/profile/bin` for herdr | **no herdr** |
+
+So `herdr-0.9.5` entered the profile at generation 15 (2026-11-20) and **left it well before the current
+generation 23** (2026-11-27). Only the historical generations still pin it. **Removing them cannot
+affect the running system**, because the current profile never references the package.
+
+### The exact command, and why not `old`
+
+```
+nix-env --delete-generations -p /home/kooshapari/.local/state/nix/profiles/profile 15 16 17 18 19
+nix-collect-garbage
+```
+
+- Target generations **15–19 explicitly**, because `nix-store -q --roots` listed **exactly those five**
+  and no others. Generations 1–14 and 20–22 are also live roots but do **not** reference
+  `herdr-0.9.5`, so they need no change.
+- **`--delete-generations old` would be over-broad**: it drops all 22 non-current generations, far
+  beyond the 5 that matter. Targeted is correct.
+- No root required: the profiles are under `/home/kooshapari/`.
+- `nix-store --delete --ignore-liveness` remains **not recommended**.
+
+### Net effect
+
+The operator decision is now a **two-command, no-root, live-environment-safe** action with a 31M outcome,
+and the blast radius is pinned to five named generation numbers that were verified as the only roots.
+That is the smallest correct action, and it is materially different from both the census ("5 GC roots",
+vague) and my first pre-state ("none found", wrong).
+
+
