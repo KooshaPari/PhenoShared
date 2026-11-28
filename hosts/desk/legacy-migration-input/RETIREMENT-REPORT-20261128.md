@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (four failures worth recording)
+## Method notes (seven failure modes worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -37,6 +37,20 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 5. **A check that cannot run is not a passing check.** See the four CI states below: exists,
    triggered, not evaluated, passed. A green tick elsewhere plus a queued job reads as protection to
    anyone who does not open it.
+
+6. **A scheduler failure and a check failure produce the same colour.** A red X is read as "the
+   check found a problem"; here it meant the job never started, because the account was blocked on
+   billing. Only the annotation and the absence of step-level logs separate the two. The same shape
+   covers a workflow that exists and never ran, and a configuration failure before the first step:
+   in all three cases the UI reports an outcome the system never reached. **Never report a colour;
+   report the annotation.**
+
+7. **A single delta between two samples is not a rate.** A free-space figure was reported as
+   "falling ~2.8 GiB per 17 min" on the strength of one negative pair; the next reading moved
+   +12.0 GiB the other way. The readings are in `DISK-READINGS.txt` with instrument and timestamp
+   per row, and the "falling" claim is retracted there. Two lanes holding two numbers under one
+   method is a document fault, to be resolved by stating the method, not by preferring the later
+   number.
 
 ---
 

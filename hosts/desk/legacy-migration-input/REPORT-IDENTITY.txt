@@ -8,6 +8,11 @@ committed blob does not.
 
 ## hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md
 
+**Generation: 3** (current pin). Superseded pins are kept in the appendix below rather than
+replaced, so a reader quoting an older blob can map their quote to "superseded at generation N"
+rather than finding the file simply no longer contains it. A rolling pin with no history becomes a
+moving target.
+
 | Property | Value |
 | --- | --- |
 | Commit | `8b784c633678b8eb8e50ed3a3cbd320f3f6a66ba` |
@@ -18,13 +23,16 @@ committed blob does not.
 | Lines (including final unterminated line) | 389 |
 | Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
 
-### Correction history (both retracted inside the same tick)
+### Generation appendix (all report generations, never deleted)
 
-| Commit | Blob SHA-1 | What changed |
-| --- | --- | --- |
-| `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | Addendum published claiming the TaskCache method was INVALIDATED. That claim was wrong; the positive control used (`TraceraAgentsSnap`) was not a live task. |
-| `c255110` | `02054676b850ae4794b10024870505003185220d` | Replaced with the corrected finding: the method is VALID, 10/10 agreement with `schtasks`, when the control is a genuinely live task. Also corrected the stale "five live-task XMLs" premise and recorded the 52-byte exports as target-absent, not collector-failure. |
-| `8b784c6` | `c90a71c5258b5ab335c24f31e4031072ed10c942` | Added the control-provenance method rule ("who verifies the control"), the fourth CI state NOT EVALUATED, U8 (three of the five "live" XMLs were already absent), and a re-runnable negative-control fixture. |
+| Gen | Commit | Blob SHA-1 | Lines | SHA-256 | Status |
+| --- | --- | --- | --- | --- | --- |
+| G1 | `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | 308 | (not measured) | **SUPERSEDED** — wrongly claimed the TaskCache method was invalidated |
+| G2 | `c255110` | `02054676b850ae4794b10024870505003185220d` | 368 | `a80ab3bac041b499280d844dbaef7f321d68ae77f028cfd30193f788c7da12ee` | **SUPERSEDED** — corrected the method, added the stale-premise finding |
+| G3 | `8b784c6` | `c90a71c5258b5ab335c24f31e4031072ed10c942` | 388 | `d1e9a94df3589074517d5fab8cd2556bb2db2e9f832b50cc4a92f61f2abb9711` | **CURRENT** |
+
+Commit `b6c9ef7` re-pinned identity and commit `cca8cf0` added the billing finding; neither changed
+the report blob, so neither advances the report generation.
 
 Both blob hashes are recorded deliberately. **Quotes of `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535`
 and of `02054676b850ae4794b10024870505003185220d` are both superseded text.** The current report is
