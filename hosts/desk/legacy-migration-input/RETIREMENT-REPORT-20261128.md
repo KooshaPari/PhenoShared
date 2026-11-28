@@ -105,6 +105,17 @@ compute anything from the number.**
    read as a general cost. The bare figure is what travelled between lanes and became a false
    conclusion in two documents.
 
+13. **A negative about a remote endpoint is a claim about YOUR PATH until a control proves
+   otherwise.** The rule has three parts, and they apply to hosts, DNS, git remotes and APIs alike:
+   **name the endpoint; name the path you used; name a control endpoint on a different path that
+   answered.** Without the third part the verdict is "I could not reach it", not "it is down".
+   This is the generalisation of note 9, and it was demonstrated: `10.0.0.6` stayed OPEN on the LAN
+   while `github.com` would not resolve, which is the only measurement that could yield the correct
+   diagnosis — **LAN up, WAN and tailnet down**. Neither single observation could have produced it.
+   Two consequences worth carrying: a fleet count taken over a broken path **undercounts** the hosts
+   behind it, and any tool that prefers the tailnet for a host whose LAN path is healthy will report
+   a live host as unreachable — the same error class as note 12, arrived at by a different route.
+
 ### Instrument defects and their remedies (all four hit this session)
 
 | Defect | Symptom | Remedy |
@@ -423,6 +434,13 @@ Boot time `2026-11-19T23:11:59`, uptime **8 days**. The outage window was roughl
 that span, so **the Mac did not reboot and did not go down**. Every "Mac unreachable" verdict during
 the outage was a statement about this host's transport, exactly as note 9 required us to suspect.
 
+**This is a RETEST, not a fresh measurement, and the distinction is deliberate.** Between roughly
+**04:15Z and 07:45Z** this host could not resolve `github.com`, so every repo-parity or "remotes
+equal" statement made in that window inherits that doubt — including any made by another lane. The
+retest at 07:41Z resolved the remote and returned `remote == local == 0bd422e`, which **closes a
+window of doubt** rather than merely reporting a value. A reader who sees only the current equality
+would not know the doubt had ever existed.
+
 Two further observations from the outage:
 
 1. **The failure was wider than Tailscale.** At 04:40Z `git ls-remote` failed with
@@ -432,7 +450,9 @@ Two further observations from the outage:
    **transport failure, not a divergence** — the remote simply could not be read.
 2. **The nixos tailnet address is still TIMEOUT after recovery** while its LAN address is OPEN. So
    that one path has not healed, and it remains a transport fact about this host, not a statement
-   about nixos.
+   about nixos. Two consequences: any fleet count that reaches nixos **over the tailnet undercounts
+   it**, and any tool that prefers the tailnet for nixos will report a **healthy host as
+   unreachable** — the same error class as note 12, arrived at by a different route.
 
 The episode therefore yields the general rule already implied by note 9 but now demonstrated twice:
 **"match=False" and "unreachable" are transport verdicts until a second, differently-routed probe
