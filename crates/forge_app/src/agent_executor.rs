@@ -16,7 +16,7 @@ use crate::{AgentRegistry, ConversationService, EnvironmentInfra, Services};
 pub(crate) fn surface_error(error: anyhow::Error) -> anyhow::Error {
     if crate::retry::should_retry(&error) {
         anyhow::Error::new(forge_domain::Error::Retryable(anyhow::anyhow!(
-            "Task provider retries exhausted: {error}"
+            "Task provider retries exhausted: {error:#}"
         )))
     } else {
         error
@@ -205,6 +205,22 @@ mod tests {
 
         assert!(message.contains("Task provider retries exhausted"));
         assert!(message.contains("429 cooldown"));
+        assert_retryable(&error);
+    }
+
+    #[test]
+    fn retry_exhaustion_message_includes_inner_context() {
+        // A provider stream error carries the HTTP status and response body in an
+        // inner context (see provider/event.rs), so the exhaustion message must
+        // render the whole chain rather than only the outermost context.
+        let inner =
+            anyhow::anyhow!("429 Reason: rate limited").context("Http Status: 429".to_string());
+        let error = surface_error(DomainError::Retryable(inner).into());
+        let message = error.to_string();
+
+        assert!(message.contains("Task provider retries exhausted"));
+        assert!(message.contains("429 Reason: rate limited"));
+        assert!(message.contains("Http Status: 429"));
         assert_retryable(&error);
     }
 
