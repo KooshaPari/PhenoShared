@@ -1,0 +1,230 @@
+# Legacy Herdr Retirement: Evidence Report
+
+**Date:** 2026-11-28 (investigation window 2026-11-25 23:26 through 2026-11-28)
+**Hosts:** KOOSHAPARI-DESK (native Windows), kooshas-laptop (macOS, Darwin 27.3.0 arm64), nixos (Linux 7.3.4 x86_64)
+**Directive:** "kill all legacy herdr or dupl hc" / "uninstall legacy herdr from all devices", issued 2026-11-26T07:26:46.559Z (2026-11-25 23:26:46 -0800)
+**Live successor:** HC (`herdr-core` / `herdr-app`) v0.1.22, plus the `\StartHerdrApp` scheduled task
+
+Every material claim below is labelled **PROVEN**, **HYPOTHESIS**, or **UNKNOWN**.
+Where a claim is a negative, it states the scope searched and the count, and distinguishes
+"searched and absent" from "not searched".
+
+---
+
+## Method notes (two failures worth recording)
+
+1. **A provenance label is not provenance.** A confidence marker travels further than the claim
+   it decorates, because it looks like provenance. One lane's overstatement became two lanes'
+   shared assumption in a single exchange. Two claims in this investigation were retracted for
+   this reason and are recorded below as retractions, not quietly fixed.
+
+2. **Pair every mechanism hypothesis with its discriminating test, in the same breath.** Three
+   mechanism hypotheses were generated from timestamp correlations and all three were refuted by
+   a single cheap measurement each. Had the test been attached to the hypothesis, the hypothesis
+   would never have been published.
+
+3. **This host structurally cannot record certain event classes.** See Evidence Loss below.
+
+---
+
+## PROVEN
+
+### Preservation (durable, verified by re-fetch)
+- The Desk residue tree (161 files, 942,337 bytes) is preserved in `KooshaPari/herdr-fleet`,
+  branch `chore/legacy-preservation-20261126`, commits `51dd829` and `78bb154`.
+- All 161 residue blobs were **re-fetched from GitHub after the live tree was deleted, decoded,
+  and re-hashed successfully**. Manifest: 47,107 bytes, SHA-256
+  `03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a`.
+- Residue deletion was gated: pre-delete check confirmed `files=161 bytes=942337 manifest_match=True`
+  at 2026-11-26T15:52:47.576Z; removal completed 15:52:48.567Z (`exists_after=False`).
+- Current remote tip of `chore/legacy-preservation-20261126` is `92597b2660bfa3c83d1a35253627e26be7b80a50`,
+  which equals local HEAD. No binary payload is tracked: `git ls-files | findstr ".tar.gz .bundle .exe"`
+  returns zero matches.
+- The PhenoRegistry tombstone for the Desk removal is pushed to
+  `chore/tombstone-herdr-legacy-20261127` at `48f92290c8c6637b929979d4db4ba04266ebba91`.
+
+### Removal (proven absent, after the fact)
+- `C:\Users\koosh\.herdr` (8 files, 29,142,134 bytes) — absent.
+- `C:\Users\koosh\AppData\Local\herdr-lifecycle` and its `server-hidden.vbs`
+  (159 bytes, sha256 `2cf126ed9e3573252b38fccf1444403cc873a61c46ad4402f36be6eebfcf7c35`) — absent.
+- `C:\Users\koosh\AppData\Local\Programs\Herdr` — absent.
+- `C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue` — absent.
+- `C:\Users\koosh\AppData\Local\herdr-facade` — absent.
+- The expanded-removal target XMLs `herdr-facade-20261114-0708.xml` (1,355 bytes, sha256
+  `48fef0b19f4cd792527bf54562dce02e9f10dc304b8500812dd853e51ecbae5d`) and
+  `HerdrServerMedium-20261114-0708.xml` — absent from `Agents\migration\task-backups`.
+
+### Legacy install attribution (policy violation, disclosed)
+- The legacy Herdr 0.9.5 install was performed **by the removal lane itself**, agent session
+  `session_parrot_1795701513336_4364c60d6cd58d3e`, at 2026-11-26 00:49:30 local via
+  `herdr-install.ps1 -Channel stable` (target x86_64-pc-windows-msvc). That is **1h23m AFTER**
+  the 2026-11-26T07:26:46.559Z directive that retired legacy Herdr. It was then removed by the
+  same lane in three passes. This is recorded as a lane policy violation, not a sanctioned restore.
+
+### Scheduled tasks (name-level, precise)
+- `HerdrServerMedium` and `herdr-facade` are **ABSENT NOW**: `schtasks /query /tn` exits 1 for both,
+  and neither task file exists under `C:\Windows\System32\Tasks`.
+- **No herdr-named task file exists anywhere** under `C:\Windows\System32\Tasks` (recursive scan,
+  count 0).
+- `herdr-legacy-remove.ps1` (sha256 `bf866f9bc88413ba3a7359d1be7f84584a99952c94064ddcf982994635d4ba82`)
+  line 65 unregisters six exact names, and two of them ARE `HerdrServerMedium` and `herdr-facade`.
+  The script never writes or registers any task. `\StartHerdrApp` was never a target;
+  `StartHerdrApp_LegacyCopy` is a different task.
+- Re-registration of the two legacy definitions remains **PROHIBITED by operator directive**, and
+  the preserved `task-backups/*.xml` files remain importable via `schtasks /create /xml`, so they
+  are contraband. Policy prohibition, not technical impossibility, is the control.
+
+### Archive content gate
+- The Mac archive (44,098,146 bytes, sha256 `a2496f5757ae8c6e67471da78421e554d5984ee2064a5cfd2edcba2269e6a353`)
+  does **NOT** contain `herdr-validator.exe` and does **NOT** contain the privileged C# writer
+  source. Searched all 39,444 tar entries plus byte-level content scan of all 37,546 non-empty
+  regular members: 0 hits for the name, 0 hits at the exact 812,032-byte size, 0 hits at the
+  exact 1,343-byte writer size, 0 `.cs` members, 0 hits for `D:P(A;;GA;;;SY)` or
+  `Write(string path, byte[] bytes)`.
+- **However** the Mac archive contains 8 real binary members totalling 12,713,597 bytes
+  (Mach-O: esbuild, rollup, fsevents.node, etc. inside `node_modules`), and the NixOS archive
+  (11,727,199 bytes, sha256 `2253beeae1690507598a388bfad3b01f361f7baa1f1f8b2c871157ae56a64908`)
+  contains `herdr-annotate.exe` (1,058,288 bytes, real Windows PE) plus one more binary.
+  **Neither archive is text-only policy-compliant as-is**, so neither was committed. The durable
+  record is `legacy/ARCHIVES.md` (6,427,636 bytes of text: full member listings with sizes and
+  hashes) plus each archive's SHA-256.
+
+### `\StartHerdrApp` (the successor surface)
+- Current task file `C:\Windows\System32\Tasks\StartHerdrApp`: 3,752 bytes,
+  sha256 `32736ecb9e6b955354650d6d01380705e4723bffa6e4af69db0be7609af50309`,
+  CREATION_TIME == LAST_WRITE == 2026-11-25T23:34:40.597 local (2026-11-26T07:34:40.597Z).
+  It targets `C:\Users\koosh\AppData\Local\Programs\herdr-app\herdr-app.exe`, LogonTrigger with
+  PT30S delay, `LeastPrivilege`, InteractiveToken. This is the HC app, and it is enabled and
+  functioning.
+- It was **CREATED, not edited**: there is no earlier on-disk version (creation == last write to
+  the microsecond).
+- Writer **class** is determined: `RegistrationInfo` contains only `<Description>` and `<URI>` —
+  **no `<Date>`, no `<Author>`, no `<Source>`**. `schtasks /create /xml` stamps all three;
+  PowerShell `Register-ScheduledTask` does not. So the file was produced by a PowerShell
+  registration call, not by `schtasks`, and not by the C# privileged writer (Task Scheduler COM
+  path, which typically stamps Date/Author).
+- The write occurred **7m54s AFTER** the operator's removal directive.
+
+### Self-update hypothesis: REFUTED
+- `C:\Users\koosh\AppData\Local\Programs\herdr-app\`: 4 files, 0 subdirectories, all created
+  2026-11-24 04:53:26, last written 2026-11-24 04:24-04:25. **Zero** entries matching
+  `.old-|update|lock`. **Zero** entries with create or write time in 2026-11-25T23:20-23:50.
+- `C:\Users\koosh\AppData\Local\Programs\herdr-core\`: the `.update.lock` (0 bytes, 2026-11-22
+  15:09:00) and four `.old-22128-eff6ac...` predecessors live **here, not in herdr-app**. The
+  newest write anywhere in this directory is 2026-11-22 15:09:00. **Zero** entries in the
+  2026-11-25T23:20-23:50 window.
+- No HC process existed at 23:34:40: the earliest current process (herdr-app.exe PID 23960)
+  starts 2026-11-26 20:48:39, more than 21 hours later.
+- Therefore neither the app nor the core rewrote the task at 23:34:40.
+
+### Fleet and HC health
+- HC identity: Desk `e053d16013d3693604448a7e483c9dc6`, Mac `871d34df79104d5d90b43ce96feb6260`,
+  NixOS `81a9243a9f881df5ab846f876c47d771`, all v0.1.22. `hc --version` on Desk returns `hc 0.1.22`.
+  HC binaries and processes were not touched by this work.
+- Fleet count reconciliation (PROVEN): each HC core sees a different peer set, because
+  container-hosted (podman/ssh-attached) peers are visible only from the core that owns that
+  connection. Desk's own `hc ls` reports 35 live; the three real hosts split 18 Desk / 6 Mac /
+  11 NixOS, with 54 total terminals.
+
+### Evidence loss (structural)
+- **Microsoft-Windows-TaskScheduler/Operational is DISABLED and holds zero events ever.**
+- **The Security log is INACCESSIBLE** (unauthorized) from this context.
+- **PowerShell/Operational oldest 4104 is 2026-11-26T08:17:45-08:00**, so the entire
+  2026-11-25T22:00 .. 2026-11-26T02:00 window holds **zero events of any ID**.
+- Consequence: attribution of the 23:38:49 task fire, and of any task registration in that
+  window, is **structurally impossible on this host** — not merely inconclusive. Any future
+  incident in this class will be equally unattributable until TaskScheduler/Operational is
+  enabled and Security log access is granted.
+
+---
+
+## HYPOTHESIS (with discriminating test status)
+
+- **H1.** The 23:34:40 `\StartHerdrApp` registration was performed by an agent lane using
+  PowerShell `Register-ScheduledTask`, in the same window in which a lane instruction
+  (`hc-audit-actor2-out.txt` lines 143/186) coached `Register-ScheduledTask -RunLevel Highest`.
+  Correlation only: that instruction names `HerdrServerMedium`, not `StartHerdrApp`. Discriminating
+  test (search journals for the task Description string) is listed under UNKNOWN U1 because it did
+  not complete.
+- **H2 (low risk).** The four memory files found by `rg -l -F 'legacy herdr' ~/.jcode/memories`
+  are the complete set of legacy-herdr references there. Test incomplete; see U7.
+- **H3.** NixOS GC will not reap the store path because 5 GC roots hold it. The store path exists
+  and is rooted (PROVEN); the GC behaviour is inference.
+
+---
+
+## UNKNOWN (explicit count: 7)
+
+- **U1. Who registered `\StartHerdrApp` at 2026-11-25T23:34:40.597Z.** Writer CLASS is PROVEN
+  (PowerShell `Register-ScheduledTask`, no Date/Author/Source). Writer IDENTITY is unknown. The
+  journal search for the task Description string and for `StartHerdrApp` adjacent to a registration
+  verb did not complete. Event logs are structurally absent (see Evidence Loss). This is a missing-
+  evidence finding, not an inconclusive one.
+- **U2. Whether `HerdrServerMedium` and/or `herdr-facade` were ever registered on Desk before
+  removal.** The removal script was capable of unregistering both (they are in its six-name list),
+  and its `NOT FOUND` wording is exactly what its own line-67 short-circuit prints. The settling
+  artifact — the script's captured step-8 stdout — was searched for in the three scratch archives
+  it wrote (23:29:20, 23:33:31, 23:36:48), which contained 0 matching transcript entries, and in
+  the scratch and Temp log trees. **Searched and absent.** Pre-existence is therefore unrecorded.
+- **U3. Whether any surviving 812,032-byte `herdr-validator.exe` copy exists.**
+  Three scopes searched, all 0 hits: (a) the entire `herdr-fleet` working tree; (b) the entire
+  `C:\Users\koosh\AppData\Local\Temp` tree; (c) `herdr-validator*`-named files under
+  `AppData\Local\Programs`, `Agents`, `CodeProjects`. Other volumes, other user profiles, and
+  unallocated/recycle space were **NOT searched**. So the correct statement is: absent from three
+  named scopes; global absence not established.
+- **U4. The pre-removal baseline of the five unrelated task XMLs** (`JcodeClosureHourly`,
+  `TraceraAgentsSnap`, `W-bridge1`, `W-bridge2`, `imbridge-boot`). PROVEN byte-identical within
+  the removal lane's own before/after capture; whether they match any earlier pre-removal baseline
+  is unrecorded.
+- **U5. The NixOS legacy declaration root cause.** The working 0.9.5 binary in `/nix/store`
+  (`31,268,176` bytes) is held by 5 GC roots
+  (`profile-15..19-link` under `~/.local/state/nix/profiles`). No local directive record was found
+  on NixOS after searching `~ /etc /srv /opt /var/lib` for the verbatim directive with a
+  known-positive-validated grep. The declaration that produced this root was not identified.
+- **U6. The camel lane's `herdr --version` invocation on NixOS.** PROVEN DISCLOSURE: a lane invoked
+  the NixOS legacy store binary with `--version`, conflicting with the never-launch rule. The exact
+  command line, timestamp, output, exit code, and any side effects remain unrecorded.
+- **U7. Whether the exhaustive full-home `herdr.sock` and memory-file sweeps completed.** The Mac
+  `herdr.sock` pass was still walking at census finalization (heavy IO contention); a `grep -rl`
+  over the memory roots was SIGTERM-killed (exit 143, source unknown) and replaced by `rg`, which
+  skips `.gitignore`d/binary files. These are unverified, not falsified.
+
+---
+
+## Residue that remains on disk (NOT runtime retirement failures)
+
+Runtime retirement is complete on all three hosts: no legacy `herdr` binary resolves on any PATH,
+no legacy config dir, no legacy server process, no legacy socket listener, no respawner surface.
+
+- **Desk:** stale 0.9.5 PATH entries (persisted and live-process PATH); legacy `herdr.exe`
+  preserved in scratch/E: copies; the archived residue tree; duplicate copies of the legacy archive.
+- **Mac:** dangling Homebrew symlink `/opt/homebrew/bin/herdr -> /Users/kooshapari/.local/bin/herdr`
+  (target deleted, `command -v herdr` exits 1), plus an HC-era plugin dir and a stale HC socket.
+- **NixOS:** a WORKING, GC-rooted herdr 0.9.5 binary in `/nix/store`, 17 dead `herdr.sock` files,
+  and 2 empty fixture dirs under `/tmp`.
+
+These were inventoried. No relocation and no cross-host deletion was performed beyond the
+approved Desk artifacts.
+
+---
+
+## Corrections to earlier claims (retractions)
+
+- **RETRACTED:** "the removal script rewrote `\StartHerdrApp` at 23:34:40." The script never
+  writes or registers tasks. Refuted.
+- **RETRACTED:** "the legacy task definitions were never registered on this host." Line 65 of the
+  removal script DOES list `HerdrServerMedium` and `herdr-facade`. Pre-existence is UNKNOWN (U2),
+  not disproven.
+- **RETRACTED:** the "Mac-only archive" claim. Exact-size 44,098,146-byte copies exist on Desk at
+  C: scratch and E:, hash-identical to the Mac copy. The archive is triplicated.
+- **SUPERSEDED:** the self-update explanation for the 23:34:40 write. Refuted by directory
+  enumeration (see PROVEN).
+
+---
+
+## Disk placement
+
+- C: free at final check: **494,926,233,600 bytes** (~460.8 GiB), below the 500,000,000,000-byte
+  threshold. E: free: 3,107,887,206,400 bytes.
+- Per policy, new bulky work belongs on E: and relocation should be initiated. No relocation was
+  performed in this task; a relocation plan requires explicit authorization and a contention window.
