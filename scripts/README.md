@@ -1,5 +1,37 @@
 # `scripts/` — host-clock instruments
 
+## `heartbeat-tick.ps1`
+
+The lane's combined read-only probe: repo local-vs-remote, tracked binaries, working-tree status,
+the four scheduled tasks, HC core status, disk, network, and CI.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\heartbeat-tick.ps1
+```
+
+**This script used to live only in `E:\koosh\Agents\scratch\...`.** Scratch is volatile by standing
+policy. A scheduled task pointing into scratch does not fail loudly when scratch is cleared: the
+tick series simply stops, which is indistinguishable from a quiet period. It now lives in the storage
+of record, and its `RepoRoot` is derived from `$PSCommandPath` so it is location-independent.
+
+Three deliberate differences from the scratch original:
+
+1. **Missing instruments are loud.** Each external binary (`git`, `gh`, `hc.exe`, `tailscale.exe`) is
+   resolved and reported; a missing one prints `INSTRUMENT_MISSING` and its section prints `VOID`.
+   The original printed nothing, and nothing reads as quiet.
+2. **CI prints the discriminator, not the status word.** A run can sit `status=queued` forever with
+   `runner_id=0` and `steps=0`. The script prints `VERDICT=NEVER_ASSIGNED_ZERO_WORK` for that state
+   and states the rule: any verdict other than `STEPS_EXECUTED` means the CI colour is **VOID**.
+3. **The frozen tell is measured at run level.** `frozen_updated_eq_created` compares
+   `run.updated_at` to `run.created_at`. An earlier draft compared job `updated_at` to `started_at`,
+   which differ by a legitimate second and reported `False` for a genuinely frozen run — a wrong
+   field that would have contradicted the very finding it was built to carry.
+
+**Exit code is 0 even when it reports a problem.** It is a probe, not a gate. Read the printed
+fields, never the exit code.
+
+---
+
 ## `audit-index.ps1`
 
 `INDEX.md` tells a reader to verify files by **fetching a blob from GitHub by hash**. That only works
