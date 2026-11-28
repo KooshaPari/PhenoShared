@@ -11,7 +11,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## Method notes (two failures worth recording)
+## Method notes (four failures worth recording)
 
 1. **A provenance label is not provenance.** A confidence marker travels further than the claim
    it decorates, because it looks like provenance. One lane's overstatement became two lanes'
@@ -24,6 +24,19 @@ Where a claim is a negative, it states the scope searched and the count, and dis
    would never have been published.
 
 3. **This host structurally cannot record certain event classes.** See Evidence Loss below.
+
+4. **A control's own status must be established by an independent instrument.** A control asserted
+   from recollection is a control with no provenance. This one cost a real finding: a working
+   registry probe was reported as blind because the task chosen as the "known-live positive"
+   (`TraceraAgentsSnap`) had been asserted from memory rather than measured. `schtasks /query /tn`
+   settled it in one command and flipped the conclusion. The rule is therefore two-part: it is not
+   enough that a control exist; the control must be verified live by a *different* instrument before
+   it is trusted. Ask **who verifies the control**. A wrong control is worse than a missing one,
+   because it discredits a good instrument and closes an avenue that was actually open.
+
+5. **A check that cannot run is not a passing check.** See the four CI states below: exists,
+   triggered, not evaluated, passed. A green tick elsewhere plus a queued job reads as protection to
+   anyone who does not open it.
 
 ---
 
@@ -153,7 +166,7 @@ Where a claim is a negative, it states the scope searched and the count, and dis
 
 ---
 
-## UNKNOWN (explicit count: 7)
+## UNKNOWN (explicit count: 8)
 
 - **U1. Who registered `\StartHerdrApp` at 2026-11-25T23:34:40.597Z.** Writer CLASS is PROVEN
   (PowerShell `Register-ScheduledTask`, no Date/Author/Source). Writer IDENTITY is unknown. The
@@ -188,6 +201,13 @@ Where a claim is a negative, it states the scope searched and the count, and dis
   `herdr.sock` pass was still walking at census finalization (heavy IO contention); a `grep -rl`
   over the memory roots was SIGTERM-killed (exit 143, source unknown) and replaced by `rg`, which
   skips `.gitignore`d/binary files. These are unverified, not falsified.
+- **U8. When, and by what, `TraceraAgentsSnap`, `W-bridge1` and `W-bridge2` were removed from Desk.**
+  PROVEN absent by **2026-11-26T08:55 local (-0800)**, because their "live" exports from that moment
+  contain the literal text `ERROR: The system cannot find the file specified.` (52 bytes, hex
+  `45 52 52 4F 52 3A 20 … 2E 0D 0D 0A`) rather than task XML. Their preserved XMLs are 2026-11-14
+  07:08 historical captures. No earlier state of these three tasks is recorded anywhere searched, so
+  the removal time and actor are unrecorded. Note this also means the preservation brief's premise
+  — "five unrelated live-task XMLs" — was wrong at the time it was written; only two are live.
 
 ---
 

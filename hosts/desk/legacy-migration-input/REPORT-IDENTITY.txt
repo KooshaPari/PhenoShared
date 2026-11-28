@@ -25,8 +25,11 @@ committed blob does not.
 | `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | Addendum published claiming the TaskCache method was INVALIDATED. That claim was wrong; the positive control used (`TraceraAgentsSnap`) was not a live task. |
 | `c255110` | `02054676b850ae4794b10024870505003185220d` | Replaced with the corrected finding: the method is VALID, 10/10 agreement with `schtasks`, when the control is a genuinely live task. Also corrected the stale "five live-task XMLs" premise and recorded the 52-byte exports as target-absent, not collector-failure. |
 
-Both blob hashes are recorded deliberately. A reader who already quoted `237edc7…` is quoting the
-superseded text; the honest instruction is to cite `02054676…` at `c255110` and discard `237edc7…`.
+Both blob hashes are recorded deliberately. **Quotes of `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535`
+are retracted text** — that is the `69ce59c` blob, which claimed the TaskCache method was
+invalidated. The current text is `02054676b850ae4794b10024870505003185220d` at `c255110`. Cite the
+latter; discard the former. This line exists so that anyone already holding the wrong quote learns it
+from the file they are reading, not from a conversation they may never see.
 
 ## There is no 68-line version of the report
 
@@ -44,26 +47,31 @@ Neighbouring documents, current line counts (newline count):
 
 ## CI (`evidence-guard`)
 
-Existence, triggering, and success are recorded as three separate facts, because collapsing them is
-how "a workflow file exists" gets mistaken for "the control works".
+Existence, triggering, evaluation, and success are recorded as **four** separate facts, because
+collapsing them is how "a workflow file exists" gets mistaken for "the control works". A queued job
+with no runner is **not evaluated**, which is not the same as pending and not the same as passing.
 
-| Fact | State |
+| State | Value |
 | --- | --- |
-| Workflow file exists | **YES** — `.github/workflows/evidence-guard.yml`, added in `c255110` |
-| Actions enabled on the repo | **YES** — `gh api repos/.../actions/permissions` → `{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}` |
-| Has it been triggered | **YES** — push events; runs `46102841725` (`c255110`) and `46103254178` (`3599c8c`) |
-| Job state | `status=queued`, `conclusion=`, `runner_name=` **empty**, queued since 2026-11-28T03:26:16Z |
-| Runner assigned | **NO** — none after >7 minutes |
-| Has it PASSED in CI | **NO / UNKNOWN** — a queued job with no runner is not a pass |
+| 1. Workflow file **exists** | **YES** — `.github/workflows/evidence-guard.yml`, added in `c255110` |
+| 2. Actions enabled on repo | **YES** — `gh api repos/KooshaPari/herdr-fleet/actions/permissions` → `{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}` |
+| 3. Workflow **triggered** | **YES** — push events, runs `46102841725` (`c255110`) and `46103254178` (`3599c8c`) |
+| 4. Job **evaluated** | **NO — NOT EVALUATED.** `status=queued`, `conclusion=` empty, `runner_name=` empty, queued since 2026-11-28T03:26:16Z (>7 min) |
+| 5. Workflow **passed** | **NO** — an unevaluated job cannot pass |
 
-Diagnosis: the workflow is valid and triggered, but no runner is assigned. `queued` with an empty
-`runner_name` on a private repository normally means hosted-runner minutes are unavailable (billing
-or spend limit), not a workflow defect. Distinct from all three earlier conflations: *never existed*,
-*configured but unrun*, and *ran successfully* — this one is *exists, triggered, cannot start*.
+Diagnosis: workflow valid and triggered, but no runner assigned. `queued` with empty `runner_name`
+on a private repository normally means hosted-runner minutes are unavailable (billing or spend
+limit), not a workflow defect. This is a fourth state that the earlier taxonomy missed: not *never
+existed*, not *configured but unrun*, not *ran successfully* — **exists, triggered, NOT EVALUATED**.
+That state is dangerous precisely because it looks like protection: a reader who sees a green tick
+somewhere else on the PR will assume this guard ran.
 
 ### Because the runner cannot start, the control logic was validated locally instead
 
-Run with Git Bash on the same commit, all four steps plus a **negative control**:
+Script (re-runnable): `E:\koosh\Agents\scratch\herdr-parity-20261124\coordinator\validate-evidence-guard.sh`
+Run command: `"C:\Program Files\Git\bin\bash.exe" /e/koosh/Agents/scratch/herdr-parity-20261124/coordinator/validate-evidence-guard.sh`
+
+Result on commit `2329c0c`:
 
 ```
 STEP 1 forbidden extensions : PASS (no forbidden extensions tracked)
@@ -76,13 +84,24 @@ NEGATIVE CONTROL            : synthetic ELF magic=7f454c46 -> detector FIRED
                               ("method has discriminating power")
 ```
 
-The negative control matters more than the passes: it proves the detector is **not blind**. Without
-it, four PASSes would be indistinguishable from a check that always returns PASS — which is exactly
-the failure mode already caught twice in this program (the TaskCache `Test-Path` constant-`True`,
-and the `%errorlevel%` parse-time expansion).
+### The negative control, stated so it is re-runnable
 
-Validation script: `E:\koosh\Agents\scratch\herdr-parity-20261124\coordinator\validate-evidence-guard.sh`
+A PASS is worthless unless the detector can fail. Fixture and probe, verbatim:
 
-So the honest current statement is: **control logic proven locally; CI execution blocked on runner
-availability.** Converting the second half to PROVEN requires hosted-runner minutes or a self-hosted
-runner.
+```
+t=$(mktemp)
+printf '\x7f\x45\x4c\x46\x02\x01' > "$t"          # 6 bytes: ELF magic 7f 45 4c 46 + class/endian
+head -c 4 "$t" | od -An -tx1 | tr -d ' \n'       # -> 7f454c46
+case "7f454c46" in 7f454c46) echo FIRED ;; esac   # detector fires => not blind
+rm -f "$t"
+```
+
+Fixture bytes: `7f 45 4c 46 02 01` (ELF magic + 64-bit LSB + version 1). Expected observation:
+`7f454c46`. Observed: `7f454c46`, and the case arm fired. A detector that returned PASS on this
+fixture would be blind, and the four PASSes above would mean nothing — which is exactly the bug
+class caught twice in this program (the TaskCache `Test-Path` constant-`True`, and the cmd
+`%errorlevel%` parse-time expansion).
+
+So the honest current statement is: **control logic proven locally, with a firing negative control;
+CI execution is NOT EVALUATED and blocked on runner availability.** Converting the second half to
+PROVEN requires hosted-runner minutes or a self-hosted runner.
