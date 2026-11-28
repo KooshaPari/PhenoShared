@@ -1,0 +1,90 @@
+# `scripts/` — host-clock instruments
+
+## `disk-sampler.ps1`
+
+The disk threshold question in this programme could not be answered because **the sampler did not
+exist**. Every figure came from an agent heartbeat, and agent heartbeats are *queue-until-wake*: a due
+tick in an idle session is queued and delivered only when something wakes the session. So the real
+interval was "whenever a session woke", and samples cluster when a session is **busy** — which is
+exactly when churn peaks.
+
+Consequences already recorded in `hosts/desk/legacy-migration-input/DISK-READINGS.txt`:
+
+- the 15-minute sampler **does not exist**;
+- the observed `MIN` of 478,433,099,776 is an **UPPER BOUND** on the true minimum;
+- a rate, a span-to-envelope, or a `threshold − k × span` floor computed from that series is
+  **arithmetic on a sampler that does not exist**, and any such floor would sit too high and
+  **warn too late**.
+
+This script is the missing instrument. It is intended to be run by **Windows Task Scheduler**, whose
+interval is the host clock and does not depend on any agent turn.
+
+### What it records
+
+One TSV row per run:
+
+| Column | Meaning |
+| --- | --- |
+| `utc_iso` | UTC timestamp, millisecond precision |
+| `drive` | drive sampled (`C:` by default) |
+| `psdrive_free_bytes` | `(Get-PSDrive C).Free` |
+| `cim_freespace_bytes` | `(Get-CimInstance Win32_LogicalDisk …).FreeSpace` |
+| `instrument_delta_bytes` | the difference — a **per-sample instrument check** |
+| `host`, `pwsh_version`, `sampler` | provenance, so a row is never anonymous |
+
+It records **no rate, no trend, no floor, no verdict**. Two independent instruments are captured side
+by side on purpose: a single-instrument sampler cannot detect its own drift, and their delta should
+stay within allocation granularity (a few clusters).
+
+That delta column is the answer to the failure mode this programme kept hitting — a lone number with
+no way to tell whether the instrument was healthy. Here every row carries its own cross-check.
+
+### Log location
+
+`E:\koosh\Agents\disk-sampler\samples-YYYYMM.tsv` (monthly rotation by filename).
+
+Deliberately **not** under a `scratch` root: a sampler log in a directory declared "may be emptied at
+any time" is not a record. `-LogDir` overrides it.
+
+### Manual test — safe, one row
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\disk-sampler.ps1
+```
+
+### Registration — NOT EXECUTED, requires operator approval
+
+The task below is **not registered by this repository or by any agent**. It is written out so the
+decision is a single reviewed command rather than an improvised one.
+
+```powershell
+# REGISTRATION IS GATED. Do not run without explicit operator approval.
+$action  = New-ScheduledTaskAction -Execute 'pwsh.exe' `
+             -Argument '-NoProfile -ExecutionPolicy Bypass -File "E:\koosh\CodeProjects\herdr-fleet\scripts\disk-sampler.ps1" -Quiet'
+$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) `
+             -RepetitionInterval (New-TimeSpan -Minutes 10) `
+             -RepetitionDuration ([TimeSpan]::MaxValue)
+$set     = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+             -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
+Register-ScheduledTask -TaskName 'DiskSamplerHostClock' -Action $action -Trigger $trigger `
+  -Settings $set -Description 'Host-clock disk sampler; measurements only, no verdicts.'
+```
+
+Design notes for whoever reviews it:
+
+- **10-minute interval**, because a fixed interval is the whole point; a 2-hour series at that spacing
+  is 13 samples, enough to separate churn from drift.
+- **`-Quiet`** keeps scheduler output clean; the row still lands in the TSV.
+- **`MultipleInstances IgnoreNew`** so a slow run cannot stack.
+- **Exit code 0 unless genuinely broken**, so a benign condition does not mark the task failed. The
+  script exits non-zero only on a real error, because a silently failing sampler is the exact defect
+  class this programme catalogued.
+- **No delete/cleanup of old logs** is included deliberately; rotation by filename is enough and
+  retention is a separate decision.
+
+### What it does NOT settle
+
+Building the sampler does not make a threshold rule safe. It makes one *computable*. The rule still
+needs the series to exist first, and adoption remains a separate decision with a **default of not
+adopting**. A host-clock sampler answers "is there a sampler"; it does not answer "what should the
+floor be".
