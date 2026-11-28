@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"ocgo/internal/adapters/envfile"
@@ -20,7 +21,8 @@ func runServe(args []string) error {
 	addr := fs.String("addr", "127.0.0.1:8791", "listen address")
 	family := fs.String("default-family", "ocgo", "family used for bare /v1 paths")
 	attempts := fs.Int("max-attempts", 3, "distinct keys tried per request")
-	clientKey := fs.String("client-key", "", "require this bearer token from clients")
+	clientKey := fs.String("client-key", "", "require this bearer token from clients (prefer -client-key-file)")
+	clientKeyFile := fs.String("client-key-file", "", "file holding the client bearer token; read at startup so the secret never appears in the command line")
 	sessionID := fs.String("session-id", "", "x-opencode-session sent upstream when absent")
 	heal := fs.Bool("heal", true, "resume a broken stream on another key")
 	healTest := fs.Int("heal-test-after", 0, "testing: break the first stream after N bytes")
@@ -43,11 +45,26 @@ func runServe(args []string) error {
 		return err
 	}
 
+	// Resolve the client key. A file is preferred so the secret is never visible in the process
+	// command line (which any local user can read). An empty key is refused outright rather than
+	// starting a server that would authorise nothing.
+	key := strings.TrimSpace(*clientKey)
+	if *clientKeyFile != "" {
+		data, err := os.ReadFile(*clientKeyFile)
+		if err != nil {
+			return fmt.Errorf("read client key file: %w", err)
+		}
+		key = strings.TrimSpace(string(data))
+	}
+	if key == "" {
+		return fmt.Errorf("client key required: pass -client-key-file (recommended) or -client-key")
+	}
+
 	server := proxy.New(envfile.New(*env))
 	server.Logger = log.New(os.Stdout, "ocgo serve ", log.Ltime)
 	server.DefaultFamily = *family
 	server.MaxAttempts = *attempts
-	server.ClientKey = *clientKey
+	server.ClientKey = key
 	server.Heal = *heal
 	server.HealTestAfter = *healTest
 	server.FreeAlias = *freeAlias
@@ -86,7 +103,7 @@ func runServe(args []string) error {
 		fmt.Printf("ocgo serve: %s %d key(s)\n", name, count)
 	}
 	fmt.Printf("ocgo serve: http://%s  (default family %s)\n", *addr, *family)
-	fmt.Printf("ocgo serve: /pool for state, /healthz for liveness, POST /reload\n")
+	fmt.Printf("ocgo serve: /pool for state, /healthz for liveness, POST /reload (all require the client bearer token)\n")
 	if len(server.FreeModels) > 0 || *freeAlias != "" {
 		fmt.Printf("ocgo serve: alias %s (sticky %s)\n", server.DescribeAlias(), *stickyTTL)
 	}
