@@ -80,6 +80,7 @@ pub struct TaskInput {
     /// by the agent in parallel. Provide sufficient context and specific
     /// requirements to enable the agent to understand and execute the work
     /// accurately.
+    #[serde(alias = "task")]
     #[serde(deserialize_with = "crate::tools::task_input::deserialize_tasks")]
     pub tasks: Vec<String>,
 
@@ -1309,6 +1310,27 @@ mod tests {
     fn deserialize_tasks_rejects_empty_strings() {
         let error = task_input(serde_json::json!(["", "  "])).unwrap_err();
         assert!(error.to_string().contains("tasks"));
+    }
+
+    #[test]
+    fn deserialize_tasks_singular_task_alias() {
+        let input: TaskInput = serde_json::from_value(serde_json::json!({
+            "task": "investigate the failing test",
+            "agent_id": "forge",
+        }))
+        .unwrap();
+        assert_eq!(input.tasks, vec!["investigate the failing test"]);
+    }
+
+    #[test]
+    fn deserialize_tasks_singular_task_alias_with_sibling_keys() {
+        let input: TaskInput = serde_json::from_value(serde_json::json!({
+            "task": "first task|second task",
+            "worktree": "main",
+            "agent_id": "forge",
+        }))
+        .unwrap();
+        assert_eq!(input.tasks, vec!["first task|second task"]);
     }
 
     #[test]
