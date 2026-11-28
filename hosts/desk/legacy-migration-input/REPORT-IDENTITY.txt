@@ -1,0 +1,59 @@
+# Report identity pins
+
+A document cannot contain its own post-edit hash without circularity, so identity is pinned here,
+outside the thing it pins. Every figure below was measured, not assumed. For the report, the
+authoritative object is the **git blob** (not the working-tree file), because `.gitattributes` has
+`legacy/** -text` and Windows checkout may apply CRLF, so a working-tree hash can drift while the
+committed blob does not.
+
+## hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md
+
+| Property | Value |
+| --- | --- |
+| Commit | `c255110e0ebdd781743fc7c29667e1ffa1e4bbeb` |
+| Git blob SHA-1 (as committed) | `02054676b850ae4794b10024870505003185220d` |
+| SHA-256 of blob bytes | `a80ab3bac041b499280d844dbaef7f321d68ae77f028cfd30193f788c7da12ee` |
+| Blob size | 24,055 bytes |
+| Lines (newline count) | 368 |
+| Lines (including final unterminated line) | 369 |
+| Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
+
+### Correction history (both retracted inside the same tick)
+
+| Commit | Blob SHA-1 | What changed |
+| --- | --- | --- |
+| `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | Addendum published claiming the TaskCache method was INVALIDATED. That claim was wrong; the positive control used (`TraceraAgentsSnap`) was not a live task. |
+| `c255110` | `02054676b850ae4794b10024870505003185220d` | Replaced with the corrected finding: the method is VALID, 10/10 agreement with `schtasks`, when the control is a genuinely live task. Also corrected the stale "five live-task XMLs" premise and recorded the 52-byte exports as target-absent, not collector-failure. |
+
+Both blob hashes are recorded deliberately. A reader who already quoted `237edc7…` is quoting the
+superseded text; the honest instruction is to cite `02054676…` at `c255110` and discard `237edc7…`.
+
+## There is no 68-line version of the report
+
+No revision of the report has ever been 68 lines. The report was 308 lines at `69ce59c` and 368
+lines at `c255110`. If a citation of "68" exists, it did not come from this document.
+
+Neighbouring documents, current line counts (newline count):
+
+| File | Lines |
+| --- | --- |
+| `LEDGER-WBS-PERT-20261128.md` | 186 |
+| `README.md` | 157 |
+| `tombstone-expanded-removal-20261126.txt` | 333 |
+| `PhenoRegistry registry/tombstones/20261127-herdr-legacy-desk-removal.md` | 72 |
+
+## CI (`evidence-guard`)
+
+The workflow exists, and existence and success are recorded as separate facts.
+
+| Fact | State |
+| --- | --- |
+| Workflow file exists | YES — `.github/workflows/evidence-guard.yml`, added in `c255110` |
+| Has it been triggered | YES — push event on `c255110` |
+| Run id | `46102841725` |
+| Run status at pinning time | **queued** (2026-11-28T03:26:16Z) |
+| Has it ever PASSED | **UNKNOWN** — queued is not passed |
+
+So the honest current statement is: *workflow created, first run queued, outcome not yet observed.*
+This is distinct from the three earlier states that were wrongly conflated: "never existed",
+"configured but unrun", and "ran successfully".
