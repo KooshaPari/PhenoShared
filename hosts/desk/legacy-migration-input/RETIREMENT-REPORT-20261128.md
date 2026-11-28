@@ -100,6 +100,10 @@ compute anything from the number.**
    **20,035 ms** (no answer). That pair is what makes a 20 s budget adequate rather than suspect.
    The error it corrected was a real one: the failing path was measured, the succeeding path was
    assumed, and the two differed by a factor of about thirty.
+   **Enforcement:** every timing is reported with its path named in the same sentence —
+   "42,939 ms on an unreachable target", never bare "42,939 ms" — so a single-path number cannot be
+   read as a general cost. The bare figure is what travelled between lanes and became a false
+   conclusion in two documents.
 
 ### Instrument defects and their remedies (all four hit this session)
 
