@@ -38,7 +38,7 @@ gh api repos/KooshaPari/herdr-fleet/git/blobs/<blob>
 | `hosts/desk/legacy-migration-input/RESIDUE-PRESTATE-mac-nixos-20261128.md` | `66566f69` | Residue pre-state + GC-root resolution + exact procedure |
 | `hosts/desk/legacy-migration-input/DISK-READINGS.txt` | `8c1f7b35` | Disk series, bias analysis, "no sampler, no rule" |
 | `docs/FLEET-TICK-DISCIPLINE.md` | `402bee40` | Absence-shaped failure, arm-first, due-time defect, queued-run tell |
-| `hosts/nixos/INCIDENT-20261128-user-profile-reset.md` | `e4a77a50` | INCIDENT: user nix profile recreated (gens reset to 1), not pruned. Decision-A target still present. Open, read-only |
+| `hosts/nixos/INCIDENT-20261128-user-profile-reset.md` | `1d37b314` | INCIDENT: user nix profile recreated (gens reset to 1), not pruned. Decision-A target still present. Open, read-only |
 | `hosts/desk/legacy-migration-input/LEDGER-WBS-PERT-20261128.md` | `efae60dc` | WBS / PERT-DAG / intent ledger |
 | `hosts/desk/legacy-migration-input/tombstone-desk-legacy-install.md` | `8572e7a4` | Tombstone: the 0.9.5 install and its removal |
 | `hosts/desk/legacy-migration-input/tombstone-expanded-removal-20261126.txt` | `e2db49c4` | Tombstone: expanded targets + residue tree |

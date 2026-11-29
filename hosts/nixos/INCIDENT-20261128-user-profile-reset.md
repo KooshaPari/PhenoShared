@@ -230,21 +230,138 @@ the tailnet is consistent with the LAN lease having been picked up by a differen
 dropped, rather than with nixos answering. That would explain a refusal from an address whose host is
 off. It is not proven, and a DHCP lease table would settle it.
 
-## UNKNOWN — cannot be settled from this lane
-1. **Who or what recreated the user profile.** The user journal has **no entries** for the window
-   (`journalctl --user --since '2026-11-28 12:20:00'` → `-- No entries --`), so persistent user
-   journaling is not capturing it. The system journal is not readable by this account either:
-   `id` returns `groups=users,wheel,networkmanager,input,podman,uinput` — **no `systemd-journal`
-   group**. So attribution needs `sudo`, and elevation is declined here rather than unavailable by
-   accident. This is a bounded negative: the evidence exists and this lane cannot read it.
-2. **Whether generations 1–14/20–23 were deliberately deleted or the profile directory was removed
-   and recreated.** The `profiles` dir mtime is 05:18 local (13:18 UTC) and `~/.local/state/nix` is
-   05:04 local (13:04 UTC), which brackets the event but does not name the actor.
-3. **Whether this lane's earlier probes contributed.** They were read-only (`ls`, `df`, `ps`, `stat`,
-   `nix-env -q --list-generations`, `nix-store --gc --print-dead`), and `--print-dead` computes but
-   deletes nothing. I hold no record of a mutating command from this lane, and §1 proves the one
-   mutation it proposed did not happen. That is not the same as proving a negative: this session's
-   earlier command log cannot be fully re-read, so the honest status is *unattributed*.
+## RESOLVED 2026-11-29T01:47Z — host returned, journal readable, cause and actor bounded
+
+The host came back and **the system journal is readable**, which settled what elevation appeared to
+block. Its LAN address moved `192.168.1.11` → **`192.168.1.14`**, and `tailscale` now reports
+`active; direct 192.168.1.14:41641`. That confirms the earlier inference: the **RST from `.11` was a
+different device on the old lease**, not nixos refusing.
+
+### The host was hard-killed, not rebooted
+
+```
+$ who -b
+         system boot  2026-11-28 15:21
+$ journalctl --list-boots
+ -1 a20826586b7442f1804b5e67b4f819d0 Wed 2026-11-25 17:03:23 PST  Sat 2026-11-28 05:46:18 PST
+  0 a498642ae07c4f8e98ac2c3bddc87ed0 Sat 2026-11-28 15:21:41 PST  now
+```
+
+Boot `-1` ends at **`05:46:18 PST` = 13:46:18 UTC** and boot `0` starts **`15:21:41 PST` =
+23:21:41 UTC**: the host was down for **5 h 35 m**, not the "1 hour" tailscale implied.
+
+The last 25 lines of boot `-1` contain **no shutdown sequence** — no `Stopping`, no `Reached target
+reboot`, no `systemd-shutdown`. The log simply stops mid-activity, in the middle of open sessions and
+an active `nix-daemon` connection. **That is a hard kill: power loss or reset.** A clean reboot leaves
+traces and this left none.
+
+The desk-side HC core restarted within a minute of the same moment (`uptime_h=2.18` at 01:34Z implies
+a boot ≈23:22Z). Two machines losing state within about a minute is recorded as a **sequence**, and
+still with **no causal link established** — a shared power event would explain it; nothing here proves
+one.
+
+### The profile was recreated by user-level nix operations, with no root
+
+Each generation coincides to the second with a `nix-daemon` connection:
+
+| Local (PST) | Event |
+| --- | --- |
+| 05:15:43.401 | `session-2643.scope` deactivated — from **100.112.14.98 (the Mac)**, consumed 3 min 24 s CPU over 2 min 34 s wall, **281.5 M written to disk** |
+| 05:15:47.153 | `nix-daemon: accepted connection from pid 2097358, user kooshapari` → **generation 1 created 05:15:47** |
+| 05:17:12 | `nix-daemon: accepted connection` → **generation 2 created 05:17:14** |
+
+**No privilege was obtained.** Every sudo attempt in the window failed:
+
+```
+05:11:01 sudo[1816716]: kooshapari : a password is required ; PWD=/home/kooshapari ; USER=root ; COMMAND=/run/current-system/sw/bin/true
+05:11:02 sudo[1816656]: pam_unix(sudo:auth): auth could not identify password for [kooshapari]
+```
+
+So this was a **user-profile** operation (`nix-env -i` / `nix profile`), which needs no root — and that
+is exactly why the user profile was rewritten while `/nix/var/nix/profiles` system generations stayed
+intact.
+
+### Source attribution, bounded honestly
+
+Connection counts in `05:14–05:19`:
+
+```
+     17 from 100.112.14.98    (kooshas-laptop, the Mac)
+      8 from 100.96.135.160   (kooshapari-desk, this machine)
+```
+
+Generation 1 followed the close of a **Mac** session by 3.75 s, and the Mac is the predominant source.
+`nix-daemon` logs the **local client pid**, not the SSH origin, so the operation cannot be tied to one
+session from the log alone. Stated as the strongest available reading, not as proof: **the profile
+recreation most likely originated from the Mac side**, and this cannot be narrowed further from what
+is logged.
+
+### This lane is ruled out by timing, not by assertion
+
+Both generations **precede this lane's first nixos command in the window**: generation 1 at
+`05:15:47`, generation 2 at `05:17:14`, and this lane's first probe at **`05:16:24`**. The
+generation-count query ran at `05:18:00`, after both. Every command this lane issued on that host was
+read-only (`ls`, `df`, `ps`, `who`, `ls -d`, `git config --get`, `nix-env --list-generations`, which
+queries and does not write a profile). A read-only probe cannot create a generation, and the clock
+shows it did not.
+
+### State survived the reboot unchanged
+
+| Check | After reboot |
+| --- | --- |
+| generations | still `1` and `2` only |
+| `credential.helper` | still empty |
+| `~/.gitconfig` | still 160 B, `Nov 28 05:16` |
+| `~/.local/bin` | 9 entries |
+| `/nix/store/7096k4aw…-herdr-0.9.5` | **still present** |
+
+So the reboot neither worsened nor repaired anything. Decision A remains unexecuted and its target
+remains intact.
+
+### One more finding: a config file is genuinely absent
+
+`ocgo` logs, every few seconds, throughout the window:
+
+```
+ocgo serve 05:15:42 sync: open /home/kooshapari/Ocgo.env: no such file or directory
+```
+
+That is a **missing file**, not a missing PATH entry, and it is consistent with an incomplete
+per-user bootstrap rather than with a wiped home (§9). It also explains repeated `ocgo` sync failures
+independently of the profile.
+
+### Corrected repair guidance
+
+The earlier advice stands, with the push-hang now precisely located: **add `credential.helper` to the
+existing 160-byte `~/.gitconfig`** and repopulate the user profile. Restore the missing
+`~/Ocgo.env` separately if `ocgo` is expected to sync. No restore-from-backup is warranted: the home
+directory was never lost.
+
+## UNKNOWN — what remains after the journal was read
+
+Two of the three earlier unknowns are now closed and are struck rather than left to look open:
+
+- ~~Journal unreadable~~ — **wrong**. The **system** journal reads fine (`journalctl -b -1`,
+  `--list-boots`); only the **user** journal has no entries, because persistent user journaling is off.
+  The elevation claim was premature, and it cost hours of the investigation.
+- ~~Whether this lane's probes contributed~~ — **no**, by timing: both generations precede this lane's
+  first command on the host (05:15:47 and 05:17:14 versus 05:16:24).
+
+Still genuinely open:
+
+1. **Which session issued the nix operation.** `nix-daemon` records the local client pid
+   (`2097358`), never the SSH origin. With 17 connections from the Mac and 8 from the Desk across the
+   window, the Mac is the strongest reading but not a proof. A shell `PROMPT_COMMAND` logger, or
+   `auditd` on `execve`, would settle it — neither was enabled.
+2. **What was actually installed or removed.** No `nix-env` arguments are logged. The store paths
+   `nqn2gjqz…-profile` (gen 1) and `j5ak62pq…-profile` (gen 2) still exist and could be diffed to
+   reconstruct what the operation changed.
+3. **Whether the hard kill at 13:46:18 UTC was a power event** and whether it is related to the desk HC
+   restart at ≈23:22 UTC. A sequence is established; causation is not. An uninterruptible-supply or
+   PSU log would decide it.
+4. **Where the pre-existing generations 3–23 went.** They are absent from both the user profile and the
+   separately-named old-style per-user profile (which does not exist). If they were never reflogged,
+   nothing remains to recover them from locally.
 
 ## Timeline
 

@@ -118,15 +118,32 @@ Write-Output ("  E_free=" + (Get-PSDrive E).Free)
 Write-Output '  NOTE: two points across ticks are NOT a rate. Never publish a rate from two samples.'
 
 Write-Output '=== G. NETWORK (LAN vs tailnet control) ==='
-# ADDRESSES CORRECTED 2026-11-28T10:21Z: nixos LAN moved 10.0.0.6 -> 192.168.1.11 / 192.168.1.9.
+# LAN ADDRESSES ARE NOT CONSTANTS. On 2026-11-29 nixos was recorded at 192.168.1.11 and later came back
+# on 192.168.1.14 after a hard kill. The hardcoded .11 probe then reported a connection REFUSED, which
+# looked like "host up, sshd down" and was actually a different device on the recycled lease. A constant
+# that drifts is a confident false reading, so the LAN endpoint is now taken from tailscale itself.
 # 10.0.0.6 is retained ONLY as a retired-address probe; a TIMEOUT there is EXPECTED and is not a finding.
-Write-Output ("  nixos_lan_192.168.1.11:22=" + (Test-Port '192.168.1.11' 22 6000))
-Write-Output ("  nixos_lan_192.168.1.9:22=" + (Test-Port '192.168.1.9' 22 6000))
+$tsPeers = @()
+if ($ts) { $tsPeers = @(& $ts status 2>&1) }
+
+$nixosLan = $null
+$nixosLine = ($tsPeers | Where-Object { $_ -match '\snixos\s' } | Select-Object -First 1)
+if ($nixosLine -and ($nixosLine -match 'direct\s+(?<ip>\d+\.\d+\.\d+\.\d+):')) { $nixosLan = $Matches['ip'] }
+
+if ($nixosLan) { Write-Output ("  nixos_lan_" + $nixosLan + ":22=" + (Test-Port $nixosLan 22 6000) + "  (discovered from tailscale, not hardcoded)") }
+else           { Write-Output '  nixos_lan=UNDISCOVERED (no direct LAN endpoint in tailscale status; the host may be on relay or offline)' }
+
 Write-Output ("  nixos_tail_100.112.143.99:22=" + (Test-Port '100.112.143.99' 22 6000))
 Write-Output ("  mac_tail_100.112.14.98:22=" + (Test-Port '100.112.14.98' 22 6000))
 Write-Output ("  retired_10.0.0.6:22=" + (Test-Port '10.0.0.6' 22 2000) + "  (timeout expected; address retired)")
+if ($nixosLine) {
+  # Print the raw peer line so a reader can see offline/last-seen rather than trusting a probe alone.
+  Write-Output ("  nixos_tailscale_state=" + $nixosLine.Trim())
+} else {
+  Write-Output '  nixos_tailscale_state=NOT_LISTED (absence from the peer list is not the same as offline)'
+}
 if ($ts) {
-  $tsLine = ((& $ts status 2>&1) | Where-Object { $_ -match 'kooshapari-desk' }) -join ' ; '
+  $tsLine = ($tsPeers | Where-Object { $_ -match 'kooshapari-desk' }) -join ' ; '
   Write-Output ("  tailscale_desk=" + $tsLine)
 } else { Write-Output '  tailscale_desk=VOID (tailscale.exe missing)' }
 
