@@ -1,5 +1,16 @@
 # Live host snapshots
 
+> **HISTORICAL (pre-retirement).** These are observed copies taken on **2026-11-24** and
+> re-verified **2026-11-25**, i.e. *before* legacy Herdr was retired on 2026-11-26T07:26:46Z.
+> Legacy Herdr is now uninstalled fleet-wide and must not be reinstalled. The `config.toml`
+> files below belong to the retired `0.9.x` TUI and are kept only as a record of what each host
+> had at that time. HC (`herdr-core` / `herdr-app`, `hc` 0.1.x) is the live runtime and does not
+> use `~/.config/herdr`.
+>
+> Do not treat any row here as a current-state claim. See
+> `desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md` on branch
+> `chore/legacy-preservation-20261126` for the current, measured fleet state.
+
 These are **observed** copies of each machine's real herdr configuration and plugin set on
 **2026-11-24**, re-verified **2026-11-25**, committed so the fleet state is preserved in GitHub
 rather than only on the machines. Mac, NixOS and the desk are work surface, not storage of record.
@@ -22,6 +33,11 @@ Each directory holds:
   reported one
 
 ## Known caveat: desk server is stale
+
+> **VOID (post-retirement).** This caveat described a `0.9.3` server that no longer exists; the
+> whole legacy TUI was removed on 2026-11-26. The intended fix recorded below (restart on 0.9.5)
+> was **never applied and is now prohibited**, because restarting legacy Herdr is forbidden by
+> operator directive. Kept verbatim as the record of what was measured on 2026-11-25.
 
 Versions below are measured with `herdr status` (client version and running server version are
 reported separately):

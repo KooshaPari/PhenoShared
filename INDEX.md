@@ -33,8 +33,8 @@ gh api repos/KooshaPari/herdr-fleet/git/blobs/<blob>
 
 | Path | Blob | What it is |
 | --- | --- | --- |
-| `hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md` | `55b59984` | Evidence report, generation 18 |
-| `hosts/desk/legacy-migration-input/REPORT-IDENTITY.txt` | `b03e5b58` | Identity pins + generation appendix |
+| `hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md` | `0feb3209` | Evidence report, generation 19 |
+| `hosts/desk/legacy-migration-input/REPORT-IDENTITY.txt` | (this commit) | Identity pins + generation appendix |
 | `hosts/desk/legacy-migration-input/RESIDUE-PRESTATE-mac-nixos-20261128.md` | `66566f69` | Residue pre-state + GC-root resolution + exact procedure |
 | `hosts/desk/legacy-migration-input/DISK-READINGS.txt` | `8c1f7b35` | Disk series, bias analysis, "no sampler, no rule" |
 | `docs/FLEET-TICK-DISCIPLINE.md` | `402bee40` | Absence-shaped failure, arm-first, due-time defect, queued-run tell |
@@ -47,8 +47,12 @@ gh api repos/KooshaPari/herdr-fleet/git/blobs/<blob>
 | `legacy/ARCHIVES.md` | `625ea0d0` | Archive identity + full member listings (the tarballs are NOT committed) |
 | `scripts/disk-sampler.ps1` | `065a72b6` | Host-clock disk sampler |
 
-Preserved work product: `legacy/desk/residue-tree/` holds the 161-file residue tree. Those blobs were
-**re-fetched from GitHub after the live tree was deleted, decoded and re-hashed** — the manifest is
+Preserved work product: `legacy/desk/residue-tree/` holds the residue tree. **160 of the manifest's 161
+files are committed and each SHA-256 was re-verified from the git object store** (`SHA256_VERIFIED=160`,
+`SHA256_MISMATCH=0`). The 161st, `herdr-validator.exe` (812,032 bytes), is deliberately **not**
+committed (no-binary-payload policy); its identity survives in
+the manifest, its bytes never entered git. Committed total: **153,485 bytes** = manifest 942,337 −
+812,032 (excluded binary) + 23,180 (the tree's own `README.md`, added at commit time). Manifest:
 `hosts/desk/legacy-migration-input/residue-tree-manifest.json`.
 
 ---
@@ -104,6 +108,27 @@ So `conclusion=failure` there is a **scheduler** failure, not a check failure. *
 void**, and the guard's logic was validated **locally** instead (all four steps pass, plus a firing
 negative control). Billing state could not be read read-only: `repos/…/actions/billing` and
 `users/…/settings/billing/actions` both return **404**, the second explicitly for missing `user` scope.
+
+**The local validation is now a committed artefact:**
+[`verify-locally.sh`](verify-locally.sh) runs the same three checks, in the same order, with the same
+assertions, and exits non-zero on a violation. Run it from the repo root before any push that touches
+`legacy/`, `hosts/desk/legacy-migration-input/`, or `.github/`.
+
+It was characterised on **both** paths before being trusted, because a check that only ever prints
+`PASS` is not evidence:
+
+| Injected violation | Result |
+| --- | --- |
+| none (baseline) | `RESULT=PASS` exit 0 |
+| append a byte to the pinned `residue-tree-manifest.json` | `RESULT=FAIL` exit 1 |
+| add a tracked `.exe` | `RESULT=FAIL` exit 1 |
+| add a tracked file with ELF magic bytes | `RESULT=FAIL` exit 1 |
+| delete `task-backups/herdr-facade-…xml` | `RESULT=FAIL` exit 1 |
+| restore everything (post-control) | `RESULT=PASS` exit 0, tree clean |
+
+**Expiry on this workaround:** when Actions is unblocked, re-run the workflow once and confirm it
+reaches `conclusion=success`; only then treat CI as the control of record and this script as a
+convenience. Until that single successful run is observed, do not record `evidence-guard` as green.
 
 ### D. Enable `Microsoft-Windows-TaskScheduler/Operational`
 

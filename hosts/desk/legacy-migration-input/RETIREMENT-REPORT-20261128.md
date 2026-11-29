@@ -166,15 +166,28 @@ That is why every one of them needed a known-answer control rather than more car
 ## PROVEN
 
 ### Preservation (durable, verified by re-fetch)
-- The Desk residue tree (161 files, 942,337 bytes) is preserved in `KooshaPari/herdr-fleet`,
-  branch `chore/legacy-preservation-20261126`, commits `51dd829` and `78bb154`.
-- All 161 residue blobs were **re-fetched from GitHub after the live tree was deleted, decoded,
-  and re-hashed successfully**. Manifest: 47,107 bytes, SHA-256
-  `03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a`.
+- The Desk residue tree is preserved in `KooshaPari/herdr-fleet`,
+  branch `chore/legacy-preservation-20261126`, commits `51dd829` and `78bb154`, and merged to
+  `master` in PR #6. **160 of the manifest's 161 files are committed and each one's SHA-256 was
+  re-verified against the manifest from the git object store** (measured 2026-11-29: `SHA256_VERIFIED
+  = 160`, `SHA256_MISMATCH = 0`).
+- **CORRECTION (2026-11-29).** This section previously said "All 161 residue blobs were re-fetched
+  from GitHub". That is false and is retracted in full: the 161st entry,
+  `/herdr-guardian-validator-fixture-20261103/herdr-validator.exe` (812,032 bytes, sha256
+  `c63fab74e31578d4f1b1ac52f68bfcafc0154a3f4c31037bfd1975ad7504bd0b`), was **never committed on any
+  branch** (`git log --all -- "...herdr-validator.exe"` returns no commits; `--diff-filter=A -- "*.exe"`
+  returns none). It is excluded on purpose by the no-binary-payload policy, so it could not have been
+  re-fetched from GitHub — it is not there. What is preserved for that file is its **identity**
+  (path, byte count, SHA-256) in the manifest, not its bytes. The 942,337-byte figure is the manifest
+  total, not the committed total; the committed residue tree is **153,485 bytes** = 942,337 − 812,032
+  (excluded binary) + 23,180 (the tree's own `README.md`, added at commit time and therefore not in the
+  pre-deletion manifest). That arithmetic reconciles exactly to the measured git total.
 - Residue deletion was gated: pre-delete check confirmed `files=161 bytes=942337 manifest_match=True`
-  at 2026-11-26T15:52:47.576Z; removal completed 15:52:48.567Z (`exists_after=False`).
-- Current remote tip of `chore/legacy-preservation-20261126` is `92597b2660bfa3c83d1a35253627e26be7b80a50`,
-  which equals local HEAD. No binary payload is tracked: `git ls-files | findstr ".tar.gz .bundle .exe"`
+  at 2026-11-26T15:52:47.576Z; removal completed 15:52:48.567Z (`exists_after=False`). This measured the
+  **live tree before deletion** and remains correct as such; it is not a statement about what is in git.
+- Manifest: 47,107 bytes, SHA-256
+  `03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a`.
+- No binary payload is tracked: `git ls-files | findstr ".tar.gz .bundle .exe"`
   returns zero matches.
 - The PhenoRegistry tombstone for the Desk removal is pushed to
   `chore/tombstone-herdr-legacy-20261127` at `48f92290c8c6637b929979d4db4ba04266ebba91`.
@@ -353,6 +366,14 @@ approved Desk artifacts.
 
 ## Corrections to earlier claims (retractions)
 
+- **RETRACTED (2026-11-29):** "All 161 residue blobs were re-fetched from GitHub after the live tree
+  was deleted, decoded, and re-hashed successfully" / "The Desk residue tree (161 files, 942,337
+  bytes) is preserved". 160 of 161 are committed and verify byte-exact against the manifest; the 161st,
+  `herdr-validator.exe` (812,032 bytes), was never committed on any branch and is excluded by the
+  no-binary-payload policy. Its identity survives in the manifest; its bytes never entered git. The
+  committed tree measures **153,485 bytes**, which reconciles to the manifest total exactly once the
+  excluded binary is removed and the tree's own `README.md` (23,180 bytes, added at commit time) is
+  added. Verified by reading every manifest entry out of the git object store and hashing it.
 - **RETRACTED:** "the removal script rewrote `\StartHerdrApp` at 23:34:40." The script never
   writes or registers tasks. Refuted.
 - **RETRACTED:** "the legacy task definitions were never registered on this host." Line 65 of the

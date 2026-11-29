@@ -8,7 +8,7 @@ committed blob does not.
 
 ## hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md
 
-**Generation: 18** (current pin). Superseded pins are kept in the appendix below rather than
+**Generation: 19** (current pin). Superseded pins are kept in the appendix below rather than
 replaced, so a reader quoting an older blob can map their quote to "superseded at generation N"
 rather than finding the file simply no longer contains it. A rolling pin with no history becomes a
 moving target.
@@ -19,12 +19,12 @@ the report blob therefore does not advance the generation. That distinction is w
 
 | Property | Value |
 | --- | --- |
-| Commit | `8795c06270afefb5ad9adebe5f7497138d080210` |
-| Git blob SHA-1 (as committed) | `55b5998404881c52742920373e5bf95b8502db0a` |
-| SHA-256 of blob bytes | `f5453d1165e04e21f329f1f0882491cd7d9e18c35a681d328a44125e30ac1c99` |
-| Blob size | 50,247 bytes |
-| Lines (newline count) | 747 |
-| Lines (including final unterminated line) | 747 |
+| Commit | `PENDING-MERGE` (this commit) |
+| Git blob SHA-1 (as committed) | `0feb3209229fab42241006a2b11ca1de84eed933` |
+| SHA-256 of blob bytes | `ac93539c8abb075978b4a41f00be80fd39abbb3e2d3af88fec714e72035125ba` |
+| Blob size | 52,190 bytes |
+| Lines (newline count) | 768 |
+| Lines (including final unterminated line) | 768 |
 | Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
 
 ### Generation appendix (all report generations, never deleted)
@@ -48,7 +48,8 @@ the report blob therefore does not advance the generation. That distinction is w
 | G15 | `a7deb60` | `bde15f301a1fdfd75700c0c6de0059afca6da51b` | 683 | `3f14aa62e357a72e5de4b799c8b391335099eceee5b94caa80064d4d8deba7a3` | **SUPERSEDED** |
 | G16 | `77edcc8` | `6db8d28e6416c940e81cea8cb3b094453825762c` | 713 | `0a7b75190ee08b8ecbbb5a2b11335b522577b82eb82c85f6808b87569ddb21ad` | **SUPERSEDED** |
 | G17 | `d51df17` | `5bb59b3ed5de1ef8ccf2614c21de64c92bd8cc79` | 719 | `06773446af526382e858cce9250d9c11618c0b023282194c27d156c7ac8f5083` | **SUPERSEDED** |
-| G18 | `8795c06` | `55b5998404881c52742920373e5bf95b8502db0a` | 747 | `f5453d1165e04e21f329f1f0882491cd7d9e18c35a681d328a44125e30ac1c99` | **CURRENT** |
+| G18 | `8795c06` | `55b5998404881c52742920373e5bf95b8502db0a` | 747 | `f5453d1165e04e21f329f1f0882491cd7d9e18c35a681d328a44125e30ac1c99` | **SUPERSEDED** — retracted the "all 161 residue blobs re-fetched" claim (G19 corrects it) |
+| G19 | (this commit) | `0feb3209229fab42241006a2b11ca1de84eed933` | 768 | `ac93539c8abb075978b4a41f00be80fd39abbb3e2d3af88fec714e72035125ba` | **CURRENT** — retracts the 161/161 preservation claim; measured 160/161 byte-exact, 1 excluded by policy |
 
 Commit `b6c9ef7` re-pinned identity and commit `cca8cf0` added the billing finding; neither changed
 the report blob, so neither advances the report generation.
