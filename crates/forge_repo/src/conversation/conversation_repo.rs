@@ -4219,6 +4219,75 @@ mod tests {
         Ok(())
     }
 
+    /// End-to-end daemon-path regression: when the write daemon carries the
+    /// delete (`DaemonConversationRepository` -> forge_dbd `MutationV2`
+    /// `DeleteConversation`), a locally deleted conversation must not be
+    /// resurrected by a source rescan and the importer must account for it as
+    /// `skipped_deleted`. This drives the real `DbServer` mutation handler on
+    /// its own writer connection, not the diesel fallback that #358/#360 fixed.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn test_daemon_delete_is_tombstoned_and_survives_rescan() -> anyhow::Result<()> {
+        use crate::daemon_repo::DaemonConversationRepository;
+        use forge_dbd::server::DbServer;
+
+        let temp = tempfile::tempdir()?;
+        let source = temp.path().join("official.db");
+        seed_official_source_db(&source);
+        let db_path = temp.path().join("dest.db");
+        let sock = temp.path().join("forge-dbd.sock");
+
+        // One file DB shared by the direct reader/writer pool (imports) and the
+        // write daemon (deletes). Migrations create `conversations` and
+        // `conversation_tombstones`.
+        let pool = Arc::new(DatabasePool::try_from(PoolConfig::new(db_path.clone()))?);
+        let repo = Arc::new(ConversationRepositoryImpl::new(pool, WorkspaceHash::new(0)));
+
+        // Spawn the real daemon against the same DB file.
+        let server = tokio::spawn(DbServer::new(sock.clone(), db_path.clone()).run());
+        for _ in 0..100 {
+            if sock.exists() {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        }
+        assert!(sock.exists(), "daemon socket did not appear");
+
+        // First scan imports all three valid rows over the direct path.
+        let first = repo.import_forge_db(source.clone()).await?;
+        assert_eq!(first.imported, 3);
+
+        // The user deletes one conversation; the delete is routed through the
+        // daemon (`DaemonConversationRepository` -> `MutationV2`).
+        let deleted_id = ConversationId::parse("11111111-1111-1111-1111-111111111111")?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_some(),
+            "conversation must be present before delete"
+        );
+        let daemon = DaemonConversationRepository::new(repo.clone(), sock.clone(), 0);
+        daemon.delete_conversation(&deleted_id).await?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "daemon delete must remove the local row"
+        );
+
+        // The next rescan must not recreate the daemon-deleted conversation.
+        let second = repo.import_forge_db(source.clone()).await?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "rescan resurrected a daemon-deleted conversation"
+        );
+        assert_eq!(second.imported, 0, "nothing new to import on rescan");
+        assert_eq!(
+            second.skipped_deleted, 1,
+            "the daemon delete must write a durable tombstone"
+        );
+        assert_eq!(second.skipped_existing, 2, "the other rows still exist");
+
+        server.abort();
+        Ok(())
+    }
+
     /// Regression: the bulk `forget_conversations` path must record the same
     /// durable tombstone the single-delete path does. Otherwise a `forge
     /// forget` followed by a source rescan silently resurrects the forgotten

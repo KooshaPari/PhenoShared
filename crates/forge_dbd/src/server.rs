@@ -569,10 +569,25 @@ impl DbServer {
                     Ok(Response::Ack)
                 }
                 ConversationMutation::DeleteConversation { conversation_id } => {
-                    conn.execute(
+                    // Mirror the direct path's delete + tombstone (#353). The
+                    // tombstone is what makes the deletion durable: the importer
+                    // consults it before its `existing == 0` idempotency check,
+                    // so a source rescan cannot resurrect the conversation. The
+                    // DELETE and tombstone INSERT share one transaction on this
+                    // writer connection, so a crash can never leave the row gone
+                    // without a record of the deletion (or vice versa).
+                    let tx = conn.unchecked_transaction()?;
+                    tx.execute(
                         "DELETE FROM conversations WHERE conversation_id = ? AND workspace_id = ?",
                         rusqlite::params![conversation_id.into_string(), workspace_id],
                     )?;
+                    tx.execute(
+                        "INSERT INTO conversation_tombstones (conversation_id, deleted_at) \
+                         VALUES (?, strftime('%Y-%m-%d %H:%M:%f', 'now')) \
+                         ON CONFLICT(conversation_id) DO NOTHING",
+                        rusqlite::params![conversation_id.into_string()],
+                    )?;
+                    tx.commit()?;
                     Ok(Response::Ack)
                 }
             },
@@ -677,8 +692,10 @@ impl DbServer {
 #[cfg(test)]
 fn create_conversations_schema(conn: &rusqlite::Connection) {
     // The `conversations` table as forge_repo's diesel schema + migrations
-    // produce it. The daemon never creates schema, so tests that exercise
-    // conversation writes must set it up explicitly.
+    // produce it, plus the `conversation_tombstones` table that the
+    // 2026-11-29 diesel migration creates. Production always has both (the
+    // app migrates before the daemon is reachable), so tests must too — a
+    // delete now writes the tombstone atomically with the row removal.
     conn.execute_batch(
         "CREATE TABLE conversations (\
              conversation_id TEXT PRIMARY KEY NOT NULL, \
@@ -698,9 +715,13 @@ fn create_conversations_schema(conn: &rusqlite::Connection) {
              intent_hash TEXT, \
              context_zstd BLOB, \
              is_compressed INTEGER NOT NULL DEFAULT 0\
-         )",
+         );\
+         CREATE TABLE conversation_tombstones (\
+             conversation_id TEXT PRIMARY KEY NOT NULL, \
+             deleted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP\
+         );",
     )
-    .expect("create conversations schema");
+    .expect("create conversations+tombstones schema");
 }
 
 // ---------------------------------------------------------------------------
@@ -1288,6 +1309,68 @@ mod db_tests {
             .query_row("SELECT COUNT(*) FROM conversations", [], |row| row.get(0))
             .unwrap();
         assert_eq!(total, 1, "row from the other workspace must remain");
+    }
+
+    /// Regression for the daemon-path resurrection defect: deleting a
+    /// conversation through the daemon's mutation handler must write a
+    /// `conversation_tombstones` row atomically with the row removal. Without
+    /// it, `import_rows` cannot tell "never imported" from "deleted locally"
+    /// and a source rescan re-inserts the row (the bug #358/#360 fixed only on
+    /// the direct path). This drives the DAEMON handler, not the diesel
+    /// fallback.
+    #[test]
+    fn delete_conversation_writes_tombstone_for_rescan_suppression() {
+        let dir = TempDir::new().unwrap();
+        let conn = rusqlite::Connection::open(dir.path().join("test.db")).unwrap();
+        create_conversations_schema(&conn);
+
+        let conversation = Conversation::generate().title("to tombstone".to_string());
+        let id = conversation.id;
+        assert!(matches!(
+            DbServer::execute_with_conn(
+                &conn,
+                &scoped(
+                    TEST_WORKSPACE,
+                    ConversationMutation::UpsertConversationRef {
+                        conversation,
+                        workspace_id: None,
+                    },
+                ),
+            )
+            .expect("upsert"),
+            Response::Ack
+        ));
+
+        assert!(matches!(
+            DbServer::execute_with_conn(
+                &conn,
+                &scoped(
+                    TEST_WORKSPACE,
+                    ConversationMutation::DeleteConversation { conversation_id: id },
+                )
+            )
+            .expect("delete"),
+            Response::Ack
+        ));
+
+        let rows: i64 = conn
+            .query_row("SELECT COUNT(*) FROM conversations", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(rows, 0, "daemon delete must remove the conversation row");
+
+        // The mutation handler must leave a tombstone behind; this is the
+        // assertion that fails on the unfixed daemon path.
+        let tombstones: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM conversation_tombstones WHERE conversation_id = ?1",
+                rusqlite::params![id.into_string()],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(
+            tombstones, 1,
+            "daemon delete must tombstone the conversation so a rescan cannot revive it"
+        );
     }
 
     /// Mutations carry workspace identity from their client instead of using
