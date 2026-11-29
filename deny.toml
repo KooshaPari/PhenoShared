@@ -37,6 +37,22 @@ ignore = [
     # hyper 1 (which uses h2 0.4).
     { id = "RUSTSEC-2026-0258", reason = "h2 0.3.27 via dev-only rocket->hyper 0.14 chain; no 0.3.x fix exists (patched in 0.4.16 only); low severity; pending upstream dep bump." },
 
+    # Unmaintained-crate advisories with no fixed release published. These are
+    # informational: RustSec marks the crate unmaintained, and there is no newer
+    # version to move to. Each reason names the dependency path that pulls it in,
+    # so it can be re-evaluated when that path itself moves.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; no fixed release exists; transitive via diesel/oauth2 plumbing." },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained; no fixed release exists." },
+    { id = "RUSTSEC-2026-0441", reason = "pin-utils unmaintained; no fixed release exists; used only as a pin! helper by aws-smithy and forge_eventsource." },
+    { id = "RUSTSEC-2024-0449", reason = "unsafe-libyaml unmaintained; no fixed release exists; transitive via serde_yaml_ng only." },
+
+    # C SQLite CVE-2026-119375. Tracked, not dismissed: libsqlite3-sys 0.39 is
+    # unreachable while rusqlite 0.40 is in the graph, and rusqlite 0.40.2
+    # requires libsqlite3-sys ^0.38.2. Closing it needs rusqlite 0.40 -> 0.43
+    # (forge_dbd) plus libsqlite3-sys 0.38 -> 0.39 (forge_infra).
+    # Migration + removal condition: https://github.com/KooshaPari/zz-ref-HeliosLite/issues/350
+    { id = "RUSTSEC-2026-0459", reason = "libsqlite3-sys 0.38.2 via rusqlite 0.40.2 (pins ^0.38.2); 0.39 needs rusqlite >= 0.43. Tracked in issue 350." },
+
     # Note: RUSTSEC-2026-0049 (advisory-not-detected) entry already removed in 40114d8dc.
 ]
 [bans]
