@@ -1,5 +1,41 @@
 # `scripts/` — host-clock instruments
 
+## `tick-ledger.ps1`
+
+Makes a **stopped heartbeat visible in one line**, because on 2026-11-28 the heartbeat was armed at
+13:51:48Z, silently stopped, and the 11 h 45 m gap was only noticed when a human resumed the session.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\tick-ledger.ps1 -Note 'tick 23'
+```
+
+It prints how long since the last recorded tick, then appends the current one:
+
+```
+LEDGER_ROW_COUNT=1
+LEDGER_PRIOR_UTC=2026-11-28T13:52:14.6630790Z
+LEDGER_GAP_SECONDS=42300
+LEDGER_GAP_HUMAN=0d 11h 45m 00s
+LEDGER_GAP_ALERT=True
+```
+
+**What it cannot do, stated so nobody over-trusts it:** if no tick runs, no row is written. Silence is
+not self-reporting. The ledger removes the *reconstruction*, not the absence. A gap also measures
+**time since the last row**, not scheduler health — queue-until-wake makes idleness and lateness
+indistinguishable from inside, which is why it prints the previous timestamp verbatim instead of only
+a verdict.
+
+`-ReadOnly` reports without appending. `LEDGER_GAP_ALERT=True` above 2× the expected 900 s interval.
+Exit code is always 0; the verdict is in `LEDGER_GAP_ALERT`, never in the exit status.
+
+Ledger lives at `C:\Users\koosh\Agents\state\herdr-tick-ledger.tsv` — host-local runtime data by
+policy, not storage of record. The durable narrative stays in the committed documents.
+
+Tested three ways: first run (`GAP_SECONDS=NA`), immediate second run (`0.2` s, no alert), and a
+seeded 11 h 45 m gap (`42300` s, `ALERT=True`).
+
+---
+
 ## `heartbeat-tick.ps1`
 
 The lane's combined read-only probe: repo local-vs-remote, tracked binaries, working-tree status,
