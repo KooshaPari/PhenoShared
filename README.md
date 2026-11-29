@@ -1,7 +1,27 @@
 # herdr-fleet
 
+> ## RETIRED: legacy Herdr TUI (2026-11-26T07:26:46Z)
+>
+> Legacy Herdr (the `herdr` TUI, versioned `0.9.x`) was **retired by operator directive**:
+> "kill all legacy herdr or dupl hc" / "uninstall legacy herdr from all devices".
+> Do not reinstall, restart, re-register, or fall back to it on any device.
+>
+> **HC (`herdr-core` / `herdr-app`, `hc` CLI, versioned `0.1.x`) is the only live herdr runtime.**
+>
+> `install.sh` now refuses every legacy-TUI action unless `ALLOW_LEGACY_HERDR=1` is set
+> explicitly for a documented forensics purpose. The `hosts/` snapshots and `share/` config
+> describe the pre-retirement legacy TUI state and are kept as a **historical record only**.
+>
+> Full record: `hosts/desk/legacy-migration-input/` on branch
+> `chore/legacy-preservation-20261126` — see `OPERATOR-DIRECTIVE-legacy-herdr-retired.md` and
+> `RETIREMENT-REPORT-20261128.md`.
+
 Apply the desk's Herdr setup to the other machines (`mac`, `nixos`), and keep it in git so it is
 reproducible rather than hand-tuned per host.
+
+> **Status of this section: historical (pre-retirement).** The table below describes what the
+> script *used to* install. The legacy TUI rows are now refused by default; only the `hc` row
+> still applies.
 
 ## What it installs
 

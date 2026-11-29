@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 # herdr-fleet install: apply the desk's Herdr setup to a macOS or NixOS/Linux host.
 #
+# ---------------------------------------------------------------------------
+# RETIRED (2026-11-26T07:26:46Z). Legacy Herdr (the `herdr` TUI, versioned 0.9.x)
+# was retired by operator directive: "kill all legacy herdr or dupl hc" /
+# "uninstall legacy herdr from all devices". Do not reinstall, restart,
+# re-register, or fall back to it on any device.
+#
+# HC (`herdr-core` / `herdr-app`, `hc` CLI, versioned 0.1.x) is the only live
+# herdr runtime. This script is kept only as a historical record and as the
+# HC-install path; every legacy-TUI action is refused unless ALLOW_LEGACY_HERDR=1
+# is set explicitly for a documented forensics purpose.
+#
+# Record of the retirement: hosts/desk/legacy-migration-input/ on branch
+# chore/legacy-preservation-20261126 (OPERATOR-DIRECTIVE-legacy-herdr-retired.md,
+# RETIREMENT-REPORT-20261128.md).
+# ---------------------------------------------------------------------------
 # Design rules:
 #  - idempotent: safe to re-run; never overwrites a file it did not create without a backup
 #  - non-interactive: no prompts, so it can be driven over hc exec / ssh
@@ -8,6 +23,22 @@
 #
 # Usage: ./install.sh [--tui-only] [--with-app] [--dry-run]
 set -uo pipefail
+
+# Refuse legacy-TUI installation unless explicitly overridden.
+ALLOW_LEGACY_HERDR="${ALLOW_LEGACY_HERDR:-0}"
+legacy_refused() {
+  printf '\nREFUSED: %s\n' "$*"
+  printf 'Legacy Herdr was retired by operator directive 2026-11-26. HC is the live runtime.\n' >&2
+  printf 'Set ALLOW_LEGACY_HERDR=1 only for a documented forensics purpose.\n' >&2
+}
+legacy_action() {
+  if [ "$ALLOW_LEGACY_HERDR" = "1" ]; then
+    run "$@"
+  else
+    legacy_refused "$*"
+  fi
+}
+
 
 LOG="${HOME}/herdr-fleet-install.log"
 exec > >(tee -a "$LOG") 2>&1
@@ -31,22 +62,23 @@ OS="$(uname -s)"
 ARCH="$(uname -m)"
 say "host: ${OS}/${ARCH}  dry-run=${DRY}  log=${LOG}"
 
-# ---------------------------------------------------------------- herdr TUI + core
+# ---------------------------------------------------------------- herdr TUI (RETIRED)
+# Legacy Herdr TUI is retired. These actions are refused by default.
 if [ "$OS" = "Darwin" ]; then
   if have brew; then
-    say "herdr TUI via Homebrew"
-    run "brew list herdr >/dev/null 2>&1 || brew install herdr"
+    say "herdr TUI via Homebrew (RETIRED - refused unless ALLOW_LEGACY_HERDR=1)"
+    legacy_action "brew list herdr >/dev/null 2>&1 || brew install herdr"
   else
-    say "herdr TUI via install.sh (no Homebrew)"
-    run "curl -fsSL https://herdr.dev/install.sh | sh"
+    say "herdr TUI via install.sh (RETIRED - refused unless ALLOW_LEGACY_HERDR=1)"
+    legacy_action "curl -fsSL https://herdr.dev/install.sh | sh"
   fi
 else
   if have nix; then
-    say "herdr TUI via nix profile (pin 0.9.5)"
-    run "nix profile install github:herdrdev/herdr/v0.9.5 || true"
+    say "herdr TUI via nix profile (RETIRED - refused unless ALLOW_LEGACY_HERDR=1)"
+    legacy_action "nix profile install github:herdrdev/herdr/v0.9.5 || true"
   else
-    say "herdr TUI via install.sh"
-    run "curl -fsSL https://herdr.dev/install.sh | sh"
+    say "herdr TUI via install.sh (RETIRED - refused unless ALLOW_LEGACY_HERDR=1)"
+    legacy_action "curl -fsSL https://herdr.dev/install.sh | sh"
   fi
   if have loginctl; then
     say "enable user linger so hc machines survive logout"
@@ -61,23 +93,30 @@ else
   run "curl -fsSL https://releases.herdr.dev/core/install.sh | sh"
 fi
 
-# ---------------------------------------------------------------- herdr TUI config
-CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/herdr"
-run "mkdir -p '$CFG_DIR'"
-if [ -f "$CFG_DIR/config.toml" ]; then
-  say "config.toml exists: backing up and keeping user keys"
-  run "cp '$CFG_DIR/config.toml' '$CFG_DIR/config.toml.bak-fleet-$(date +%Y%m%d-%H%M%S)'"
-fi
-if [ -f "$(dirname "$0")/share/config.toml" ]; then
-  say "writing fleet config.toml"
-  run "cp '$(dirname "$0")/share/config.toml' '$CFG_DIR/config.toml'"
+# ---------------------------------------------------------------- HC config (LIVE)
+# The legacy herdr TUI config directory (~/.config/herdr) is written only under the
+# same explicit override, because it belongs to the retired product. HC keeps its own
+# state under ~/.local/state/herdr-core and does not use this directory.
+if [ "$ALLOW_LEGACY_HERDR" != "1" ]; then
+  say "SKIP legacy herdr TUI config (retired; set ALLOW_LEGACY_HERDR=1 to write it)"
+else
+  CFG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/herdr"
+  run "mkdir -p '$CFG_DIR'"
+  if [ -f "$CFG_DIR/config.toml" ]; then
+    say "config.toml exists: backing up and keeping user keys"
+    run "cp '$CFG_DIR/config.toml' '$CFG_DIR/config.toml.bak-fleet-$(date +%Y%m%d-%H%M%S)'"
+  fi
+  if [ -f "$(dirname "$0")/share/config.toml" ]; then
+    say "writing fleet config.toml"
+    run "cp '$(dirname "$0")/share/config.toml' '$CFG_DIR/config.toml'"
+  fi
 fi
 
-# ---------------------------------------------------------------- harness integrations
+# ---------------------------------------------------------------- harness integrations (RETIRED)
 for agent in claude codex opencode copilot hermes droid; do
   if have "$agent"; then
-    say "integration: ${agent}"
-    run "herdr integration install ${agent} || echo 'SKIP ${agent} integration'"
+    say "integration: ${agent} (legacy herdr TUI - refused unless ALLOW_LEGACY_HERDR=1)"
+    legacy_action "herdr integration install ${agent} || echo 'SKIP ${agent} integration'"
   fi
 done
 
@@ -128,8 +167,8 @@ fi
 
 # ---------------------------------------------------------------- verify
 say "summary"
-printf 'herdr: %s\n' "$(herdr --version 2>/dev/null || echo 'not on PATH')"
+printf 'herdr: %s\n' "$(herdr --version 2>/dev/null || echo 'not on PATH (retired)')"
 printf 'hc:    %s\n' "$(hc -V 2>/dev/null || echo 'not on PATH')"
-printf 'config: %s\n' "$([ -f "$CFG_DIR/config.toml" ] && echo present || echo missing)"
+printf 'legacy config: %s\n' "$([ -f "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/config.toml" ] && echo present || echo 'absent (expected)')"
 printf 'log: %s\n' "$LOG"
 echo "done"
