@@ -1417,11 +1417,13 @@ impl<A: API + ConsoleWriter + 'static, F: Fn(ForgeConfig) -> A + Send + Sync> UI
                         };
                         self.writeln(format!(
                             "{} complete: {} read, {} imported, {} skipped (already exist), \
-                             {} invalid IDs, {} context parse failures, {} errors",
+                             {} skipped (deleted locally), {} invalid IDs, \
+                             {} context parse failures, {} errors",
                             prefix,
                             report.source_total,
                             report.imported,
                             report.skipped_existing,
+                            report.skipped_deleted,
                             report.invalid_id,
                             report.context_parse_failed,
                             report.errors

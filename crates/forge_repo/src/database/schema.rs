@@ -24,6 +24,13 @@ diesel::table! {
     }
 }
 
+diesel::table! {
+    conversation_tombstones (conversation_id) {
+        conversation_id -> Text,
+        deleted_at -> Timestamp,
+    }
+}
+
 // Read-only projection that UNIONs the local `conversations` table with
 // a read-only legacy database ATTACHed at runtime by
 // [`crate::database::pool::SqliteCustomizer`].

@@ -41,6 +41,10 @@ pub struct ForgeImportReport {
     pub imported: usize,
     /// Conversations skipped because their ID already exists.
     pub skipped_existing: usize,
+    /// Conversations skipped because the user deliberately deleted them
+    /// locally; they are recorded in `conversation_tombstones` so a rescan
+    /// cannot resurrect them.
+    pub skipped_deleted: usize,
     /// Rows skipped because `conversation_id` was not parseable.
     pub invalid_id: usize,
     /// Conversations imported without a context blob because the source
