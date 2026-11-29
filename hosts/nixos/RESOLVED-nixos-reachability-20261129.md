@@ -80,26 +80,55 @@ an install. The original single verdict "nixos unreachable" could not have disti
 
 ---
 
-## Addendum 2026-11-29T08:24Z: the host later went DOWN, and that is not the same thing
+## Addendum 2026-11-29T08:24Z: unreachable again, and the host is UNKNOWN not "down"
+
+> **CORRECTION (2026-11-29T08:31Z).** This addendum originally said "the host later went DOWN" and
+> "the machine is off the network". **That was the same misdiagnosis a sibling lane had already
+> corrected for occurrence 1**, which was labelled a host outage for four hours while the host was up
+> and serving throughout. The signature below matches that lane's documented network-path failure
+> exactly, so host state is recorded here as **UNKNOWN**, not assumed down. Retained in place rather
+> than deleted, because a retracted claim is evidence about the analyst.
 
 This document claims reachability RESOLVED. Read that precisely: **the two faults are fixed.** It does
-not claim nixos is permanently online, and as of this addendum it is not.
+not claim nixos is permanently online, and as of this addendum it is not reachable.
+
+### The signature matches a known network-path failure, not a host failure
+
+`hosts/nixos/INCIDENT-20261128-user-profile-reset.md` documents the signature of a recurring
+**network-path** failure and records that occurrence 1 was misdiagnosed as a host outage for ~4h25m
+while ``uptime`` showed the host up throughout. Measured at 08:24-08:31Z, every element matches:
+
+| Documented signature | This occurrence |
+| --- | --- |
+| tailscale `relay "lax"` | `active; relay "lax"` |
+| peer `offline` | `offline, last seen 30m ago` |
+| `rx 0` while `tx` climbs | `tx 2184 rx 0` |
+| LAN endpoint no longer discoverable | `192.168.1.11`, `192.168.1.9`, `10.0.0.6` all timed out |
+| ssh exit 255 | `Connection timed out` |
+
+**Host state: UNKNOWN.** Not "down". The Mac control answering in the same batch establishes that
+*this host's transport* is healthy, which makes "cannot reach nixos" a statement about the path, not
+about the machine's power state. It does **not** establish that nixos is running.
+
+### Timeline, with the `why` string as the discriminator
 
 | Time (UTC) | State | Evidence |
 | --- | --- | --- |
-| 07:35-07:53 | **connected** | `hc machine ls` showed nixos `connected` with `why=` empty; `herdr-core -> hc` re-confirmed over raw ssh |
-| 08:02:53 | **went unreachable** | `since_ms` advanced to a fresh value `1795939373359`, distinct from the stale identity latch `1795908245171` |
-| 08:24 | still down | all four known addresses timed out; Tailscale `offline, last seen 24m ago`; **Mac control answered** in the same batch |
+| 07:35-07:53 | **connected** | `hc machine ls` showed nixos `connected`, `why=` empty; `herdr-core -> hc` re-confirmed over raw ssh |
+| 08:02:53 | stopped being reachable | `since_ms` advanced to `1795939373359`, a fresh value distinct from the stale identity latch `1795908245171` |
+| 08:24-08:31 | still unreachable | all four addresses time out; Tailscale matches the network-path signature; **Mac control answered** |
 
-The `why` string is now `cannot reach ...: no answer within 20 s`, a pure transport message and the
-correct one. It is neither `hc is not installed` (fault 1) nor `a different core answers there`
-(fault 2), which is the evidence that this is a **third, unrelated condition**: the machine is off the
-network, not misconfigured.
+The `why` string is `cannot reach ...: no answer within 20 s`, a pure transport message. It is neither
+`hc is not installed` (fault 1) nor `a different core answers there` (fault 2), which is the evidence
+that this is a **third, unrelated condition**: a path failure, cause not established here.
 
-**Nothing to fix here.** The fix survives on disk; a host that is down cannot be probed. Per this
-repo's method note 13, the Mac answering in the same batch is what makes "nixos is down" a statement
-about nixos rather than about this host's transport.
+**Nothing to fix in the two repaired faults.** They survive on disk; an unreachable host cannot be
+probed. Two occurrences do not make a trend or a cause, and this document does not claim one.
 
-**Retest obligation:** when the host returns, re-run the acceptance test (`hc machine ls` should show
-`connected` with `why=` empty) and confirm the two faults have not recurred. Do not report
-"reachability regressed" from an unreachable verdict alone. Check which `why` string it is first.
+**Retest obligation when it returns:**
+
+1. Measure `uptime` **first**. If it reflects a host that never went down, this was a network-path
+   failure, as occurrence 1 was.
+2. Then run the acceptance test: `hc machine ls` should show `connected` with `why=` empty.
+3. Confirm the two repaired faults have not recurred. Do not report "reachability regressed" from an
+   unreachable verdict alone. Check which `why` string it is first.
