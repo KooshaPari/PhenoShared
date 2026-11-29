@@ -20,3 +20,7 @@ legacy/desk/residue-tree/** -text
 # Git hooks are shell scripts and must stay LF even without a .sh extension:
 # CRLF would make `#!/bin/sh` unfindable and the hook would fail to run.
 hooks/* text eol=lf
+
+# .gitattributes itself must stay LF: a mixed-ending copy makes the rules it
+# declares unreliable to read and diff. No rule above covers it (no extension).
+.gitattributes text eol=lf
