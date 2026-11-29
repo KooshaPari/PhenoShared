@@ -157,6 +157,33 @@ data does not support. Any future reading of a gap should first ask what the ses
 second whether the schedule was armed at all; scheduler failure is the third hypothesis, not the
 first.
 
+## A persisted invariant needs its own heartbeat
+
+A claim that was true for hours is not a claim that is true now. In this programme the phrase "HC has
+never restarted across the whole outage" was repeated many times and was accurate each time it was
+measured. Then, between `2026-11-28T13:38Z` and `2026-11-29T01:34Z`, the core restarted:
+
+| | 2026-11-28 13:26Z | 2026-11-29 01:34Z |
+| --- | --- | --- |
+| `pid` | 24248 | **25164** |
+| `holder_pid` | 24336 | **25420** |
+| `uptime_h` | 32.64 | **2.18** |
+
+Nothing failed. The invariant simply expired while nobody was looking, and the sentence describing it
+went stale without changing a single character.
+
+Two rules follow:
+
+1. **Quote uptime with the reading, never as a standing property.** "`uptime_h=32.64` at 13:26Z" is a
+   fact; "has never restarted" is a fact that decays.
+2. **A restart is invisible in any statement that does not carry a timestamp.** If a report says a
+   process is long-lived, it must also say when that was observed, or the report is asserting the past
+   as though it were the present.
+
+The same shape applies to any durable invariant: `HEAD == remote`, `binary_tracked_count == 0`,
+`status_lines == 3`. Each is only true for the moment of measurement. The tick exists to re-measure
+them, and its output is only meaningful with the timestamp attached.
+
 ## Agreement is not evidence
 
 > **Before publishing a positive claim, check it against the observer it depends on — and the check

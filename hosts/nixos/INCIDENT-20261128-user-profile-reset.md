@@ -194,6 +194,42 @@ is thin, and why the credential helper is missing — a bootstrap that never con
 This remains an inference about *shape*. It does not name the actor, and it is labelled as an
 inference rather than a proven fact.
 
+## Status update 2026-11-29T01:35Z — host UNREACHABLE, investigation BLOCKED
+
+The host went offline overnight. All three paths were tested, none succeeded:
+
+| Probe | Result |
+| --- | --- |
+| `tailscale status` | `100.112.143.99 nixos ... active; relay "sfo"; offline, last seen 1h ago, tx 1560 rx 0` |
+| TCP `192.168.1.11:22` | **refused** — RST, not a timeout |
+| TCP `192.168.1.9:22` | timeout |
+| TCP `100.112.143.99:22` | timeout |
+| `ssh -o ConnectTimeout=8 nixos hostname` | `connect to host 100.112.143.99 port 22: Connection timed out`, exit 255 |
+
+`tailscale` reports **offline, last seen 1h ago** with **`rx 0`** — nothing is coming back. That places
+the drop at roughly **00:35 UTC on 2026-11-29**.
+
+**`Test-Connection 192.168.1.11` returned `True` and is not treated as evidence.** This host's ICMP is
+known to lie: measured 2026-11-28, `ping` failed and `ssh` timed out while `Test-Connection -Quiet`
+returned `True`. An ICMP `True` next to a tailnet `offline` and an `rx 0` is not a contradiction, it is
+the known-bad instrument.
+
+**No conclusion is drawn, because the host cannot be inspected from inside**, which this lane's own
+rule requires before concluding anything. The status is *unavailable*, not *damaged* and not *repaired*.
+
+Two events are now recorded on this host inside ~13 hours, as a sequence, with **no causal link
+established**:
+
+1. `2026-11-28 13:15–13:17 UTC` — user nix profile recreated (generations reset to 1), minimal
+   `.gitconfig` written. Home directory intact (§9, §10).
+2. `2026-11-29 ~00:35 UTC` — host dropped off the tailnet (`rx 0`, last seen 1h ago) and stopped
+   answering ssh on any path.
+
+A labelled inference, not a finding: `192.168.1.11:22` returning **RST** while nixos is **offline** in
+the tailnet is consistent with the LAN lease having been picked up by a different device after nixos
+dropped, rather than with nixos answering. That would explain a refusal from an address whose host is
+off. It is not proven, and a DHCP lease table would settle it.
+
 ## UNKNOWN — cannot be settled from this lane
 1. **Who or what recreated the user profile.** The user journal has **no entries** for the window
    (`journalctl --user --since '2026-11-28 12:20:00'` → `-- No entries --`), so persistent user
