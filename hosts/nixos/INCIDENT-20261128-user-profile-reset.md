@@ -392,6 +392,27 @@ One small irony worth noting: the bootstrap installed `git` and `gh` but never s
 `credential.helper`, which is why the "pushes hang" symptom survived a rebuild that was explicitly
 meant to restore those tools.
 
+## Recurrence log — network-path failures
+
+Kept as a table so each occurrence costs one row rather than a paragraph. The signature is identical
+each time: tailscale peer `relay "lax"`, `offline`, **`rx 0` while `tx` climbs**, LAN endpoint no longer
+discoverable, ssh `Connection timed out` (exit 255), `Test-Connection` `False`.
+
+| # | Down (UTC) | Recovered (UTC) | Duration | Host state | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | ~02:19 | ~06:44 | ~4 h 25 m | **UP throughout** — `uptime 5:00`, boot `01:59:09Z` | recovery probe 06:59Z |
+| 2 | ~08:00 | ongoing | — | **unknown** | 08:15Z: `offline, last seen 15m ago`, `tx 7332 rx 0`, ssh 255, ping False |
+
+Notes that must not be lost:
+
+- **Occurrence 1 was misdiagnosed as a host outage for four hours.** The host was up and serving the
+  whole time. Occurrence 2 is therefore recorded with host state **unknown**, not assumed down — the
+  same mistake is not repeated just because it produced a clean story once.
+- Two occurrences do not make a trend, a fault, or a cause. They are two rows. Anything stronger
+  would need a third and an instrument pointed at the network, which this lane does not have.
+- The distinguishing question for #2 is whether `uptime` on recovery still reflects a host that never
+  went down. That is the first thing to measure when it returns.
+
 ## Second outage 2026-11-29T02:19Z — CORRECTED: it was the NETWORK, not the host
 
 > **CORRECTION (2026-11-29T07:00Z).** This section originally said "the host went unreachable again"
