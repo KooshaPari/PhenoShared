@@ -488,3 +488,11 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod negctl_gating_probe {
+    #[test]
+    fn negative_control_must_fail_the_ci_job() {
+        panic!("NEGATIVE CONTROL: this test intentionally fails to prove the CI job is gating");
+    }
+}
