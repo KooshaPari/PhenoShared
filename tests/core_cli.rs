@@ -855,7 +855,7 @@ fn init_journals_a_relaunch_skipped_when_core_stops_answering() {
     assert!(ok, "{stderr}");
     assert_eq!(stdout, "");
     assert!(
-        stderr.contains("relaunch skipped: terminal.get failed"),
+        stderr.contains("terminal.get failed; pane could not be resolved"),
         "{stderr}"
     );
     let store = dirs.store(&core.socket);
@@ -863,9 +863,103 @@ fn init_journals_a_relaunch_skipped_when_core_stops_answering() {
     let boots = store.list("boots").unwrap();
     assert_eq!(boots.len(), 1);
     let journal: Value = serde_json::from_slice(&std::fs::read(&boots[0]).unwrap()).unwrap();
-    assert_eq!(journal["state"], "done", "{journal}");
-    assert_eq!(journal["entries"][0]["outcome"], "skipped", "{journal}");
+    assert_eq!(journal["state"], "nothing_restored", "{journal}");
+    assert_eq!(journal["entries"][0]["outcome"], "refused", "{journal}");
+    let reason = journal["entries"][0]["reason"]
+        .as_str()
+        .expect("refusal reason");
+    assert!(
+        reason.starts_with("terminal.get failed; pane could not be resolved:"),
+        "{reason}"
+    );
+    assert!(
+        reason.len() > "terminal.get failed; pane could not be resolved:".len(),
+        "{reason}"
+    );
     assert!(core.sent.lock().unwrap().is_empty());
+}
+
+/// A saved pane that is an exact `jcode` resume whose own store holds no record
+/// for the session, so `session_store::missing_record` reports it as unbacked.
+fn unbacked_agent_resume_snapshot(dirs: &Dirs, socket: &Path, session_id: &str) -> Snapshot {
+    let mut snapshot = dirs.snapshot(socket, &["jcode"]);
+    snapshot.panes[0].command = Some(CommandSpec::Agent {
+        executable: "jcode".into(),
+        agent: AgentKind::Jcode,
+        session_id: session_id.into(),
+        session_mode: AgentSessionMode::Resume,
+        claude_config_dir: None,
+        claude_home: None,
+        null_stdio: [false, false, false],
+    });
+    snapshot
+}
+
+/// The manual `restore` command funnels through `app::restore`, one of the two
+/// production unbacked-resume outcome sites. An unbacked exact resume must be
+/// journalled `refused`, never silently `skipped`, with a concrete reason and no
+/// text typed. This drives the real CLI, so it fails if that site regresses.
+#[test]
+fn restore_refuses_an_unbacked_agent_resume_instead_of_skipping_it() {
+    let core = FakeCore::start(vec![record("t7", "s1", "tb1", 4242, "/tmp")]);
+    let dirs = Dirs::new();
+    dirs.write_config("settle_ms = 0\nallowed_programs = [\"jcode\"]\n");
+    let jcode_home = tempfile::tempdir_in("/tmp").unwrap();
+    let snapshot =
+        unbacked_agent_resume_snapshot(&dirs, &core.socket, "session_unbacked_missing_a1");
+    dirs.store(&core.socket).save(&snapshot, None, 10).unwrap();
+
+    let (ok, value, stderr) = run(dirs
+        .core(&core.socket)
+        .env("JCODE_HOME", jcode_home.path())
+        .arg("restore"));
+    assert!(ok, "restore must not abort on a refused pane: {stderr}");
+    let result = &value["result"];
+    let entry = &result["journal"]["entries"][0];
+    assert_eq!(entry["outcome"], "refused", "{value}");
+    let reason = entry["reason"].as_str().expect("refusal reason");
+    assert!(reason.contains("has no record in"), "{reason}");
+    assert!(reason.contains("session_unbacked_missing_a1"), "{reason}");
+    assert_eq!(result["journal"]["state"], "nothing_restored", "{value}");
+    assert_eq!(result["applied"], 0, "{value}");
+    assert_eq!(result["refused"], 1, "{value}");
+    assert!(core.sent.lock().unwrap().is_empty(), "no text may be typed");
+}
+
+/// `init bash` funnels through `app::relaunch_pane`, the other production
+/// unbacked-resume outcome site. The same unbacked exact resume must be
+/// journalled `refused` there too, so both real paths are covered and neither
+/// can regress to a silent skip.
+#[test]
+fn init_relaunch_refuses_an_unbacked_agent_resume_instead_of_skipping_it() {
+    let core = FakeCore::start(vec![]);
+    let dirs = Dirs::new();
+    dirs.write_config("auto_restore = true\nsettle_ms = 0\nallowed_programs = [\"jcode\"]\n");
+    let jcode_home = tempfile::tempdir_in("/tmp").unwrap();
+    let snapshot =
+        unbacked_agent_resume_snapshot(&dirs, &core.socket, "session_unbacked_missing_b2");
+    dirs.store(&core.socket).save(&snapshot, None, 10).unwrap();
+
+    let (ok, stdout, stderr) = init_from_bash(
+        &dirs,
+        &core,
+        &[("JCODE_HOME", jcode_home.path().to_str().unwrap())],
+    );
+    assert!(ok, "{stderr}");
+    assert_eq!(stdout, "", "{stdout}");
+    assert!(stderr.contains("not resumed"), "{stderr}");
+    let store = dirs.store(&core.socket);
+    let boots = store.list("boots").unwrap();
+    assert_eq!(boots.len(), 1, "{stderr}");
+    let journal: Value = serde_json::from_slice(&std::fs::read(&boots[0]).unwrap()).unwrap();
+    assert_eq!(journal["entries"][0]["outcome"], "refused", "{journal}");
+    let reason = journal["entries"][0]["reason"]
+        .as_str()
+        .expect("refusal reason");
+    assert!(reason.contains("has no record in"), "{reason}");
+    assert!(reason.contains("session_unbacked_missing_b2"), "{reason}");
+    assert_eq!(journal["state"], "nothing_restored", "{journal}");
+    assert!(core.sent.lock().unwrap().is_empty(), "no text may be typed");
 }
 
 #[test]
@@ -1412,6 +1506,7 @@ impl Recovery {
             .map(|pane| herdr_revive::app::JournalEntry {
                 pane_id: (*pane).into(),
                 outcome: herdr_revive::app::Outcome::Applied,
+                reason: None,
             })
             .collect();
         herdr_revive::app::finish(&store, &journal).unwrap();
