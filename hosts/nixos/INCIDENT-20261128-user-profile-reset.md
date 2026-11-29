@@ -392,9 +392,51 @@ One small irony worth noting: the bootstrap installed `git` and `gh` but never s
 `credential.helper`, which is why the "pushes hang" symptom survived a rebuild that was explicitly
 meant to restore those tools.
 
-## Second outage 2026-11-29T02:19Z — pattern, not incident
+## Second outage 2026-11-29T02:19Z — CORRECTED: it was the NETWORK, not the host
 
-The host went unreachable again, ~12 h 33 m after the first hard kill.
+> **CORRECTION (2026-11-29T07:00Z).** This section originally said "the host went unreachable again"
+> and treated it as host unavailability. The host was **running throughout**. `uptime` after recovery
+> reads `5:00` with boot `0` starting `2026-11-28 17:59:09 PST` = **01:59:09 UTC**, and the first
+> failed probe was at **02:19Z** — twenty minutes *after* that boot. A machine that never went down
+> cannot have "gone down" at 02:19. What failed was the network path to it.
+
+### What actually happened
+
+| PST | UTC | Event |
+| --- | --- | --- |
+| 17:58:32 | 01:58:32 | boot `-1` ends abruptly — **no shutdown sequence** |
+| 17:59:09 | 01:59:09 | boot `0` starts — a **37-second** recovery |
+| ~18:19 | ~02:19 | tailscale peer drops to `relay "lax"`, `offline`; ssh TIMEOUT |
+| ~22:44 | ~06:44 | peer returns `direct 192.168.1.14:41641`; both paths `OPEN` |
+
+So there are **three** boots, not two:
+
+```
+ -2  Wed 2026-11-25 17:03:23 PST  Sat 2026-11-28 05:46:18 PST   <- hard kill, no shutdown sequence
+ -1  Sat 2026-11-28 15:21:41 PST  Sat 2026-11-28 17:58:32 PST   <- ended abruptly, no shutdown sequence
+  0  Sat 2026-11-28 17:59:09 PST  now                           <- host up 5h00m continuously
+```
+
+Boot `-1` also ends with **zero** matches for `Reached target (Shutdown|Power-Off|Reboot)` or
+`systemd-shutdown`, so it too was an abrupt termination rather than a clean reboot — but this time the
+host came back in 37 seconds instead of 5 h 35 m.
+
+The last lines of boot `-1` are a service failing in a loop:
+
+```
+17:58:32 systemd[1062]: slipstream-web.service: Scheduled restart job, restart counter is at 842.
+17:58:32 systemd[1062]: slipstream-web.service: Failed to load environment files: No such file or directory
+17:58:32 systemd[1062]: slipstream-web.service: Failed to spawn 'start' task: No such file or directory
+17:58:32 systemd[1062]: Failed to start slipstream management web console.
+```
+
+## Second outage 2026-11-29T02:19Z — original observation, retained
+
+The host became unreachable for ~4 h 25 m. The probes below are the raw record; the correction above
+reinterprets them as a network-path failure rather than a host failure.
+
+The network path failed ~12 h 33 m after the first hard kill. The host itself stayed up (see the
+correction above); these are the path-level probes.
 
 | Probe | Result at 02:20–02:21Z |
 | --- | --- |
@@ -407,7 +449,8 @@ The host went unreachable again, ~12 h 33 m after the first hard kill.
 Two details worth stating:
 
 1. **`rx` is frozen while `tx` climbs** (781220 unchanged across two readings, `tx` 676144 → 678068).
-   Our side keeps sending; nothing returns. That is a dead peer, not a slow one.
+   Our side keeps sending; nothing returns. That is a dead path, not a slow peer: the host was up and serving throughout, so `rx 0` measures our
+reachability, not the host's health.
 2. **ICMP now agrees.** In the *first* outage `Test-Connection` returned `True` while everything else
    failed, which is why it is never treated as evidence here. This time it returns `False`, so it
    corroborates. An instrument that is sometimes wrong is not made right by agreeing once; the
