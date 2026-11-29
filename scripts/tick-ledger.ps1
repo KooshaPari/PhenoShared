@@ -28,7 +28,13 @@
   EXIT CODE is always 0: this is an instrument. `LEDGER_GAP_ALERT` carries the judgement.
 #>
 
-[CmdletBinding()]
+# PositionalBinding=$false is deliberate. Measured failure 2026-11-29T01:49Z: called as
+#   pwsh -File tick-ledger.ps1 -Note 'tick after nixos resolution'
+# through cmd.exe, where SINGLE QUOTES ARE NOT QUOTES. The note became four positional arguments and
+# `nixos` was bound to ExpectedSeconds, producing "Cannot convert value \"nixos\" to type System.Int32".
+# The error was loud only by luck: had the stray word been numeric it would have silently become the
+# expected interval. With all parameters named, that class of misuse fails immediately instead.
+[CmdletBinding(PositionalBinding = $false)]
 param(
   [string] $LedgerPath = 'C:\Users\koosh\Agents\state\herdr-tick-ledger.tsv',
   [string] $Note       = '',
