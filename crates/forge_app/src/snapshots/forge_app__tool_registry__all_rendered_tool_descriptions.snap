@@ -456,6 +456,8 @@ Available agent types and the tools they have access to:
 
 When using the task tool, you must specify a agent_id parameter to select which agent type to use.
 
+The `tasks` parameter is required and must be a JSON array of strings, with one entry per delegated task. Minimal arguments example: `{"tasks": ["investigate the failing test"], "agent_id": "forge"}`.
+
 When NOT to use the task tool:
 - If you want to read a specific file path, use the read or fs_search tool instead of the task tool, to find the match more quickly
 - If you are searching for a specific class definition like "class Foo", use the fs_search tool instead, to find the match more quickly
