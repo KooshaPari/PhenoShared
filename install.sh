@@ -24,6 +24,13 @@
 # Usage: ./install.sh [--tui-only] [--with-app] [--dry-run]
 set -uo pipefail
 
+# Every path this script writes is under $HOME, and `set -u` would otherwise abort
+# at the first expansion with the opaque message "HOME: unbound variable".
+if [ -z "${HOME:-}" ]; then
+  printf 'ERROR: HOME is unset; this installer writes only under $HOME and cannot continue.\n' >&2
+  exit 2
+fi
+
 # Refuse legacy-TUI installation unless explicitly overridden.
 ALLOW_LEGACY_HERDR="${ALLOW_LEGACY_HERDR:-0}"
 LEGACY_REFUSALS=0
