@@ -153,3 +153,82 @@ different window. Both are true; neither generalises.
 **Consequence for reporting:** a recovery claim needs consecutive passes, and an outage claim needs
 consecutive failures, with the window stated. The retest above therefore probes five times and
 classifies as `ALL_FAIL` / `ALL_PASS` / `MIXED (PATH IS FLAPPING)` rather than reporting one sample.
+
+---
+
+## Retest outcome 2026-11-29T09:16Z and recovery 09:55Z
+
+### The scheduled retest: `ALL_FAIL`
+
+Five probes 6s apart, then the LAN addresses, all from this host:
+
+| Target | Attempts | Result | Exit code |
+| --- | --- | --- | --- |
+| `100.112.143.99` (tailnet) | 5 | **5 / 5 FAIL** | 255, `Connection timed out` |
+| `192.168.1.11` (LAN) | 1 | **FAIL** | 255 |
+| `192.168.1.9` (LAN) | 1 | **FAIL** | 255 |
+| `10.0.0.6` (stale LAN) | 1 | **FAIL** | 255 |
+
+Classification: **`ALL_FAIL`. Not reachable at that instant; host state UNKNOWN.** No outage and no
+recovery claimed from that window.
+
+**One element of the documented signature did NOT hold**, and that is worth more than the counts:
+
+```
+active; relay "lax"; offline, last seen 1m ago, tx 107908 rx 183736
+```
+
+`rx` was **183736**, not 0, and the peer was seen 1 minute prior. The documented pattern is `rx 0`
+while `tx` climbs, i.e. a dead receive path. Here data was arriving. So this window **cannot be
+asserted to be the same failure mode as occurrence 1**; the matching parts are only the relay, the
+`offline` flag and the ssh timeouts.
+
+### At 09:55Z it was reachable again, and `uptime` settles the question
+
+Measured FIRST, as the retest obligation required:
+
+```
+nixos
+ 01:55:05  up  0:36,  1 user,  load average: 1.01, 1.16, 1.26
+2211.21 31427.72
+system boot  2026-11-29 01:18
+```
+
+`up 0:36` with boot at `01:18` local means the host's **current boot session began about 36 minutes
+before that reading**, i.e. roughly **09:19Z**. The unreachability began at **08:02:53Z**. So a reboot
+occurred **during** the unreachability window, and the boot session that was running at 08:02:53Z did
+not survive to 09:19Z.
+
+That is the opposite of occurrence 1, where `uptime` showed the host up throughout and the outage was
+pure network. But it is **not** proof that the host was down at 08:02:53Z: a network failure could have
+begun first, with a reboot happening at some point before 09:19Z. What the boot time establishes is
+narrower and still decisive:
+
+- **a host restart occurred inside the window** (occurrence 1 had none), and
+- **the `rx 0` signature was absent** (`rx 183736` at 09:17Z, receive path working),
+
+so **this window is not the same failure mode as occurrence 1** in either direction. Both the "pure
+network path failure" and the "the host was down from 08:02" readings are unsupported by what was
+measured. The boot time is the one fact that distinguishes them, and it says a restart happened
+without saying when the first failure was.
+
+### State after recovery
+
+| Check | Result |
+| --- | --- |
+| `hc machine ls` | nixos **connected**, `why` empty |
+| Diagnosed fault 1 | `~/.local/bin/herdr-core -> hc`, prints `hc 0.1.22` — **survived the reboot** |
+| Desk probe line | `RESOLVED=/home/kooshapari/.local/bin/herdr-core` |
+| Diagnosed fault 2 | `core.json` id still `f559e5c80a81d8eab731b3b43340d018` — **unchanged by the reboot** |
+| Core running | `hc serve` + `hc hold` both present (2 procs) |
+| Legacy config dirs | `~/.config/herdr` and `~/.herdr` both **ABSENT** |
+| Legacy store path | `/nix/store/*herdr-0.9*` still present (1), unrooted; still a gated decision |
+| Terminals | 12 `nixos/` entries report `live`, all `agent=bash` |
+
+**The 12 "live" nixos terminals are restored shells, not surviving processes.** The host rebooted 36
+minutes earlier, so nothing could have survived. `hc read nixos/t2` shows a bare prompt in the saved
+cwd (`~/herdr-fleet-kit/herdr-fleet`) and `agent=bash`, which is `keep` replacing a lost program with
+a shell. Counting them as recovered work would be wrong; they are recovered *placeholders*.
+
+Both repaired faults survived a full reboot, which is the strongest evidence available that they were
+real fixes rather than in-memory state.
