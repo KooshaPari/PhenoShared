@@ -243,3 +243,53 @@ jobs:
           fi
           exit "$status"
 
+
+  # Standalone-workspace island: tooling/forge-context-backfill owns its own
+  # [workspace] and is deliberately OUTSIDE the root members graph, so the
+  # "cargo nextest run --workspace" job above never compiles or runs it. Its
+  # codec round-trip tests (compress/decompress small, large, empty, unicode,
+  # invalid, ratio) lived only on a developer machine until this job. The crate
+  # is NOT added to the root workspace; this job builds and tests it in place,
+  # as a small parallel peer of the session-cleaner job so the merge-gating
+  # slow path is untouched.
+  context-backfill:
+    name: "ci / tooling: forge-context-backfill"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Setup Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659
+        with:
+          # Same rust-toolchain.toml source as the `test` job above; no new
+          # toolchain version is pinned here. cache-bin stays off for the same
+          # corrupt-cached-bin reason documented on that job.
+          cache-bin: false
+
+      - name: cargo test (forge-context-backfill, --no-fail-fast)
+        working-directory: tooling/forge-context-backfill
+        shell: bash
+        run: |
+          set -euo pipefail
+          # rusqlite/zstd are pulled with bundled features, so no extra system
+          # libraries are installed here. --no-fail-fast keeps parity with the
+          # rest of the repo so one failure does not hide later failures.
+          log="$RUNNER_TEMP/context-backfill-test.log"
+          set +e
+          cargo test --no-fail-fast 2>&1 | tee "$log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          # A run that executed zero tests is not evidence - it is the "gate that
+          # looks like evidence and is not" defect this job exists to close. Sum
+          # the executed counts across every test binary and fail if nothing ran
+          # (guards against a refactor that silently drops the tests and turns
+          # this into a no-op green check).
+          executed="$(grep -Eo '[0-9]+ passed' "$log" | awk '{s+=$1} END {print s+0}')"
+          echo "executed_tests=$executed"
+          if [ "$executed" -lt 1 ]; then
+            echo "::error::forge-context-backfill executed 0 tests; its codec round-trip tests did not run"
+            exit 1
+          fi
+          exit "$status"
