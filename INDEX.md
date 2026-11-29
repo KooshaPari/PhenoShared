@@ -105,6 +105,27 @@ void**, and the guard's logic was validated **locally** instead (all four steps 
 negative control). Billing state could not be read read-only: `repos/…/actions/billing` and
 `users/…/settings/billing/actions` both return **404**, the second explicitly for missing `user` scope.
 
+**The local validation is now a committed artefact:**
+[`verify-locally.sh`](verify-locally.sh) runs the same three checks, in the same order, with the same
+assertions, and exits non-zero on a violation. Run it from the repo root before any push that touches
+`legacy/`, `hosts/desk/legacy-migration-input/`, or `.github/`.
+
+It was characterised on **both** paths before being trusted, because a check that only ever prints
+`PASS` is not evidence:
+
+| Injected violation | Result |
+| --- | --- |
+| none (baseline) | `RESULT=PASS` exit 0 |
+| append a byte to the pinned `residue-tree-manifest.json` | `RESULT=FAIL` exit 1 |
+| add a tracked `.exe` | `RESULT=FAIL` exit 1 |
+| add a tracked file with ELF magic bytes | `RESULT=FAIL` exit 1 |
+| delete `task-backups/herdr-facade-…xml` | `RESULT=FAIL` exit 1 |
+| restore everything (post-control) | `RESULT=PASS` exit 0, tree clean |
+
+**Expiry on this workaround:** when Actions is unblocked, re-run the workflow once and confirm it
+reaches `conclusion=success`; only then treat CI as the control of record and this script as a
+convenience. Until that single successful run is observed, do not record `evidence-guard` as green.
+
 ### D. Enable `Microsoft-Windows-TaskScheduler/Operational`
 
 Currently `IsEnabled=False` with empty `RecordCount`. Requires elevation. Without it, any future
