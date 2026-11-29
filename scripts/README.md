@@ -106,6 +106,29 @@ repair. It also runs a CLEAN control so the detector is not merely always-fail.
 Last run: **17/17 assertions passed, `RESULT=ALL_CASES_BEHAVED_AS_REQUIRED`.** Live index:
 `hash_matches=12`, `malformed_hash_rows=0`, `RESULT=CLEAN`.
 
+### `-Source Head|Index` — and why a pre-commit check needs `Index`
+
+By default the audit compares `INDEX.md` against **`HEAD`**. That is wrong for a pre-commit check:
+at commit time `HEAD` is still the *previous* commit, so the audit passes while the stale hash is
+being introduced, and fails only afterwards. Measured on this repo, with a modified document staged
+and `INDEX.md` untouched:
+
+| Source | Result |
+| --- | --- |
+| `-Source Head` | `hash_MISMATCH=0`, `RESULT=CLEAN` — **blind** |
+| `-Source Index` | `hash_MISMATCH=1`, `MISMATCH … index=ec51fca0 actual=131fe826` — **caught** |
+
+The `hooks/pre-commit` guard audits the index, so the defect is blocked where it is created instead
+of repaired afterwards. Enable it once per clone:
+
+```powershell
+git config core.hooksPath hooks
+git update-index --chmod=+x hooks/pre-commit
+```
+
+A hook is a guard, not a proof: `git commit --no-verify` bypasses it, and the durable check remains
+`audit-index.ps1 -Source Head` against the commit that actually exists.
+
 ### What it checks
 
 1. every `| path | hash |` row in `INDEX.md` — the path is tracked at HEAD, and the short hash is a

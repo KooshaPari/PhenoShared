@@ -34,6 +34,8 @@
 [CmdletBinding()]
 param(
   [string] $RepoRoot = (Split-Path -Parent (Split-Path -Parent $PSCommandPath)),
+  [ValidateSet('Head','Index')]
+  [string] $Source = 'Head',
   [switch] $Fix
 )
 
@@ -47,11 +49,23 @@ if (-not (Test-Path -LiteralPath $indexPath)) { Write-Output 'INDEX_MISSING'; ex
 
 $fail = 0
 
-# --- truth: every tracked file -> full blob hash at HEAD ---
+# --- truth: tracked file -> full blob hash, from HEAD or from the git index ---
+# WHY BOTH. A pre-commit check must compare against the STAGED content, not HEAD. At pre-commit time
+# HEAD is still the previous commit, so an audit against HEAD passes while the stale hash is being
+# introduced, and only fails afterwards. That is exactly how four repairs were needed in one day.
+# `git ls-files -s` reports the staged blob for each path, which is the right truth before a commit.
+Write-Output ("source=" + $Source)
 $truth = @{}
-foreach ($line in (& git ls-tree -r --format='%(objectname) %(path)' HEAD)) {
-  $parts = $line -split ' ', 2
-  if ($parts.Count -eq 2) { $truth[$parts[1]] = $parts[0] }
+if ($Source -eq 'Index') {
+  foreach ($line in (& git ls-files -s)) {
+    $m = [regex]::Match($line, '^\d+\s+([0-9a-f]{40})\s+\d+\t(.+)$')
+    if ($m.Success) { $truth[$m.Groups[2].Value] = $m.Groups[1].Value }
+  }
+} else {
+  foreach ($line in (& git ls-tree -r --format='%(objectname) %(path)' HEAD)) {
+    $parts = $line -split ' ', 2
+    if ($parts.Count -eq 2) { $truth[$parts[1]] = $parts[0] }
+  }
 }
 Write-Output ("tracked_files=" + $truth.Count)
 

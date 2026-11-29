@@ -1,0 +1,84 @@
+#!/bin/sh
+# pre-commit — keep INDEX.md's published hashes honest AT COMMIT TIME
+#
+# WHY
+# ===
+# On 2026-11-29 the index needed four separate hash repairs in one day: edit a document, commit it,
+# discover afterwards that INDEX.md now cites a stale blob, re-run -Fix, commit again. Every one of
+# those round trips was avoidable, because the defect was created at commit time and only noticed
+# after it.
+#
+# A check against HEAD cannot catch this. At pre-commit, HEAD is still the PREVIOUS commit, so an
+# audit against HEAD passes while the stale hash is being introduced. Measured on this repo: with a
+# modified document staged and INDEX.md untouched, `-Source Head` reported RESULT=CLEAN while
+# `-Source Index` reported the MISMATCH. This hook therefore audits the INDEX.
+#
+# BEHAVIOUR
+# =========
+#   1. audit against the git index
+#   2. clean  -> allow the commit, silently
+#   3. stale  -> run -Fix, stage INDEX.md, re-audit; allow if now clean, printing what changed
+#   4. still failing (e.g. a malformed row, or a path no longer tracked) -> ABORT the commit
+#
+# It never "fixes" anything -Fix refuses to fix. A vanished file stays a hard failure.
+#
+# CAVEAT: if you commit with a pathspec (`git commit -- some/path`), git commits only those paths, so
+# an INDEX.md staged by this hook is left out of that commit. Stage explicitly and commit without a
+# pathspec, which is this repo's convention.
+#
+# ESCAPE HATCH: `git commit --no-verify` bypasses this hook. A hook is a guard, not a proof; the
+# durable check remains scripts/audit-index.ps1 run against HEAD.
+
+set -u
+
+REPO=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+AUDIT="$REPO/scripts/audit-index.ps1"
+
+# Never block a commit because the checker itself is unavailable: that would turn a missing instrument
+# into a broken repository. Say so loudly and continue.
+if [ ! -f "$AUDIT" ]; then
+  echo "pre-commit: scripts/audit-index.ps1 not found - skipping index hash audit" >&2
+  exit 0
+fi
+
+PWSH=""
+if command -v pwsh >/dev/null 2>&1; then
+  PWSH=pwsh
+elif [ -x "/c/Program Files/PowerShell/7/pwsh.exe" ]; then
+  PWSH="/c/Program Files/PowerShell/7/pwsh.exe"
+fi
+
+if [ -z "$PWSH" ]; then
+  echo "pre-commit: pwsh not found - skipping index hash audit (instrument unavailable, not a pass)" >&2
+  exit 0
+fi
+
+# 1. audit the staged content
+if "$PWSH" -NoProfile -ExecutionPolicy Bypass -File "$AUDIT" -RepoRoot "$REPO" -Source Index >/dev/null 2>&1; then
+  exit 0
+fi
+
+# 2. attempt a repair against the index, stage the result, and re-check
+BEFORE=$("$PWSH" -NoProfile -ExecutionPolicy Bypass -File "$AUDIT" -RepoRoot "$REPO" -Source Index 2>&1 | grep -E 'MISMATCH|MALFORMED_ROW' || true)
+"$PWSH" -NoProfile -ExecutionPolicy Bypass -File "$AUDIT" -RepoRoot "$REPO" -Source Index -Fix >/dev/null 2>&1
+
+if [ -f "$REPO/INDEX.md" ]; then
+  git add INDEX.md
+fi
+
+if "$PWSH" -NoProfile -ExecutionPolicy Bypass -File "$AUDIT" -RepoRoot "$REPO" -Source Index >/dev/null 2>&1; then
+  echo "pre-commit: INDEX.md hashes were stale and have been repaired and staged:"
+  echo "$BEFORE" | sed 's/^/    /'
+  echo "pre-commit: re-run without a pathspec so the repaired INDEX.md is included."
+  exit 0
+fi
+
+echo "" >&2
+echo "pre-commit: ABORTED - INDEX.md does not verify against the staged tree." >&2
+echo "$BEFORE" | sed 's/^/    /' >&2
+echo "" >&2
+echo "  Run this to see the full report:" >&2
+echo "    pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/audit-index.ps1 -Source Index" >&2
+echo "  A malformed row or a path that is no longer tracked must be fixed by hand;" >&2
+echo "  -Fix deliberately does not paper over either." >&2
+exit 1
