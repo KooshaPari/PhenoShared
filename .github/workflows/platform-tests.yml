@@ -173,7 +173,7 @@ jobs:
         echo "$install_dir" >> "$GITHUB_PATH"
 
     - name: Run tests
-      run: cargo test --workspace --all-features
+      run: cargo test --workspace --all-features --no-fail-fast
     - name: Run clippy
       run: cargo clippy --workspace --all-targets --no-deps -- -D warnings
     - name: Check formatting
