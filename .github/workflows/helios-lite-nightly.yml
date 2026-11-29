@@ -117,7 +117,7 @@ jobs:
 
       - name: cargo test (workspace)
         run: |
-          cargo test --workspace --all-features --quiet
+          cargo test --workspace --all-features --no-fail-fast --quiet
 
       - name: Build renamed binary
         run: |
