@@ -31,6 +31,10 @@ Usage
 
   python absorb_from_seed.py --source E:\\koosh\\Agents\\scratch\\hp-src \\
       --repo harness-plumbing --branch feat/core --dry-run
+Requires a seed that can materialise root-tree blobs. A --filter=blob:none seed lists
+root entries whose blobs it does not hold, and mktree then fails with 'object ... is
+unavailable'. This script fetches those blobs before grafting; do not assume the seed's
+tree listing implies local object availability.
 """
 from __future__ import annotations
 
@@ -146,6 +150,18 @@ def main() -> int:
 
     row_tree = run_with_input(["git", "-C", str(seed), "mktree"], "040000 tree %s\ttree\n" % src_tree)
     log(logf, "row_tree=%s" % row_tree)
+
+    # The seed is a blob:none promisor clone. ls-tree lists entries whose blobs are not
+    # local, and mktree then fails with "object ... is unavailable". Materialise the
+    # root tree's blobs first so the graft can read them.
+    git("-C", str(seed), "fetch", "-q", "--filter=blob:none", "origin", "main")
+    root_blobs = [ln.split()[2] for ln in git("-C", str(seed), "ls-tree", main_sha).splitlines()
+                  if ln.split()[1] == "blob"]
+    if root_blobs:
+        run_with_input(["git", "-C", str(seed), "cat-file", "--batch-check"],
+                       ("\n".join(root_blobs) + "\n"))
+        for b in root_blobs:
+            git("-C", str(seed), "cat-file", "-p", b)
 
     repos_entries = git("-C", str(seed), "ls-tree", "%s:repos" % main_sha).splitlines()
     kept_repos = [ln for ln in repos_entries if ln.split("\t", 1)[-1] != row]
