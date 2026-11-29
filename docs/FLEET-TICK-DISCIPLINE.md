@@ -184,6 +184,37 @@ The same shape applies to any durable invariant: `HEAD == remote`, `binary_track
 `status_lines == 3`. Each is only true for the moment of measurement. The tick exists to re-measure
 them, and its output is only meaningful with the timestamp attached.
 
+## Checks belong at the point of creation, not after it
+
+Four separate hash repairs were needed on 2026-11-29, each with the same shape: edit a document,
+commit it, notice that `INDEX.md` now cites a stale blob, run `-Fix`, commit again. Each round trip
+was avoidable. The defect was *created* at commit time and only *noticed* afterwards.
+
+The reason a post-commit check cannot help is structural. At pre-commit, `HEAD` is still the previous
+commit, so an audit against `HEAD` passes while the stale hash is being introduced. Measured here with
+a modified document staged and `INDEX.md` untouched:
+
+| Source | Result |
+| --- | --- |
+| `-Source Head` | `hash_MISMATCH=0`, `RESULT=CLEAN` — blind |
+| `-Source Index` | `hash_MISMATCH=1`, `MISMATCH … index=ec51fca0 actual=131fe826` — caught |
+
+So `hooks/pre-commit` audits the **index**, repairs a stale hash, stages `INDEX.md`, and aborts only
+when a defect remains that `-Fix` deliberately refuses to paper over — a malformed row, or a path that
+is no longer tracked.
+
+Two limits worth stating plainly:
+
+1. **A hook is a guard, not a proof.** `git commit --no-verify` bypasses it. The durable check is
+   still `audit-index.ps1 -Source Head` against the commit that actually exists, which is why the
+   audit remains part of the tick and not only of the hook.
+2. **A pathspec commit defeats it.** `git commit -- some/path` commits only those paths, so an
+   `INDEX.md` staged by the hook is left behind. Stage explicitly, then commit without a pathspec.
+
+The general principle: a check placed after the act reports history; a check placed at the act shapes
+it. This programme has spent more time repairing defects it could have refused than it spent finding
+them.
+
 ## Agreement is not evidence
 
 > **Before publishing a positive claim, check it against the observer it depends on — and the check
