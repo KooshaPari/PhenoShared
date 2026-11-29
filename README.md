@@ -1,20 +1,42 @@
 # herdr-fleet
 
-> ## RETIRED: legacy Herdr TUI (2026-11-26T07:26:46Z)
+> ## ⚠️ DEPRECATED — THIS README DESCRIBES A RETIRED PRODUCT AND MUST NOT BE FOLLOWED
 >
-> Legacy Herdr (the `herdr` TUI, versioned `0.9.x`) was **retired by operator directive**:
-> "kill all legacy herdr or dupl hc" / "uninstall legacy herdr from all devices".
-> Do not reinstall, restart, re-register, or fall back to it on any device.
+> **Legacy Herdr 0.9.5 was retired by operator directive on 2026-11-26T07:26:46.559Z**
+> ("kill all legacy herdr or dupl hc" / "uninstall legacy herdr from all devices"). Its artifacts have
+> been removed from all three hosts and the removal is preserved in this repository.
 >
-> **HC (`herdr-core` / `herdr-app`, `hc` CLI, versioned `0.1.x`) is the only live herdr runtime.**
+> **The instructions below describe installing legacy Herdr 0.9.5 on `mac` and `nixos`.**
+> Do not follow them. Current Herdr work uses the **HC** product line
+> (`herdr-core` / `herdr-app`, `hc` CLI, versioned `0.1.x`) only.
 >
-> `install.sh` now refuses every legacy-TUI action unless `ALLOW_LEGACY_HERDR=1` is set
-> explicitly for a documented forensics purpose. The `hosts/` snapshots and `share/` config
-> describe the pre-retirement legacy TUI state and are kept as a **historical record only**.
+> ### Current state of the scripts in this directory
 >
-> Full record: `hosts/desk/legacy-migration-input/` on branch
-> `chore/legacy-preservation-20261126` — see `OPERATOR-DIRECTIVE-legacy-herdr-retired.md` and
-> `RETIREMENT-REPORT-20261128.md`.
+> | Script | Status |
+> | --- | --- |
+> | `install.sh` | **Guard in place.** Every legacy-TUI action is refused unless `ALLOW_LEGACY_HERDR=1` is set for a documented forensics purpose. The `hc` install path still works. The summary reports `legacy actions refused: N`. |
+> | `rollout.sh` | **Not safe to run as-is.** It invokes `install.sh` (which will refuse legacy, so nothing is installed) and then runs `verify.sh`, whose legacy checks then report `bad herdr not on PATH`. It has no guard of its own. |
+> | `verify.sh` | **Not meaningful post-retirement.** Its `herdr on PATH` and `herdr integration status` checks assert the presence of the retired TUI and will report failures on a correctly retired host. |
+> | `share/config.toml`, `share/mods/*`, `share/layouts/*` | Legacy TUI configuration and HC-app mods. Historical record only. |
+>
+> The specific hazard the branch banner called out still applies to any override: the nixos path
+> uses `nix profile install github:herdrdev/herdr/v0.9.5`, which is **exactly** the command that
+> would re-create the store path the cleanup is trying to remove. Never run it, even with
+> `ALLOW_LEGACY_HERDR=1`.
+>
+> Treat `rollout.sh` and `verify.sh` as **CONTRABAND, not as tools.** Whether to quarantine or
+> delete them, and whether to retire or rewrite `verify.sh`, is an **open operator decision**
+> (see `INDEX.md`).
+>
+> **Read [`INDEX.md`](INDEX.md)** for the current state of the fleet, the evidence report, the
+> preserved residue, and the open decisions. The full retirement record is under
+> `hosts/desk/legacy-migration-input/`, including `OPERATOR-DIRECTIVE-legacy-herdr-retired.md`
+> and `RETIREMENT-REPORT-20261128.md`.
+>
+> ---
+>
+> Everything below this line is the **pre-retirement** document, unaltered. It is preserved as
+> evidence of the previous state, not as instruction.
 
 Apply the desk's Herdr setup to the other machines (`mac`, `nixos`), and keep it in git so it is
 reproducible rather than hand-tuned per host.

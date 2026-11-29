@@ -1,0 +1,35 @@
+﻿MANIFEST: desk legacy-herdr 0.9.5 post-retirement install (removed artifact)
+GENERATED_UTC : 2026-11-26T14:04:37.241Z
+GENERATED_LOCAL: 2026-11-26 06:04:37 local
+PRESERVED_ROOT: C:\Users\koosh\Agents\scratch\herdr-parity-20261124\desk-herdr-install-preserved-20261126
+COPY_METHOD  : robocopy /E /COPY:DAT /DCOPY:T /XJ  (data+attributes+timestamps, no reparse points)
+HASH_ALG     : SHA-256
+
+=== FILE INVENTORY (relative path | bytes | SHA-256 | LastWriteTime local | CreationTime local) ===
+
+--- SOURCE TREE: C:\Users\koosh\.herdr
+--- PRESERVED  : C:\Users\koosh\Agents\scratch\herdr-parity-20261124\desk-herdr-install-preserved-20261126\.herdr
+relpath | bytes | sha256 | lastwrite | created
+packages\standalone\install.lock|0|e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855|2026-11-26 00:49:30|2026-11-26 00:49:30|e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\conpty\arm64\OpenConsole.exe|1120056|ed7622fd0d3bedc9ab9f122f5e58edf0def9e7999224f52dd395ba9f54edbe09|2026-10-14 16:06:12|2026-11-26 00:51:16|ed7622fd0d3bedc9ab9f122f5e58edf0def9e7999224f52dd395ba9f54edbe09|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\conpty\conpty.dll|109920|39fba2713e2495117b1591ae8c32a3b904bea7aa66069cf7815e2844c76d75d8|2026-10-14 16:06:12|2026-11-26 00:51:16|39fba2713e2495117b1591ae8c32a3b904bea7aa66069cf7815e2844c76d75d8|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\conpty\herdr-conpty.json|450|c8f499ad82c568e737d6bc7d0b583e3785d2f43af3d2c0cebb856076690533f5|2026-10-14 16:06:12|2026-11-26 00:51:16|c8f499ad82c568e737d6bc7d0b583e3785d2f43af3d2c0cebb856076690533f5|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\conpty\x64\OpenConsole.exe|1066296|b7fd936c2668b87b9ecf7b3366dc6568afc1c6f981874cba3e955a1c35cf8160|2026-10-14 16:06:12|2026-11-26 00:51:16|b7fd936c2668b87b9ecf7b3366dc6568afc1c6f981874cba3e955a1c35cf8160|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\herdr.exe|26821120|cd877c8744296f4a38a2703bf13cf11728973649ec54959959c4587ffe5368b2|2026-10-14 16:06:10|2026-11-26 00:51:16|cd877c8744296f4a38a2703bf13cf11728973649ec54959959c4587ffe5368b2|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\THIRD-PARTY-NOTICES\Microsoft.Windows.Console.ConPTY-LICENSE.txt|1116|5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b|2026-10-14 15:57:22|2026-11-26 00:51:16|5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b|MATCH
+packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc\THIRD-PARTY-NOTICES\Microsoft.Windows.Console.ConPTY-NOTICE.md|23176|e7fbaadee6ab20c28b87730a510ee5f5815d8fb4bd88d1d54d282dc2a74c0726|2026-10-14 15:57:22|2026-11-26 00:51:16|e7fbaadee6ab20c28b87730a510ee5f5815d8fb4bd88d1d54d282dc2a74c0726|MATCH
+
+--- SOURCE TREE: C:\Users\koosh\AppData\Local\herdr-lifecycle
+--- PRESERVED  : C:\Users\koosh\Agents\scratch\herdr-parity-20261124\desk-herdr-install-preserved-20261126\herdr-lifecycle
+relpath | bytes | sha256 | lastwrite | created
+server-hidden.vbs|159|2cf126ed9e3573252b38fccf1444403cc873a61c46ad4402f36be6eebfcf7c35|2026-11-26 00:53:19|2026-11-26 00:53:19|2cf126ed9e3573252b38fccf1444403cc873a61c46ad4402f36be6eebfcf7c35|MATCH
+
+=== COPY-ONLY EXTRA FILES (present in preserved copy, absent from source) ===
+(none)
+
+=== TOTALS ===
+SOURCE_TREE_COUNT=9 PRESERVED_TREE_COUNT=9
+SOURCE_TOTAL_BYTES=29142293 PRESERVED_TOTAL_BYTES=29142293
+HASH_MATCH_COUNT=9 HASH_MISMATCH_COUNT=0 MISSING_IN_COPY_COUNT=0 COPY_ONLY_EXTRA_COUNT=0
+VERIFICATION_RESULT=PASS (file count, total bytes, and per-file SHA-256 all identical)
+

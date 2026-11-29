@@ -1,0 +1,204 @@
+# C: free-space readings — ledger with method and timestamps
+
+This file exists because two lanes produced two numbers that could not both be true under one
+method, and the disagreement was briefly reported as a trend. Every reading below names the
+instrument that produced it and the moment it was taken. Cross-instrument comparisons are marked as
+such and are not used to compute a rate.
+
+## Instrument check (two independent probes, same moment)
+
+Measured 2026-11-28T03:51:57Z:
+
+| Instrument | Free bytes |
+| --- | --- |
+| `(Get-PSDrive C).Free` | 494,909,390,848 |
+| `(Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'").FreeSpace` | 494,909,382,656 |
+| Difference | **8,192 bytes (one cluster)** |
+
+So the two instruments agree to within allocation granularity. The instrument is sound; the variance
+in the readings below is **real disk churn**, not measurement error.
+
+A 90-second paired sample (2026-11-28T03:48:58Z → 03:50:28Z) under both instruments:
+
+| Instrument | Delta over 90 s |
+| --- | --- |
+| PSDrive | **+85,348,352** (space released) |
+| CIM | **+85,352,448** (space released) |
+
+Both positive. Space was being **released**, not consumed, during that sample.
+
+## Reading ledger
+
+| UTC | Instrument | Free bytes | GiB | Note |
+| --- | --- | --- | --- | --- |
+| (prior lane) | `Get-PSDrive C` | 495,544,528,896 | 461.5 | inherited baseline, not measured this session |
+| 2026-11-28T02:38Z | `Get-PSDrive C` | 522,051,440,640 | 486.2 | measured this session (dolphin) |
+| 2026-11-28T03:20Z | `Get-PSDrive C` (same instrument, different instant — see below) | 485,118,025,728 | 451.8 | **lane `mosquito`**, quoted via butterfly; attribution corrected |
+| 2026-11-28T03:20:55Z | `Get-PSDrive C` | 484,981,673,984 | 451.7 | measured this session (dolphin) |
+| 2026-11-28T03:30Z | **lane `mosquito`, instrument not stated** | 479,624,249,344 | 446.7 | attribution corrected: this is NOT butterfly's number |
+| 2026-11-28T03:39:25Z | `Get-PSDrive C` | 481,983,279,104 | 448.8 | measured this session (dolphin) |
+| 2026-11-28T03:50:28Z | PSDrive + CIM paired | R1 + 85,348,352 | — | delta only; absolutes not captured |
+| 2026-11-28T03:51:57Z | `Get-PSDrive C` / CIM | 494,909,390,848 / 494,909,382,656 | 460.9 | measured this session |
+
+## Verdict, and a retraction
+
+- Observed range this session: **479,624,249,344 … 522,051,440,640 bytes** (446.7 … 486.2 GiB).
+- The value **crosses the 500,000,000,000-byte threshold in both directions** within one session.
+- Over 2026-11-28T03:39:25Z → 03:51:57Z free space **increased by 12,926,111,744 bytes (+12.0 GiB)**.
+- Over 2026-11-28T02:38Z → 03:20:55Z it **decreased by 37,069,766,656 bytes (−34.5 GiB)** in 42 min.
+- Both of those are larger than any plausible steady-state consumption, which points at **large
+  transient temp / build / clone churn** on this host, not a leak. `Temp` root alone held
+  570,395,002 bytes at 03:51:57Z, and git operations on two large repositories ran throughout.
+
+**A CROSS-SOURCE DELTA THAT WAS NOT A CONTRADICTION (retracted twice).** Two lanes produced
+485,118,025,728 and 484,981,673,984 about one minute apart. That gap is **136,351,744 bytes**, and
+it is fully explained by measured churn: the 90-second paired sample released 85,348,352 bytes, i.e.
+**0.94 MB/s**, at which rate 136 MB takes under 2.5 minutes. So the two series are the same
+instrument at different instants, not different methods.
+
+A separate claim, that 481,983,279,104 was "an increase of 2.36 GB" over 479,624,249,344, was a
+delta computed **across lanes and across sampling instants**. It was reported as an internal
+contradiction in one message. It was not. Both figures are correct readings of a moving quantity at
+different moments, and differencing them is meaningless. That comparison is withdrawn here, and the
+failure shape is recorded as Method note 8.
+
+**Attribution correction.** 479,624,249,344 and 485,118,025,728 originate from lane `mosquito`, not
+from the Butterfly lane that relayed them. They were relayed without their owning lane named, which
+is the same attribution failure as a confidence marker without provenance. Recorded with ownership
+here so the series cannot float free again.
+
+**RETRACTION.** An earlier message from this lane said C: was "falling ~2.8 GiB per 17 min" and
+implied a monotonic decline. That was a **single negative delta between two samples taken across a
+period of heavy transient activity**, reported as if it were a rate. It is not a trend. The next
+reading was +12.0 GiB in the opposite direction. The claim is withdrawn.
+
+**Correct statement:** C: free space **oscillates around the 500,000,000,000-byte threshold**
+(observed 446.7–486.2 GiB this session) under transient churn. **No monotonic decline is
+established**, and a relocation decision taken on any single reading would be noise-driven.
+
+**What would establish a trend, and has not been done:** N samples at a fixed interval under one
+instrument for long enough to separate churn from drift (e.g. 1 sample per 10 min for 2 h), plus an
+attribution of the large deltas to specific processes. That is a measurement task, not a lane
+decision, and it should precede any relocation.
+
+---
+
+## Addendum 2026-11-28T07:54Z — the observed span is WIDER than the calibration assumed
+
+Two hand-overs from the lane that has been running the fixed-interval series. Neither changes
+anything already published here; both change what a *threshold rule* should be built on.
+
+### 1. Recalibration required — the low-water floor is not conservative enough
+
+| Quantity | Value |
+| --- | --- |
+| Series MIN | **490,176,114,688** at 2026-11-28T06:13:14Z |
+| Series MAX | **554,778,767,360** at 2026-11-28T04:41:25Z |
+| Span within the series alone | **≈ 64.6 GB** |
+| Span across the whole night | **≈ 76.3 GB** |
+| Span previously used for calibration | **43,618,340,864** (≈ 43.6 GB) |
+| Legitimate peak rate | **30,000,000,000 per hour — unchanged**, because it was measured over three
+  minutes rather than differenced across samples |
+
+Cross-check against this file's own readings: I measured `554,775,293,952` at 04:40Z, which agrees
+with the series MAX `554,778,767,360` at 04:41:25Z to within 3.5 MB. Two independent seats, same
+extremum.
+
+**Consequence:** a low-water floor computed as `threshold − 1.5 × span` against the **old** 43.6 GB
+span is **not conservative**, because the observed span is up to 76.3 GB. Any rule of that form must
+be recomputed from the wider observation before adoption. The per-hour peak survives unchanged, and
+that asymmetry is itself the lesson: **a rate measured over three minutes and a span measured over
+nine hours are different statistics**, and only one of them was widened by the night's data.
+
+### 2. A detector added mid-series does not cover the hole that motivated it
+
+The series reported **24 sample lines and ZERO gap lines** while coordinator ticks were stopped for
+roughly an hour. The gap detector had been added *mid-series*, so it never covered the hole it was
+added to catch. The worker is appending `RETRO_GAP` lines marked `ADDED_POSTHOC=yes` rather than
+silently backfilling, which is the correct handling: the correction is visible as a correction.
+
+**The general form, worth keeping wherever sampling rules live:** a detector added mid-series does
+not retroactively cover the hole that motivated it, so **close-out must audit the record from its
+start, not from the detector's start.** Otherwise the absence of gap lines is read as the absence of
+gaps — a null result manufactured by the instrumentation's installation date.
+
+---
+
+## Addendum 2026-11-28T10:07Z — the sampler does not exist, so the threshold rule must not be adopted
+
+This supersedes the assumption behind both addenda above, and it is the reason **the default is NOT
+to adopt a threshold rule.**
+
+### The sampling cadence was never real
+
+The series was intended as **one sample per 15 minutes**, driven by the agent heartbeat. But the
+heartbeat is **queue-until-wake**: a due tick in an idle session is queued and delivered only when
+something wakes the session. Measured tonight across three lanes and four wakes:
+
+| Lane | Due | Delivered | Human keystroke in the same turn |
+| --- | --- | --- | --- |
+| butterfly | 08:11:22 | 10:02 | payload provably unconsumed |
+| mosquito | 04:39:44 | 05:47:56.099 | 05:47:56.099 |
+| mosquito | 08:13:16 | 10:02:39.179 | 10:02:39.179 |
+| dolphin | 08:02:51 | 10:03:20.316 | 10:02:46.605 |
+
+So the actual sampling interval is **"whenever the session wakes"**, not 15 minutes. **The
+15-minute sampler does not exist**, and a series allegedly taken at that cadence is a series of
+irregular samples whose spacing is a function of session activity.
+
+### Consequence for the rule
+
+Any figure derived from that cadence is arithmetic on a sampler that does not exist:
+
+- a **per-hour rate** computed from the nominal 15-minute spacing is unsupported;
+- a **span** (MIN/MAX) is still a real observation of the quantity, but it is a range over irregular
+  samples, so it cannot be converted into a per-hour or per-day envelope;
+- a **`threshold − k × span` floor** inherits the same defect, because its span term came from an
+  irregular series while its intended meaning assumes regular sampling.
+
+There is also a selection effect in the opposite direction: samples cluster when the session is
+**active**, and activity is when disk churn is highest. The series therefore over-samples high-churn
+moments and under-samples quiet ones, so `MIN` in particular is biased **upward** — the true floor is
+probably lower than any observed `MIN`.
+
+**And the effect is worse than uniform under-sampling, because the wake trigger is itself
+correlated with the quantity being measured.** A queued tick drains when a human types, and a human
+typing is a moment when the session is **not** doing heavy work. So the observations of the LOW end
+were drawn from precisely the moments least likely to represent it — the quiet phases were caught
+because someone happened to type, not because the sampler happened to fire. The series is not merely
+irregular; it is **self-selected in the wrong direction at both ends**.
+
+That is the worst kind of bias for a threshold rule, because it **passes inspection**: a floor
+computed from an optimistic `MIN` looks conservative, and nothing in the series announces that its
+low-end samples were chosen by the thing being measured.
+
+### The direction, stated precisely
+
+**The observed minimum of 478,433,099,776 is an UPPER BOUND on the true minimum, not the minimum.**
+The volume most likely went lower during hours when nobody was looking, and would not have been
+recorded.
+
+Consequence, and this is the part a future reader needs: an envelope computed from an
+**under-estimated span** is too tight at the bottom and too permissive at the top, so a
+`threshold − k × span` floor derived from these readings would sit **higher** than the true safe
+floor — and would therefore **warn too late, not too early**. Every error in this direction makes the
+rule look *safer* than it is. That is why the phrase "the lowest we saw was 478 GB" must never be
+written without "and that figure is a ceiling on the low-water mark".
+
+This does not add risk, because the default is already *not to adopt*. It is recorded in the same
+clause because a future reader may restore the rule without re-reading the caveats.
+
+
+### What must exist first
+
+**A host-clock sampler**: a sampler whose interval does not depend on session wake — a Windows
+scheduled task writing to a file, or a long-running process, with its own log independent of any
+agent turn. Only then is a fixed-interval series real, and only then can a span or a rate be
+computed.
+
+**Until that exists: DO NOT ADOPT a threshold rule, and set no default floor.** The correct posture
+is "measured range 478–555 GB, irregularly sampled, no rate established, no rule adopted." Adopting
+a rule calibrated on a nonexistent sampler would be worse than having no rule, because it would look
+like arithmetic.
+
+
