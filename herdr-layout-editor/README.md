@@ -39,21 +39,28 @@ control glyph is unclear.
 ## Why resize is not offered
 
 `layout.resize` accepts `px` or `weight`, but neither the docs nor the command
-listing states whether `px` is a delta or an absolute size. Tested on a cloned
-layout (`layout.clone --name main --as main-resize-probe`) so the real one could
-not be damaged, and the result was inconclusive rather than obvious:
+listing states what they mean. Tested four times, each on a cloned layout so the
+real one could not be damaged. Every call returned `ok`. None changed the file:
 
-| Target | Command | Written result |
-| --- | --- | --- |
-| `sidebar` (268px, `resizable: false`) | `layout.resize --id sidebar --px 40` | unchanged, still 268px, and the command still returned `ok` |
-| `main` (no explicit px) | `layout.resize --id main --px 40` | two new `"px": 320` entries appeared; neither 40 nor an obvious delta |
+| Target | Node kind | Command | Result |
+| --- | --- | --- | --- |
+| `sidebar` | column, `resizable: false`, 268px | `--px 40` | unchanged, still 268px |
+| `main` | block (content leaf) | `--px 40` | two unrelated `"px": 320` entries appeared; target untouched |
+| `main` | block | `--weight 2` | no change at all |
+| `work-body` | row (a real split) | `--weight 2` | no change at all |
 
-Two findings worth keeping: resize silently no-ops on a non-resizable node while
-still reporting success, and its effect on a resizable node is not a plain
-absolute-or-delta. That is exactly why the editor only offers toggle.
+So `layout.resize` reports success and modifies nothing, on every node kind
+available in this layout. It is not that the semantics are subtle; the command is
+effectively a no-op here. A plausible cause, unverified: `layout.set` documents
+that shipped layouts accept only click/look fields and not structure, and a
+`layout.clone` copy may inherit that restriction.
 
-The clone was removed afterwards and the real layout was left byte-identical
-(sidebar still 268px).
+Conclusion: resize cannot be offered honestly on top of this command. It would
+need either an upstream fix or the documented rule for what makes a node
+resizable.
+
+All probes were deleted and the real layout was left unchanged (sidebar 268px,
+four layout files as before).
 
 ## Known rendering limitation
 
