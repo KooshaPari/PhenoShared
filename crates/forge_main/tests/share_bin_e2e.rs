@@ -73,7 +73,12 @@ fn spawn_serve(port: u16) -> Child {
         .expect("spawn helioslite share serve")
 }
 
-fn spawn_publish() -> Child {
+fn spawn_publish(port: u16) -> Child {
+    // `publish` targets the relay named by `--relay`, which defaults to
+    // 127.0.0.1:8765. The serve process above binds a reserved ephemeral
+    // port, so publish must be pointed at that same port explicitly or it
+    // talks to nothing (CI) or to an unrelated local listener.
+    let relay = format!("127.0.0.1:{port}");
     Command::new(env!("CARGO_BIN_EXE_helioslite"))
         .args([
             "share",
@@ -82,6 +87,8 @@ fn spawn_publish() -> Child {
             "chat",
             "--payload",
             r#"{"hi":1}"#,
+            "--relay",
+            &relay,
         ])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -192,7 +199,7 @@ fn helioslite_share_serve_binds_and_dispatches() {
     wait_for_accept(port, CONNECT_BUDGET);
 
     // (2) Publish subcommand launches and exits cleanly.
-    let mut publish = spawn_publish();
+    let mut publish = spawn_publish(port);
     let publish_status = wait_for_exit(&mut publish, PUBLISH_BUDGET);
     assert!(
         publish_status.success(),
