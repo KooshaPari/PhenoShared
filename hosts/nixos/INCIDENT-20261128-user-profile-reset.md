@@ -337,6 +337,61 @@ existing 160-byte `~/.gitconfig`** and repopulate the user profile. Restore the 
 `~/Ocgo.env` separately if `ocgo` is expected to sync. No restore-from-backup is warranted: the home
 directory was never lost.
 
+## What the two generations actually contain — and what that implies
+
+Both profiles are `nix profile` managed (`version: 3` manifests), so the exact contents are readable and
+not a matter of inference. Diffing them resolves "what was installed":
+
+**Generation 1** (`nqn2gjqz…-profile`, created `05:15:47`):
+
+| Package | Version | attrPath |
+| --- | --- | --- |
+| `gh` | 2.105.0 | `legacyPackages.x86_64-linux.gh` |
+| `git` | 2.56.0 | `legacyPackages.x86_64-linux.git` |
+| `python3` | 3.14.10 | `legacyPackages.x86_64-linux.python3` |
+
+**Generation 2** (`j5ak62pq…-profile`, created `05:17:14`) adds exactly two:
+
+| Package | Version | attrPath |
+| --- | --- | --- |
+| `jq` | 1.8.2 | `legacyPackages.x86_64-linux.jq` |
+| `sqlite` | 3.54.0 | `legacyPackages.x86_64-linux.sqlite` |
+
+All six come from `flake:nixpkgs` via the same `path:/nix/store/qbr8hmkw…-source`.
+
+### Three things this settles
+
+**1. herdr was NOT reinstalled.** Grepping both `bin/` directories for `herdr` returns nothing. The
+retirement is intact: the store path `/nix/store/7096k4aw…-herdr-0.9.5` is present but **not linked
+into the profile**. Nothing in this incident re-introduced the retired binary.
+
+**2. This was provisioning, not destruction.** Installing `git`, `gh`, `python3`, then `jq` and
+`sqlite` is a bootstrap of a usable dev shell — and a pointed one, because `git` and `gh` are precisely
+what was reported missing. The bootstrap is a **response** to the loss, not its cause.
+
+**3. The counter reset proves the previous profile was already gone.** Generation numbering can only
+restart at **1** when the profile has no history. A `--delete-generations` prunes named entries and
+leaves the numbering intact; it cannot produce a generation 1 stamped `05:15:47`. So the profile was
+**absent or empty before `05:15:47`**, which is exactly the "nix-profile empty" symptom that was
+reported at ~04:28 PST.
+
+That reorders the story. The reported timeline is:
+
+| PST | UTC | Event |
+| --- | --- | --- |
+| ~04:28 | ~12:28 | profile found empty — the *loss* |
+| 05:15:47 | 13:15:47 | `nix profile install` git, gh, python3 — **remediation** |
+| 05:17:14 | 13:17:14 | `nix profile install` jq, sqlite — continued **remediation** |
+| 05:46:18 | 13:46:18 | **hard kill** |
+
+The generations this lane recorded earlier (15–19 pinning herdr, 23 live) were lost in the *04:28*
+event, before any bootstrap. **What removed them is still unattributed**, and it predates every command
+this lane issued on that host.
+
+One small irony worth noting: the bootstrap installed `git` and `gh` but never set
+`credential.helper`, which is why the "pushes hang" symptom survived a rebuild that was explicitly
+meant to restore those tools.
+
 ## UNKNOWN — what remains after the journal was read
 
 Two of the three earlier unknowns are now closed and are struck rather than left to look open:
@@ -347,15 +402,19 @@ Two of the three earlier unknowns are now closed and are struck rather than left
 - ~~Whether this lane's probes contributed~~ — **no**, by timing: both generations precede this lane's
   first command on the host (05:15:47 and 05:17:14 versus 05:16:24).
 
+- ~~What was installed~~ — **answered** from the `nix profile` manifests: gen 1 = `git`, `gh`,
+  `python3`; gen 2 adds `jq`, `sqlite`. No `herdr`. See the section above.
+
 Still genuinely open:
 
 1. **Which session issued the nix operation.** `nix-daemon` records the local client pid
    (`2097358`), never the SSH origin. With 17 connections from the Mac and 8 from the Desk across the
    window, the Mac is the strongest reading but not a proof. A shell `PROMPT_COMMAND` logger, or
    `auditd` on `execve`, would settle it — neither was enabled.
-2. **What was actually installed or removed.** No `nix-env` arguments are logged. The store paths
-   `nqn2gjqz…-profile` (gen 1) and `j5ak62pq…-profile` (gen 2) still exist and could be diffed to
-   reconstruct what the operation changed.
+2. **What removed the pre-bootstrap profile**, i.e. what caused the ~04:28 PST loss of the profile
+   that held generations up to 23. This is the *original* event and it remains unattributed. It
+   predates every command this lane issued on the host, but predating is not the same as excusing, so
+   it stays open rather than being quietly closed.
 3. **Whether the hard kill at 13:46:18 UTC was a power event** and whether it is related to the desk HC
    restart at ≈23:22 UTC. A sequence is established; causation is not. An uninterruptible-supply or
    PSU log would decide it.
