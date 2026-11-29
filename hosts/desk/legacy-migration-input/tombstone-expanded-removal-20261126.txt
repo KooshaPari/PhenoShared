@@ -1,0 +1,333 @@
+TOMBSTONE: expanded legacy Herdr 0.9.5 artifact removal on KOOSHAPARI-DESK
+=======================================================================
+Lane:        parrot (session_parrot_1795701513336_4364c60d6cd58d3e)
+Scope:       EXPANDED removal lane (the four targets listed below).
+            The initial `.herdr` / `herdr-lifecycle` removal is a SEPARATE,
+            already-accepted lane and is NOT redone, redocumented, or
+            modified by this record. This record only adds the expanded
+            targets and the residue tree.
+Host:        KOOSHAPARI-DESK (native Windows)
+Date:        2026-11-26
+Registry:    PhenoRegistry is NOT touched by this lane. Orangutan owns it.
+
+STATUS: COMPLETE. All four expanded targets are absent. Preservation is
+committed and pushed. Post-removal evidence is byte-exact.
+
+
+WHY THIS REMOVAL EXISTS (policy violation, not a sanctioned restore)
+--------------------------------------------------------------------
+Legacy Herdr was RETIRED by operator directive. This lane then found
+further legacy-Herdr 0.9.5 artifacts on the Desk host and removed them.
+
+The post-retirement legacy installation was a POLICY VIOLATION. It was not a
+sanctioned restore, not a sanctioned migration, and not operator-approved
+reinstallation. This tombstone records the violation and its reversal.
+
+
+THE FOUR EXPANDED TARGETS (all now absent)
+-------------------------------------------
+1. C:\Users\koosh\Agents\migration\task-backups\herdr-facade-20261114-0708.xml
+2. C:\Users\koosh\Agents\migration\task-backups\HerdrServerMedium-20261114-0708.xml
+3. C:\Users\koosh\AppData\Local\Programs\Herdr
+4. C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue
+
+All four verified absent after removal:
+  PROBE label=XML-facade            test_path=...\task-backups\herdr-facade-20261114-0708.xml       exists=False cmd_probe=ABSENT
+  PROBE label=XML-HerdrServerMedium test_path=...\task-backups\HerdrServerMedium-20261114-0708.xml   exists=False cmd_probe=ABSENT
+  PROBE label=DIR-Programs-Herdr    test_path=C:\Users\koosh\AppData\Local\Programs\Herdr            exists=False cmd_probe=ABSENT
+  PROBE label=DIR-residue-tree      test_path=C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue exists=False cmd_probe=ABSENT
+
+
+TARGET 1 - herdr-facade-20261114-0708.xml
+------------------------------------------
+Bytes: 1,355
+SHA-256: 48fef0b19f4cd792527bf54562dce02e9f10dc304b8500812dd853e51ecbae5d
+Removed: 2026-11-26 07:22:16 local = 2026-11-26T15:22:16Z
+Raw removal output:
+  REMOVAL_WINDOWS local=2026-11-26 07:22:16 local utc=2026-11-26T15:22:16Z UTC
+  BEFORE bytes=1355 sha256=48fef0b19f4cd792527bf54562dce02e9f10dc304b8500812dd853e51ecbae5d
+  AFTER EXISTS=False
+  REMOVED_1 path=C:\Users\koosh\Agents\migration\task-backups\herdr-facade-20261114-0708.xml bytes=1355 files=1 sha256=48fef0b19f4cd792527bf54562dce02e9f10dc304b8500812dd853e51ecbae5d local=2026-11-26 07:22:16 local utc=2026-11-26T15:22:16Z UTC
+Preserved at: hosts/desk/legacy-migration-input/task-backups/herdr-facade-20261114-0708.xml
+  in commit 78bb154e87c08d302ce6b48a0e80d5d6c49a9065
+  branch chore/legacy-preservation-20261126
+  Verified byte-exact in the pushed commit:
+    VERIFY label=XML_facade bytes=1355 expected_bytes=1355 bytes_ok=True
+      sha256=48fef0b19f4cd792527bf54562dce02e9f10dc304b8500812dd853e51ecbae5d sha_ok=True
+
+Importable backup of a legacy logon-trigger task definition removed from C:\Users\koosh\Agents\migration\task-backups\ on 2026-11-26. The corresponding live task was already ABSENT from the host at removal time (sc query OpenService FAILED 1060; Get-ScheduledTask listed only \StartHerdrApp, which is HC and stays). The pre-removal definition is recorded here as text and is no longer importable.
+
+An earlier draft of this record said "removed from scheduled tasks"; that was inaccurate - no such task existed on the host at removal time.
+
+
+TARGET 2 - HerdrServerMedium-20261114-0708.xml
+----------------------------------------------
+Bytes: 1,387
+SHA-256: a36c7a39f92e04a88ecd0ca8dca69ad7ad9e6ed4e22e6d2cf70114028aea24d3
+Removed: 2026-11-26 07:22:16 local = 2026-11-26T15:22:16Z
+Raw removal output:
+  BEFORE bytes=1387 sha256=a36c7a39f92e04a88ecd0ca8dca69ad7ad9e6ed4e22e6d2cf70114028aea24d3
+  AFTER EXISTS=False
+  REMOVED_2 path=C:\Users\koosh\Agents\migration\task-backups\HerdrServerMedium-20261114-0708.xml bytes=1387 files=1 sha256=a36c7a39f92e04a88ecd0ca8dca69ad7ad9e6ed4e22e6d2cf70114028aea24d3 local=2026-11-26 07:22:16 local utc=2026-11-26T15:22:16Z UTC
+Preserved at: hosts/desk/legacy-migration-input/task-backups/HerdrServerMedium-20261114-0708.xml
+  in commit 78bb154e87c08d302ce6b48a0e80d5d6c49a9065
+  branch chore/legacy-preservation-20261126
+  Verified byte-exact in the pushed commit:
+    VERIFY label=XML_HerdrServerMedium bytes=1387 expected_bytes=1387 bytes_ok=True
+      sha256=a36c7a39f92e04a88ecd0ca8dca69ad7ad9e6ed4e22e6d2cf70114028aea24d3 sha_ok=True
+
+Importable backup of a legacy logon-trigger task definition removed from C:\Users\koosh\Agents\migration\task-backups\ on 2026-11-26. The corresponding live task was already ABSENT from the host at removal time (sc query OpenService FAILED 1060; Get-ScheduledTask listed only \StartHerdrApp, which is HC and stays). The pre-removal definition is recorded here as text and is no longer importable.
+
+An earlier draft of this record said "removed from scheduled tasks"; that was inaccurate - no such task existed on the host at removal time.
+
+
+TARGET 3 - C:\Users\koosh\AppData\Local\Programs\Herdr
+------------------------------------------------------
+Before-state manifest (expanded\programs-herdr-manifest-BEFORE.txt):
+
+  # Programs\Herdr manifest BEFORE removal
+  # root=C:\Users\koosh\AppData\Local\Programs\Herdr
+  # captured_local=2026-11-26 06:56:48
+  ROOT ctime=2026-09-16 02:03:17 mtime=2026-11-21 02:08:15 attributes=Directory
+  ENTRY_COUNT 1
+  DIR \bin attributes=Directory, ReparsePoint linktype=Junction target=C:\Users\koosh\.herdr\packages\standalone\releases\0.9.5-x86_64-pc-windows-msvc
+
+The directory contained exactly ONE entry: a junction `bin` pointing into the
+already-removed `.herdr` 0.9.5 standalone release tree. That target was
+already gone, so the junction was a DANGLING pointer into the retired
+legacy install, not a working installation. The empty parent directory was
+removed with `rmdir`.
+
+Note: this path is the LEGACY `Programs\Herdr`. It is NOT `Programs\herdr-core`
+or `Programs\herdr-app`, which are HC's own live installs and were not touched.
+The dormancy check deliberately requires an exact path-segment boundary so the
+HC siblings cannot be matched by a broad prefix.
+
+Removed: 2026-11-26 07:22:16 local = 2026-11-26T15:22:16Z
+Raw removal output:
+  BEFORE files=0 dirs=1 bytes=0
+  AFTER EXISTS=False
+  REMOVED_3 path=C:\Users\koosh\AppData\Local\Programs\Herdr files=0 dirs=1 bytes=0 local=2026-11-26 07:22:16 local utc=2026-11-26T15:22:16Z UTC
+
+Post-removal existence probes (same run):
+  PROBE exists=False path=C:\Users\koosh\Agents\migration\task-backups\herdr-facade-20261114-0708.xml
+  PROBE exists=False path=C:\Users\koosh\Agents\migration\task-backups\HerdrServerMedium-20261114-0708.xml
+  PROBE exists=False path=C:\Users\koosh\AppData\Local\Programs\Herdr
+  PROBE exists=True  path=C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue
+
+
+TARGET 4 - C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue
+-------------------------------------------------------------------
+The legacy residue tree captured before the initial removal.
+
+Before-state (expanded\before-residue-20261126.txt):
+  PROBE label=DIR-residue-tree test_path=C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue exists=True cmd_probe=PRESENT entries=207
+  RESIDUE_LIVE_COUNTS files=161 dirs=46 reparse_points=0
+  RESIDUE_PRECHECK files=161 bytes=942337 manifest_match=True
+
+Preservation (committed and pushed BEFORE deletion):
+  Commit: 78bb154e87c08d302ce6b48a0e80d5d6c49a9065
+  Branch: chore/legacy-preservation-20261126
+  Path:   legacy/desk/residue-tree/  (161 files)
+  residue tree content preserved at: KooshaPari/herdr-fleet branch chore/legacy-preservation-20261126 commit 78bb154e87c08d302ce6b48a0e80d5d6c49a9065 path legacy/desk/residue-tree (161 entries incl. README.md; herdr-validator.exe excluded by policy, hash recorded in the manifest)
+  PUSHED_TREE_FILE_COUNT=161
+  PUSHED_TREE_COUNT_EXPECTED=161
+  PUSHED_TREE_COUNT_MATCH=True
+  VALIDATOR_EXE_COUNT=0
+  CONTENT_PUSH_RESULT=PASS
+
+Byte comparison of committed content against the live tree:
+  CONTENT_MATCH_COUNT=160
+  CONTENT_MISMATCH_COUNT=0
+  Only committed difference: README.md (replacement for the policy-excluded
+  validator executable).
+  Only live difference: herdr-guardian-validator-fixture-20261103\herdr-validator.exe
+
+The 812 KB validator executable and the 29 MB legacy payload were deliberately
+NOT committed, per instruction. The validator fixture is replaced in the
+committed tree by a README.md documenting the substitution.
+
+Removal was gated on a fresh hash comparison of the still-live tree against the
+gate-verified committed JSON manifest, with an abort-on-mismatch guard:
+
+  RESIDUE_LIVE_COUNTS files=161 dirs=46 reparse_points=0
+  RESIDUE_GATE_JSON_ENTRIES=161
+  RESIDUE_EXPECTED_KEYS=161
+  RESIDUE_PRECHECK files=161 bytes=942337 manifest_match=True
+  RESIDUE_PRECHECK_RESULT=MATCH proceeding to delete
+  STEP3_RESULT path=C:\Users\koosh\AppData\Local\Temp\herdr-legacy-residue exists_after=False
+  REMOVAL_START_UTC=2026-11-26T15:51:47.661Z  (first attempt, aborted on parser bug)
+  REMOVAL_START_UTC=2026-11-26T15:52:47.576Z  (successful removal)
+  REMOVAL_END_UTC=2026-11-26T15:52:48.567Z
+
+NOTE ON THE FIRST ATTEMPT: the first precheck run ABORTED WITHOUT DELETING.
+Its manifest parser used the PowerShell 5.1 ConvertFrom-Json no-enumerate
+behavior, so `@(...)` around the pipeline produced a single-element array and
+the comparison was meaningless. The tree was untouched by that run. The parser
+was corrected and a hard 161-entry count guard was added, after which the
+precheck matched and the delete proceeded. The abort was the gate working.
+
+
+PRESERVATION MANIFEST (hash-verified in the pushed commit)
+----------------------------------------------------------
+Path:  hosts/desk/legacy-migration-input/residue-tree-manifest.json
+Bytes: 47,107
+SHA-256: 03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a
+
+  VERIFY label=RESIDUE_TREE_MANIFEST_47107 bytes=47107 expected_bytes=47107 bytes_ok=True
+    sha256=03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a sha_ok=True
+
+A separate, smaller removal manifest also exists in the same commit:
+  hosts/desk/legacy-migration-input/desk-removal-manifest-desk-20261126-062210.json
+  Bytes: 10,132
+  SHA-256: 40ab7fa755ff24209fd809085952f9a6f44cd9c2803c9a2017fa37bde2a74574
+
+These are TWO DIFFERENT FILES with different contents and different sizes. The
+47,107-byte residue-tree manifest is the one covering the residue tree. An
+earlier draft of this record conflated the two; the sizes and hashes above are
+the corrected, separately measured values.
+
+
+FIVE UNRELATED TASK-BACKUP XMLs - PRESERVED BYTE-IDENTICAL
+-----------------------------------------------------------
+These were NOT targets. They were verified present with their original hashes
+BEFORE and AFTER the removal, and are also present byte-exact in the pushed
+commit.
+
+Live disk (after removal), SURVIVORS_ALL_INTACT=True:
+  SURVIVOR name=imbridge-boot-20261114-0708.xml      bytes=1491 expected_bytes=1491 sha256=b33145701c0b97f994080be063f4927a7bb619be4b4d26df60bc7bc5d7c261b0 INTACT=True
+  SURVIVOR name=JcodeClosureHourly-20261114-0708.xml bytes=1260 expected_bytes=1260 sha256=eba3a0129d70036bc36ce4f3fb1779bbcee8fc03de63087ca46b55c5e7d5b3b4 INTACT=True
+  SURVIVOR name=TraceraAgentsSnap-20261114-0708.xml   bytes=1565 expected_bytes=1565 sha256=e14235287361a93b81d38a45449e408415e9bd3195f4f86790ef116532da1952 INTACT=True
+  SURVIVOR name=W-bridge1-20261114-0708.xml           bytes=1194 expected_bytes=1194 sha256=d8fe0fd926746ff88905478a9293da194823ddea0177a7daf44eb49265179154 INTACT=True
+  SURVIVOR name=W-bridge2-20261114-0708.xml           bytes=1194 expected_bytes=1194 sha256=1ac869af439868ed18777fe17a76a15cd7ba4b4e6a6c3512f6049b5043e6f394 INTACT=True
+
+Pushed commit 78bb154, SURVIVOR_PUSHED ... INTACT=True for all five:
+  SURVIVOR_PUSHED name=imbridge-boot-20261114-0708.xml      bytes=1491 expected_bytes=1491 sha256=b33145701c0b97f994080be063f4927a7bb619be4b4d26df60bc7bc5d7c261b0 INTACT=True
+  SURVIVOR_PUSHED name=JcodeClosureHourly-20261114-0708.xml bytes=1260 expected_bytes=1260 sha256=eba3a0129d70036bc36ce4f3fb1779bbcee8fc03de63087ca46b55c5e7d5b3b4 INTACT=True
+  SURVIVOR_PUSHED name=TraceraAgentsSnap-20261114-0708.xml   bytes=1565 expected_bytes=1565 sha256=e14235287361a93b81d38a45449e408415e9bd3195f4f86790ef116532da1952 INTACT=True
+  SURVIVOR_PUSHED name=W-bridge1-20261114-0708.xml           bytes=1194 expected_bytes=1194 sha256=d8fe0fd926746ff88905478a9293da194823ddea0177a7daf44eb49265179154 INTACT=True
+  SURVIVOR_PUSHED name=W-bridge2-20261114-0708.xml           bytes=1194 expected_bytes=1194 sha256=1ac869af439868ed18777fe17a76a15cd7ba4b4e6a6c3512f6049b5043e6f394 INTACT=True
+
+The task-backups directory listing after removal contains ONLY these five:
+  FILE 1491 imbridge-boot-20261114-0708.xml
+  FILE 1260 JcodeClosureHourly-20261114-0708.xml
+  FILE 1565 TraceraAgentsSnap-20261114-0708.xml
+  FILE 1194 W-bridge1-20261114-0708.xml
+  FILE 1194 W-bridge2-20261114-0708.xml
+
+
+HC UNTOUCHED - PROOF
+---------------------
+Fleet terminal count identical before and after:
+  BEFORE: HC_TERMINALS_TOTAL=35 DESK=18 MAC=6 NIXOS=11 OTHER=0
+  AFTER:  HC_TERMINALS_TOTAL=35 DESK=18 MAC=6 NIXOS=11 OTHER=0
+  AFTER:  HC_TERMINALS_SPLIT_SUM=35
+
+`hc server status` BEFORE (expanded\before-residue-20261126.txt):
+  {"core":{"id":"e053d16013d3693604448a7e483c9dc6","name":"kooshapari-desk"},"finished":10,"holder":{"current":true,"instance":"826a102ca4995558bc19746819901205","pid":22308,"terminals":18},"holders":[{"current":true,"instance":"826a102ca4995558bc19746819901205","pid":22308,"terminals":18}],"installed_by":null,"keeps_running_after_logout":null,"live":18,"logout_linger_user":null,"pid":20900,"uptime_ms":50766615,"version":"0.1.22"}
+
+`hc server status` AFTER (expanded\after-all-20261126.txt):
+  {"core":{"id":"e053d16013d3693604448a7e483c9dc6","name":"kooshapari-desk"},"finished":10,"holder":{"current":true,"instance":"826a102ca4995558bc19746819901205","pid":22308,"terminals":18},"holders":[{"current":true,"instance":"826a102ca4995558bc19746819901205","pid":22308,"terminals":18}],"installed_by":null,"keeps_running_after_logout":null,"live":18,"logout_linger_user":null,"pid":20900,"uptime_ms":51884319,"version":"0.1.22"}
+
+Identical: version 0.1.22, core id e053d16013d3693604448a7e483c9dc6, live 18,
+finished 10, holder pid 22308, serve pid 20900, holder instance
+826a102ca4995558bc19746819901205. Only uptime_ms advanced (50,766,615 ->
+51,884,319), the expected monotonic counter, not a restart.
+
+Note: the `live 18` value is the Desk-local subset. The fleet count is 35 and the
+two must not be conflated.
+
+Process list identical BEFORE and AFTER - same PIDs, same start times:
+  PROC name=herdr-app.exe   pid=38196  session_id=1 creation_date=11/25/2026 5:28:06 PM exe=C:\Users\koosh\AppData\Local\Programs\herdr-app\herdr-app.exe
+  PROC name=herdr-core.exe  pid=19956  session_id=1 creation_date=11/25/2026 5:28:20 PM exe=C:\Users\koosh\AppData\Local\Programs\herdr-core\herdr-core.exe
+  PROC name=herdr-core.exe  pid=20900  session_id=1 creation_date=11/25/2026 5:28:20 PM exe=C:\Users\koosh\AppData\Local\Programs\herdr-core\herdr-core.exe
+  PROC name=herdr-core.exe  pid=22308  session_id=1 creation_date=11/25/2026 5:28:21 PM exe=C:\Users\koosh\AppData\Local\Programs\herdr-core\herdr-core.exe
+  PROC name=herdr-core.exe  pid=139744 session_id=0 creation_date=11/26/2026 4:33:05 AM exe=
+  PROC name=herdr-core.exe  pid=151588 session_id=0 creation_date=11/26/2026 5:08:27 AM exe=
+  HERDR_PROCESS_COUNT=6 (both before and after)
+
+Identical PIDs and start times before and after is the proof that HC was not
+restarted by this removal.
+
+
+DORMANCY SWEEP - ZERO REFERENCES TO THE EXACT TARGETS
+-----------------------------------------------------
+  SCHEDULED_TASK_TOTAL=453
+  TASKS_REFERENCING_TARGETS=0
+  PROCESSES_REFERENCING_TARGETS=0
+  RUNKEY_ENTRIES_REFERENCING_TARGETS=0
+
+Positive controls (proving the checks are not silently returning zero):
+  POSITIVE_CONTROL_TASK_FOUND name=StartHerdrApp state=Ready path=\
+  POSITIVE_CONTROL_PROCESS_FOUND count=1 pids=38196
+
+Protected surfaces verified present and running:
+  PROTECT_StartHerdrApp exists=True state=Ready
+  PROTECT_SERVICE name=Servy status=Running starttype=Automatic
+  PROTECT_SERVICE name=ocgo-pool status=Stopped starttype=Automatic
+
+The dormant-check script requires an exact path-segment boundary. An earlier
+version matched the broad prefix `Programs\Herdr`, which falsely matched the
+live HC siblings `Programs\herdr-core` and `Programs\herdr-app`; that was a
+defect in the check, not a real reference. The corrected check requires the
+exact segment and reports zero.
+
+
+PROTECTED AND UNTOUCHED
+------------------------
+- HC (herdr-core / herdr-app), all 6 live processes, same PIDs and start times.
+- The StartHerdrApp scheduled task (HC's own, state=Ready, enabled).
+- The Servy service (running) and the ocgo-pool service.
+- The five unrelated task-backup XMLs.
+- HC successor trees, herdr-research, and all unrelated artifacts.
+- The 29 MB legacy payload and the 812 KB validator executable (never committed).
+- PhenoRegistry (owned by orangutan, not touched by this lane).
+
+
+STORAGE OF RECORD
+-----------------
+Repository: KooshaPari/herdr-fleet
+Branch:     chore/legacy-preservation-20261126
+Commit:     78bb154e87c08d302ce6b48a0e80d5d6c49a9065
+repository visibility: PRIVATE (KooshaPari/herdr-fleet); infrastructure identifiers committed unredacted by decision
+Remote verified: REMOTE_SHA=78bb154e87c08d302ce6b48a0e80d5d6c49a9065
+               REMOTE_MATCHES_EXPECTED_SHA=True
+               LOCAL_MATCHES_EXPECTED_SHA=True
+Commit chain:
+  78bb154 chore(legacy): capture byte-exact Desk Temp residue tree as evidence
+  51dd829 chore(legacy): land Desk residue manifest, removal tombstone and task-backup XMLs
+
+Final pushed-state verification:
+  FINAL_PUSH_VERIFICATION_RESULT=PASS
+
+The gate file lives in C:\Users\koosh\Agents\scratch\herdr-parity-20261124\GATE-MANIFEST-PUSHED.txt, which is a volatile scratch location. This is ACCEPTABLE here because the gate file is a COORDINATION TOKEN whose ABSENCE BLOCKS the removal, not a record whose loss destroys evidence. The durable evidence (the manifest and the XML text) is committed and pushed to GitHub before the gate file is written.
+
+Evidence scripts and raw outputs:
+  C:\Users\koosh\Agents\scratch\herdr-parity-20261124\expanded\
+    after-all-20261126.txt
+    before-residue-20261126.txt
+    content-push-check-20261126.txt
+    content-compare-20261126.txt
+    final-push-20261126.txt
+    programs-herdr-manifest-BEFORE.txt
+    residue-removal-20261126.txt
+  C:\Users\koosh\Agents\scratch\herdr-parity-20261124\
+    after-evidence-20261126.ps1
+    compare-committed-content-20261126.ps1
+    remove-residue-tree-20261126.ps1
+    resolve-hash-discrepancy-20261126.ps1
+    validate-manifest-parser-20261126.ps1
+    verify-final-push-20261126.ps1
+    verify-residue-content-push-20261126.ps1
+
+
+PROHIBITIONS CARRIED FORWARD
+----------------------------
+- Legacy Herdr must NOT be reinstalled, restarted, re-registered, or used as a
+  workaround on any host.
+- The operator's directive mirror lives at
+  C:\Users\koosh\Agents\scratch\herdr-parity-20261124\OPERATOR-DIRECTIVE-legacy-herdr-retired.md
+- HC (herdr-core / herdr-app) is the live surface.
+
+
+END OF TOMBSTONE

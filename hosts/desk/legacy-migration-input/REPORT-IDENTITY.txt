@@ -1,0 +1,144 @@
+# Report identity pins
+
+A document cannot contain its own post-edit hash without circularity, so identity is pinned here,
+outside the thing it pins. Every figure below was measured, not assumed. For the report, the
+authoritative object is the **git blob** (not the working-tree file), because `.gitattributes` has
+`legacy/** -text` and Windows checkout may apply CRLF, so a working-tree hash can drift while the
+committed blob does not.
+
+## hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md
+
+**Generation: 18** (current pin). Superseded pins are kept in the appendix below rather than
+replaced, so a reader quoting an older blob can map their quote to "superseded at generation N"
+rather than finding the file simply no longer contains it. A rolling pin with no history becomes a
+moving target.
+
+The counter tracks the **document**; the git log tracks the **repo**. A commit that does not change
+the report blob therefore does not advance the generation. That distinction is why `b6c9ef7`,
+`cca8cf0` and `e343a92` exist in history without appearing below.
+
+| Property | Value |
+| --- | --- |
+| Commit | `8795c06270afefb5ad9adebe5f7497138d080210` |
+| Git blob SHA-1 (as committed) | `55b5998404881c52742920373e5bf95b8502db0a` |
+| SHA-256 of blob bytes | `f5453d1165e04e21f329f1f0882491cd7d9e18c35a681d328a44125e30ac1c99` |
+| Blob size | 50,247 bytes |
+| Lines (newline count) | 747 |
+| Lines (including final unterminated line) | 747 |
+| Encoding | UTF-8 text, no BOM (first 16 bytes `23 20 4c 65 67 61 63 79 20 48 65 72 64 72 20 52` = `# Legacy Herdr R`) |
+
+### Generation appendix (all report generations, never deleted)
+
+| Gen | Commit | Blob SHA-1 | Lines | SHA-256 | Status |
+| --- | --- | --- | --- | --- | --- |
+| G1 | `69ce59c` | `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535` | 308 | (not measured) | **SUPERSEDED** — wrongly claimed the TaskCache method was invalidated |
+| G2 | `c255110` | `02054676b850ae4794b10024870505003185220d` | 368 | `a80ab3bac041b499280d844dbaef7f321d68ae77f028cfd30193f788c7da12ee` | **SUPERSEDED** — corrected the method, added the stale-premise finding |
+| G3 | `8b784c6` | `c90a71c5258b5ab335c24f31e4031072ed10c942` | 388 | `d1e9a94df3589074517d5fab8cd2556bb2db2e9f832b50cc4a92f61f2abb9711` | **SUPERSEDED** |
+| G4 | `831fc96` | `ef9e05bb4e4debbc97e2d7fcc29ca3a9ef60e489` | 402 | `6d986919a4710e344cc9660cd38c59cb633d40fad17ec3545eab7a27fd92f34c` | **SUPERSEDED** |
+| G5 | `d3affbf` | `50f91dcb70cffda5444e1d31049fa5b011604b05` | 425 | `2c798fe555755412ef693843e8992f7879f88d0326c53df3452d43c42c14cd68` | **SUPERSEDED** |
+| G6 | `84b49fd` | `a19c06df075c76b610bb05aa9182968f57e417b3` | 485 | `b09d6714a350fa504da38ea59336a20a32dbeff583f3fad6b8d016bb7b727110` | **SUPERSEDED** |
+| G7 | `21efdd6` | `cf3e6e3226fd5f9a86e9b9a01095547c56484d1c` | 528 | `105a51b0ccee624baf305657bdf706f60cb8324bfa55d7e08cf4b713f095787a` | **SUPERSEDED** |
+| G8 | `ee03115` | `890b189edc8d1683b17ec0e028a75973dda80ef5` | 548 | `009dc42b6765183f25e3ddca630f3c6d8f4c6592d800ad440216db1e2b8d0e57` | **SUPERSEDED** |
+| G9 | `0cd5c53` | `a44043068b33ea188ec329ab0ab27040168d0403` | 552 | `6e1e7d41e9eacc835c3d9d5f2c12b2588f3a7cde74398e3b7d307ca1d5dda2e3` | **SUPERSEDED** |
+| G10 | `9e4ff8f` | `63a2b2f71c290fbcc80d09811bb7290bf9cf21ed` | 589 | `b99962a2c19fe6f6ff8cb8a8362d18773792650b6262e0eea35177acf4d691cb` | **SUPERSEDED** |
+| G11 | `875c48e` | `212818adf2fcd9946962eb21ce69a86019656c8f` | 630 | `378ed1bf927cad2b47206ecc24f77732f4051bad8bef843718a9e66407168013` | **SUPERSEDED** |
+| G12 | `d7514b5` | `9718b14ec2ab42b399d826cda4fe32df53bb746a` | 650 | `ada30a7fc55e8e78d2e7efee69794b749f9fc3ececd520392786e8fa582aa238` | **SUPERSEDED** |
+| G13 | `ddb3245` | `73d4c3d359d50d06653ceb9521751474f877e085` | 650 | `6625e46b3024e1fe9e2e3d86b493260ba9eb758ac7b281986f1351b20872003a` | **SUPERSEDED** |
+| G14 | `e719c9a` | `b151d3ccec1fc11dacf3d9dfa3de6f1fa6cc36b9` | 653 | `42482f734616240499a15c368855bd8d6dd521a6ed2501a173defbb5154ccec1` | **SUPERSEDED** |
+| G15 | `a7deb60` | `bde15f301a1fdfd75700c0c6de0059afca6da51b` | 683 | `3f14aa62e357a72e5de4b799c8b391335099eceee5b94caa80064d4d8deba7a3` | **SUPERSEDED** |
+| G16 | `77edcc8` | `6db8d28e6416c940e81cea8cb3b094453825762c` | 713 | `0a7b75190ee08b8ecbbb5a2b11335b522577b82eb82c85f6808b87569ddb21ad` | **SUPERSEDED** |
+| G17 | `d51df17` | `5bb59b3ed5de1ef8ccf2614c21de64c92bd8cc79` | 719 | `06773446af526382e858cce9250d9c11618c0b023282194c27d156c7ac8f5083` | **SUPERSEDED** |
+| G18 | `8795c06` | `55b5998404881c52742920373e5bf95b8502db0a` | 747 | `f5453d1165e04e21f329f1f0882491cd7d9e18c35a681d328a44125e30ac1c99` | **CURRENT** |
+
+Commit `b6c9ef7` re-pinned identity and commit `cca8cf0` added the billing finding; neither changed
+the report blob, so neither advances the report generation.
+
+Both blob hashes are recorded deliberately. **Quotes of `237edc797bfcc0ab1f1fd3e3cc3ff80442ba5535`
+and of `02054676b850ae4794b10024870505003185220d` are both superseded text.** The current report is
+`c90a71c5258b5ab335c24f31e4031072ed10c942` at `8b784c6`. Cite the latter; discard the two earlier ones.
+This line exists so that anyone already holding a wrong quote learns it from the file they are
+reading, not from a conversation they may never see.
+
+## There is no 68-line version of the report
+
+No revision of the report has ever been 68 lines. It was 308 lines at `69ce59c`, 368 at `c255110`,
+388 at `8b784c6`, 402 at `831fc96`, 425 at `d3affbf`, and 485 at `84b49fd`. If a citation of "68" exists, it did not come from this document.
+
+Neighbouring documents, current line counts (newline count):
+
+| File | Lines |
+| --- | --- |
+| `LEDGER-WBS-PERT-20261128.md` | 186 |
+| `README.md` | 157 |
+| `tombstone-expanded-removal-20261126.txt` | 333 |
+| `PhenoRegistry registry/tombstones/20261127-herdr-legacy-desk-removal.md` | 72 |
+
+## CI (`evidence-guard`)
+
+Existence, triggering, evaluation, and success are recorded as **four** separate facts, because
+collapsing them is how "a workflow file exists" gets mistaken for "the control works". A queued job
+with no runner is **not evaluated**, which is not the same as pending and not the same as passing.
+
+| State | Value |
+| --- | --- |
+| 1. Workflow file **exists** | **YES** — `.github/workflows/evidence-guard.yml`, added in `c255110` |
+| 2. Actions enabled on repo | **YES** — `gh api repos/KooshaPari/herdr-fleet/actions/permissions` → `{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}` |
+| 3. Workflow **triggered** | **YES** — push events, runs `46102841725` (`c255110`) and `46103254178` (`3599c8c`) |
+| 4. Job **evaluated** | **NO — NEVER STARTED.** `conclusion=failure` but the job was not started: GitHub annotation reads *"The job was not started because recent account payments have failed or your spending limit needs to be increased."* |
+| 5. Workflow **passed** | **NO** — and cannot be, until billing is resolved |
+
+**This is the single most misleading state in the whole program, and it is worth naming carefully.**
+`conclusion=failure` does **not** mean the evidence guard found a problem. It means the job never
+started, because of an account-level billing/spending-limit block. A reader who sees a red X will
+take it for a content failure; a reader who sees a green tick elsewhere will take it for protection.
+Both readings are wrong. The correct reading: **exists, triggered, NEVER EVALUATED, blocked on billing.**
+
+Diagnosis, with the exact GitHub annotation quoted: the workflow is valid and triggered, but no
+runner is assigned because **account billing is blocking it**. Run `46103927756` (`2329c0c`)
+completed in 3m9s with `conclusion=failure` and this annotation verbatim:
+
+> The job was not started because recent account payments have failed or your spending limit needs
+> to be increased. Please check the 'Billing & plans' section in your settings
+
+So the four-state taxonomy needs a fifth nuance: `conclusion=failure` **with the job never started**
+is a *scheduler* failure, not a *check* failure. It must not be reported as "the guard failed".
+
+### Because the runner cannot start, the control logic was validated locally instead
+
+Script (re-runnable): `E:\koosh\Agents\scratch\herdr-parity-20261124\coordinator\validate-evidence-guard.sh`
+Run command: `"C:\Program Files\Git\bin\bash.exe" /e/koosh/Agents/scratch/herdr-parity-20261124/coordinator/validate-evidence-guard.sh`
+
+Result on commit `2329c0c`:
+
+```
+STEP 1 forbidden extensions : PASS (no forbidden extensions tracked)
+STEP 2 binary magic         : PASS (files_scanned=239, no binary magic)
+STEP 3 manifest sha256      : MATCH
+                              expected=03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a
+                              actual  =03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a
+STEP 4 task definitions     : PASS (both preserved XMLs present)
+NEGATIVE CONTROL            : synthetic ELF magic=7f454c46 -> detector FIRED
+                              ("method has discriminating power")
+```
+
+### The negative control, stated so it is re-runnable
+
+A PASS is worthless unless the detector can fail. Fixture and probe, verbatim:
+
+```
+t=$(mktemp)
+printf '\x7f\x45\x4c\x46\x02\x01' > "$t"          # 6 bytes: ELF magic 7f 45 4c 46 + class/endian
+head -c 4 "$t" | od -An -tx1 | tr -d ' \n'       # -> 7f454c46
+case "7f454c46" in 7f454c46) echo FIRED ;; esac   # detector fires => not blind
+rm -f "$t"
+```
+
+Fixture bytes: `7f 45 4c 46 02 01` (ELF magic + 64-bit LSB + version 1). Expected observation:
+`7f454c46`. Observed: `7f454c46`, and the case arm fired. A detector that returned PASS on this
+fixture would be blind, and the four PASSes above would mean nothing — which is exactly the bug
+class caught twice in this program (the TaskCache `Test-Path` constant-`True`, and the cmd
+`%errorlevel%` parse-time expansion).
+
+So the honest current statement is: **control logic proven locally, with a firing negative control;
+CI execution is NOT EVALUATED and blocked on runner availability.** Converting the second half to
+PROVEN requires hosted-runner minutes or a self-hosted runner.

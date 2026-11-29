@@ -1,0 +1,91 @@
+name: evidence-guard
+
+# Guards the two invariants this repository exists to protect:
+#   1. no binary payload is ever tracked (the policy that forbids committing the
+#      legacy herdr-validator.exe, the tarballs and the research bundle);
+#   2. the residue-tree manifest is byte-identical to the pinned SHA-256.
+#
+# This is a control, not a build: the repo holds evidence, there is nothing to compile.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: No tracked binary payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "== tracked files with forbidden binary extensions =="
+          bad_ext=$(git ls-files | grep -Ei '\.(exe|dll|node|so|dylib|tar\.gz|tgz|bundle|zip|7z|vhd|vhdx|pyc)$' || true)
+          if [ -n "${bad_ext}" ]; then
+            echo "FAIL: tracked binary payloads:"
+            echo "${bad_ext}"
+            exit 1
+          fi
+          echo "PASS: no forbidden extensions tracked"
+
+          echo "== tracked files with binary magic bytes =="
+          fail=0
+          while IFS= read -r f; do
+            case "$f" in
+              .git/*) continue ;;
+            esac
+            [ -f "$f" ] || continue
+            magic=$(head -c 4 "$f" | od -An -tx1 | tr -d ' \n')
+            case "$magic" in
+              7f454c46) echo "FAIL: ELF magic in $f"; fail=1 ;;   # \x7fELF
+              fefeedfa| cefaedfe| feedface| cffaedfe) echo "FAIL: Mach-O magic in $f"; fail=1 ;;
+              4d5a9000|4d5a0000) echo "FAIL: PE/MZ magic in $f"; fail=1 ;; # MZ
+              1f8b08*) echo "FAIL: gzip magic in $f"; fail=1 ;;
+            esac
+          done < <(git ls-files)
+          [ "$fail" -eq 0 ] || exit 1
+          echo "PASS: no binary magic in tracked files"
+
+      - name: Residue manifest is unmodified
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest="hosts/desk/legacy-migration-input/residue-tree-manifest.json"
+          expected="03756206fe2101eff7dae51df68b567867fcaa84c57a20e3a1915f2b0fb0416a"
+          if [ ! -f "${manifest}" ]; then
+            echo "FAIL: manifest missing: ${manifest}"
+            exit 1
+          fi
+          actual=$(sha256sum "${manifest}" | awk '{print $1}')
+          echo "expected=${expected}"
+          echo "actual  =${actual}"
+          if [ "${actual}" != "${expected}" ]; then
+            echo "FAIL: residue-tree manifest has been modified"
+            exit 1
+          fi
+          echo "PASS: manifest matches the pinned SHA-256"
+
+      - name: Retired-task definitions are preserved and still importable-as-text
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in \
+            "hosts/desk/legacy-migration-input/task-backups/herdr-facade-20261114-0708.xml" \
+            "hosts/desk/legacy-migration-input/task-backups/HerdrServerMedium-20261114-0708.xml"; do
+            if [ ! -f "$f" ]; then
+              echo "FAIL: preserved definition missing: $f"
+              exit 1
+            fi
+          done
+          echo "PASS: both retired task definitions are still present as text evidence"
+          echo "NOTE: their presence is required; importing them onto any host is prohibited."

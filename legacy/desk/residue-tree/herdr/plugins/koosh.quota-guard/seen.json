@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "windows": {
+    "openai|7d|2026-11-28T11:54:23.000Z": {
+      "level": 0,
+      "percent": 15,
+      "savedAt": "2026-11-25T13:51:30.203Z",
+      "resetsAtMs": 1795866863000
+    },
+    "openai|7d|2026-11-28T11:54:40+00:00": {
+      "level": 0,
+      "percent": 1,
+      "savedAt": "2026-11-22T06:23:10.240Z",
+      "resetsAtMs": 1795866880000
+    }
+  }
+}

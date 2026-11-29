@@ -3,7 +3,16 @@
 *.toml text eol=lf
 *.md text eol=lf
 *.js text eol=lf
-
 # Host snapshots are evidence copies: never rewrite their bytes on checkout or commit,
 # so the stored file stays identical to the live file it was captured from.
 hosts/** -text
+
+# Legacy migration archives are large binaries: store them in Git LFS, never as plain blobs.
+legacy/mac/archives/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+legacy/nixos/archives/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+legacy/research/*.bundle filter=lfs diff=lfs merge=lfs -text
+
+# The residue tree is a byte-exact capture of the post-retirement Temp tree. It overrides the
+# global text rules above on purpose: 9 of its files contain CRLF and several are .toml, so the
+# `*.toml text eol=lf` rule would silently rewrite them and break the captured bytes.
+legacy/desk/residue-tree/** -text
