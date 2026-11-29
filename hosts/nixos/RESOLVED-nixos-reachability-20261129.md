@@ -132,3 +132,24 @@ probed. Two occurrences do not make a trend or a cause, and this document does n
 2. Then run the acceptance test: `hc machine ls` should show `connected` with `why=` empty.
 3. Confirm the two repaired faults have not recurred. Do not report "reachability regressed" from an
    unreachable verdict alone. Check which `why` string it is first.
+
+### One reading is not a state: the path FLAPS
+
+A sibling lane's TCP series for `100.112.143.99:22` recorded
+`False, False, True, True, True, True, True, False`. That makes any single probe worthless for
+claiming either an outage **or** a recovery.
+
+Five consecutive probes from this host at 08:36-08:38Z, two independent instruments:
+
+| Instrument | Result |
+| --- | --- |
+| `ssh -o ConnectTimeout=6`, 5 attempts 6s apart | **5 / 5 FAIL**, `rc=255 Connection timed out` |
+| raw `TcpClient` connect :22, 5 attempts 6s apart | **5 / 5 TIMEOUT/CLOSED** |
+| `Test-Connection -Quiet` | `False` |
+
+So at that instant the path was **consistently down**, not flapping. The sibling's `True` run was a
+different window. Both are true; neither generalises.
+
+**Consequence for reporting:** a recovery claim needs consecutive passes, and an outage claim needs
+consecutive failures, with the window stated. The retest above therefore probes five times and
+classifies as `ALL_FAIL` / `ALL_PASS` / `MIXED (PATH IS FLAPPING)` rather than reporting one sample.
