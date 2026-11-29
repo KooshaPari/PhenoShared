@@ -77,3 +77,29 @@ an install. The original single verdict "nixos unreachable" could not have disti
 - The nixos user profile is still the post-reset minimal set (`gh`, `git`, `jq`, `python3`,
   `sqlite`). That is the separate, still-open incident, not a Herdr fault.
 - `/nix/store/7096k4aw…-herdr-0.9.5` remains on disk, unrooted, GC-dead; still a gated decision.
+
+---
+
+## Addendum 2026-11-29T08:24Z: the host later went DOWN, and that is not the same thing
+
+This document claims reachability RESOLVED. Read that precisely: **the two faults are fixed.** It does
+not claim nixos is permanently online, and as of this addendum it is not.
+
+| Time (UTC) | State | Evidence |
+| --- | --- | --- |
+| 07:35-07:53 | **connected** | `hc machine ls` showed nixos `connected` with `why=` empty; `herdr-core -> hc` re-confirmed over raw ssh |
+| 08:02:53 | **went unreachable** | `since_ms` advanced to a fresh value `1795939373359`, distinct from the stale identity latch `1795908245171` |
+| 08:24 | still down | all four known addresses timed out; Tailscale `offline, last seen 24m ago`; **Mac control answered** in the same batch |
+
+The `why` string is now `cannot reach ...: no answer within 20 s`, a pure transport message and the
+correct one. It is neither `hc is not installed` (fault 1) nor `a different core answers there`
+(fault 2), which is the evidence that this is a **third, unrelated condition**: the machine is off the
+network, not misconfigured.
+
+**Nothing to fix here.** The fix survives on disk; a host that is down cannot be probed. Per this
+repo's method note 13, the Mac answering in the same batch is what makes "nixos is down" a statement
+about nixos rather than about this host's transport.
+
+**Retest obligation:** when the host returns, re-run the acceptance test (`hc machine ls` should show
+`connected` with `why=` empty) and confirm the two faults have not recurred. Do not report
+"reachability regressed" from an unreachable verdict alone. Check which `why` string it is first.
