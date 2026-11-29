@@ -108,12 +108,21 @@ else {
 }
 
 Write-Output '=== F. DISK ==='
-$ps  = (Get-PSDrive C).Free
+# `Get-PSDrive C.Free` IS NOT A STABLE READING. Measured 2026-11-29T08:30Z: two consecutive calls
+# ~2 ms apart returned 492,922,966,016 and 492,922,920,960 — a 45 KB change with no write in between —
+# and the delta against Win32_LogicalDisk flipped sign because of it. An earlier tick showed
+# C_delta_bytes=297,312,256 (~297 MB), which is not a plausible sampling skew and is now understood as
+# PSDrive churn rather than a 297 MB discrepancy. So the delta is reported WITH a stability check and
+# must not be read as a precision figure.
+$ps1 = (Get-PSDrive C).Free
 $cim = (Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'").FreeSpace
-Write-Output ("  C_psdrive=" + $ps)
+$ps2 = (Get-PSDrive C).Free
+Write-Output ("  C_psdrive=" + $ps1)
 Write-Output ("  C_cim=" + $cim)
-Write-Output ("  C_delta_bytes=" + ($ps - $cim))
-Write-Output ("  C_below_500e9=" + ($ps -lt 500000000000) + "  (policy threshold 500,000,000,000 bytes)")
+Write-Output ("  C_psdrive_reread=" + $ps2)
+Write-Output ("  C_psdrive_stable=" + ($ps1 -eq $ps2) + "  (False means PSDrive churned between calls; the delta is noise)")
+Write-Output ("  C_delta_bytes=" + ($ps1 - $cim))
+Write-Output ("  C_below_500e9=" + ($ps1 -lt 500000000000) + "  (policy threshold 500,000,000,000 bytes)")
 Write-Output ("  E_free=" + (Get-PSDrive E).Free)
 Write-Output '  NOTE: two points across ticks are NOT a rate. Never publish a rate from two samples.'
 
@@ -146,6 +155,22 @@ if ($ts) {
   $tsLine = ($tsPeers | Where-Object { $_ -match 'kooshapari-desk' }) -join ' ; '
   Write-Output ("  tailscale_desk=" + $tsLine)
 } else { Write-Output '  tailscale_desk=VOID (tailscale.exe missing)' }
+
+# HC reports a LABELLED verdict where a TCP probe reports only a symptom. `hc machine ls` carries a
+# `state` and a `why` string that distinguishes "unreachable" from "misconfigured", so a timeout here
+# is no longer interpreted by this lane — HC says why. Observed 2026-11-29T08:30Z:
+#   nixos state=unreachable why="cannot reach ... no answer within 20 s"
+# That is a transport statement, which is why "unreachable" must not be restated as "the host is down".
+if ($hc) {
+  $ml = (& $hc machine ls 2>&1 | Out-String)
+  try {
+    $mo = $ml | ConvertFrom-Json
+    foreach ($m in $mo.machines) {
+      $why = if ($m.why) { $m.why } else { '(none)' }
+      Write-Output ("  hc_machine_" + $m.name + "=state=" + $m.state + " why=" + $why)
+    }
+  } catch { Write-Output ('  HC_MACHINE_LS_UNPARSEABLE: ' + $ml) }
+} else { Write-Output '  hc_machine=VOID (hc.exe missing)' }
 
 Write-Output '=== H. CI ==='
 # The status word alone is NOT evidence. `status=queued` with runner_id=0 and steps=0 means the run
