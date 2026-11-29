@@ -392,6 +392,36 @@ One small irony worth noting: the bootstrap installed `git` and `gh` but never s
 `credential.helper`, which is why the "pushes hang" symptom survived a rebuild that was explicitly
 meant to restore those tools.
 
+## Second outage 2026-11-29T02:19Z — pattern, not incident
+
+The host went unreachable again, ~12 h 33 m after the first hard kill.
+
+| Probe | Result at 02:20–02:21Z |
+| --- | --- |
+| `tailscale status` | `active; relay "lax"; offline, last seen 1m ago, tx 678068 **rx 781220**` |
+| TCP `100.112.143.99:22` | TIMEOUT |
+| `ssh -o ConnectTimeout=8 nixos` | `Connection timed out`, exit 255 |
+| LAN endpoint | `UNDISCOVERED` — no `direct` address in the peer line, only `relay "lax"` |
+| `Test-Connection 192.168.1.14` | **False** |
+
+Two details worth stating:
+
+1. **`rx` is frozen while `tx` climbs** (781220 unchanged across two readings, `tx` 676144 → 678068).
+   Our side keeps sending; nothing returns. That is a dead peer, not a slow one.
+2. **ICMP now agrees.** In the *first* outage `Test-Connection` returned `True` while everything else
+   failed, which is why it is never treated as evidence here. This time it returns `False`, so it
+   corroborates. An instrument that is sometimes wrong is not made right by agreeing once; the
+   conclusion rests on the other four.
+
+It also lost its **direct** path before dropping — the peer line moved from
+`direct 192.168.1.14:41641` to `relay "lax"`, and the LAN address is no longer discoverable. Whether
+that is a cause or a symptom cannot be determined from outside the host.
+
+**No conclusion about damage is drawn.** The host cannot be inspected from inside, which this lane's
+rule requires. Recorded as a second occurrence of unavailability with a ~12.5 h spacing, and explicitly
+**not** as a repeating fault, a power problem, or anything causal — two points do not establish a
+pattern, they establish two points.
+
 ## UNKNOWN — what remains after the journal was read
 
 Two of the three earlier unknowns are now closed and are struck rather than left to look open:
