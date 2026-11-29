@@ -11,5 +11,11 @@ async-trait = "0.1"
 kasuari = "0.4.13"
 regex = "1.13.2"
 
+[workspace]
+members = [
+    ".",
+    "crates/wm-actuator-win32",
+]
+
 [profile.test]
 opt-level = 3

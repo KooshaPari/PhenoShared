@@ -3,10 +3,6 @@ name = "wm-actuator-win32"
 version = "0.1.0"
 edition = "2024"
 
-# Standalone workspace root: the parent repository is a single-package crate
-# with an active Phase 3 lane, so this crate must not be added to it.
-[workspace]
-
 [dependencies]
 wm-brain = { path = "../.." }
 windows = { version = "0.62", features = [
