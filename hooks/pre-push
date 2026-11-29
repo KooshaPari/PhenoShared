@@ -1,0 +1,73 @@
+#!/bin/sh
+# pre-push - the local equivalent of .github/workflows/evidence-guard.yml
+#
+# WHY A PRE-PUSH HOOK AND NOT ONLY A WORKFLOW
+# ===========================================
+# The workflow is the control of record, but on this account GitHub Actions has never
+# started a single job (runner_id=0, steps=0, every push). A control that never runs is
+# not a check. This hook is the enforcement path that actually executes.
+#
+# WHY PRE-PUSH AND NOT PRE-COMMIT
+# ===============================
+# The guard takes ~2-3 minutes. That is a reasonable cost before publishing, and a poor
+# one for every local commit. It also matches the rule already written in VERIFICATION.md:
+# "Run it before pushing anything that touches evidence."
+#
+# SCOPE
+# =====
+# It only runs when the outgoing range actually touches evidence paths, so an ordinary
+# docs-only or script-only push is not delayed. Override with:
+#   SKIP_EVIDENCE_GUARD=1 git push      (and say so in the commit message)
+#
+# ACTIVATION
+# ==========
+# Hooks in hooks/ are INERT until git is told to use them. Once per clone:
+#   git config core.hooksPath hooks
+# Verify with: git config --get core.hooksPath
+set -u
+
+REPO="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+GUARD="$REPO/verify-locally.sh"
+[ -x "$GUARD" ] || exit 0
+
+if [ "${SKIP_EVIDENCE_GUARD:-0}" = "1" ]; then
+  echo "pre-push: SKIP_EVIDENCE_GUARD=1, evidence guard NOT run" >&2
+  exit 0
+fi
+
+# Read the refs git is about to push from stdin: "<local ref> <local sha> <remote ref> <remote sha>"
+touches=0
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+    # New branch: compare against the merge base with the default branch if we can.
+    base=$(git merge-base "$local_sha" "$(git rev-parse --verify -q origin/HEAD 2>/dev/null || echo "$local_sha")" 2>/dev/null || echo "")
+    rng="$local_sha"
+    [ -n "$base" ] && rng="$base..$local_sha"
+  else
+    rng="$remote_sha..$local_sha"
+  fi
+
+  changed=$(git diff --name-only "$rng" 2>/dev/null || true)
+  case "$changed" in
+    *legacy/*|*hosts/desk/legacy-migration-input/*|*.github/*|*verify-locally.sh*|*residue-tree-manifest.json*)
+      touches=1 ;;
+  esac
+done
+
+if [ "$touches" -ne 1 ]; then
+  exit 0
+fi
+
+echo "pre-push: evidence paths changed - running the guard (CI cannot: runner_id=0, steps=0)" >&2
+if "$GUARD"; then
+  echo "pre-push: guard PASS" >&2
+  exit 0
+fi
+
+echo "" >&2
+echo "pre-push: guard FAILED. Push blocked." >&2
+echo "  Fix the violation, or push with SKIP_EVIDENCE_GUARD=1 and record why." >&2
+exit 1

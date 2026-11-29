@@ -16,3 +16,7 @@ legacy/research/*.bundle filter=lfs diff=lfs merge=lfs -text
 # global text rules above on purpose: 9 of its files contain CRLF and several are .toml, so the
 # `*.toml text eol=lf` rule would silently rewrite them and break the captured bytes.
 legacy/desk/residue-tree/** -text
+
+# Git hooks are shell scripts and must stay LF even without a .sh extension:
+# CRLF would make `#!/bin/sh` unfindable and the hook would fail to run.
+hooks/* text eol=lf
