@@ -109,6 +109,22 @@ void**, and the guard's logic was validated **locally** instead (all four steps 
 negative control). Billing state could not be read read-only: `repos/…/actions/billing` and
 `users/…/settings/billing/actions` both return **404**, the second explicitly for missing `user` scope.
 
+**The decisive measurement is not the colour, it is the step count.** A red X could mean "the check
+found a problem". This one means no check ran. Re-verified 2026-11-29T07:40Z against the newest push:
+
+```
+$ gh api repos/KooshaPari/herdr-fleet/actions/runs/<newest>/jobs
+  job: evidence-guard
+  status    = completed
+  conclusion= failure
+  runner_id = 0        <- no runner was ever allocated
+  steps     = 0        <- zero steps executed, not "all steps failed"
+```
+
+`runner_id=0` and `steps=0` are what separate "the check failed" from "the check never existed".
+Re-checked at 10 consecutive pushes across 13 PRs; the annotation has been identical every time, and
+billing remains unreadable from this host (`404`, plus a `user`-scope refusal on the second route).
+
 **The local validation is now a committed artefact:**
 [`verify-locally.sh`](verify-locally.sh) runs the same three checks, in the same order, with the same
 assertions, and exits non-zero on a violation. Run it from the repo root before any push that touches
