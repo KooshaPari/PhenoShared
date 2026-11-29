@@ -34,7 +34,7 @@ gh api repos/KooshaPari/herdr-fleet/git/blobs/<blob>
 | Path | Blob | What it is |
 | --- | --- | --- |
 | `hosts/desk/legacy-migration-input/RETIREMENT-REPORT-20261128.md` | `0feb3209` | Evidence report, generation 19 |
-| `hosts/desk/legacy-migration-input/REPORT-IDENTITY.txt` | (this commit) | Identity pins + generation appendix |
+| `hosts/desk/legacy-migration-input/REPORT-IDENTITY.txt` | `bc460bb1` | Identity pins + generation appendix |
 | `hosts/desk/legacy-migration-input/RESIDUE-PRESTATE-mac-nixos-20261128.md` | `66566f69` | Residue pre-state + GC-root resolution + exact procedure |
 | `hosts/desk/legacy-migration-input/DISK-READINGS.txt` | `8c1f7b35` | Disk series, bias analysis, "no sampler, no rule" |
 | `docs/FLEET-TICK-DISCIPLINE.md` | `402bee40` | Absence-shaped failure, arm-first, due-time defect, queued-run tell |
