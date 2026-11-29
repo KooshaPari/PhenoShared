@@ -36,6 +36,12 @@ pub fn decompress(b: &[u8]) -> anyhow::Result<String> {
 mod tests {
     use super::*;
 
+    // NEGATIVE CONTROL (throwaway PR only): must fail so the CI job is proven gating.
+    #[test]
+    fn negctl_backfill_must_fail_the_ci_job() {
+        panic!("deliberate negative control: this test must fail the forge-context-backfill CI job");
+    }
+
     #[test]
     fn test_round_trip_small_json() {
         let json = r#"{"id":"conv-123","messages":[]}"#;
