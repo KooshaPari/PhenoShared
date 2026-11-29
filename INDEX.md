@@ -146,6 +146,23 @@ It was characterised on **both** paths before being trusted, because a check tha
 reaches `conclusion=success`; only then treat CI as the control of record and this script as a
 convenience. Until that single successful run is observed, do not record `evidence-guard` as green.
 
+**It is no longer something you have to remember to run.** [`hooks/pre-push`](hooks/pre-push) invokes
+the script automatically when the outgoing range touches evidence paths, so an ordinary docs-only push
+is not delayed. Verified against the real remote on 2026-11-29 both ways: an evidence push fired the
+guard and passed; a push with the pinned manifest broken was **refused** (`failed to push some refs`)
+and `git ls-remote` confirmed the branch never reached the server.
+
+**The hook is INERT in a fresh clone until you say otherwise.** Git does not run `hooks/` by default,
+the same class of failure as a workflow that exists but never starts. Once per clone:
+
+```
+git config core.hooksPath hooks
+git config --get core.hooksPath      # expect: hooks
+```
+
+If that key is unset, the guard is not running, and a green view means nothing was checked. The
+ledger of guard runs, with the HEAD each one applied to, is [`VERIFICATION.md`](VERIFICATION.md).
+
 ### D. Enable `Microsoft-Windows-TaskScheduler/Operational`
 
 Currently `IsEnabled=False` with empty `RecordCount`. Requires elevation. Without it, any future
