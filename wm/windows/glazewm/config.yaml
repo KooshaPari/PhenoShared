@@ -40,6 +40,10 @@ window_rules:
       - window_title: { equals: 'PictureInPicture' }
       - window_class: { regex: '(?i)dialog' }
 
+  - commands: ['set-minimized']
+    match:
+      - window_process: { regex: '^(cmd|powershell)$' }
+
 keybindings:
   - commands: ['focus --direction left']
     bindings: ['alt+h']
