@@ -1871,9 +1871,51 @@ impl ConversationRepository for ConversationRepositoryImpl {
 
             // Use plain `execute` so we read the row count from the
             // diesel `usize` return value (works on every SQLite version).
+            //
+            // The delete and the per-row tombstone inserts share one
+            // transaction: a bulk `forge forget` removes N conversations and
+            // must record N tombstones, and a partial failure must not leave
+            // rows deleted with no tombstone (otherwise a rescan resurrects
+            // them, #359). This mirrors the single-delete path in
+            // `delete_conversation`.
+            use diesel::Connection;
+
             let deleted: usize =
-                diesel::sql_query(format!("DELETE FROM conversations {}", where_clause))
-                    .execute(connection)?;
+                connection.transaction::<usize, anyhow::Error, _>(|connection| {
+                    // Snapshot the ids inside the transaction so the tombstone
+                    // set matches exactly the rows this delete removes.
+                    #[derive(diesel::QueryableByName)]
+                    struct IdRow {
+                        #[diesel(sql_type = diesel::sql_types::Text)]
+                        conversation_id: String,
+                    }
+                    let ids: Vec<String> = diesel::sql_query(format!(
+                        "SELECT conversation_id FROM conversations {}",
+                        where_clause
+                    ))
+                    .load::<IdRow>(connection)?
+                    .into_iter()
+                    .map(|row| row.conversation_id)
+                    .collect();
+
+                    let deleted =
+                        diesel::sql_query(format!("DELETE FROM conversations {}", where_clause))
+                            .execute(connection)?;
+
+                    let deleted_at = chrono::Utc::now().naive_utc();
+                    for conversation_id in &ids {
+                        diesel::insert_into(conversation_tombstones::table)
+                            .values((
+                                conversation_tombstones::conversation_id.eq(conversation_id),
+                                conversation_tombstones::deleted_at.eq(deleted_at),
+                            ))
+                            .on_conflict(conversation_tombstones::conversation_id)
+                            .do_nothing()
+                            .execute(connection)?;
+                    }
+
+                    Ok(deleted)
+                })?;
 
             Ok(forge_domain::ForgeForgetReport { matched, deleted, dry_run: false })
         })
@@ -4173,6 +4215,47 @@ mod tests {
         );
         assert_eq!(second.imported, 0, "nothing new to import on rescan");
         assert_eq!(second.skipped_deleted, 1, "the deleted row is tombstoned");
+        assert_eq!(second.skipped_existing, 2, "the other rows still exist");
+        Ok(())
+    }
+
+    /// Regression: the bulk `forget_conversations` path must record the same
+    /// durable tombstone the single-delete path does. Otherwise a `forge
+    /// forget` followed by a source rescan silently resurrects the forgotten
+    /// conversations (#359).
+    #[tokio::test]
+    async fn test_forget_conversations_does_not_resurrect_on_rescan() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let source = temp.path().join("official.db");
+        seed_official_source_db(&source);
+        let repo = repository()?;
+
+        // First scan imports all three valid rows.
+        let first = repo.import_forge_db(source.clone()).await?;
+        assert_eq!(first.imported, 3);
+
+        // The user bulk-forgets one conversation by id.
+        let deleted_id = ConversationId::parse("11111111-1111-1111-1111-111111111111")?;
+        let forget = repo
+            .forget_conversations(&forge_domain::ForgeForgetOptions {
+                ids: vec![deleted_id],
+                ..Default::default()
+            })
+            .await?;
+        assert_eq!(forget.deleted, 1, "bulk forget removes the matched row");
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "forget must remove the local row"
+        );
+
+        // The next rescan must not recreate the forgotten conversation.
+        let second = repo.import_forge_db(source.clone()).await?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "rescan resurrected a bulk-forgotten conversation"
+        );
+        assert_eq!(second.imported, 0, "nothing new to import on rescan");
+        assert_eq!(second.skipped_deleted, 1, "the forgotten row is tombstoned");
         assert_eq!(second.skipped_existing, 2, "the other rows still exist");
         Ok(())
     }
