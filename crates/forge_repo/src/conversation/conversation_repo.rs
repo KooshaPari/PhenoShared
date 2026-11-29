@@ -14,7 +14,7 @@ use tracing::warn;
 use crate::conversation::conversation_record::{
     ContextRecord, ConversationRecord, ConversationRecordLite, MetricsRecord,
 };
-use crate::database::schema::{conversations, conversations_all};
+use crate::database::schema::{conversations, conversations_all, conversation_tombstones};
 use crate::database::{DatabasePool, PooledSqliteConnection};
 
 /// Lightweight row type for FTS5 `snippet()` results. The query returns
@@ -727,15 +727,37 @@ impl ConversationRepository for ConversationRepositoryImpl {
     async fn delete_conversation(&self, conversation_id: &ConversationId) -> anyhow::Result<()> {
         let conversation_id = *conversation_id;
         self.run_with_connection(move |connection, wid| {
+            use diesel::Connection;
+
             let workspace_id = wid.id() as i64;
             validate_local_mutation(connection, &conversation_id.into_string(), workspace_id)?;
 
             // Security: Ensure users can only delete conversations within their
-            // workspace
-            diesel::delete(conversations::table)
-                .filter(conversations::workspace_id.eq(&workspace_id))
-                .filter(conversations::conversation_id.eq(conversation_id.into_string()))
-                .execute(connection)?;
+            // workspace. The delete and the tombstone insert share one
+            // transaction so a crash cannot leave a row that is gone without a
+            // record of the deletion (or vice versa).
+            //
+            // The tombstone is what makes the deletion durable: `import_rows`
+            // consults it before its `existing == 0` idempotency check, so a
+            // source rescan cannot resurrect the conversation (#353).
+            let conversation_id_str = conversation_id.into_string();
+            connection.transaction::<_, anyhow::Error, _>(|connection| {
+                diesel::delete(conversations::table)
+                    .filter(conversations::workspace_id.eq(&workspace_id))
+                    .filter(conversations::conversation_id.eq(&conversation_id_str))
+                    .execute(connection)?;
+
+                diesel::insert_into(conversation_tombstones::table)
+                    .values((
+                        conversation_tombstones::conversation_id.eq(&conversation_id_str),
+                        conversation_tombstones::deleted_at.eq(chrono::Utc::now().naive_utc()),
+                    ))
+                    .on_conflict(conversation_tombstones::conversation_id)
+                    .do_nothing()
+                    .execute(connection)?;
+
+                Ok(())
+            })?;
 
             Ok(())
         })
@@ -2083,6 +2105,24 @@ fn import_rows(
             }
             continue;
         };
+
+        // A conversation the user deleted locally is recorded in
+        // `conversation_tombstones`. A rescan must never resurrect it, so the
+        // tombstone is consulted *before* the `existing == 0` check below —
+        // that check cannot see a hard-deleted row and would otherwise
+        // re-insert the row (#353).
+        let tombstoned: i64 = conversation_tombstones::table
+            .filter(conversation_tombstones::conversation_id.eq(&row.conversation_id))
+            .count()
+            .get_result(connection)
+            .unwrap_or_default();
+        if tombstoned > 0 {
+            report.skipped_deleted += 1;
+            if options.verbose {
+                eprintln!("[import] skip deleted {}", row.conversation_id);
+            }
+            continue;
+        }
 
         // Idempotency: skip conversations that already exist in either the
         // write DB or the legacy DB (via `conversations_all`) instead of
@@ -4097,6 +4137,72 @@ mod tests {
         assert_eq!(second.invalid_id, 1, "invalid id is re-reported");
         assert_eq!(second.errors, 0);
 
+        Ok(())
+    }
+
+    /// Regression for #353: a locally deleted conversation must not be
+    /// resurrected by a later rescan of the same source database.
+    #[tokio::test]
+    async fn test_import_forge_db_does_not_resurrect_deleted_conversation() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let source = temp.path().join("official.db");
+        seed_official_source_db(&source);
+        let repo = repository()?;
+
+        // First scan imports all three valid rows.
+        let first = repo.import_forge_db(source.clone()).await?;
+        assert_eq!(first.imported, 3);
+
+        // The user deletes one conversation locally.
+        let deleted_id = ConversationId::parse("11111111-1111-1111-1111-111111111111")?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_some(),
+            "conversation must be present before delete"
+        );
+        repo.delete_conversation(&deleted_id).await?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "delete must remove the local row"
+        );
+
+        // The next rescan must not recreate the deleted conversation.
+        let second = repo.import_forge_db(source.clone()).await?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "rescan resurrected a locally deleted conversation"
+        );
+        assert_eq!(second.imported, 0, "nothing new to import on rescan");
+        assert_eq!(second.skipped_deleted, 1, "the deleted row is tombstoned");
+        assert_eq!(second.skipped_existing, 2, "the other rows still exist");
+        Ok(())
+    }
+
+    /// The deletion tombstone must survive a process restart: re-opening the
+    /// same database file and rescanning still leaves the conversation deleted.
+    #[tokio::test]
+    async fn test_deleted_conversation_stays_deleted_after_restart() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let source = temp.path().join("official.db");
+        seed_official_source_db(&source);
+        let db_path = temp.path().join("dest.db");
+        let deleted_id = ConversationId::parse("11111111-1111-1111-1111-111111111111")?;
+
+        {
+            let pool = Arc::new(DatabasePool::try_from(PoolConfig::new(db_path.clone()))?);
+            let repo = ConversationRepositoryImpl::new(pool, WorkspaceHash::new(0));
+            repo.import_forge_db(source.clone()).await?;
+            repo.delete_conversation(&deleted_id).await?;
+            assert!(repo.get_conversation(&deleted_id).await?.is_none());
+        } // pool dropped: simulates the process exiting
+
+        let pool = Arc::new(DatabasePool::try_from(PoolConfig::new(db_path))?);
+        let repo = ConversationRepositoryImpl::new(pool, WorkspaceHash::new(0));
+        let report = repo.import_forge_db(source).await?;
+        assert!(
+            repo.get_conversation(&deleted_id).await?.is_none(),
+            "tombstone must survive a database reopen"
+        );
+        assert_eq!(report.imported, 0);
         Ok(())
     }
 
