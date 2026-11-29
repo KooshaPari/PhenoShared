@@ -26,7 +26,9 @@ set -uo pipefail
 
 # Refuse legacy-TUI installation unless explicitly overridden.
 ALLOW_LEGACY_HERDR="${ALLOW_LEGACY_HERDR:-0}"
+LEGACY_REFUSALS=0
 legacy_refused() {
+  LEGACY_REFUSALS=$((LEGACY_REFUSALS + 1))
   printf '\nREFUSED: %s\n' "$*"
   printf 'Legacy Herdr was retired by operator directive 2026-11-26. HC is the live runtime.\n' >&2
   printf 'Set ALLOW_LEGACY_HERDR=1 only for a documented forensics purpose.\n' >&2
@@ -170,5 +172,14 @@ say "summary"
 printf 'herdr: %s\n' "$(herdr --version 2>/dev/null || echo 'not on PATH (retired)')"
 printf 'hc:    %s\n' "$(hc -V 2>/dev/null || echo 'not on PATH')"
 printf 'legacy config: %s\n' "$([ -f "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/config.toml" ] && echo present || echo 'absent (expected)')"
+if [ "$LEGACY_REFUSALS" -gt 0 ]; then
+  printf 'legacy actions refused: %s (retired; ALLOW_LEGACY_HERDR=1 to override)\n' "$LEGACY_REFUSALS"
+else
+  printf 'legacy actions refused: 0\n'
+fi
 printf 'log: %s\n' "$LOG"
 echo "done"
+
+# A run that refused every legacy action is a SUCCESS for the HC install and a
+# no-op for legacy. Keep exit 0 so callers are not broken, but make the count
+# impossible to miss in CI logs (the summary line above).
