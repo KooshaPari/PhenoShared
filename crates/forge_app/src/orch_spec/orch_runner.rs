@@ -36,6 +36,10 @@ pub struct Runner {
     // Mock completions from the LLM (Each value is produced as an event in the stream)
     test_completions: Mutex<VecDeque<ChatCompletionMessage>>,
 
+    // Provider-level failures, consumed before any mocked completion so a test
+    // can script a provider that errors (retryably) on its first attempt(s).
+    test_chat_errors: Mutex<VecDeque<String>>,
+
     // Mock shell command outputs
     test_shell_outputs: Mutex<VecDeque<ShellOutput>>,
 
@@ -64,6 +68,7 @@ impl Runner {
             conversation_history: Mutex::new(Vec::new()),
             test_tool_calls: Mutex::new(VecDeque::from(setup.mock_tool_call_responses.clone())),
             test_completions: Mutex::new(VecDeque::from(setup.mock_assistant_responses.clone())),
+            test_chat_errors: Mutex::new(VecDeque::from(setup.mock_chat_error_messages.clone())),
             test_shell_outputs: Mutex::new(VecDeque::from(setup.mock_shell_outputs.clone())),
         }
     }
@@ -164,6 +169,15 @@ impl AgentService for Runner {
         context: forge_domain::Context,
         _provider_id: Option<ProviderId>,
     ) -> forge_domain::ResultStream<ChatCompletionMessage, anyhow::Error> {
+        if let Some(message) = self.test_chat_errors.lock().await.pop_front() {
+            // A retryable provider failure: the orchestrator's retry layer sees
+            // this as retryable, emits a RetryAttempt event, and (once the
+            // attempts are exhausted) propagates the error to its consumer.
+            return Err(anyhow::Error::new(forge_domain::Error::Retryable(
+                anyhow::anyhow!(message),
+            )));
+        }
+
         let mut responses = self.test_completions.lock().await;
 
         if let Some(message) = responses.pop_front() {
