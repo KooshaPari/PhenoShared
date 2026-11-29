@@ -1,0 +1,4 @@
+# Keep line endings deterministic across Windows and Unix checkouts.
+# These files are copied verbatim into the app's mod directory, so a CRLF rewrite
+# would make the deployed copy differ from source for no reason.
+* text=auto eol=lf
