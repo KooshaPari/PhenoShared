@@ -14,7 +14,7 @@ use tracing::warn;
 use crate::conversation::conversation_record::{
     ContextRecord, ConversationRecord, ConversationRecordLite, MetricsRecord,
 };
-use crate::database::schema::{conversations, conversations_all, conversation_tombstones};
+use crate::database::schema::{conversation_tombstones, conversations, conversations_all};
 use crate::database::{DatabasePool, PooledSqliteConnection};
 
 /// Lightweight row type for FTS5 `snippet()` results. The query returns
