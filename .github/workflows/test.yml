@@ -173,4 +173,24 @@ jobs:
           # cargo-nextest is at ~/.cargo/bin; resolve it via PATH rather than
           # hardcoding $HOME so an overridden CARGO_HOME still works, while
           # still bypassing cargo's subcommand lookup.
-          exec "$(command -v cargo-nextest)" nextest run --all-features --workspace
+          #
+          # --no-fail-fast: by default nextest cancels the run at the first
+          # failure, so a red run leaves the rest of the suite UNRUN and the
+          # reported count is a lower bound, not the suite size (issue #355:
+          # 2676/3894 executed). With fail-fast disabled a red run still
+          # executes every test and reports the FULL set of failures.
+          log="$RUNNER_TEMP/nextest.log"
+          set +e
+          "$(command -v cargo-nextest)" nextest run --no-fail-fast --all-features --workspace 2>&1 | tee "$log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          # Surface nextest's own "Summary: N run, ..." line in the job step
+          # summary so a green run cannot be read as "the whole suite passed"
+          # when tests were skipped or the run was truncated.
+          {
+            echo "### cargo nextest summary"
+            echo '```'
+            grep -E '^[[:space:]]*Summary:' "$log" || echo 'Summary line not found; see the "cargo nextest run" log above'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"

@@ -1,4 +1,4 @@
-name: ci
+name: lint (format + clippy only, no tests)
 permissions:
   contents: read
 
@@ -64,7 +64,7 @@ jobs:
         run: cargo clippy --all-targets --all-features -- -D warnings
 
   lint:
-    name: ci / lint
+    name: lint / aggregate
     if: always()
     needs: [fmt, clippy]
     runs-on: ubuntu-latest
