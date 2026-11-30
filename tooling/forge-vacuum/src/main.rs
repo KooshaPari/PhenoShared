@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use chrono::Utc;
 use clap::Parser;
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
@@ -68,7 +68,8 @@ fn run() -> Result<()> {
             .context("database path has no parent directory")?,
     };
 
-    let db_size = file_size(&db_path).with_context(|| format!("failed to stat {}", db_path.display()))?;
+    let db_size =
+        file_size(&db_path).with_context(|| format!("failed to stat {}", db_path.display()))?;
     let wal_path = sibling_path(&db_path, "-wal");
     let shm_path = sibling_path(&db_path, "-shm");
     let wal_size = file_size_optional(&wal_path)?;
@@ -120,7 +121,10 @@ fn run() -> Result<()> {
         let started = Instant::now();
         let backup_root = backup_dir;
         fs::create_dir_all(&backup_root).with_context(|| {
-            format!("failed to create backup directory {}", backup_root.display())
+            format!(
+                "failed to create backup directory {}",
+                backup_root.display()
+            )
         })?;
         backup_database_files(&db_path, &backup_root)?;
         info!("backup completed in {:?}", started.elapsed());
@@ -128,25 +132,7 @@ fn run() -> Result<()> {
         warn!("backup skipped by flag");
     }
 
-    let started = Instant::now();
-    quick_check(&conn)?;
-    info!("initial integrity check completed in {:?}", started.elapsed());
-
-    let started = Instant::now();
-    run_vacuum(&conn)?;
-    info!("vacuum completed in {:?}", started.elapsed());
-
-    let started = Instant::now();
-    refresh_fts(&conn, fts_mode)?;
-    info!("fts refresh completed in {:?}", started.elapsed());
-
-    let started = Instant::now();
-    optimize_fts(&conn)?;
-    info!("fts optimize completed in {:?}", started.elapsed());
-
-    let started = Instant::now();
-    quick_check(&conn)?;
-    info!("final integrity check completed in {:?}", started.elapsed());
+    maintain(&conn, fts_mode)?;
 
     let final_db_size = file_size(&db_path)?;
     let final_wal_size = file_size_optional(&wal_path)?.unwrap_or(0);
@@ -198,10 +184,7 @@ fn free_space_mb(path: &Path) -> Result<u64> {
         bail!("df failed for {}", path.display());
     }
     let stdout = String::from_utf8(output.stdout)?;
-    let line = stdout
-        .lines()
-        .nth(1)
-        .context("unexpected df output")?;
+    let line = stdout.lines().nth(1).context("unexpected df output")?;
     let free = line
         .split_whitespace()
         .nth(3)
@@ -226,7 +209,10 @@ fn open_pids(paths: &[PathBuf]) -> Result<Vec<i32>> {
             continue;
         }
         let stdout = String::from_utf8(output.stdout)?;
-        for pid in stdout.lines().filter_map(|line| line.trim().parse::<i32>().ok()) {
+        for pid in stdout
+            .lines()
+            .filter_map(|line| line.trim().parse::<i32>().ok())
+        {
             if !pids.contains(&pid) {
                 pids.push(pid);
             }
@@ -261,6 +247,40 @@ fn detect_fts_mode(conn: &Connection) -> Result<FtsMode> {
     }
 }
 
+/// The whole destructive sequence, kept in one place so a test can run it
+/// against a throwaway database without touching `df`/`lsof`/backups.
+///
+/// This performs **no** row deletion on any base table: `VACUUM` only
+/// compacts the file, and the FTS refresh rebuilds the `conversations_fts`
+/// index. `conversations` and `conversation_tombstones` are never written.
+fn maintain(conn: &Connection, fts_mode: FtsMode) -> Result<()> {
+    let started = Instant::now();
+    quick_check(conn)?;
+    info!(
+        "initial integrity check completed in {:?}",
+        started.elapsed()
+    );
+
+    let started = Instant::now();
+    run_vacuum(conn)?;
+    info!("vacuum completed in {:?}", started.elapsed());
+
+    let started = Instant::now();
+    refresh_fts(conn, fts_mode)?;
+    info!("fts refresh completed in {:?}", started.elapsed());
+
+    let started = Instant::now();
+    if fts_mode != FtsMode::Missing {
+        optimize_fts(conn)?;
+    }
+    info!("fts optimize completed in {:?}", started.elapsed());
+
+    let started = Instant::now();
+    quick_check(conn)?;
+    info!("final integrity check completed in {:?}", started.elapsed());
+    Ok(())
+}
+
 fn quick_check(conn: &Connection) -> Result<()> {
     let result: String = conn.query_row("PRAGMA quick_check", [], |row| row.get(0))?;
     if result != "ok" {
@@ -277,12 +297,16 @@ fn run_vacuum(conn: &Connection) -> Result<()> {
 fn refresh_fts(conn: &Connection, mode: FtsMode) -> Result<()> {
     match mode {
         FtsMode::ExternalContent => {
-            conn.execute_batch("INSERT INTO conversations_fts(conversations_fts) VALUES('rebuild');")?;
+            conn.execute_batch(
+                "INSERT INTO conversations_fts(conversations_fts) VALUES('rebuild');",
+            )?;
         }
         FtsMode::Contentful => {
-            conn.execute_batch(
-                "INSERT INTO conversations_fts(conversations_fts) VALUES('delete-all');",
-            )?;
+            // A plain (contentful) fts5 table rejects the `'delete-all'` command
+            // ("may only be used with a contentless or external content fts5
+            // table"). Clear it with a regular DELETE, the same idiom the repo
+            // uses in `conversation_repo.rs` (DELETE FROM conversations_fts).
+            conn.execute_batch("DELETE FROM conversations_fts;")?;
             conn.execute_batch(
                 "INSERT INTO conversations_fts(conversation_id, title, content, cwd)
                  SELECT conversation_id, title, content, cwd
@@ -313,7 +337,10 @@ fn backup_database_files(db_path: &Path, backup_root: &Path) -> Result<()> {
     let backup_dir = backup_root.join(backup_name);
     fs::create_dir_all(&backup_dir)?;
 
-    copy_if_present(db_path, &backup_dir.join(db_path.file_name().context("missing db file name")?))?;
+    copy_if_present(
+        db_path,
+        &backup_dir.join(db_path.file_name().context("missing db file name")?),
+    )?;
     copy_if_present(
         &sibling_path(db_path, "-wal"),
         &backup_dir.join(
@@ -335,7 +362,288 @@ fn backup_database_files(db_path: &Path, backup_root: &Path) -> Result<()> {
 
 fn copy_if_present(src: &Path, dst: &Path) -> Result<()> {
     if src.exists() {
-        fs::copy(src, dst).with_context(|| format!("failed to copy {} to {}", src.display(), dst.display()))?;
+        fs::copy(src, dst)
+            .with_context(|| format!("failed to copy {} to {}", src.display(), dst.display()))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    //! Tests for the maintenance path against a throwaway file-backed SQLite
+    //! database created inside the test and removed on drop. Nothing here
+    //! touches a real `forge.db`.
+    //!
+    //! Correctness note: `forge-vacuum` deletes **no** base rows. It runs
+    //! `VACUUM` (file compaction) and rebuilds the `conversations_fts` index.
+    //! Therefore these tests assert the opposite of a purge boundary: every
+    //! `conversations` row survives, an unrelated table is untouched, and only
+    //! the FTS index is rewritten.
+
+    use super::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+
+    /// A unique temp database file under the system temp dir, cleaned up with
+    /// its `-wal`/`-shm` siblings when the value drops.
+    struct TempDb {
+        path: PathBuf,
+    }
+
+    impl TempDb {
+        fn new() -> Self {
+            let n = COUNTER.fetch_add(1, Ordering::SeqCst);
+            let path = std::env::temp_dir().join(format!(
+                "forge-vacuum-test-{}-{}-{}.db",
+                std::process::id(),
+                n,
+                Utc::now().timestamp_nanos_opt().unwrap_or_default()
+            ));
+            let _ = fs::remove_file(&path);
+            TempDb { path }
+        }
+
+        fn open(&self) -> Connection {
+            Connection::open(&self.path).expect("open temp db")
+        }
+    }
+
+    impl Drop for TempDb {
+        fn drop(&mut self) {
+            for suffix in ["", "-wal", "-shm"] {
+                let mut raw = self.path.clone().into_os_string();
+                raw.push(suffix);
+                let _ = fs::remove_file(PathBuf::from(raw));
+            }
+        }
+    }
+
+    const CONVERSATIONS_DDL: &str = "CREATE TABLE conversations (\
+        id INTEGER PRIMARY KEY AUTOINCREMENT,\
+        conversation_id TEXT NOT NULL,\
+        title TEXT,\
+        content TEXT,\
+        cwd TEXT,\
+        context TEXT,\
+        created_at TIMESTAMP NOT NULL)";
+
+    // A contentful FTS5 index: no `content=` option, so `detect_fts_mode`
+    // reports `Contentful`.
+    const CONTENTFUL_FTS_DDL: &str =
+        "CREATE VIRTUAL TABLE conversations_fts USING fts5(conversation_id, title, content, cwd)";
+
+    // An external-content FTS5 index: the DDL contains `content=`, so
+    // `detect_fts_mode` reports `ExternalContent`.
+    const EXTERNAL_FTS_DDL: &str = "CREATE VIRTUAL TABLE conversations_fts USING fts5(\
+        conversation_id, title, content, cwd, \
+        content='conversations', content_rowid='id')";
+
+    // A table the tool must never touch.
+    const UNRELATED_DDL: &str =
+        "CREATE TABLE workspaces (id INTEGER PRIMARY KEY, name TEXT NOT NULL)";
+
+    fn count(conn: &Connection, table: &str) -> i64 {
+        conn.query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |r| r.get(0))
+            .unwrap()
+    }
+
+    fn seed_conversations(conn: &Connection) {
+        // Explicit timestamps, not "now minus something": two ancient rows and
+        // one recent row, so the assertions show that AGE does not matter —
+        // this tool has no retention window and removes nothing by date.
+        let rows = [
+            (
+                "c-old",
+                "old title",
+                "old body",
+                "ctx-old",
+                "1999-12-31 23:59:59",
+            ),
+            (
+                "c-older",
+                "older title",
+                "older body",
+                "ctx-older",
+                "1970-01-01 00:00:00",
+            ),
+            // context NULL: excluded from the contentful FTS rebuild by SQL, but
+            // the base row must still survive.
+            (
+                "c-null",
+                "null-ctx title",
+                "null-ctx body",
+                "",
+                "2026-11-29 12:00:00",
+            ),
+        ];
+        for (id, title, body, ctx, created) in rows {
+            let context: Option<&str> = if ctx.is_empty() { None } else { Some(ctx) };
+            conn.execute(
+                "INSERT INTO conversations (conversation_id, title, content, cwd, context, created_at) \
+                 VALUES (?1, ?2, ?3, '/tmp', ?4, ?5)",
+                rusqlite::params![id, title, body, context, created],
+            )
+            .unwrap();
+        }
+    }
+
+    #[test]
+    fn contentful_refresh_rebuilds_fts_and_preserves_all_base_rows() {
+        let db = TempDb::new();
+        let conn = db.open();
+        conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+        conn.execute_batch(CONTENTFUL_FTS_DDL).unwrap();
+        conn.execute_batch(UNRELATED_DDL).unwrap();
+
+        seed_conversations(&conn);
+        conn.execute_batch("INSERT INTO workspaces (name) VALUES ('w1'), ('w2')")
+            .unwrap();
+        // A stale/garbage FTS row that the rebuild must clear.
+        conn.execute_batch(
+            "INSERT INTO conversations_fts (conversation_id, title, content, cwd) \
+             VALUES ('ghost', 'ghost title', 'ghost body', '/tmp')",
+        )
+        .unwrap();
+
+        assert_eq!(detect_fts_mode(&conn).unwrap(), FtsMode::Contentful);
+
+        maintain(&conn, FtsMode::Contentful).unwrap();
+
+        // Row-count assertion: VACUUM removes no base rows (3 in, 3 out).
+        assert_eq!(
+            count(&conn, "conversations"),
+            3,
+            "conversations must survive VACUUM"
+        );
+        // An unrelated table is left alone.
+        assert_eq!(
+            count(&conn, "workspaces"),
+            2,
+            "unrelated table must be untouched"
+        );
+        // The FTS index holds exactly the two rows whose context is non-NULL;
+        // the stale 'ghost' row is gone and the NULL-context row is excluded.
+        assert_eq!(
+            count(&conn, "conversations_fts"),
+            2,
+            "fts rebuilt from non-NULL context rows"
+        );
+        let ghost: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM conversations_fts WHERE conversation_id = 'ghost'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(ghost, 0, "stale fts row must be cleared");
+        // The NULL-context conversation survives in the base table even though
+        // it is absent from the FTS index.
+        let null_ctx: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM conversations WHERE conversation_id = 'c-null'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(null_ctx, 1, "NULL-context conversation row must survive");
+    }
+
+    #[test]
+    fn dry_run_detection_is_read_only_and_deletes_nothing() {
+        let db = TempDb::new();
+        let conn = db.open();
+        conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+        conn.execute_batch(CONTENTFUL_FTS_DDL).unwrap();
+        seed_conversations(&conn);
+        conn.execute_batch(
+            "INSERT INTO conversations_fts (conversation_id, title, content, cwd) \
+             VALUES ('stale', 'stale title', 'stale body', '/tmp')",
+        )
+        .unwrap();
+
+        let conv_before = count(&conn, "conversations");
+        let fts_before = count(&conn, "conversations_fts");
+        let size_before = fs::metadata(&db.path).unwrap().len();
+
+        // This is exactly what `run()` does on `--dry-run`: it stops after
+        // `detect_fts_mode` and never reaches `maintain`.
+        let mode = detect_fts_mode(&conn).unwrap();
+        assert_eq!(mode, FtsMode::Contentful);
+
+        assert_eq!(
+            count(&conn, "conversations"),
+            conv_before,
+            "dry-run must not delete conversations"
+        );
+        assert_eq!(
+            count(&conn, "conversations_fts"),
+            fts_before,
+            "dry-run must not rebuild fts"
+        );
+        let stale: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM conversations_fts WHERE conversation_id = 'stale'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(stale, 1, "dry-run must leave the stale fts row in place");
+        assert_eq!(
+            fs::metadata(&db.path).unwrap().len(),
+            size_before,
+            "dry-run must not rewrite the file"
+        );
+        quick_check(&conn).unwrap();
+    }
+
+    #[test]
+    fn external_content_rebuild_keeps_base_rows_and_indexes_them() {
+        let db = TempDb::new();
+        let conn = db.open();
+        conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+        conn.execute_batch(EXTERNAL_FTS_DDL).unwrap();
+        seed_conversations(&conn);
+
+        assert_eq!(detect_fts_mode(&conn).unwrap(), FtsMode::ExternalContent);
+
+        maintain(&conn, FtsMode::ExternalContent).unwrap();
+
+        assert_eq!(
+            count(&conn, "conversations"),
+            3,
+            "base rows survive the external rebuild"
+        );
+        assert_eq!(
+            count(&conn, "conversations_fts"),
+            3,
+            "all conversation rows are indexed"
+        );
+        let hits: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM conversations_fts WHERE conversations_fts MATCH 'title'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(hits, 3, "rebuilt index must be searchable");
+    }
+
+    #[test]
+    fn missing_fts_is_a_noop_that_preserves_data() {
+        let db = TempDb::new();
+        let conn = db.open();
+        conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+        seed_conversations(&conn);
+
+        assert_eq!(detect_fts_mode(&conn).unwrap(), FtsMode::Missing);
+
+        maintain(&conn, FtsMode::Missing).unwrap();
+
+        assert_eq!(
+            count(&conn, "conversations"),
+            3,
+            "missing fts must not delete rows"
+        );
+    }
 }
