@@ -52,6 +52,14 @@ ALLOW_PREFIXES = (
     "third_party/",
     "vendor/",
     ".vendor/",
+    # Preserved reference/absorbed source snapshots, kept verbatim (lossless)
+    # and never buildable workspace members. The zz-ref-* trees are read-only
+    # reference copies; repos/cmux/tree is the absorbed cmux source; libs/clap-ext
+    # is the restored snapshot of the published clap-ext crate (the canonical,
+    # owned copy lives at crates/clap-ext).
+    "apps/zz-ref-",
+    "repos/cmux/",
+    "libs/clap-ext/",
 )
 
 BASELINE = Path(__file__).with_name("workspace_invariants_baseline.txt")

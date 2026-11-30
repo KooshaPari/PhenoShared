@@ -1,0 +1,17 @@
+{
+  "source_repo": "KooshaPari/audit-snapshot-argis",
+  "default_branch": "main",
+  "absorbed_sha": "16ed7075",
+  "absorbed_at_utc": "2026-11-30T04:52:23Z",
+  "order_index": "b",
+  "tracked_files": 1613,
+  "ref_tips_in_refs_txt": 2,
+  "file_level": {
+    "total": 1613,
+    "blob_already_present_in_phenoshared": 1173,
+    "blob_novel": 440,
+    "novel_looks_like_real_module": 437
+  },
+  "novel_top_dirs": " 138 findings;  45 .github;  35 pheno-otel;  29 docs;  19 pheno-port-adapter;  16 cmd;  14 api;  13 slm-server;  11 plans;  10 worklogs;  10 plugins;  10 pheno-ssot-template;   8 pheno-errors;   7 pheno-secret-scan;   7 pheno-config;",
+  "note": "Full tracked tree copied under absorption/audit-snapshot-argis-source-20261129/ (loss-unacceptable policy). refs/absorbed/audit-snapshot-argis/* in origin holds all branches/tags. blob_novel = sha not present anywhere in PhenoShared origin/main tree."
+}

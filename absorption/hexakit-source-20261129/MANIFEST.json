@@ -1,0 +1,17 @@
+{
+  "source_repo": "KooshaPari/hexakit",
+  "default_branch": "main",
+  "absorbed_sha": "914022e0",
+  "absorbed_at_utc": "2026-11-30T04:52:36Z",
+  "order_index": "d",
+  "tracked_files": 3794,
+  "ref_tips_in_refs_txt": 2,
+  "file_level": {
+    "total": 3794,
+    "blob_already_present_in_phenoshared": 3173,
+    "blob_novel": 621,
+    "novel_looks_like_real_module": 611
+  },
+  "novel_top_dirs": " 195 docs; 114 templates;  61 .github;  48 agileplus;  31 crates;  29 scripts;  23 kitty-specs;  13 python;  13 .archive;   5 libs;   4 tools;   4 packages;   4 .agileplus;   3 harnesses;   3 agileplus-agents;",
+  "note": "Full tracked tree copied under absorption/hexakit-source-20261129/ (loss-unacceptable policy). refs/absorbed/hexakit/* in origin holds all branches/tags. blob_novel = sha not present anywhere in PhenoShared origin/main tree."
+}

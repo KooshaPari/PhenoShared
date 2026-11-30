@@ -1,0 +1,17 @@
+{
+  "source_repo": "KooshaPari/audit-snapshot-HexaKit",
+  "default_branch": "main",
+  "absorbed_sha": "b4a34e21",
+  "absorbed_at_utc": "2026-11-30T04:52:27Z",
+  "order_index": "b",
+  "tracked_files": 3308,
+  "ref_tips_in_refs_txt": 2,
+  "file_level": {
+    "total": 3308,
+    "blob_already_present_in_phenoshared": 2777,
+    "blob_novel": 531,
+    "novel_looks_like_real_module": 524
+  },
+  "novel_top_dirs": " 188 docs; 114 templates;  60 .github;  42 agileplus;  31 crates;  13 python;  12 scripts;   3 harnesses;   3 agileplus-agents;   2 src;   2 rust;   2 .work-audit;   1 worklogs;   1 worklog.md;   1 template-rust;",
+  "note": "Full tracked tree copied under absorption/audit-snapshot-HexaKit-source-20261129/ (loss-unacceptable policy). refs/absorbed/audit-snapshot-HexaKit/* in origin holds all branches/tags. blob_novel = sha not present anywhere in PhenoShared origin/main tree."
+}

@@ -1,0 +1,17 @@
+{
+  "source_repo": "KooshaPari/zz-HexaKit",
+  "default_branch": "audit/snapshot-20260916",
+  "absorbed_sha": "856c62de",
+  "absorbed_at_utc": "2026-11-30T04:52:31Z",
+  "order_index": "c",
+  "tracked_files": 358,
+  "ref_tips_in_refs_txt": 2,
+  "file_level": {
+    "total": 358,
+    "blob_already_present_in_phenoshared": 341,
+    "blob_novel": 17,
+    "novel_looks_like_real_module": 17
+  },
+  "novel_top_dirs": "   6 agileplus;   4 crates;   3 scripts;   2 docs;   1 tools;   1 Cargo.toml;",
+  "note": "Full tracked tree copied under absorption/zz-HexaKit-source-20261129/ (loss-unacceptable policy). refs/absorbed/zz-HexaKit/* in origin holds all branches/tags. blob_novel = sha not present anywhere in PhenoShared origin/main tree."
+}
