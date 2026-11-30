@@ -19,7 +19,9 @@ e.g. `docs/absorbed-from-PhenoTooling/docs/absorbed-from-Planify/...`.
 source-extension files; the other **8 862 are deliberately not copied here** because they were already durable
 elsewhere (see *Where the omitted files live* below). Selection was exact: present on `origin/main`, and **absent
 from the entire object graph of both `KooshaPari/PhenoShared` and `KooshaPari/HeliosLab`** (`rev-list --objects --all`).
-Source extensions only (`.rs .go .py .ts .tsx .js .swift .kt .proto`).
+Source extensions only (`.rs .go .py .ts .tsx .js .swift .kt .proto`). Every count here is over
+source-extension files, **not** all paths: the full `2feccc2f` tree is 35 082 paths, of which 17 118
+carry a source extension.
 
 Largest groups:
 
