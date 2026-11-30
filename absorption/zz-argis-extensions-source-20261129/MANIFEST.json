@@ -1,0 +1,17 @@
+{
+  "source_repo": "KooshaPari/zz-argis-extensions",
+  "default_branch": "audit/snapshot-20260916",
+  "absorbed_sha": "1f50b695",
+  "absorbed_at_utc": "2026-11-30T04:52:29Z",
+  "order_index": "c",
+  "tracked_files": 304,
+  "ref_tips_in_refs_txt": 2,
+  "file_level": {
+    "total": 304,
+    "blob_already_present_in_phenoshared": 295,
+    "blob_novel": 9,
+    "novel_looks_like_real_module": 9
+  },
+  "novel_top_dirs": "   3 slm-server;   2 tools;   1 melosviz-wt;   1 go.mod;   1 findings;   1 README.md;",
+  "note": "Full tracked tree copied under absorption/zz-argis-extensions-source-20261129/ (loss-unacceptable policy). refs/absorbed/zz-argis-extensions/* in origin holds all branches/tags. blob_novel = sha not present anywhere in PhenoShared origin/main tree."
+}
