@@ -1,0 +1,17 @@
+{
+  "source_repo": "KooshaPari/argis-extensions-preserved-20261114",
+  "default_branch": "main",
+  "absorbed_sha": "e688474e39b0967f1842357f5b9c2711c20d5a06",
+  "absorbed_at_utc": "2026-11-30T04:51:57Z",
+  "order_index": a,
+  "tracked_files": 1629,
+  "ref_tips_in_refs_txt": 2,
+  "file_level": {
+    "total": 1629,
+    "blob_already_present_in_phenoshared": 1181,
+    "blob_novel": 448,
+    "novel_looks_like_real_module": 445
+  },
+  "novel_top_dirs": " 138 findings;  46 .github;  35 pheno-otel;  29 docs;  20 pheno-port-adapter;  16 cmd;  14 api;  13 slm-server;  11 plans;  10 worklogs;  10 plugins;  10 pheno-ssot-template;   8 pheno-errors;   7 pheno-secret-scan;   7 pheno-config;",
+  "note": "Full tracked tree copied under absorption/argis-extensions-preserved-20261114-source-20261129/ (loss-unacceptable policy). refs/absorbed/argis-extensions-preserved-20261114/* in origin holds all branches/tags. blob_novel = sha not present anywhere in PhenoShared origin/main tree."
+}
