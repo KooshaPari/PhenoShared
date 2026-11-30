@@ -39,12 +39,7 @@ pub fn load_rows(conn: &Connection) -> Result<Vec<RowRecord>> {
         } else {
             serde_json::from_str(&context_text).unwrap_or(Value::Null)
         };
-        Ok(RowRecord {
-            id,
-            parent_id,
-            context_bytes: context_text.len(),
-            context,
-        })
+        Ok(RowRecord { id, parent_id, context_bytes: context_text.len(), context })
     })?;
     let mut out = Vec::new();
     for row in rows {
@@ -55,4 +50,3 @@ pub fn load_rows(conn: &Connection) -> Result<Vec<RowRecord>> {
     }
     Ok(out)
 }
-

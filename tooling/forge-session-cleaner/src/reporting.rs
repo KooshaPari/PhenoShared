@@ -34,7 +34,11 @@ pub fn run(db_path: &Path, apply: bool, tier: u8, yes: bool) -> Result<()> {
                 let snippet = m.chars().take(200).collect::<String>();
                 (c.class, c.reason, snippet)
             }
-            None => (Class::Indeterminate, "missing first-user path".to_string(), String::new()),
+            None => (
+                Class::Indeterminate,
+                "missing first-user path".to_string(),
+                String::new(),
+            ),
         };
         if missing_path {
             path_mismatch += 1;
@@ -95,18 +99,33 @@ pub fn run(db_path: &Path, apply: bool, tier: u8, yes: bool) -> Result<()> {
     println!("reclaimable_tier1_bytes: {}", reclaim1);
     println!("reclaimable_tier1_plus_2_bytes: {}", reclaim2);
     println!("predicate: tier1 starts-with/contains AI markers after stripping <task>; tier2 broader AI markers or >800 chars formal imperative; human short informal lowercase-start without AI markers; indeterminate keep; children delete only if parent is in delete set");
-    println!("delete-mode requested tier={} (ignored because dry-run)", tier);
+    println!(
+        "delete-mode requested tier={} (ignored because dry-run)",
+        tier
+    );
 
     println!("examples_delete_tier1:");
-    for (_, class, reason, snippet) in records.iter().filter(|r| r.1 == Class::DeleteTier1).take(15) {
+    for (_, class, reason, snippet) in records
+        .iter()
+        .filter(|r| r.1 == Class::DeleteTier1)
+        .take(15)
+    {
         println!("- {:?} | {} | {}", class, reason, first_150(snippet));
     }
     println!("examples_keep:");
-    for (_, class, reason, snippet) in records.iter().filter(|r| r.1 == Class::Human || r.1 == Class::Indeterminate).take(15) {
+    for (_, class, reason, snippet) in records
+        .iter()
+        .filter(|r| r.1 == Class::Human || r.1 == Class::Indeterminate)
+        .take(15)
+    {
         println!("- {:?} | {} | {}", class, reason, first_150(snippet));
     }
     println!("borderline:");
-    for (_, class, reason, snippet) in records.iter().filter(|r| r.1 != Class::DeleteTier1).take(20) {
+    for (_, class, reason, snippet) in records
+        .iter()
+        .filter(|r| r.1 != Class::DeleteTier1)
+        .take(20)
+    {
         println!("- {:?} | {} | {}", class, reason, first_200(snippet));
     }
 
@@ -136,10 +155,16 @@ pub fn run(db_path: &Path, apply: bool, tier: u8, yes: bool) -> Result<()> {
     };
 
     println!();
-    println!("=== APPLY (tier {}) — {} conversations selected ===", tier, delete_set.len());
+    println!(
+        "=== APPLY (tier {}) — {} conversations selected ===",
+        tier,
+        delete_set.len()
+    );
 
     if !yes {
-        println!("--apply given WITHOUT --yes: this is a confirm preview. Re-run with --yes to delete.");
+        println!(
+            "--apply given WITHOUT --yes: this is a confirm preview. Re-run with --yes to delete."
+        );
         return Ok(());
     }
 
@@ -257,7 +282,12 @@ fn processes_holding(db_path: &Path) -> Vec<String> {
     let mut pids = HashSet::new();
     for suffix in ["", "-wal", "-shm"] {
         let target = format!("{}{}", db_path.display(), suffix);
-        if let Ok(out) = Command::new("lsof").arg("-t").arg("--").arg(&target).output() {
+        if let Ok(out) = Command::new("lsof")
+            .arg("-t")
+            .arg("--")
+            .arg(&target)
+            .output()
+        {
             // clippy::disallowed_methods (from_utf8_lossy): lsof -t emits only
             // ASCII PIDs; no bstr dep is warranted for this standalone tool.
             #[allow(clippy::disallowed_methods)]
