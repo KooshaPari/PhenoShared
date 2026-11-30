@@ -155,6 +155,30 @@ ignore = [
     #   Risk: only reached with --all-features via the model-explorer lancedb
     #     feature. Unmaintained, no known CVE.
     "RUSTSEC-2026-0542",
+    # ── AVX-512-only correctness bug (evaluated 2026-11-30) ─────────────
+    # curve25519-dalek 4.1.3 (RUSTSEC-2026-0620): scalar-multiplication
+    #   arithmetic bug that exists ONLY in the AVX-512 backend. Reached
+    #   transitively via ed25519-dalek 2.2.0 (fabric-*, substrate trees).
+    #   Why not affected: for 4.0.0-4.1.3 the vulnerable backend is compiled
+    #     only when the rustc is nightly (build.rs sets the `nightly` cfg from
+    #     the compiler channel; src/lib.rs gates the avx512 modules behind
+    #     `all(curve25519_dalek_backend="simd", nightly, any(x86, x86_64))`)
+    #     AND the runtime CPU exposes avx512ifma+avx512vl. Every shipped
+    #     artifact is built on stable (rust-toolchain.toml pins 1.99.0;
+    #     quality-gate.yml pins 1.99.0; all release/publish workflows pin
+    #     stable), so the AVX-512 modules are never compiled into a release.
+    #     The only nightly lanes are dev-only perf/bench/fuzz jobs; the macOS
+    #     perf jobs are aarch64 (serial backend) and GitHub x86_64 runners
+    #     lack avx512ifma, so the vulnerable path is never executed there.
+    #   Why no upgrade removes it: patched is >= 5.1.0, but ed25519-dalek
+    #     2.2.0 pins curve25519-dalek ^4. A fix needs an ecosystem bump to an
+    #     ed25519-dalek release that depends on curve25519-dalek >= 5.1.0,
+    #     not a lockfile nudge.
+    #   Risk: zero reachable exposure on stable; no shipped binary and no
+    #     executed CI path can hit the wrong arithmetic. Revisit when
+    #     ed25519-dalek ships depending on curve25519-dalek >= 5.1.0, or if
+    #     the workspace ever opts into the nightly simd/avx512 backend.
+    "RUSTSEC-2026-0620",
 ]
 
 # ── licenses ────────────────────────────────────────────────────────────
