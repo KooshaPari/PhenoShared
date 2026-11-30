@@ -1824,7 +1824,9 @@ impl ConversationRepository for ConversationRepositoryImpl {
     ) -> anyhow::Result<forge_domain::ForgeForgetReport> {
         let options = options.clone();
         self.run_with_connection(move |connection, wid| {
-            use diesel::sql_types::BigInt;
+            use diesel::BoxableExpression;
+            use diesel::sql_types::Bool;
+            use diesel::sqlite::Sqlite;
 
             // Scope every selector to the caller's workspace so a bulk forget
             // can never remove (or tombstone) a conversation owned by a
@@ -1845,42 +1847,61 @@ impl ConversationRepository for ConversationRepositoryImpl {
                 ));
             }
 
-            let mut conditions: Vec<String> = vec![format!("workspace_id = {}", workspace_id)];
-            if !options.ids.is_empty() {
-                let id_list: Vec<String> =
-                    options.ids.iter().map(|id| format!("'{}'", id)).collect();
-                conditions.push(format!("conversation_id IN ({})", id_list.join(",")));
-            }
-            if let Some(source) = &options.source {
-                let escaped = source.replace('\'', "''");
-                conditions.push(format!("source = '{}'", escaped));
-            }
-            if let Some(secs) = options.older_than_secs {
-                let cutoff = chrono::Utc::now().timestamp() - secs;
-                conditions.push(format!("updated_at < datetime({}, 'unixepoch')", cutoff));
-            }
-            let where_clause = format!("WHERE {}", conditions.join(" AND "));
+            // Build the selection predicate with the diesel query DSL so every
+            // value (`ids`, `source`, the age cutoff) is sent as a bound
+            // parameter, never spliced into SQL text. A single builder closure
+            // produces the predicate for all three statements below (COUNT, id
+            // snapshot, DELETE) so they cannot drift apart, and a value that
+            // contains a quote is treated as opaque data rather than as SQL.
+            let make_predicate =
+                || -> Box<dyn BoxableExpression<conversations::table, Sqlite, SqlType = Bool>> {
+                    let mut predicate: Box<
+                        dyn BoxableExpression<conversations::table, Sqlite, SqlType = Bool>,
+                    > = Box::new(
+                        conversations::workspace_id
+                            .eq(workspace_id)
+                            .assume_not_null(),
+                    );
+                    if !options.ids.is_empty() {
+                        let ids: Vec<String> =
+                            options.ids.iter().map(|id| id.into_string()).collect();
+                        predicate = Box::new(
+                            predicate
+                                .and(conversations::conversation_id.eq_any(ids).assume_not_null()),
+                        );
+                    }
+                    if let Some(source) = &options.source {
+                        predicate = Box::new(
+                            predicate
+                                .and(conversations::source.eq(source.clone()).assume_not_null()),
+                        );
+                    }
+                    if let Some(secs) = options.older_than_secs {
+                        // Preserve the original whole-second cutoff semantics
+                        // (`now - secs`) without interpolating a value.
+                        let cutoff = chrono::DateTime::from_timestamp(
+                            chrono::Utc::now().timestamp() - secs,
+                            0,
+                        )
+                        .map(|dt| dt.naive_utc())
+                        .unwrap_or_default();
+                        predicate = Box::new(
+                            predicate.and(conversations::updated_at.lt(cutoff).assume_not_null()),
+                        );
+                    }
+                    predicate
+                };
 
-            #[derive(diesel::QueryableByName)]
-            struct CountRow {
-                #[diesel(sql_type = BigInt)]
-                n: i64,
-            }
-            let matched: usize = diesel::sql_query(format!(
-                "SELECT COUNT(*) AS n FROM conversations {}",
-                where_clause
-            ))
-            .get_result::<CountRow>(connection)?
-            .n
-            .max(0) as usize;
+            let matched: usize = conversations::table
+                .filter(make_predicate())
+                .count()
+                .get_result::<i64>(connection)?
+                .max(0) as usize;
 
             if options.dry_run {
                 return Ok(forge_domain::ForgeForgetReport { matched, deleted: 0, dry_run: true });
             }
 
-            // Use plain `execute` so we read the row count from the
-            // diesel `usize` return value (works on every SQLite version).
-            //
             // The delete and the per-row tombstone inserts share one
             // transaction: a bulk `forge forget` removes N conversations and
             // must record N tombstones, and a partial failure must not leave
@@ -1893,23 +1914,14 @@ impl ConversationRepository for ConversationRepositoryImpl {
                 connection.transaction::<usize, anyhow::Error, _>(|connection| {
                     // Snapshot the ids inside the transaction so the tombstone
                     // set matches exactly the rows this delete removes.
-                    #[derive(diesel::QueryableByName)]
-                    struct IdRow {
-                        #[diesel(sql_type = diesel::sql_types::Text)]
-                        conversation_id: String,
-                    }
-                    let ids: Vec<String> = diesel::sql_query(format!(
-                        "SELECT conversation_id FROM conversations {}",
-                        where_clause
-                    ))
-                    .load::<IdRow>(connection)?
-                    .into_iter()
-                    .map(|row| row.conversation_id)
-                    .collect();
+                    let ids: Vec<String> = conversations::table
+                        .filter(make_predicate())
+                        .select(conversations::conversation_id)
+                        .load::<String>(connection)?;
 
-                    let deleted =
-                        diesel::sql_query(format!("DELETE FROM conversations {}", where_clause))
-                            .execute(connection)?;
+                    let deleted = diesel::delete(conversations::table)
+                        .filter(make_predicate())
+                        .execute(connection)?;
 
                     let deleted_at = chrono::Utc::now().naive_utc();
                     for conversation_id in &ids {
@@ -4379,6 +4391,266 @@ mod tests {
         assert!(
             owner.get_conversation(&id).await?.is_some(),
             "the owning workspace's conversation must survive a foreign bulk forget"
+        );
+        Ok(())
+    }
+
+    // ---- helpers for the `forget_conversations` bound-parameter tests ----
+
+    /// Count every row in the `conversations` table for the test repository.
+    async fn forget_test_count_conversations(
+        repo: &ConversationRepositoryImpl,
+    ) -> anyhow::Result<i64> {
+        repo.run_with_connection(|conn, _wid| {
+            #[derive(diesel::QueryableByName)]
+            struct N {
+                #[diesel(sql_type = diesel::sql_types::BigInt)]
+                n: i64,
+            }
+            Ok(diesel::sql_query("SELECT COUNT(*) AS n FROM conversations")
+                .get_result::<N>(conn)?
+                .n)
+        })
+        .await
+    }
+
+    /// Count every row in the `conversation_tombstones` table.
+    async fn forget_test_count_tombstones(
+        repo: &ConversationRepositoryImpl,
+    ) -> anyhow::Result<i64> {
+        repo.run_with_connection(|conn, _wid| {
+            #[derive(diesel::QueryableByName)]
+            struct N {
+                #[diesel(sql_type = diesel::sql_types::BigInt)]
+                n: i64,
+            }
+            Ok(
+                diesel::sql_query("SELECT COUNT(*) AS n FROM conversation_tombstones")
+                    .get_result::<N>(conn)?
+                    .n,
+            )
+        })
+        .await
+    }
+
+    /// Insert a conversation row with a raw `conversation_id` string, bypassing
+    /// the `ConversationId` (Uuid) constructor, so a test can plant a value that
+    /// *looks* like a SQL injection payload next to legitimate rows.
+    async fn forget_test_insert_raw_id(
+        repo: &ConversationRepositoryImpl,
+        raw_id: &str,
+    ) -> anyhow::Result<()> {
+        let raw_id = raw_id.to_string();
+        repo.run_with_connection(move |conn, wid| {
+            let workspace_id = wid.id() as i64;
+            diesel::sql_query(
+                "INSERT INTO conversations (conversation_id, workspace_id) VALUES (?, ?)",
+            )
+            .bind::<diesel::sql_types::Text, _>(raw_id)
+            .bind::<diesel::sql_types::BigInt, _>(workspace_id)
+            .execute(conn)?;
+            Ok(())
+        })
+        .await
+    }
+
+    /// Insert a conversation row carrying an explicit `source` string. The
+    /// domain `Conversation::upsert` path does not persist `source`, so a test
+    /// that exercises the `source` filter must plant the column directly.
+    async fn forget_test_insert_raw_source(
+        repo: &ConversationRepositoryImpl,
+        raw_id: &str,
+        source: &str,
+    ) -> anyhow::Result<()> {
+        let raw_id = raw_id.to_string();
+        let source = source.to_string();
+        repo.run_with_connection(move |conn, wid| {
+            let workspace_id = wid.id() as i64;
+            diesel::sql_query(
+                "INSERT INTO conversations (conversation_id, workspace_id, source) \
+                 VALUES (?, ?, ?)",
+            )
+            .bind::<diesel::sql_types::Text, _>(raw_id)
+            .bind::<diesel::sql_types::BigInt, _>(workspace_id)
+            .bind::<diesel::sql_types::Text, _>(source)
+            .execute(conn)?;
+            Ok(())
+        })
+        .await
+    }
+
+    /// Whether a raw `conversation_id` still exists in the table.
+    async fn forget_test_row_exists(
+        repo: &ConversationRepositoryImpl,
+        raw_id: &str,
+    ) -> anyhow::Result<bool> {
+        let raw_id = raw_id.to_string();
+        repo.run_with_connection(move |conn, _wid| {
+            #[derive(diesel::QueryableByName)]
+            struct N {
+                #[diesel(sql_type = diesel::sql_types::BigInt)]
+                n: i64,
+            }
+            let n = diesel::sql_query(
+                "SELECT COUNT(*) AS n FROM conversations WHERE conversation_id = ?",
+            )
+            .bind::<diesel::sql_types::Text, _>(raw_id)
+            .get_result::<N>(conn)?
+            .n;
+            Ok(n > 0)
+        })
+        .await
+    }
+
+    /// A conversation id that looks like a SQL injection payload (`abc' OR
+    /// '1'='1`) must never be able to widen the bulk `DELETE`.
+    ///
+    /// `ConversationId` is a `Uuid` newtype, so a quote-bearing id cannot even
+    /// be constructed through the public API — `ConversationId::parse` rejects
+    /// it before it could reach SQL. This test plants such a row directly and
+    /// proves a bulk forget of an unrelated id leaves it (and every other row)
+    /// untouched: nothing interpolated into the statement can rewrite the
+    /// predicate, because the predicate is now built from bound parameters.
+    #[tokio::test]
+    async fn test_forget_conversations_quoted_id_payload_deletes_nothing() -> anyhow::Result<()> {
+        // The type boundary itself rejects the payload.
+        assert!(
+            ConversationId::parse("abc' OR '1'='1").is_err(),
+            "the id type must reject a quote-bearing payload before it reaches SQL"
+        );
+
+        let repo = repository()?;
+
+        // Two legitimate rows the bulk forget must not touch.
+        let keep = ConversationId::generate();
+        let victim = ConversationId::generate();
+        repo.upsert_conversation(Conversation::new(keep).title(Some("keep".to_string())))
+            .await?;
+        repo.upsert_conversation(Conversation::new(victim).title(Some("victim".to_string())))
+            .await?;
+        // A row whose id is a classic injection payload, written raw.
+        forget_test_insert_raw_id(&repo, "abc' OR '1'='1").await?;
+
+        let before = forget_test_count_conversations(&repo).await?;
+        assert_eq!(before, 3, "three rows seeded");
+
+        // A bulk forget of a genuinely unmatched id must delete nothing; the
+        // planted payload row must not be swept up by any predicate rewrite.
+        let unmatched = ConversationId::generate();
+        let report = repo
+            .forget_conversations(&forge_domain::ForgeForgetOptions {
+                ids: vec![unmatched],
+                ..Default::default()
+            })
+            .await?;
+
+        assert_eq!(report.deleted, 0, "an unmatched id must delete nothing");
+        assert_eq!(
+            forget_test_count_conversations(&repo).await?,
+            before,
+            "no row may be deleted by the bulk forget"
+        );
+        assert!(
+            repo.get_conversation(&keep).await?.is_some(),
+            "the unrelated legitimate row must survive"
+        );
+        assert!(
+            repo.get_conversation(&victim).await?.is_some(),
+            "the greedily-matched victim must survive"
+        );
+        Ok(())
+    }
+
+    /// A `source` value carrying a quote must be treated as opaque data: it
+    /// matches no row, must not error, and must delete nothing. A legitimate
+    /// source that itself contains a quote must still match exactly its own
+    /// row — quotes are data, not SQL syntax.
+    #[tokio::test]
+    async fn test_forget_conversations_quoted_source_matches_nothing() -> anyhow::Result<()> {
+        let repo = repository()?;
+        let id = ConversationId::generate();
+        // `Conversation::upsert` does not persist the domain `source` field,
+        // so plant the row (and its source column) directly.
+        let id_raw = id.into_string();
+        forget_test_insert_raw_source(&repo, &id_raw, "legit-source").await?;
+        let before = forget_test_count_conversations(&repo).await?;
+
+        // Injection-shaped source matches no stored row and must not error.
+        let report = repo
+            .forget_conversations(&forge_domain::ForgeForgetOptions {
+                source: Some("legit' OR '1'='1".to_string()),
+                ..Default::default()
+            })
+            .await?;
+        assert_eq!(report.deleted, 0, "quote-bearing source must match nothing");
+        assert_eq!(report.matched, 0);
+        assert_eq!(
+            forget_test_count_conversations(&repo).await?,
+            before,
+            "the unrelated row must survive a quote-bearing source forget"
+        );
+        assert!(
+            forget_test_row_exists(&repo, &id_raw).await?,
+            "the unrelated row must still exist"
+        );
+
+        // Positive leg: an exact source value containing a quote deletes
+        // exactly its own row.
+        let quoted = ConversationId::generate();
+        let quoted_raw = quoted.into_string();
+        forget_test_insert_raw_source(&repo, &quoted_raw, "Tracera's app").await?;
+        let del = repo
+            .forget_conversations(&forge_domain::ForgeForgetOptions {
+                source: Some("Tracera's app".to_string()),
+                ..Default::default()
+            })
+            .await?;
+        assert_eq!(
+            del.deleted, 1,
+            "an exact quoted source must delete exactly its own row"
+        );
+        assert!(
+            !forget_test_row_exists(&repo, &quoted_raw).await?,
+            "the quoted-source row must be deleted"
+        );
+        assert!(
+            forget_test_row_exists(&repo, &id_raw).await?,
+            "the first row must remain"
+        );
+        Ok(())
+    }
+
+    /// Positive control: a legitimate id still deletes exactly one row and
+    /// writes exactly one tombstone, while an unrelated row survives. A fix
+    /// that deletes nothing anywhere is not a fix.
+    #[tokio::test]
+    async fn test_forget_conversations_by_id_deletes_one_and_tombstones() -> anyhow::Result<()> {
+        let repo = repository()?;
+        let target = ConversationId::generate();
+        let other = ConversationId::generate();
+        repo.upsert_conversation(Conversation::new(target).title(Some("target".to_string())))
+            .await?;
+        repo.upsert_conversation(Conversation::new(other).title(Some("other".to_string())))
+            .await?;
+        assert_eq!(forget_test_count_conversations(&repo).await?, 2);
+        assert_eq!(forget_test_count_tombstones(&repo).await?, 0);
+
+        let report = repo
+            .forget_conversations(&forge_domain::ForgeForgetOptions {
+                ids: vec![target],
+                ..Default::default()
+            })
+            .await?;
+
+        assert_eq!(report.matched, 1, "exactly one row matched");
+        assert_eq!(report.deleted, 1, "exactly one row deleted");
+        assert!(repo.get_conversation(&target).await?.is_none());
+        assert!(repo.get_conversation(&other).await?.is_some());
+        assert_eq!(forget_test_count_conversations(&repo).await?, 1);
+        assert_eq!(
+            forget_test_count_tombstones(&repo).await?,
+            1,
+            "exactly one tombstone written for the deleted row"
         );
         Ok(())
     }
