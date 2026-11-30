@@ -24,8 +24,10 @@ crates/pheno-compose-plugin-api               crates/pheno-compose-secret-file-a
 crates/pheno-compose-plugin-sample            crates/pheno-compose-wslc-adapter
 ```
 
-**Non-crate remainder** (41 files) is preserved verbatim here, under `docs/absorbed-from-PhenoCompose/`, with paths
-relative to `PhenoCompose/`. It is archival: not a workspace member, not wired into any build.
+**Non-crate remainder** — the 41 enumerated files below — is copied here byte-for-byte, under
+`docs/absorbed-from-PhenoCompose/`, with paths relative to `PhenoCompose/`. It is archival: not a workspace member,
+not wired into any build. This is a **curated subset**, not a verbatim copy of `PhenoCompose/`: 5 further source
+files in that directory were not copied (see Last-Resort-Exceptions).
 
 | Area | Files | Why archival |
 |---|---:|---|
@@ -44,16 +46,25 @@ relative to `PhenoCompose/`. It is archival: not a workspace member, not wired i
 **every object** in `PhenoShared`'s history (`rev-list --objects --all`), source-code extension — and written
 byte-for-byte from the recorded revision.
 
-This was the only group in the whole absorption sweep with no repo and no local byte-identical copy, so it was the
-single real point of loss.
+This was once believed to be the only group in the whole absorption sweep with no repo and no local byte-identical
+copy, i.e. the single real point of loss. That no longer holds: the live `KooshaPari/PhenoTooling@origin/main`
+retains `PhenoCompose/`, so even this group is recoverable by path (see Last-Resort-Exceptions).
 
 ## Last-Resort-Exceptions
 
 `src/helios_bench/`-style merge was **not** attempted: these are platform shells and tooling, not benchmarks or
 libraries, so there is no counterpart to merge with.
 
-Nothing was deliberately dropped. If any component later becomes live, it needs its own repo and toolchain; keeping
-it here is preservation, not adoption.
+Nothing in the 41-file enumerated set was dropped. **Five source files in `PhenoCompose/` fell outside that
+enumeration and were not copied**, so this directory is not a verbatim copy: `bindings/rust-ffi/build.rs` and
+`bindings/rust-ffi/src/lib.rs` (real Rust source), plus `playwright.config.ts`, `scripts/scorecard_ci.py` and
+`vitest.config.ts` (the last three are already present elsewhere in this repo's tree).
+
+**Where the omitted files live:** all five are byte-identical and reachable at
+`KooshaPari/PhenoTooling@origin/main:PhenoCompose/` — the one-hop place to recover any of them. No content is lost.
+
+If any component later becomes live, it needs its own repo and toolchain; keeping it here is preservation, not
+adoption.
 
 ## Restore-Command
 
