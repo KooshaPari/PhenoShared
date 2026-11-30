@@ -17,6 +17,11 @@ exclude = [
   # a workspace member is feasible. It is deliberately left excluded for now
   # because adding a member changes Cargo.lock and needs a full workspace build to
   # validate against CI; that is a separate, build-gated step.
+  # Provenance-only preservation of the argis-extensions and hexakit source
+  # trees (absorbed into PhenoShared 2026-11-29 before retiring those repos).
+  # These hold stray manifests that are not workspace members.
+  "absorption/argis-extensions-source-20261129",
+  "absorption/hexakit-source-20261129",
 ]
 members = [
   "absorption-residue-Agentora/rust/phenotype-agent-contracts",
