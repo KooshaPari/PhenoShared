@@ -1,0 +1,7 @@
+error: invalid array
+expected `]`
+ --> ..\..\..\..\..\Cargo.toml:3:2
+  |
+3 | [workspace.metadata.dist]
+  |  ^
+  |
