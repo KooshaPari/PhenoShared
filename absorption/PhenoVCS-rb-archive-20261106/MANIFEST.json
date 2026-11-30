@@ -1,0 +1,73 @@
+{
+  "schema": "absorption-manifest/v1",
+  "generated_at_utc": "2026-11-30T05:26:00Z",
+  "generated_by": "absorb-arc-20261130 refs-only prototype",
+  "destination_repo": "https://github.com/KooshaPari/PhenoVCS",
+  "destination_default_branch": "main",
+  "source_repo": "https://github.com/KooshaPari/PhenoVCS-rb-archive-20261106",
+  "source_default_branch": "main",
+  "ref_prefix": "refs/absorbed/PhenoVCS-rb-archive-20261106/",
+  "preservation_intent": "All source commits are preserved byte-for-byte as git objects reachable through the refs under ref_prefix. The source working tree is intentionally NOT materialized under absorbed/ because the git objects are already present in the destination object database; a loose tree would be redundant and would be linted/tested by repo-wide CI gates as if it were first-class source.",
+  "verification": {
+    "method": "ls-remote set difference, both directions",
+    "source_unique_branch_shas": 9,
+    "destination_unique_absorbed_shas": 9,
+    "missing_from_refs": 0,
+    "extra_in_refs": 0,
+    "result": "PASS - every source branch commit sha is reachable through a refs/absorbed/ ref; no source sha is missing and no extra sha exists",
+    "commands": [
+      "git ls-remote https://github.com/KooshaPari/PhenoVCS 'refs/absorbed/*'",
+      "git ls-remote https://github.com/KooshaPari/PhenoVCS-rb-archive-20261106",
+      "comm -23 <source shas> <dest shas>  # -> 0 lines",
+      "comm -13 <source shas> <dest shas>  # -> 0 lines"
+    ]
+  },
+  "source_refs": {
+    "HEAD": {
+      "sha": "465479b564fb0c9c6a57e6a1af038381f73a0c1e",
+      "symbolic_target": "refs/heads/main"
+    },
+    "refs/heads/archive/local-main-20261116": {
+      "sha": "87d1a870ef1cc6ddcb6db6ac85ac9427ce19395e",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/archive/local-main-20261116"
+    },
+    "refs/heads/archive/phenovcs-fc1d2bf-20261117": {
+      "sha": "955688003835297ac713eb187dbb397fcc3ced51",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/archive/phenovcs-fc1d2bf-20261117"
+    },
+    "refs/heads/audit/snapshot-20260916": {
+      "sha": "f77caf56a3210e2eba5a45981c16a5a149fc50b4",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/audit/snapshot-20260916"
+    },
+    "refs/heads/import/phenovcs-fc1d2bf-20261116": {
+      "sha": "d820c113eb56fef902df56f45fea6916d747aec7",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/import/phenovcs-fc1d2bf-20261116"
+    },
+    "refs/heads/main": {
+      "sha": "465479b564fb0c9c6a57e6a1af038381f73a0c1e",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/main"
+    },
+    "refs/heads/pr-147": {
+      "sha": "74db4922ff6958f75a99f70577472194c566c61b",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/pr-147"
+    },
+    "refs/heads/stranded-preserve-20261116": {
+      "sha": "4a60f9e5e569a0aa6a14e0085b1f2a25b46f8460",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/stranded-preserve-20261116"
+    },
+    "refs/heads/work-147": {
+      "sha": "747ea6ae5e5ca3267b7bb9a341305a5caafc61e1",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/work-147"
+    },
+    "refs/heads/wrapup/phenovcs-20261108": {
+      "sha": "af6e665bda71d9d3176a2114da77f74e6029d8dc",
+      "destination_ref": "refs/absorbed/PhenoVCS-rb-archive-20261106/heads/wrapup/phenovcs-20261108"
+    }
+  },
+  "supersedes": {
+    "branch": "absorb/PhenoVCS-rb-archive-20261106",
+    "pull_request": 1,
+    "approach": "materialized loose tree under absorbed/PhenoVCS-rb-archive-20261106/ (1192 files)",
+    "reason": "Loose trees are linted/tested by repo-wide CI as first-class source; the refs already preserve every commit, so the tree adds no preservation value and only breaks gates."
+  }
+}
