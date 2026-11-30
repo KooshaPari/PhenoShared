@@ -42,13 +42,12 @@ absorb. hexakit/audit-snapshot-HexaKit carry ~621/531 novel beyond `crates/hexa-
 | hexakit | TRUE | archived this arc; delete deferred |
 | audit-snapshot-argis | TRUE | pre-existing archive |
 | audit-snapshot-HexaKit | TRUE | pre-existing archive |
-| argis-extensions-preserved-20261114 | false | needs per-repo delete authorisation |
-| zz-argis-extensions | false | needs per-repo delete authorisation |
-| zz-HexaKit | false | needs per-repo delete authorisation |
+| argis-extensions-preserved-20261114 | TRUE | archived (live 05:11Z) |
+| zz-argis-extensions | TRUE | archived (live 05:11Z) |
+| zz-HexaKit | TRUE | archived (live 05:11Z) |
 
-## Awaiting operator
-
-Per-repo **delete** authorisation for the 3 still-active repos. No deletion performed.
+All 7 are now private + archived. Per-repo delete authorisation sheet:
+`reports/argishexa-auth-list.md`. No deletion performed; `gh repo delete` stays operator-gated.
 
 ## Untouched
 

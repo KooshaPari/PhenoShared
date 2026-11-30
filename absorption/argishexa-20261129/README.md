@@ -44,12 +44,9 @@ in the arc work dir.
 
 ## Disposition
 
-- Archive (leave ARCHIVED): `argis-extensions`, `hexakit` — done per coordinator policy;
-  repository deletion deferred to operator.
-- Other 5 (`hexakit` already listed; plus `argis-extensions-preserved-20261114`,
-  `audit-snapshot-argis`, `audit-snapshot-HexaKit`, `zz-argis-extensions`, `zz-HexaKit`):
-  **no deletion without per-repo operator authorisation** — names/visibility listed in the
-  arc report for a delete decision.
+All 7 repos are **private + archived** (archive is reversible; live state 2026-11-30T05:11Z).
+Repository **deletion** is operator-gated per repo: see `reports/argishexa-auth-list.md`.
+No deletion was performed.
 
 ## Out of scope / untouched
 
