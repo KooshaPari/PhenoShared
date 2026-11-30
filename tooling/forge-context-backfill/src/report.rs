@@ -1,5 +1,5 @@
 /// Reporting and statistics collection during backfill
-use humansize::{format_size, BINARY};
+use humansize::{BINARY, format_size};
 use std::time::Duration;
 
 use crate::db::CompressionStats;
@@ -37,7 +37,8 @@ impl Report {
 
     pub fn skip_row(&mut self, conv_id: &str, reason: &str) {
         self.skipped_rows += 1;
-        self.skipped_details.push((conv_id.to_string(), reason.to_string()));
+        self.skipped_details
+            .push((conv_id.to_string(), reason.to_string()));
     }
 
     pub fn print(
@@ -52,14 +53,8 @@ impl Report {
              ╠════════════════════════════════════════════════════════════════╣"
         );
 
-        eprintln!(
-            "║ Rows processed:           {:>44} ║",
-            self.compressed_rows
-        );
-        eprintln!(
-            "║ Rows skipped (failed):    {:>44} ║",
-            self.skipped_rows
-        );
+        eprintln!("║ Rows processed:           {:>44} ║", self.compressed_rows);
+        eprintln!("║ Rows skipped (failed):    {:>44} ║", self.skipped_rows);
 
         eprintln!(
             "║ Space before:             {:>44} ║",
@@ -95,21 +90,15 @@ impl Report {
             );
         }
 
-        eprintln!(
-            "╠════════════════════════════════════════════════════════════════╣"
-        );
+        eprintln!("╠════════════════════════════════════════════════════════════════╣");
 
         eprintln!(
             "║ Initial state:            {} total, {} compressed, {} uncompressed ║",
-            initial.total_rows,
-            initial.compressed_rows,
-            initial.uncompressed_rows
+            initial.total_rows, initial.compressed_rows, initial.uncompressed_rows
         );
         eprintln!(
             "║ Final state:              {} total, {} compressed, {} uncompressed ║",
-            final_stats.total_rows,
-            final_stats.compressed_rows,
-            final_stats.uncompressed_rows
+            final_stats.total_rows, final_stats.compressed_rows, final_stats.uncompressed_rows
         );
 
         if !self.skipped_details.is_empty() {
@@ -121,11 +110,7 @@ impl Report {
                 } else {
                     conv_id.clone()
                 };
-                eprintln!(
-                    "║   {} ({})                        ║",
-                    truncated_id,
-                    reason
-                );
+                eprintln!("║   {} ({})                        ║", truncated_id, reason);
             }
         }
 

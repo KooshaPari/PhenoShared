@@ -19,9 +19,9 @@
 ///
 /// Usage (with full vacuum):
 ///   cargo run -- --db-path ~/forge/.forge.db --apply --yes --vacuum
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Parser;
-use humansize::{format_size, BINARY};
+use humansize::{BINARY, format_size};
 use rusqlite::Connection;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -85,10 +85,7 @@ fn main() -> Result<()> {
     let db_path = shellexpand::tilde(&args.db_path).to_string();
     let db_path = PathBuf::from(db_path);
 
-    info!(
-        "forge-context-backfill starting (dry_run={})",
-        !args.apply
-    );
+    info!("forge-context-backfill starting (dry_run={})", !args.apply);
 
     // DRY RUN: Skip safety gates (read-only operations)
     if !args.apply {
@@ -110,15 +107,15 @@ fn main() -> Result<()> {
                 proc_check.format_pids(),
                 db_path.display()
             );
-            return Err(anyhow!("Preflight check failed: database is held by active processes"));
+            return Err(anyhow!(
+                "Preflight check failed: database is held by active processes"
+            ));
         }
         info!("✓ No processes hold the database");
 
         // SAFETY GATE 2: Check disk space (apply mode only)
         info!("SAFETY GATE 2: Checking available disk space...");
-        let db_size = fs::metadata(&db_path)
-            .map(|m| m.len())
-            .unwrap_or(0);
+        let db_size = fs::metadata(&db_path).map(|m| m.len()).unwrap_or(0);
         let required_space = db_size + (1024 * 1024 * 1024); // +1GB buffer
         let available = disk_free(&db_path)?;
 
@@ -142,11 +139,10 @@ fn main() -> Result<()> {
             warn!("⚠ Skipping backup (--skip-backup). This is NOT RECOMMENDED.");
         } else {
             let backup_path = if let Some(dir) = args.backup_dir {
-                PathBuf::from(shellexpand::tilde(&dir).to_string())
-                    .join(format!(
-                        ".forge.db.backup-{}",
-                        chrono::Local::now().format("%Y%m%d-%H%M%S")
-                    ))
+                PathBuf::from(shellexpand::tilde(&dir).to_string()).join(format!(
+                    ".forge.db.backup-{}",
+                    chrono::Local::now().format("%Y%m%d-%H%M%S")
+                ))
             } else {
                 db_path.parent().unwrap_or(Path::new(".")).join(format!(
                     ".forge.db.backup-{}",
@@ -186,17 +182,12 @@ fn main() -> Result<()> {
     let initial_stats = db.get_compression_stats()?;
     info!(
         "Initial stats: {} total rows, {} compressed, {} uncompressed",
-        initial_stats.total_rows,
-        initial_stats.compressed_rows,
-        initial_stats.uncompressed_rows
+        initial_stats.total_rows, initial_stats.compressed_rows, initial_stats.uncompressed_rows
     );
 
     // Show what WOULD be compressed
     let mut report = Report::new(total_rows);
-    info!(
-        "DRY RUN: Would compress {} rows",
-        total_rows
-    );
+    info!("DRY RUN: Would compress {} rows", total_rows);
     if !args.apply {
         eprintln!(
             "\n╔════════════════════════════════════════════════════════════════╗\n\
@@ -204,15 +195,15 @@ fn main() -> Result<()> {
              ╠════════════════════════════════════════════════════════════════╣"
         );
         eprintln!("║ Uncompressed rows:        {:>44} ║", total_rows);
+        eprintln!("║ Batch size:               {:>44} ║", args.batch_size);
         eprintln!(
-            "║ Batch size:               {:>44} ║",
-            args.batch_size
+            "║ Operation:                {:>44} ║",
+            if args.apply {
+                "APPLY (writing to DB)"
+            } else {
+                "DRY RUN (no changes)"
+            }
         );
-        eprintln!("║ Operation:                {:>44} ║", if args.apply {
-            "APPLY (writing to DB)"
-        } else {
-            "DRY RUN (no changes)"
-        });
         eprintln!(
             "╚════════════════════════════════════════════════════════════════╝\n\
              \n\
@@ -247,7 +238,10 @@ fn main() -> Result<()> {
         let compressed_in_batch = db.compress_batch(args.batch_size, &mut report)?;
 
         if compressed_in_batch == 0 {
-            info!("Batch {} returned 0 rows (all compressed or none remaining)", batch_num);
+            info!(
+                "Batch {} returned 0 rows (all compressed or none remaining)",
+                batch_num
+            );
             break;
         }
 
@@ -264,9 +258,7 @@ fn main() -> Result<()> {
     let final_stats = db.get_compression_stats()?;
     info!(
         "Final stats: {} total rows, {} compressed, {} uncompressed",
-        final_stats.total_rows,
-        final_stats.compressed_rows,
-        final_stats.uncompressed_rows
+        final_stats.total_rows, final_stats.compressed_rows, final_stats.uncompressed_rows
     );
 
     // Close database before vacuum
@@ -284,10 +276,7 @@ fn main() -> Result<()> {
             .map_err(|_| anyhow!("Failed to close database after VACUUM"))?;
 
         let vacuum_elapsed = vacuum_start.elapsed();
-        info!(
-            "✓ VACUUM complete in {:.2}s",
-            vacuum_elapsed.as_secs_f64()
-        );
+        info!("✓ VACUUM complete in {:.2}s", vacuum_elapsed.as_secs_f64());
 
         let db_size_after = fs::metadata(&db_path)?.len();
         info!(
@@ -302,11 +291,7 @@ fn main() -> Result<()> {
     }
 
     // Print final report
-    report.print(
-        &initial_stats,
-        &final_stats,
-        elapsed,
-    );
+    report.print(&initial_stats, &final_stats, elapsed);
 
     eprintln!(
         "\n╔════════════════════════════════════════════════════════════════╗\n\

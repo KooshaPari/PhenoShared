@@ -1,6 +1,6 @@
 /// Database operations for conversation compression backfill
-use anyhow::{anyhow, Result};
-use rusqlite::{params, Connection};
+use anyhow::{Result, anyhow};
+use rusqlite::{Connection, params};
 use std::path::Path;
 use tracing::debug;
 
@@ -52,9 +52,9 @@ impl Database {
 
     /// Count rows where is_compressed = 0 AND context IS NOT NULL
     pub fn count_uncompressed_rows(&self) -> Result<usize> {
-        let mut stmt =
-            self.conn
-                .prepare("SELECT COUNT(*) FROM conversations WHERE is_compressed = 0 AND context IS NOT NULL")?;
+        let mut stmt = self.conn.prepare(
+            "SELECT COUNT(*) FROM conversations WHERE is_compressed = 0 AND context IS NOT NULL",
+        )?;
         let count: usize = stmt.query_row([], |row| row.get(0))?;
         Ok(count)
     }
@@ -104,10 +104,8 @@ impl Database {
                  LIMIT ?",
             )?;
 
-            stmt.query_map(params![batch_size], |row| {
-                Ok((row.get(0)?, row.get(1)?))
-            })?
-            .collect::<std::result::Result<Vec<_>, _>>()?
+            stmt.query_map(params![batch_size], |row| Ok((row.get(0)?, row.get(1)?)))?
+                .collect::<std::result::Result<Vec<_>, _>>()?
         };
 
         if rows.is_empty() {
