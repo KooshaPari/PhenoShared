@@ -25,11 +25,10 @@ pub fn compress(s: &str) -> anyhow::Result<Vec<u8>> {
 /// # Returns
 /// Result with decompressed JSON string or error
 pub fn decompress(b: &[u8]) -> anyhow::Result<String> {
-    let decompressed = zstd::decode_all(b)
-        .context("Failed to decompress context blob with zstd")?;
+    let decompressed =
+        zstd::decode_all(b).context("Failed to decompress context blob with zstd")?;
 
-    String::from_utf8(decompressed)
-        .context("Decompressed context blob is not valid UTF-8")
+    String::from_utf8(decompressed).context("Decompressed context blob is not valid UTF-8")
 }
 
 #[cfg(test)]
@@ -49,10 +48,7 @@ mod tests {
         // Simulate large context blob with many messages
         let mut json = r#"{"id":"conv-large","messages":["#.to_string();
         for i in 0..1000 {
-            json.push_str(&format!(
-                r#"{{"role":"user","content":"message {}"}}"#,
-                i
-            ));
+            json.push_str(&format!(r#"{{"role":"user","content":"message {}"}}"#, i));
             if i < 999 {
                 json.push(',');
             }
@@ -95,9 +91,7 @@ mod tests {
     #[test]
     fn test_compression_ratio() {
         // JSON with high redundancy compresses well
-        let json = r#"{"data":["#.to_string()
-            + &"[\"value\"],".repeat(100)
-            + "]}";
+        let json = r#"{"data":["#.to_string() + &"[\"value\"],".repeat(100) + "]}";
 
         let compressed = compress(&json).expect("compress should not fail");
         let ratio = json.len() as f64 / compressed.len() as f64;

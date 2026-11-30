@@ -15,21 +15,16 @@ impl ProcessCheck {
 
         // Try to use lsof to find processes holding the database
         // We check for the main DB file and the WAL files
-        let output = Command::new("lsof")
-            .arg("-t")
-            .arg(db_str.as_ref())
-            .output();
+        let output = Command::new("lsof").arg("-t").arg(db_str.as_ref()).output();
 
         let pids = match output {
             Ok(out) => {
                 match String::from_utf8(out.stdout) {
-                    Ok(stdout) => {
-                        stdout
-                            .lines()
-                            .filter(|line| !line.trim().is_empty())
-                            .map(|s| s.trim().to_string())
-                            .collect()
-                    }
+                    Ok(stdout) => stdout
+                        .lines()
+                        .filter(|line| !line.trim().is_empty())
+                        .map(|s| s.trim().to_string())
+                        .collect(),
                     Err(_) => {
                         // Invalid UTF-8 in output; assume no holders
                         Vec::new()

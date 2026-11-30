@@ -293,3 +293,34 @@ jobs:
             exit 1
           fi
           exit "$status"
+
+  # Discovery gate for EVERY independent Cargo workspace. The per-crate jobs
+  # above were the first attempt at this blind spot, but each hardcodes one
+  # crate and only ran `cargo test` (no fmt/clippy), so a tooling crate added
+  # tomorrow, or a crate that is fmt/clippy-dirty, would again slip past every
+  # gate. scripts/check-workspaces.sh instead DISCOVERS workspace roots from the
+  # tree + `cargo metadata`, and enforces fmt + clippy + test on each (continuing
+  # past failures and printing a per-workspace verdict to the step summary).
+  # Workspaces with an auditable, commented skip (root, fuzz, desktop) are still
+  # reported as SKIP in the summary - never silently dropped. Keep the per-crate
+  # jobs above: they add the zero-executed-tests guard those crates depend on.
+  workspaces:
+    name: "ci / workspaces: independent-workspace gates"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Setup Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659
+        with:
+          # Same rust-toolchain.toml source as the other jobs; no new toolchain
+          # version is pinned here. cache-bin stays off for the same
+          # corrupt-cached-bin reason documented on the sibling jobs. This action
+          # installs rustfmt + clippy, which the gate requires.
+          cache-bin: false
+
+      - name: Enforce fmt + clippy + test on every independent workspace
+        shell: bash
+        run: bash scripts/check-workspaces.sh

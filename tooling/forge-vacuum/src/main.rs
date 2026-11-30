@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use chrono::Utc;
 use clap::Parser;
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
@@ -68,7 +68,8 @@ fn run() -> Result<()> {
             .context("database path has no parent directory")?,
     };
 
-    let db_size = file_size(&db_path).with_context(|| format!("failed to stat {}", db_path.display()))?;
+    let db_size =
+        file_size(&db_path).with_context(|| format!("failed to stat {}", db_path.display()))?;
     let wal_path = sibling_path(&db_path, "-wal");
     let shm_path = sibling_path(&db_path, "-shm");
     let wal_size = file_size_optional(&wal_path)?;
@@ -120,7 +121,10 @@ fn run() -> Result<()> {
         let started = Instant::now();
         let backup_root = backup_dir;
         fs::create_dir_all(&backup_root).with_context(|| {
-            format!("failed to create backup directory {}", backup_root.display())
+            format!(
+                "failed to create backup directory {}",
+                backup_root.display()
+            )
         })?;
         backup_database_files(&db_path, &backup_root)?;
         info!("backup completed in {:?}", started.elapsed());
@@ -130,7 +134,10 @@ fn run() -> Result<()> {
 
     let started = Instant::now();
     quick_check(&conn)?;
-    info!("initial integrity check completed in {:?}", started.elapsed());
+    info!(
+        "initial integrity check completed in {:?}",
+        started.elapsed()
+    );
 
     let started = Instant::now();
     run_vacuum(&conn)?;
@@ -198,10 +205,7 @@ fn free_space_mb(path: &Path) -> Result<u64> {
         bail!("df failed for {}", path.display());
     }
     let stdout = String::from_utf8(output.stdout)?;
-    let line = stdout
-        .lines()
-        .nth(1)
-        .context("unexpected df output")?;
+    let line = stdout.lines().nth(1).context("unexpected df output")?;
     let free = line
         .split_whitespace()
         .nth(3)
@@ -226,7 +230,10 @@ fn open_pids(paths: &[PathBuf]) -> Result<Vec<i32>> {
             continue;
         }
         let stdout = String::from_utf8(output.stdout)?;
-        for pid in stdout.lines().filter_map(|line| line.trim().parse::<i32>().ok()) {
+        for pid in stdout
+            .lines()
+            .filter_map(|line| line.trim().parse::<i32>().ok())
+        {
             if !pids.contains(&pid) {
                 pids.push(pid);
             }
@@ -277,7 +284,9 @@ fn run_vacuum(conn: &Connection) -> Result<()> {
 fn refresh_fts(conn: &Connection, mode: FtsMode) -> Result<()> {
     match mode {
         FtsMode::ExternalContent => {
-            conn.execute_batch("INSERT INTO conversations_fts(conversations_fts) VALUES('rebuild');")?;
+            conn.execute_batch(
+                "INSERT INTO conversations_fts(conversations_fts) VALUES('rebuild');",
+            )?;
         }
         FtsMode::Contentful => {
             conn.execute_batch(
@@ -313,7 +322,10 @@ fn backup_database_files(db_path: &Path, backup_root: &Path) -> Result<()> {
     let backup_dir = backup_root.join(backup_name);
     fs::create_dir_all(&backup_dir)?;
 
-    copy_if_present(db_path, &backup_dir.join(db_path.file_name().context("missing db file name")?))?;
+    copy_if_present(
+        db_path,
+        &backup_dir.join(db_path.file_name().context("missing db file name")?),
+    )?;
     copy_if_present(
         &sibling_path(db_path, "-wal"),
         &backup_dir.join(
@@ -335,7 +347,8 @@ fn backup_database_files(db_path: &Path, backup_root: &Path) -> Result<()> {
 
 fn copy_if_present(src: &Path, dst: &Path) -> Result<()> {
     if src.exists() {
-        fs::copy(src, dst).with_context(|| format!("failed to copy {} to {}", src.display(), dst.display()))?;
+        fs::copy(src, dst)
+            .with_context(|| format!("failed to copy {} to {}", src.display(), dst.display()))?;
     }
     Ok(())
 }
