@@ -34,6 +34,21 @@
 # completion first, then the script exits non-zero if any non-skipped check
 # failed. `set -o pipefail` is on; no command's status is swallowed and no
 # `|| true` is used.
+#
+#   0  every non-skipped check passed
+#   1  at least one real check failed (your code is red)
+#   2  discovery failed or enumerated no roots (infrastructure, NOT your code)
+#   3  interpreter too old: this script needs bash >= 4; rerun with bash 5
+#
+# Exit 3 exists because macOS ships /bin/bash 3.2, where the bash-4 features
+# below abort with an opaque "declare -A: invalid option" that rc 1 would make
+# indistinguishable from a real gate failure. An unusable shell is not a red gate.
+
+# ---- Interpreter guard ----------------------------------------------------------
+if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
+  echo "check-workspaces: requires bash >= 4 (found ${BASH_VERSION:-unknown}); rerun with bash 5, e.g. /opt/homebrew/bin/bash scripts/check-workspaces.sh" >&2
+  exit 3
+fi
 
 set -uo pipefail   # NOT -e: we run every check, collect failures, then decide.
 
@@ -66,7 +81,11 @@ is_skipped() {  # $1 = check name, $2 = skips string (" fmt clippy ")
 }
 
 # ---- Discovery ------------------------------------------------------------------
-mapfile -t WS_ROOTS < <(python3 - "$REPO_ROOT" <<'PY'
+# Capture the discovery command's OUTPUT and EXIT STATUS explicitly. A process
+# substitution (`< <(...)`) discards python3's status, so a discovery command that
+# failed yet still enumerated a few roots would silently gate a PARTIAL set. Fail
+# closed instead: any non-zero discovery status aborts with rc 2 naming the step.
+WS_ROOTS_RAW="$(python3 - "$REPO_ROOT" <<'PY'
 import json, os, subprocess, sys
 root = os.path.realpath(sys.argv[1])
 
@@ -94,8 +113,9 @@ if os.path.exists(root_manifest):
             capture_output=True, text=True, check=True).stdout
         for p in json.loads(out).get('packages', []):
             member_dirs.add(os.path.dirname(os.path.realpath(p['manifest_path'])))
-    except Exception as e:  # noqa: BLE001 - surface, do not crash discovery
-        sys.stderr.write('check-workspaces: cargo metadata failed: {}\n'.format(e))
+    except Exception as e:  # noqa: BLE001 - fail closed, never gate a partial set
+        sys.stderr.write('check-workspaces: cargo-metadata discovery step failed: {}\n'.format(e))
+        sys.exit(2)
 
 roots = set()
 for m in manifests():
@@ -108,7 +128,17 @@ for m in manifests():
 for d in sorted(roots):
     print(os.path.relpath(d, root))
 PY
-)
+)"
+disc_rc=$?
+if [ "$disc_rc" -ne 0 ]; then
+  echo "::error::check-workspaces: workspace discovery failed (discovery step 'python3/cargo metadata' exited $disc_rc; see stderr above) - refusing to gate a partial workspace set" >&2
+  exit 2
+fi
+
+WS_ROOTS=()
+if [ -n "$WS_ROOTS_RAW" ]; then
+  mapfile -t WS_ROOTS <<< "$WS_ROOTS_RAW"
+fi
 
 if [ "${#WS_ROOTS[@]}" -eq 0 ]; then
   echo "::error::check-workspaces: no workspace roots discovered; discovery is broken" >&2
