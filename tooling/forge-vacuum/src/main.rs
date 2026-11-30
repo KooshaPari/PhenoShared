@@ -582,3 +582,12 @@ mod tests {
         assert_eq!(count(&conn, "conversations"), 3, "missing fts must not delete rows");
     }
 }
+
+#[cfg(test)]
+mod negctl_broken_assert {
+    // Deliberate failure to prove the CI job can go red.
+    #[test]
+    fn deliberately_fails() {
+        assert_eq!(1, 2);
+    }
+}
