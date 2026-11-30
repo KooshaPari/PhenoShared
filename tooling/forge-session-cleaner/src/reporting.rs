@@ -165,7 +165,27 @@ fn apply_delete(db_path: &Path, delete_set: &HashSet<String>) -> Result<()> {
         return Ok(());
     }
 
-    // 2) DISK CHECK: need room for a full backup of the (large) db.
+    // 2) TOMBSTONE PRECONDITION: a delete is durable only if it can be
+    //    recorded in `conversation_tombstones`, whose table is created by
+    //    migration 2026-11-29-000000. On a database that predates it the
+    //    delete would be unrecorded and a source rescan would resurrect the
+    //    rows (#353/#359), so REFUSE instead of deleting. This is a safety
+    //    refusal, not a feature, and there is no override.
+    let mut conn = rusqlite::Connection::open(db_path)?;
+    conn.execute_batch("PRAGMA busy_timeout = 30000;")?;
+    if !tombstones_table_exists(&conn)? {
+        let would_delete = count_present(&conn, delete_set)?;
+        return Err(anyhow!(
+            "refusing to delete: this database predates migration 2026-11-29-000000 \
+             (no conversation_tombstones table), so {} conversation(s) could not be \
+             tombstoned and a source-database rescan would resurrect them. Upgrade the \
+             database first (run the current forge build once to apply the migration), \
+             then re-run this cleaner. Nothing was deleted.",
+            would_delete
+        ));
+    }
+
+    // 3) DISK CHECK: need room for a full backup of the (large) db.
     let db_bytes = fs::metadata(db_path).map(|m| m.len()).unwrap_or(0);
     let free = free_bytes(db_path)?;
     if free < db_bytes + 1_073_741_824 {
@@ -176,7 +196,7 @@ fn apply_delete(db_path: &Path, delete_set: &HashSet<String>) -> Result<()> {
         ));
     }
 
-    // 3) BACKUP first.
+    // 4) BACKUP first.
     let stamp = SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
         .map(|d| d.as_secs())
@@ -186,44 +206,49 @@ fn apply_delete(db_path: &Path, delete_set: &HashSet<String>) -> Result<()> {
         .map_err(|e| anyhow!("backup failed ({}): {}", backup.display(), e))?;
     println!("backed up to {}", backup.display());
 
-    // 4) DELETE in a single transaction on a read-write connection.
-    //    The delete and the per-id tombstones share ONE transaction so a
-    //    partial failure cannot leave a row deleted with no record of the
+    // 5) DELETE in a single transaction on the read-write connection opened
+    //    above. The delete and the per-id tombstones share ONE transaction so
+    //    a partial failure cannot leave a row deleted with no record of the
     //    deletion (which a source rescan would then resurrect, #353/#359).
-    let mut conn = rusqlite::Connection::open(db_path)?;
-    conn.execute_batch("PRAGMA busy_timeout = 30000;")?;
     let tx = conn.transaction()?;
     let outcome = delete_and_tombstone(&tx, delete_set)?;
     tx.commit()?;
 
-    if outcome.tombstoned {
-        println!(
-            "deleted {} conversations and recorded {} tombstones (backup: {})",
-            outcome.deleted,
-            outcome.tombstones,
-            backup.display()
-        );
-    } else {
-        // The database predates the `conversation_tombstones` table (it was
-        // added by migration 2026-11-29-000000). Writing a tombstone column
-        // that does not exist would abort the whole cleaner, so we delete but
-        // warn loudly: on a pre-tombstone DB a source rescan can resurrect
-        // these rows until forge has been run once to migrate the schema.
-        println!(
-            "deleted {} conversations (backup: {})",
-            outcome.deleted,
-            backup.display()
-        );
-        eprintln!(
-            "WARNING: conversation_tombstones table is absent in this database; \
-             deletions are NOT tombstoned, so a source-database rescan can \
-             resurrect them. Run the current forge build once (which applies \
-             migration 2026-11-29-000000), then re-run this cleaner if you \
-             need durable deletion."
-        );
-    }
+    println!(
+        "deleted {} conversations and recorded {} tombstones (backup: {})",
+        outcome.deleted,
+        outcome.tombstones,
+        backup.display()
+    );
     println!("note: run forge-vacuum in a quiet window to reclaim the freed pages on disk.");
     Ok(())
+}
+
+/// True when the `conversation_tombstones` table exists (i.e. migration
+/// 2026-11-29-000000 has run against this database). Probed on the SAME
+/// connection that will delete, so the check and the write cannot disagree.
+fn tombstones_table_exists(conn: &rusqlite::Connection) -> Result<bool> {
+    let count: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' \
+         AND name = 'conversation_tombstones'",
+        [],
+        |r| r.get(0),
+    )?;
+    Ok(count > 0)
+}
+
+/// Count how many of `ids` are currently present in `conversations`. Used to
+/// report what a refusal would have removed, without removing anything.
+fn count_present(conn: &rusqlite::Connection, ids: &HashSet<String>) -> Result<usize> {
+    let mut stmt = conn.prepare("SELECT COUNT(*) FROM conversations WHERE conversation_id = ?1")?;
+    let mut present = 0usize;
+    for id in ids {
+        let c: i64 = stmt.query_row([id], |r| r.get(0))?;
+        if c > 0 {
+            present += 1;
+        }
+    }
+    Ok(present)
 }
 
 /// Return the PIDs of processes holding any of db / db-wal / db-shm open.
@@ -276,14 +301,14 @@ fn first_200(s: &str) -> String {
     s.chars().take(200).collect()
 }
 
-/// Result of the transactional delete. `tombstoned` is false when the database
-/// predates the `conversation_tombstones` table (migration
-/// 2026-11-29-000000), in which case the deletion is not durable across a
-/// source rescan.
+/// Result of the transactional delete: how many conversations were removed
+/// and how many `conversation_tombstones` rows were written (always one per
+/// deleted id on a migrated database). When the database predates the
+/// `conversation_tombstones` table (migration 2026-11-29-000000) both counts
+/// are zero and nothing is deleted.
 struct DeleteOutcome {
     deleted: usize,
     tombstones: usize,
-    tombstoned: bool,
 }
 
 /// Delete `ids` from `conversations` and record a `conversation_tombstones`
@@ -295,18 +320,13 @@ fn delete_and_tombstone(
     ids: &HashSet<String>,
 ) -> Result<DeleteOutcome> {
     // The `conversation_tombstones` table only exists once migration
-    // 2026-11-29-000000 has run. A database this offline cleaner can open may
-    // predate it, so probe `sqlite_master` on the SAME connection before we
-    // touch the table. Writing to a table that is absent would abort the whole
-    // delete; deleting without tombstoning is the pre-existing (buggy) state,
-    // which we keep working with a loud warning rather than crashing.
-    let has_tombstones: i64 = tx.query_row(
-        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' \
-         AND name = 'conversation_tombstones'",
-        [],
-        |r| r.get(0),
-    )?;
-    let has_tombstones = has_tombstones > 0;
+    // 2026-11-29-000000 has run. A delete that cannot be tombstoned is
+    // unrecorded, and a source rescan would then resurrect those rows
+    // (#353/#359). So when the table is absent we delete NOTHING; the caller
+    // must migrate the database first.
+    if !tombstones_table_exists(tx)? {
+        return Ok(DeleteOutcome { deleted: 0, tombstones: 0 });
+    }
 
     let mut deleted = 0usize;
     let mut deleted_ids: Vec<&String> = Vec::with_capacity(ids.len());
@@ -321,13 +341,13 @@ fn delete_and_tombstone(
         }
     }
 
+    // Tombstone exactly the ids this transaction deleted, mirroring the
+    // canonical bulk-forget path (`forget_conversations`, #359), which
+    // snapshots the deleted ids inside the same transaction. `deleted_at`
+    // defaults to CURRENT_TIMESTAMP in the DDL. ON CONFLICT DO NOTHING
+    // keeps this idempotent if an id was already tombstoned.
     let mut tombstones = 0usize;
-    if has_tombstones {
-        // Tombstone exactly the ids this transaction deleted, mirroring the
-        // canonical bulk-forget path (`forget_conversations`, #359), which
-        // snapshots the deleted ids inside the same transaction. `deleted_at`
-        // defaults to CURRENT_TIMESTAMP in the DDL. ON CONFLICT DO NOTHING
-        // keeps this idempotent if an id was already tombstoned.
+    {
         let mut stmt = tx.prepare(
             "INSERT INTO conversation_tombstones (conversation_id) VALUES (?1) \
              ON CONFLICT(conversation_id) DO NOTHING",
@@ -337,7 +357,7 @@ fn delete_and_tombstone(
         }
     }
 
-    Ok(DeleteOutcome { deleted, tombstones, tombstoned: has_tombstones })
+    Ok(DeleteOutcome { deleted, tombstones })
 }
 
 #[cfg(test)]
@@ -428,7 +448,6 @@ mod tests {
         );
 
         assert_eq!(outcome.deleted, 1, "exactly one conversation deleted");
-        assert!(outcome.tombstoned, "tombstone table present -> tombstoned");
         assert_eq!(outcome.tombstones, 1, "one tombstone written");
         assert_eq!(
             count(
@@ -460,31 +479,137 @@ mod tests {
         );
     }
 
+    /// Unique path to a fresh sqlite file under the OS temp dir.
+    fn temp_db_path(tag: &str) -> std::path::PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        std::env::temp_dir().join(format!("fsc-{}-{}-{}.db", tag, std::process::id(), nanos))
+    }
+
     #[test]
-    fn pre_tombstone_database_deletes_without_crashing() {
-        // A database created before migration 2026-11-29-000000 has no
-        // tombstone table. The cleaner must still delete and must not abort.
-        let mut conn = Connection::open_in_memory().unwrap();
-        conn.execute_batch(CONVERSATIONS_DDL).unwrap();
-        seed(&conn, &["legacy-del"]);
+    fn pre_tombstone_database_is_refused_and_nothing_deleted() {
+        // Regression for the defect: a database created before migration
+        // 2026-11-29-000000 has no tombstone table, so a delete there would be
+        // unrecorded and a rescan would resurrect it. The cleaner must REFUSE
+        // (non-zero) and leave every row in place.
+        let path = temp_db_path("premigration");
+        {
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+            seed(&conn, &["legacy-del", "legacy-keep"]);
+        }
 
         let mut ids = HashSet::new();
         ids.insert("legacy-del".to_string());
 
-        let tx = conn.transaction().unwrap();
-        let outcome = delete_and_tombstone(&tx, &ids).unwrap();
-        tx.commit().unwrap();
+        let result = apply_delete(&path, &ids);
+        assert!(
+            result.is_err(),
+            "cleaner must refuse (non-zero) on a pre-tombstone database"
+        );
+        let msg = result.unwrap_err().to_string();
+        assert!(
+            msg.contains("2026-11-29-000000") && msg.contains("migration"),
+            "refusal must name the migration, got: {msg}"
+        );
 
-        assert_eq!(outcome.deleted, 1);
-        assert!(!outcome.tombstoned, "no tombstone table -> not tombstoned");
+        // The row the cleaner selected must still be present afterwards.
+        let conn = Connection::open(&path).unwrap();
         assert_eq!(
             count(
                 &conn,
                 "SELECT COUNT(*) FROM conversations WHERE conversation_id = ?1",
                 "legacy-del"
             ),
-            0,
-            "row is still deleted on a pre-tombstone database"
+            1,
+            "a pre-tombstone delete must be refused, not performed"
         );
+        drop(conn);
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn tombstone_database_deletes_and_records_one_tombstone_per_row() {
+        // With the tombstone table present the cleaner deletes and records one
+        // tombstone per deleted row, in one transaction.
+        let path = temp_db_path("tombstoned");
+        {
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+            conn.execute_batch(TOMBSTONES_DDL).unwrap();
+            seed(&conn, &["del-a", "del-b", "keep"]);
+        }
+
+        let mut ids = HashSet::new();
+        ids.insert("del-a".to_string());
+        ids.insert("del-b".to_string());
+
+        apply_delete(&path, &ids).expect("cleaner must succeed when the tombstone table exists");
+
+        let conn = Connection::open(&path).unwrap();
+        for gone in ["del-a", "del-b"] {
+            assert_eq!(
+                count(
+                    &conn,
+                    "SELECT COUNT(*) FROM conversations WHERE conversation_id = ?1",
+                    gone
+                ),
+                0,
+                "selected conversation {gone} must be deleted"
+            );
+        }
+        assert_eq!(
+            count(
+                &conn,
+                "SELECT COUNT(*) FROM conversations WHERE conversation_id = ?1",
+                "keep"
+            ),
+            1,
+            "unselected conversation untouched"
+        );
+        let tombstones: i64 = conn
+            .query_row("SELECT COUNT(*) FROM conversation_tombstones", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(tombstones, 2, "one tombstone per deleted row");
+        drop(conn);
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn delete_and_tombstone_is_inert_without_tombstone_table() {
+        // Defense in depth: the primitive itself must never delete when it
+        // cannot record a tombstone, independent of the apply_delete guard.
+        let path = temp_db_path("primitive");
+        let mut conn = Connection::open(&path).unwrap();
+        conn.execute_batch(CONVERSATIONS_DDL).unwrap();
+        seed(&conn, &["x"]);
+
+        let mut ids = HashSet::new();
+        ids.insert("x".to_string());
+
+        let tx = conn.transaction().unwrap();
+        let outcome = delete_and_tombstone(&tx, &ids).unwrap();
+        tx.commit().unwrap();
+
+        assert_eq!(
+            outcome.deleted, 0,
+            "must not delete without a tombstone table"
+        );
+        assert_eq!(outcome.tombstones, 0);
+        assert_eq!(
+            count(
+                &conn,
+                "SELECT COUNT(*) FROM conversations WHERE conversation_id = ?1",
+                "x"
+            ),
+            1,
+            "row must survive an attempted unrecorded delete"
+        );
+        drop(conn);
+        let _ = std::fs::remove_file(&path);
     }
 }
