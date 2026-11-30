@@ -16,12 +16,7 @@ pub struct Classification {
 
 const AI_TIER1_PREFIXES: &[&str] = &["You are ", "You are executing"];
 const AI_TIER1_SUBSTRINGS: &[&str] = &["Worktree:", "WORKTREE:", "leaf L"];
-const AI_TIER2_SUBSTRINGS: &[&str] = &[
-    "OBJECTIVE",
-    "Read-only",
-    "Do NOT modify",
-    "STRICT FILE",
-];
+const AI_TIER2_SUBSTRINGS: &[&str] = &["OBJECTIVE", "Read-only", "Do NOT modify", "STRICT FILE"];
 
 pub fn classify_first_user_message(raw: &str) -> Classification {
     let stripped_owned = strip_task(raw);
@@ -66,10 +61,7 @@ pub fn classify_first_user_message(raw: &str) -> Classification {
     }
 
     if human_marker || (len < 120 && starts_lowercase && !has_ai_marker) {
-        return Classification {
-            class: Class::Human,
-            reason: "human marker".to_string(),
-        };
+        return Classification { class: Class::Human, reason: "human marker".to_string() };
     }
 
     Classification {

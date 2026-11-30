@@ -23,4 +23,3 @@ fn main() -> Result<()> {
     let args = Args::parse();
     reporting::run(&args.db_path, args.apply, args.tier, args.yes)
 }
-
