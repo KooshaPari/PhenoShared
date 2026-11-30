@@ -29,11 +29,15 @@ ALLOWLIST = "go.modules.txt"
 #   _archived/, absorption/  absorbed or archived snapshots; their go.mod
 #                            files carry replace directives pointing at
 #                            worktrees and vendored trees that no longer exist
+#   repos/cmux/             snapshot of the cmux macOS app; the Go modules in
+#                            its tree (cmux-tui bindings, vault) are internal
+#                            to that upstream, not build targets of this repo
 #   crates/hexa-kit/        embedded templates, not build targets
 #   crates/policystack/     wrapper fixtures
 IGNORE_PREFIXES = (
     "_archived/",
     "absorption/",
+    "repos/cmux/",
     ".archive/",
     "node_modules/",
     "vendor/",
