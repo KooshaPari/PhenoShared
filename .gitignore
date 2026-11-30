@@ -216,3 +216,100 @@ state/full_process_inventory_*.json
 state/full_process_*.json
 state/session_resume_*.json
 state/codex_session_extracts/
+
+# ===== Absorbed-prefix archive fidelity (added 2026-11-30) =====
+#
+# absorption/ and docs/absorbed-from*/ are loss-unacceptable snapshots of
+# upstream repositories: their source, authored assets, config and docs are
+# content we keep. Several rules above (vendor/, build/, dist/, worklogs/,
+# *.bak, Dockerfile.test, audit_scorecard.json) and the operator's global
+# excludesFile (~/.gitignore: .grade-reports/, .forge/, .claude/, *.db,
+# worktrees/) also match INSIDE these prefixes and would silently drop real
+# archive content from a future `git add`.
+#
+# These negations are prefix-anchored on purpose so this repo's OWN target/,
+# node_modules/, dist/, build/, coverage/ and caches stay ignored. Precedence:
+# gitignore is last-match-wins, so this block sits at the END of the file; a
+# re-included directory needs BOTH `!dir/` and `!dir/**`.
+#
+# Deliberately NOT re-included (and why): build output and caches
+# (target/ node_modules/ *.o *.so *.dylib *.rlib *.rmeta **/.ruff_cache/
+# **/__pycache__/ **/tsconfig.tsbuildinfo) stay ignored even inside the
+# prefixes; secrets (.env.*) stay ignored so a real env file can never be
+# committed; *.log, coverage/, *.tmp, *.orig stay ignored too.
+#
+# Measured before this block (2026-11-30): of 27,954 files under the absorbed
+# prefixes 1,045 matched an ignore rule and 81 were already re-included. After:
+# 532 still match, of which 28 are the deliberate keeps above (build/cache/
+# secret) and 504 come from NESTED .gitignore files a root file cannot override.
+# Archive integrity was never broken: 27,943/27,954 are already tracked and the
+# 11 untracked are caches (.ruff_cache, .zig-cache).
+#
+# NESTED .gitignore caveat: a deeper .gitignore beats this file (for example
+# absorption/hexakit-source-20261129/.gitignore). Root negations CANNOT override
+# those; the 503 affected paths are 500 already-tracked + 3 ignored caches, so
+# none need `git add -f` for today's archive, but a future add inside those
+# directories will. Those nested files stay byte-for-byte intact (copy contract).
+
+# Vendored source/config (measured: .editorconfig, CI yaml, pre-commit config)
+!/absorption/**/vendor/
+!/absorption/**/vendor/**
+!/docs/absorbed-from*/**/vendor/
+!/docs/absorbed-from*/**/vendor/**
+
+# Authored asset dirs (measured: 65/65 build/ and 58/58 dist/ matches under the
+# prefixes are image assets -- .png/.icns -- not compiled output)
+!/absorption/**/build/
+!/absorption/**/build/**
+!/absorption/**/dist/
+!/absorption/**/dist/**
+!/docs/absorbed-from*/**/build/
+!/docs/absorbed-from*/**/build/**
+!/docs/absorbed-from*/**/dist/
+!/docs/absorbed-from*/**/dist/**
+
+# Archived worklog records (311 files across hexakit/argis snapshots)
+!/absorption/**/worklogs/
+!/absorption/**/worklogs/**
+!/docs/absorbed-from*/**/worklogs/
+!/docs/absorbed-from*/**/worklogs/**
+
+# Audit reports and scorecards kept with the archive
+!/absorption/**/.grade-reports/
+!/absorption/**/.grade-reports/**
+!/docs/absorbed-from*/**/.grade-reports/
+!/docs/absorbed-from*/**/.grade-reports/**
+!/absorption/**/audit_scorecard.json
+!/docs/absorbed-from*/**/audit_scorecard.json
+
+# Byte-fidelity backups, fixtures and the real Dockerfile.test files (4)
+!/absorption/**/*.bak
+!/docs/absorbed-from*/**/*.bak
+!/absorption/**/Dockerfile.test
+!/docs/absorbed-from*/**/Dockerfile.test
+# Archived sqlite/fixture databases (measured 4: phenodag.db, byteport db, fixtures)
+!/absorption/**/*.db
+!/docs/absorbed-from*/**/*.db
+
+# Generic names that collide with real source / archived tool content:
+# worktrees/ here are app source dirs (page.tsx, *.spec.ts), not git worktrees
+!/absorption/**/worktrees/
+!/absorption/**/worktrees/**
+!/docs/absorbed-from*/**/worktrees/
+!/docs/absorbed-from*/**/worktrees/**
+# .forge/ .claude/ .codex/ are the archived repo's own tool/config content
+!/absorption/**/.forge/
+!/absorption/**/.forge/**
+!/docs/absorbed-from*/**/.forge/
+!/docs/absorbed-from*/**/.forge/**
+!/absorption/**/.claude/
+!/absorption/**/.claude/**
+!/docs/absorbed-from*/**/.claude/
+!/docs/absorbed-from*/**/.claude/**
+!/absorption/**/.codex/
+!/absorption/**/.codex/**
+!/docs/absorbed-from*/**/.codex/
+!/docs/absorbed-from*/**/.codex/**
+!/absorption/**/tmp-*
+!/docs/absorbed-from*/**/tmp-*
+# ===== End absorbed-prefix archive fidelity =====
