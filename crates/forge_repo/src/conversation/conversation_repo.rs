@@ -1823,8 +1823,17 @@ impl ConversationRepository for ConversationRepositoryImpl {
         options: &forge_domain::ForgeForgetOptions,
     ) -> anyhow::Result<forge_domain::ForgeForgetReport> {
         let options = options.clone();
-        self.run_with_connection(move |connection, _wid| {
+        self.run_with_connection(move |connection, wid| {
             use diesel::sql_types::BigInt;
+
+            // Scope every selector to the caller's workspace so a bulk forget
+            // can never remove (or tombstone) a conversation owned by a
+            // different workspace. This mirrors the single-delete path
+            // (`conversations::workspace_id.eq(&workspace_id)` in
+            // `delete_conversation`) and the `validate_local_mutation` guard.
+            // A foreign id simply does not match, so it is silently skipped
+            // (idempotent), as `ForgeForgetOptions::ids` documents.
+            let workspace_id = wid.id() as i64;
 
             // Validate: at least one selector must be set.
             if options.ids.is_empty()
@@ -1836,7 +1845,7 @@ impl ConversationRepository for ConversationRepositoryImpl {
                 ));
             }
 
-            let mut conditions: Vec<String> = Vec::new();
+            let mut conditions: Vec<String> = vec![format!("workspace_id = {}", workspace_id)];
             if !options.ids.is_empty() {
                 let id_list: Vec<String> =
                     options.ids.iter().map(|id| format!("'{}'", id)).collect();
@@ -4326,6 +4335,51 @@ mod tests {
         assert_eq!(second.imported, 0, "nothing new to import on rescan");
         assert_eq!(second.skipped_deleted, 1, "the forgotten row is tombstoned");
         assert_eq!(second.skipped_existing, 2, "the other rows still exist");
+        Ok(())
+    }
+
+    /// Regression: bulk `forget_conversations` must not delete a conversation
+    /// owned by a different workspace, even when its id is passed explicitly
+    /// (`forge forget --ids <foreign-id>`). The single-delete path guards this
+    /// through `validate_local_mutation`; the bulk path must scope its
+    /// `DELETE` to the caller's workspace too. A foreign id is silently
+    /// skipped (no match), consistent with the documented idempotent contract
+    /// of `ForgeForgetOptions::ids`.
+    #[tokio::test]
+    async fn test_forget_conversations_does_not_delete_foreign_workspace_row() -> anyhow::Result<()>
+    {
+        let temp = tempfile::tempdir()?;
+        let pool = Arc::new(DatabasePool::try_from(PoolConfig::new(
+            temp.path().join("conversations.db"),
+        ))?);
+        let owner = ConversationRepositoryImpl::new(pool.clone(), WorkspaceHash::new(0));
+        let foreign = ConversationRepositoryImpl::new(pool, WorkspaceHash::new(42));
+
+        let id = ConversationId::generate();
+        owner
+            .upsert_conversation(Conversation::new(id).title(Some("owned by ws0".to_string())))
+            .await?;
+
+        // Workspace 42 bulk-forgets an id it does not own.
+        let report = foreign
+            .forget_conversations(&forge_domain::ForgeForgetOptions {
+                ids: vec![id],
+                ..Default::default()
+            })
+            .await?;
+
+        assert_eq!(
+            report.deleted, 0,
+            "a foreign-workspace id must not be deleted by the bulk path"
+        );
+        assert_eq!(
+            report.matched, 0,
+            "a foreign-workspace id must not match the workspace-scoped filter"
+        );
+        assert!(
+            owner.get_conversation(&id).await?.is_some(),
+            "the owning workspace's conversation must survive a foreign bulk forget"
+        );
         Ok(())
     }
 
