@@ -17,4 +17,17 @@ ignore = [
   # cannot be patched in without upgrading those consumers. Both use lru internally for
   # bounded caches with non-panicking key drops.
   "RUSTSEC-2026-0253",
+  # RUSTSEC-2026-0620: curve25519-dalek 4.1.3 AVX-512 backend arithmetic bug
+  #   (scalar multiplication on an attacker-chosen point can produce wrong output).
+  #   Path: fabric-capability -> ed25519-dalek 2.2.0 -> curve25519-dalek 4.1.3.
+  #   Why not fixed: the only patched release is curve25519-dalek >= 5.1.0 (major).
+  #     Every ed25519-dalek 2.x release pins `curve25519-dalek = "^4"`, so no in-tree
+  #     upgrade removes 4.1.3 without a breaking ed25519-dalek major that is not yet
+  #     published. `cargo update -p curve25519-dalek --precise 5.1.0` is refused by
+  #     the resolver for exactly this reason (verified 2026-12-01).
+  #   Risk: AVX-512 backend only. This workspace does not enable the avx512 backend
+  #     (default AVX2/serial build); x25519 x-only multiplication is unaffected, and
+  #     the impact is ed25519 signature verification only. Accept as a known
+  #     limitation until ed25519-dalek ships a curve25519-dalek 5.x-compatible release.
+  "RUSTSEC-2026-0620",
 ]
