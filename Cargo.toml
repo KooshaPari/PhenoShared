@@ -57,6 +57,7 @@ members = [
   "crates/forge_walker",
   "crates/forge_graph",
   "crates/forge3d",
+  "crates/ghostty-kit",
   "crates/helios-bot",
   "benchmarks/forge_daemon_bench",
   "benchmarks/perf_harness",
