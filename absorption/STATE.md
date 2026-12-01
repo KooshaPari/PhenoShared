@@ -98,3 +98,39 @@ against a live source, which is the only mechanical way to move a `PENDING` row.
 An entry becomes `ABSORBED` in this file only when an index row or dossier
 states the disposition and the file count that was actually copied; a row whose
 evidence is absent stays `UNKNOWN` rather than being assumed.
+
+## Lost submodule pins (unrecoverable)
+
+Two `clap-ext` gitlinks used to sit inside the argis-extensions absorption
+snapshots. They pinned a commit that exists in no remote and in no local object
+store, so `git submodule update --init` could never succeed and the pin was a
+lie in the tree. The pointers have been removed; the *content* is preserved as
+ordinary tracked files, so nothing was lost by removing them, and this section
+exists so the loss of the *commit* is on the record rather than silently dropped.
+
+| removed path                                                         | lost pin (full)                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `absorption/argis-extensions-preserved-20261114-source-20261129/clap-ext` | `c94706d270587b90a6cfe871b157ec6e62c8a28c` |
+| `absorption/argis-extensions-source-20261129/clap-ext`               | `c94706d270587b90a6cfe871b157ec6e62c8a28c`             |
+
+- Lost commit: **`c94706d270587b90a6cfe871b157ec6e62c8a28c`** (full SHA).
+- Unrecoverable. Established 2026-11-30:
+  - `git submodule update --init` against the url failed with
+    `fatal: remote error: upload-pack: not our ref c94706d270587b90a6cfe871b157ec6e62c8a28c`.
+  - The SHA is absent from every local object store (PhenoShared, the absorbed
+    trees, the scratch clones): no `crates/clap-ext` commit matches it.
+  - `GET https://api.github.com/repos/KooshaPari/clap-ext/commits/c94706d270587b90a6cfe871b157ec6e62c8a28c`
+    returned **HTTP 422 "No commit found"**. The only commit on
+    `KooshaPari/clap-ext` is `884b0fd47114713aee2d564e5a3d06518d7f2934`
+    ("restore the source of published crate 0.1.0").
+- Content preserved as tracked files, byte-identical, at:
+  - `crates/clap-ext/` - 24 files
+  - `libs/clap-ext/` - 29 files
+- How established: the pin came from a local nested `clap-ext` repo at absorb
+  time; it was never pushed anywhere. The two absorption subtrees recorded the
+  empty nested-submodule pointer as a gitlink (mode 160000), which made every
+  `git submodule foreach --recursive` walk abort with
+  `fatal: No url found for submodule path ...`. #1261 silenced that by declaring
+  the URLs; that left a submodule that *resolves* but can never *initialise*.
+  Removing the gitlinks (and the now-pointless `.gitmodules` stanzas) removes
+  the lie; the crate source itself was always the tracked copy above.
