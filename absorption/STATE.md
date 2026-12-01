@@ -104,14 +104,14 @@ evidence is absent stays `UNKNOWN` rather than being assumed.
 Two `clap-ext` gitlinks used to sit inside the argis-extensions absorption
 snapshots. They pinned a commit that exists in no remote and in no local object
 store, so `git submodule update --init` could never succeed and the pin was a
-lie in the tree. The pointers have been removed; the *content* is preserved as
+lie in the tree. The pointers have been removed; the _content_ is preserved as
 ordinary tracked files, so nothing was lost by removing them, and this section
-exists so the loss of the *commit* is on the record rather than silently dropped.
+exists so the loss of the _commit_ is on the record rather than silently dropped.
 
-| removed path                                                         | lost pin (full)                                            |
-| -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| removed path                                                              | lost pin (full)                            |
+| ------------------------------------------------------------------------- | ------------------------------------------ |
 | `absorption/argis-extensions-preserved-20261114-source-20261129/clap-ext` | `c94706d270587b90a6cfe871b157ec6e62c8a28c` |
-| `absorption/argis-extensions-source-20261129/clap-ext`               | `c94706d270587b90a6cfe871b157ec6e62c8a28c`             |
+| `absorption/argis-extensions-source-20261129/clap-ext`                    | `c94706d270587b90a6cfe871b157ec6e62c8a28c` |
 
 - Lost commit: **`c94706d270587b90a6cfe871b157ec6e62c8a28c`** (full SHA).
 - Unrecoverable. Established 2026-11-30:
@@ -131,6 +131,6 @@ exists so the loss of the *commit* is on the record rather than silently dropped
   empty nested-submodule pointer as a gitlink (mode 160000), which made every
   `git submodule foreach --recursive` walk abort with
   `fatal: No url found for submodule path ...`. #1261 silenced that by declaring
-  the URLs; that left a submodule that *resolves* but can never *initialise*.
+  the URLs; that left a submodule that _resolves_ but can never _initialise_.
   Removing the gitlinks (and the now-pointless `.gitmodules` stanzas) removes
   the lie; the crate source itself was always the tracked copy above.
