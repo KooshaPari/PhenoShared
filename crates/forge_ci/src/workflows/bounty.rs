@@ -19,13 +19,18 @@ pub fn generate_bounty_workflow() {
         .on(events)
         .permissions(
             Permissions::default()
+                .contents(Level::Read)
                 .issues(Level::Read)
                 .pull_requests(Level::Read),
         )
         .add_job(
             "sync-all-issues",
             Job::new("Sync all bounty issues")
-                .permissions(Permissions::default().issues(Level::Write))
+                .permissions(
+                    Permissions::default()
+                        .contents(Level::Read)
+                        .issues(Level::Write),
+                )
                 .add_step(Step::new("Checkout").uses(
                     "actions",
                     "checkout",
@@ -45,7 +50,10 @@ pub fn generate_bounty_workflow() {
                     "github.event_name == 'pull_request' || github.event_name == 'pull_request_target'",
                 )
                 .permissions(
-                    Permissions::default().issues(Level::Write).pull_requests(Level::Write),
+                    Permissions::default()
+                        .contents(Level::Read)
+                        .issues(Level::Write)
+                        .pull_requests(Level::Write),
                 )
                 .add_step(Step::new("Checkout").uses(
                     "actions",

@@ -12,7 +12,11 @@ pub fn generate_labels_workflow() {
         .add_job(
             "label-sync",
             Job::new("label-sync")
-                .permissions(Permissions::default().issues(Level::Write))
+                .permissions(
+                    Permissions::default()
+                        .contents(Level::Read)
+                        .issues(Level::Write),
+                )
                 .add_step(Step::new("Checkout").uses(
                     "actions",
                     "checkout",
