@@ -106,6 +106,13 @@ def main() -> int:
     ap.add_argument("--registry", default=REGISTRY_URL)
     ap.add_argument("--log", default=LOG_DEFAULT)
     ap.add_argument("--push-branch", default=None, help="default absorb/<repo>-<utcdate>")
+    ap.add_argument(
+        "--expect-src-sha",
+        default=None,
+        help=("compare-and-swap guard. If given, abort unless refs/src/<repo> on the "
+              "remote is currently at this sha. Without it, the previous remote value is "
+              "logged and the push proceeds, so two lanes can still overwrite each other."),
+    )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -128,13 +135,18 @@ def main() -> int:
     # "shallow update not allowed" when the source is shallow.
     src_ref = "refs/src/%s" % args.repo
     pres_glob = "refs/preserved/%s/heads/*" % args.repo
-    push_out = git(
-        "-C", str(src), "push", str(seed),
-        "%s:%s" % (args.branch, src_ref),
-        "+refs/heads/*:%s" % pres_glob,
-        check=False,
+    _push_proc = subprocess.run(
+        ["git", "-C", str(src), "push", str(seed),
+         "%s:%s" % (args.branch, src_ref),
+         "+refs/heads/*:%s" % pres_glob],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
-    log(logf, "local_transfer=%s" % (push_out or "ok"))
+    push_out = (_push_proc.stdout or "").strip()
+    push_err = (_push_proc.stderr or "").strip()
+    if _push_proc.returncode != 0:
+        log(logf, "local_transfer=FAILED exit=%d stderr=%s" % (_push_proc.returncode, push_err))
+    else:
+        log(logf, "local_transfer=%s" % (push_out or "ok"))
 
     src_sha = git("-C", str(seed), "rev-parse", src_ref)
     src_tree = git("-C", str(seed), "rev-parse", "%s^{tree}" % src_ref)
@@ -196,6 +208,22 @@ def main() -> int:
         return 0
 
     branch = args.push_branch or "absorb/%s-%s" % (args.repo, commit[:8])
+
+    # COMPARE-AND-SWAP, read before write. refs/src/<repo> is shared mutable state: if two
+    # lanes absorb the same repo, the second push silently replaces the first pin and the
+    # earlier row's provenance stops matching its own ref. Always record what the remote
+    # held; abort when the caller pinned an expectation that no longer holds.
+    remote_src_before = git("-C", str(seed), "ls-remote", "origin", src_ref)
+    src_before = remote_src_before.split()[0] if remote_src_before.strip() else ""
+    log(logf, "refs_src_was=%s" % (src_before or "<absent>"))
+    if args.expect_src_sha is not None and src_before != args.expect_src_sha:
+        raise Fail(
+            "compare-and-swap refused: refs_src_was=%s refs_src_expected=%s. Another lane "
+            "changed refs/src/%s after you read it. Re-read, decide which pin is correct, "
+            "and re-run. This tool will not overwrite it silently."
+            % (src_before or "<absent>", args.expect_src_sha, args.repo)
+        )
+
     git(
         "-C", str(seed), "push", "-q", "origin",
         "%s:refs/heads/%s" % (commit, branch),
