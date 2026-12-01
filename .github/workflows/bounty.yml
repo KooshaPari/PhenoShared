@@ -26,6 +26,7 @@ on:
     - labeled
     - unlabeled
 permissions:
+  contents: read
   issues: read
   pull-requests: read
 jobs:
@@ -33,6 +34,7 @@ jobs:
     name: Sync all bounty issues
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
     - name: Checkout
@@ -46,6 +48,7 @@ jobs:
     name: Sync PR bounty labels
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
       pull-requests: write
     steps:
