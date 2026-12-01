@@ -11,10 +11,7 @@ use std::path::PathBuf;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ConfigError {
     /// The input could not be read from disk.
-    Io {
-        path: PathBuf,
-        message: String,
-    },
+    Io { path: PathBuf, message: String },
     /// A line did not match the `key = value` shape, the `[section]`
     /// shape, a comment, or a blank line.
     MalformedLine {
@@ -47,10 +44,7 @@ pub enum ConfigError {
         included: PathBuf,
     },
     /// A `config-file = ...` chain created a cycle.
-    RecursiveInclude {
-        path: PathBuf,
-        cycle: Vec<PathBuf>,
-    },
+    RecursiveInclude { path: PathBuf, cycle: Vec<PathBuf> },
     /// A `$name` or `${name}` variable was used but not provided.
     UndefinedVariable {
         path: PathBuf,
@@ -65,22 +59,14 @@ impl fmt::Display for ConfigError {
             ConfigError::Io { path, message } => {
                 write!(f, "I/O error reading {}: {}", path.display(), message)
             }
-            ConfigError::MalformedLine {
-                path,
-                line,
-                content,
-            } => write!(
+            ConfigError::MalformedLine { path, line, content } => write!(
                 f,
                 "malformed line in {}:{}: `{}`",
                 path.display(),
                 line,
                 content
             ),
-            ConfigError::UnterminatedSection {
-                path,
-                line,
-                content,
-            } => write!(
+            ConfigError::UnterminatedSection { path, line, content } => write!(
                 f,
                 "unterminated section header in {}:{}: `{}`",
                 path.display(),
@@ -101,11 +87,7 @@ impl fmt::Display for ConfigError {
                 path.display(),
                 line
             ),
-            ConfigError::MissingInclude {
-                path,
-                line,
-                included,
-            } => write!(
+            ConfigError::MissingInclude { path, line, included } => write!(
                 f,
                 "include file not found: `{}` (referenced from {}:{})",
                 included.display(),

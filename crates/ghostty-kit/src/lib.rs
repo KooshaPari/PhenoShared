@@ -22,8 +22,8 @@ mod serialize;
 mod value;
 
 pub use config::{
-    get, get_section, parse, parse_file, resolve_includes, substitute_variables, ConfigEntry,
-    ConfigValue, GhosttyConfig,
+    ConfigEntry, ConfigValue, GhosttyConfig, get, get_section, parse, parse_file, resolve_includes,
+    substitute_variables,
 };
 pub use error::{ConfigError, Result};
 

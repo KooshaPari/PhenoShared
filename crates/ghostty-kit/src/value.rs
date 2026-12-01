@@ -115,21 +115,19 @@ pub fn substitute_string(input: &str, vars: &HashMap<String, String>) -> String 
     while i < bytes.len() {
         // `${name}` form
         let consumed = match bytes[i] {
-            b'$' if i + 1 < bytes.len() && bytes[i + 1] == b'{' => {
-                match input[i + 2..].find('}') {
-                    Some(end) => {
-                        let name = &input[i + 2..i + 2 + end];
-                        let consumed = 2 + end + 1;
-                        if let Some(value) = vars.get(name) {
-                            out.push_str(value);
-                        } else {
-                            out.push_str(&input[i..i + consumed]);
-                        }
-                        Some(consumed)
+            b'$' if i + 1 < bytes.len() && bytes[i + 1] == b'{' => match input[i + 2..].find('}') {
+                Some(end) => {
+                    let name = &input[i + 2..i + 2 + end];
+                    let consumed = 2 + end + 1;
+                    if let Some(value) = vars.get(name) {
+                        out.push_str(value);
+                    } else {
+                        out.push_str(&input[i..i + consumed]);
                     }
-                    None => None,
+                    Some(consumed)
                 }
-            }
+                None => None,
+            },
             _ => None,
         };
         if let Some(consumed) = consumed {

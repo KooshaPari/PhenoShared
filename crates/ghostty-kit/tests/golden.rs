@@ -22,8 +22,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use ghostty_kit::{
-    get, get_section, parse, parse_file, resolve_includes, substitute_variables, to_json,
-    ConfigEntry, ConfigError, ConfigValue, GhosttyConfig,
+    ConfigEntry, ConfigError, ConfigValue, GhosttyConfig, get, get_section, parse, parse_file,
+    resolve_includes, substitute_variables, to_json,
 };
 
 fn fixtures_dir() -> PathBuf {
@@ -47,12 +47,7 @@ fn assert_golden(name: &str, config: &GhosttyConfig) {
     // snapshot would bake in this machine's checkout path and fail on every
     // other machine. Normalise the fixtures directory to a stable token so the
     // golden files are portable.
-    let portable = |json: String| {
-        json.replace(
-            &fixtures_dir().display().to_string(),
-            "<fixtures>",
-        )
-    };
+    let portable = |json: String| json.replace(&fixtures_dir().display().to_string(), "<fixtures>");
 
     let actual = portable(to_json(config));
     let path = golden_path(name);
@@ -135,11 +130,7 @@ fn parse_minimal_extracts_expected_entries() {
 
 #[test]
 fn infer_color_packs_rgba_with_default_alpha() {
-    let cfg = parse(
-        "background = #112233\n",
-        PathBuf::from("inline.ghostty"),
-    )
-    .unwrap();
+    let cfg = parse("background = #112233\n", PathBuf::from("inline.ghostty")).unwrap();
     let entry = &cfg.entries[0];
     let ConfigEntry::KeyValue { value, .. } = entry else {
         panic!("expected KeyValue");
@@ -217,11 +208,9 @@ fn section_entries_carry_section_name() {
         .entries
         .iter()
         .filter_map(|e| match e {
-            ConfigEntry::KeyValue {
-                key,
-                section: Some(s),
-                ..
-            } if s == "keyboard" => Some(key.as_str()),
+            ConfigEntry::KeyValue { key, section: Some(s), .. } if s == "keyboard" => {
+                Some(key.as_str())
+            }
             _ => None,
         })
         .collect();
@@ -275,7 +264,10 @@ fn resolve_includes_missing_file_is_error() {
     let src = "config-file = does-not-exist.ghostty\n";
     let cfg = parse(src, PathBuf::from("inline.ghostty")).unwrap();
     let err = resolve_includes(&cfg, &fixtures_dir()).unwrap_err();
-    assert!(matches!(err, ConfigError::MissingInclude { .. }), "got {err:?}");
+    assert!(
+        matches!(err, ConfigError::MissingInclude { .. }),
+        "got {err:?}"
+    );
 }
 
 #[test]
@@ -289,7 +281,10 @@ fn resolve_includes_detects_cycle() {
     let result = resolve_includes(&root, &dir);
     fs::remove_dir_all(&dir).ok();
     let err = result.unwrap_err();
-    assert!(matches!(err, ConfigError::RecursiveInclude { .. }), "got {err:?}");
+    assert!(
+        matches!(err, ConfigError::RecursiveInclude { .. }),
+        "got {err:?}"
+    );
 }
 
 // -----------------------------------------------------------------------
@@ -300,10 +295,7 @@ fn resolve_includes_detects_cycle() {
 fn substitute_variables_expands_both_forms() {
     let cfg = parse_file(&fixture("with-variables")).unwrap();
     let mut vars = HashMap::new();
-    vars.insert(
-        "font_dir".to_string(),
-        "/usr/local/share/fonts".to_string(),
-    );
+    vars.insert("font_dir".to_string(), "/usr/local/share/fonts".to_string());
     vars.insert("theme_name".to_string(), "catppuccin-mocha".to_string());
 
     let resolved = substitute_variables(&cfg, &vars);
@@ -344,8 +336,11 @@ fn substitute_variables_leaves_undefined_literal() {
 
 #[test]
 fn malformed_line_returns_malformed_error() {
-    let err = parse("garbage without equals sign\n", PathBuf::from("inline.ghostty"))
-        .unwrap_err();
+    let err = parse(
+        "garbage without equals sign\n",
+        PathBuf::from("inline.ghostty"),
+    )
+    .unwrap_err();
     assert!(
         matches!(err, ConfigError::MalformedLine { line: 1, .. }),
         "got {err:?}"

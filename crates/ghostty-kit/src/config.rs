@@ -76,10 +76,8 @@ pub fn parse(source: &str, file: PathBuf) -> Result<GhosttyConfig> {
 
 /// Parse a Ghostty config from disk.
 pub fn parse_file(path: &Path) -> Result<GhosttyConfig> {
-    let source = fs::read_to_string(path).map_err(|e| ConfigError::Io {
-        path: path.to_path_buf(),
-        message: e.to_string(),
-    })?;
+    let source = fs::read_to_string(path)
+        .map_err(|e| ConfigError::Io { path: path.to_path_buf(), message: e.to_string() })?;
     parse(&source, path.to_path_buf())
 }
 
@@ -91,10 +89,7 @@ pub fn parse_file(path: &Path) -> Result<GhosttyConfig> {
 /// with the root [`GhosttyConfig`] and is followed by includes in the
 /// order they were declared (depth-first). Cycles produce
 /// [`ConfigError::RecursiveInclude`].
-pub fn resolve_includes(
-    config: &GhosttyConfig,
-    base: &Path,
-) -> Result<Vec<GhosttyConfig>> {
+pub fn resolve_includes(config: &GhosttyConfig, base: &Path) -> Result<Vec<GhosttyConfig>> {
     let mut out = Vec::new();
     let mut visiting: Vec<PathBuf> = Vec::new();
 
@@ -116,10 +111,7 @@ fn visit(
             if let Some(pos) = visiting.iter().position(|p| p == &path) {
                 let mut cycle: Vec<PathBuf> = visiting[pos..].to_vec();
                 cycle.push(path.clone());
-                return Err(ConfigError::RecursiveInclude {
-                    path: config.source.clone(),
-                    cycle,
-                });
+                return Err(ConfigError::RecursiveInclude { path: config.source.clone(), cycle });
             }
             if !path.exists() {
                 return Err(ConfigError::MissingInclude {
@@ -151,12 +143,7 @@ pub fn substitute_variables(
         .entries
         .iter()
         .map(|entry| match entry {
-            ConfigEntry::KeyValue {
-                key,
-                value,
-                section,
-                line,
-            } => ConfigEntry::KeyValue {
+            ConfigEntry::KeyValue { key, value, section, line } => ConfigEntry::KeyValue {
                 key: key.clone(),
                 value: substitute_value(value, vars),
                 section: section.clone(),
@@ -179,9 +166,7 @@ pub fn substitute_variables(
 pub fn get<'a>(config: &'a GhosttyConfig, key: &str) -> Option<&'a ConfigValue> {
     for entry in &config.entries {
         match entry {
-            ConfigEntry::KeyValue {
-                key: k, value, ..
-            } if k == key => return Some(value),
+            ConfigEntry::KeyValue { key: k, value, .. } if k == key => return Some(value),
             _ => {}
         }
     }
@@ -190,10 +175,7 @@ pub fn get<'a>(config: &'a GhosttyConfig, key: &str) -> Option<&'a ConfigValue> 
 
 /// Return every [`ConfigEntry::KeyValue`] whose `section` field equals
 /// `section`.
-pub fn get_section<'a>(
-    config: &'a GhosttyConfig,
-    section: &str,
-) -> Vec<&'a ConfigEntry> {
+pub fn get_section<'a>(config: &'a GhosttyConfig, section: &str) -> Vec<&'a ConfigEntry> {
     config
         .entries
         .iter()
@@ -248,10 +230,7 @@ impl Parser {
                     buffer_start_line = current_line;
                     buffer = Some(String::new());
                 }
-                buffer
-                    .as_mut()
-                    .unwrap()
-                    .push_str(stripped.trim_end());
+                buffer.as_mut().unwrap().push_str(stripped.trim_end());
                 buffer.as_mut().unwrap().push('\n');
                 continue;
             }

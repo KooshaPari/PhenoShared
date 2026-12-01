@@ -23,7 +23,11 @@ pub fn to_json(config: &GhosttyConfig) -> String {
     );
     let _ = writeln!(s, "  \"includes\": [");
     for (i, inc) in config.includes.iter().enumerate() {
-        let comma = if i + 1 < config.includes.len() { "," } else { "" };
+        let comma = if i + 1 < config.includes.len() {
+            ","
+        } else {
+            ""
+        };
         let _ = writeln!(
             s,
             "    {}{}",
@@ -34,7 +38,11 @@ pub fn to_json(config: &GhosttyConfig) -> String {
     let _ = writeln!(s, "  ],");
     let _ = writeln!(s, "  \"entries\": [");
     for (i, entry) in config.entries.iter().enumerate() {
-        let comma = if i + 1 < config.entries.len() { "," } else { "" };
+        let comma = if i + 1 < config.entries.len() {
+            ","
+        } else {
+            ""
+        };
         let _ = writeln!(s, "    {}{}", entry_to_json(entry), comma);
     }
     let _ = writeln!(s, "  ]");
@@ -44,12 +52,7 @@ pub fn to_json(config: &GhosttyConfig) -> String {
 
 fn entry_to_json(entry: &ConfigEntry) -> String {
     match entry {
-        ConfigEntry::KeyValue {
-            key,
-            value,
-            section,
-            line,
-        } => format!(
+        ConfigEntry::KeyValue { key, value, section, line } => format!(
             "{{ \"type\": \"key_value\", \"key\": {}, \"value\": {}, \"section\": {}, \"line\": {} }}",
             json_string(key),
             value_to_json(value),
@@ -73,10 +76,9 @@ fn entry_to_json(entry: &ConfigEntry) -> String {
 
 fn value_to_json(value: &ConfigValue) -> String {
     match value {
-        ConfigValue::String(s) => format!(
-            "{{ \"type\": \"string\", \"value\": {} }}",
-            json_string(s)
-        ),
+        ConfigValue::String(s) => {
+            format!("{{ \"type\": \"string\", \"value\": {} }}", json_string(s))
+        }
         ConfigValue::Bool(b) => format!("{{ \"type\": \"bool\", \"value\": {} }}", b),
         ConfigValue::Integer(n) => format!("{{ \"type\": \"integer\", \"value\": {} }}", n),
         ConfigValue::Color(rgba) => {
