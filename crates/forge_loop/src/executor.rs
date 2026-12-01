@@ -97,8 +97,11 @@ mod tests {
 
         let calls = executor.calls.lock().unwrap();
         assert_eq!(calls.len(), 2);
-        assert_eq!(calls[0].1, "conv-1");
-        assert_eq!(calls[1].2, "still going");
+        let mut recorded = calls.iter();
+        let first = recorded.next().expect("first call recorded");
+        let second = recorded.next().expect("second call recorded");
+        assert_eq!(first.1, "conv-1");
+        assert_eq!(second.2, "still going");
     }
 
     #[test]
