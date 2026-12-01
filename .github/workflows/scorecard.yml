@@ -26,6 +26,11 @@ permissions:
 jobs:
   analysis:
     name: Scorecard analysis
+    # Scorecard queries GitHub GraphQL for repo data and uploads SARIF to code
+    # scanning. This fork is private, so the GraphQL query fails with "Resource
+    # not accessible by integration" and code scanning is unavailable (no GHAS on
+    # private repos). Skip on private repositories instead of failing weekly.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

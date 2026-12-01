@@ -18,6 +18,11 @@ permissions:
 jobs:
   analyze:
     name: Analyze
+    # Code scanning requires GitHub Advanced Security on private repos. This fork is
+    # private and has no GHAS, so every run failed with "Code scanning is not enabled
+    # for this repository" -- an infrastructure gap, not a finding. Skip on private
+    # repositories and keep running wherever code scanning is actually available.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
