@@ -166,13 +166,13 @@ aggregate_floor = 54.34
 # measured aggregate on this run: 55.34% (39101/70650)
 
 [groups]
-agileplus = 58.93  # measured 59.94
-device-media = 60.09  # measured 61.10
-fabric = 44.30  # measured 45.31
-focus = 76.49  # measured 77.50
-integrations = 41.87  # measured 42.87
-pheno-core = 47.00  # measured 47.67 (held at the committed floor; measured-allowance was 46.66)
-runtime-hosts = 54.24  # measured 55.25
-sharecli-core = 61.57  # measured 62.57
-sharecli-surface = 62.07  # measured 63.08
-substrate = 63.77  # measured 64.77
+agileplus = 58.93 # measured 59.94
+device-media = 60.09 # measured 61.10
+fabric = 44.30 # measured 45.31
+focus = 76.49 # measured 77.50
+integrations = 41.87 # measured 42.87
+pheno-core = 47.00 # measured 47.67 (held at the committed floor; measured-allowance was 46.66)
+runtime-hosts = 54.24 # measured 55.25
+sharecli-core = 61.57 # measured 62.57
+sharecli-surface = 62.07 # measured 63.08
+substrate = 63.77 # measured 64.77

@@ -291,6 +291,25 @@ def floor2(percent):
     return math.floor(percent * 100.0) / 100.0
 
 
+def render_group_line(name, value, comment):
+    """One `[groups]` line: `<name> = <value> # <comment>`.
+
+    The single space before `#` is dprint's canonical inline-comment layout
+    for its TOML plugin (toml-0.7.0, the `dprint check` gate in
+    .github/workflows/pr-advisory.yml). dprint does NOT column-align inline
+    comments, so a two-space gap or a padded column both fail that gate;
+    emitting exactly one space keeps the generated baseline dprint-clean by
+    construction without a downstream `dprint fmt` step.
+    """
+    prefix = f"{name} = {value:.2f}"
+    return f"{prefix} # {comment}" if comment else prefix
+
+
+def render_group_block(rows):
+    """Render a whole `[groups]` body from (name, value, comment) rows."""
+    return [render_group_line(n, v, c) for n, v, c in rows]
+
+
 def cmd_write(args):
     reports = load_group_reports(args.dir)
     if not reports:
@@ -330,11 +349,12 @@ def cmd_write(args):
         "",
         "[groups]",
     ]
-    for name in sorted(reports):
-        measured = reports[name]["percent"]
-        lines.append(
-            f"{name} = {floor2(measured - args.allowance):.2f}"
-            f"  # measured {measured:.2f}")
+    rows = [
+        (name, floor2(reports[name]["percent"] - args.allowance),
+         f"measured {reports[name]['percent']:.2f}")
+        for name in sorted(reports)
+    ]
+    lines.extend(render_group_block(rows))
     text = "\n".join(lines) + "\n"
     if args.baseline:
         with open(args.baseline, "w", encoding="utf-8") as fh:
