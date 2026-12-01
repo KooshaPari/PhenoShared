@@ -1,5 +1,5 @@
 pub(crate) mod checkpoint;
-pub(crate) mod pool;
+mod pool;
 pub mod schema;
 pub use pool::*;
 
