@@ -1,0 +1,11 @@
+source	origin_ref	sha
+argis-extensions	refs/absorbed/argis-extensions/heads/feat/argis-extensions-macos-signing-infisical-20260902T0049Z	c4171410e375883724042bb665b9599f9c4fe281
+argis-extensions	refs/absorbed/argis-extensions/heads/lineage-correction/argis-false-fork	555064c20a3c55f7e67b4de7f77291ef7e842fae
+argis-extensions	refs/absorbed/argis-extensions/heads/main	833be4c4e178f0483000d3220e3943f232ff1efc
+argis-extensions	refs/absorbed/argis-extensions/heads/recovery/claude-lane-20260717-044250-argis-extensions-ci-argis	1621bb7cc51da55603de9d46feefaf7c9edef79e
+argis-extensions	refs/absorbed/argis-extensions/heads/recovery/claude-lane-20260717-044250-argis-extensions-ci-argis-mm	7a425bfc7ff9d2a2aacff8fcb100608efcd402cd
+argis-extensions	refs/absorbed/argis-extensions/heads/recovery/preserve-20261110	7c356a25f579957d28827818ada9a938b0012ff3
+argis-extensions-preserved-20261114	refs/absorbed/argis-extensions-preserved-20261114/heads/main	e688474e39b0967f1842357f5b9c2711c20d5a06
+zz-argis-extensions	refs/absorbed/audit-snapshot-argis/heads/main	16ed7075334dce29197419185b6b67eb610f2341
+hexakit	refs/absorbed/hexakit/heads/main	914022e031ecae8a80b4659dbb652bf4bd1a0fcf
+zz-HexaKit	refs/absorbed/audit-snapshot-HexaKit/heads/main	b4a34e21a8529d0fa7b629aa133145db938918e9
