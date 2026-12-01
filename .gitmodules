@@ -33,35 +33,3 @@
 	url = https://github.com/manaflow-ai/bonsplit.git
 	branch = main
 # pinned commit: faf84186d5c64dcec330d4f352e5aed8cffc89f0
-
-# The two argis-extensions absorption trees carry a `clap-ext` gitlink that was
-# committed without a root `.gitmodules` entry, so `git submodule` commands and
-# the checkout credential-cleanup step died with:
-#
-#   fatal: No url found for submodule path
-#     'absorption/argis-extensions-source-20261129/clap-ext' in .gitmodules
-#   The process '/usr/bin/git' failed with exit code 128
-#
-# The URL is taken verbatim from each absorbed tree's own `.gitmodules`
-# (`[submodule "clap-ext"] url = https://github.com/KooshaPari/clap-ext.git`).
-#
-# HONEST LIMIT: the gitlink pins commit c94706d270587b90a6cfe871b157ec6e62c8a28c,
-# and that commit is NOT present in KooshaPari/clap-ext, whose only commit is
-# 884b0fd47114713aee2d564e5a3d06518d7f2934 ("restore the source of published
-# crate 0.1.0"). These paths exist to record absorption provenance, not to be
-# checked out, and must not be `git submodule update --init`ed. The crate source
-# itself is preserved as ordinary tracked files at `crates/clap-ext/` and
-# `libs/clap-ext/`, so no content depends on initializing these gitlinks.
-#
-# This entry exists so the URL resolves and the git walk stops aborting. It does
-# not claim the pin is fetchable.
-
-[submodule "absorption/argis-extensions-source-20261129/clap-ext"]
-	path = absorption/argis-extensions-source-20261129/clap-ext
-	url = https://github.com/KooshaPari/clap-ext.git
-# pinned commit: c94706d270587b90a6cfe871b157ec6e62c8a28c (not present upstream)
-
-[submodule "absorption/argis-extensions-preserved-20261114-source-20261129/clap-ext"]
-	path = absorption/argis-extensions-preserved-20261114-source-20261129/clap-ext
-	url = https://github.com/KooshaPari/clap-ext.git
-# pinned commit: c94706d270587b90a6cfe871b157ec6e62c8a28c (not present upstream)
