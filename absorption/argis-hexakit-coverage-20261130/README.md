@@ -2,64 +2,73 @@
 
 Date: 2026-12-01
 Lane: absorb-argis-hexakit-to-phenoshared
-Scope: prove every source git blob is durably present in `KooshaPari/PhenoShared` before the five
-source repos are deleted. This directory records the proof; it is the artifact behind the
-`SAFE_TO_DELETE` verdicts.
+Scope: prove every source git blob is durably present in `KooshaPari/PhenoShared` (reachable from
+`refs/heads/main` itself) before the five source repos are deleted. This directory records the
+proof; it is the artifact behind the `SAFE_TO_DELETE` verdicts.
 
 ## Method (blob-SHA, not filename)
 
 Coverage is measured on git **blob SHAs**. For each source mirror, the set of blob SHAs reachable
-from all of its refs is intersected with the set of blob SHAs reachable from the destination's
-**origin-published** refs:
+from all of its refs is compared with the set of blob SHAs reachable from the destination's
+**`origin/main`** (after the remediation below). `refs/absorbed/*` is treated as a secondary copy,
+not the proof, because those refs can be pruned. The proof must survive ref cleanup, so the target
+is: every source blob reachable from `origin/main`.
 
-  destination set = blobs reachable from `origin/main`
-                    UNION blobs reachable from the source's `refs/absorbed/*` on origin
+## Verdicts (post-remediation)
 
-Every `refs/absorbed/*` ref below was confirmed present on the GitHub origin via
-`git ls-remote origin`, and its tip commit and sampled blobs were confirmed retrievable via the
-GitHub git API (`.../git/commits/<sha>`, `.../git/blobs/<sha>` -> 200). So "covered" means the blob
-is reachable from a ref that exists on the public origin, not merely in a local clone.
-
-## Verdicts
-
-| source | total blobs | via origin/main | via refs/absorbed | missing | verdict |
+| source | total blobs | reachable from origin/main | from refs only | missing | verdict |
 |---|---:|---:|---:|---:|---|
-| argis-extensions | 2333 | 1937 | 396 | 0 | SAFE_TO_DELETE |
+| argis-extensions | 2333 | 2333 | 0 | 0 | SAFE_TO_DELETE |
 | argis-extensions-preserved-20261114 | 1611 | 1611 | 0 | 0 | SAFE_TO_DELETE |
 | zz-argis-extensions | 298 | 298 | 0 | 0 | SAFE_TO_DELETE |
 | hexakit | 2879 | 2879 | 0 | 0 | SAFE_TO_DELETE |
 | zz-HexaKit | 326 | 326 | 0 | 0 | SAFE_TO_DELETE |
 
-All five sources: 100% coverage, 0 missing blobs.
+All five sources: 100% of blobs reachable from `origin/main`, 0 missing, 0 dependent on
+`refs/absorbed/*`.
 
-## `argis-extensions` detail (the only source with blobs outside origin/main)
+## Remediation applied (argis-extensions)
 
-`crates/argis-extensions/` on main holds the semantic home and covers 1937 of 2333 blobs (the
-`main` tip tree). The remaining 396 blobs exist only on four non-main branches and are preserved
-durably on origin under `refs/absorbed/argis-extensions/heads/*` (see `source-refs.tsv`). Those 396
-blobs resolve to 84 distinct paths at the branch tips:
+The first record left 396 argis-extensions blobs reachable only via `refs/absorbed/*`. Analysis of
+that gap: of the 396, only **87 are tip-reachable** (current files at a branch tip) and **309 are
+history-only** (intermediate historical versions with no present file). Two actions were required
+to move the proof onto `refs/heads/main`:
 
-- 38 net-new paths: absent from the semantic home (`crates/argis-extensions/`) and absent from main
-  root. Mostly CI workflows, grade-report raw files, a `bin/bifrost` shim and the
-  `melosviz-wt/wp-33-tauri-scaffold/` Tauri scaffold. Preserved in `refs/absorbed/argis-extensions/*`
-  (not materialized into main; no semantic home exists and duplicating them would be a dump).
-- 46 colliding paths: present on main with different content. Main's canonical version wins per the
-  semantic-merge rule; the divergent branch version is preserved in `refs/absorbed/argis-extensions/*`.
+1. **Tip net-new materialized at real paths.** The 38 net-new paths (113 literal `(branch, path)`
+   pairs, since 11 paths carry two or more distinct blob versions across branches) are committed
+   under `absorption/argis-extensions-branches-20261130/<branch>/<path>/`. Each file's blob SHA is
+   byte-identical to the source branch blob. Full mapping: `netnew-provenance.tsv`
+   (branch, original_path, landed_path, blob_sha; 113 rows, 0 mismatches).
+2. **Full history grafted (tree unchanged).** To make the 309 history-only blobs reachable from
+   `refs/heads/main` without dumping foreign files into the tree, main received a
+   `git merge -s ours --allow-unrelated-histories` of the six argis-extensions branch heads on
+   origin (`refs/absorbed/argis-extensions/heads/*`). The merge records those commits as parents
+   so all 2333 argis-extensions blobs are reachable from main, while main's working tree is
+   unchanged by the merge (tree equals the tip-landing commit). This is the minimal way to satisfy
+   "every blob reachable from refs/heads/main" with no bundle, no archive, and no tree pollution.
 
-Full breakdown: `argis-extensions-divergent-paths.tsv`. Raw 396-blob id list:
-`tip-missing-on-main.argis-extensions.txt`.
+## Collisions (main content is never overwritten)
 
-## Merge decisions / landing paths
+46 paths exist on main with different content than on a branch. Per the semantic-merge rule, main's
+canonical version wins; the divergent branch version is **not** merged into main's canonical path.
+Instead every collision is recorded with **both** blob SHAs in `argis-extensions-collisions.tsv`
+(path, main_location, main_blob, branch, branch_blob; 82 rows = one row per distinct divergent
+branch blob). The divergent blobs remain reachable from main via the history graft.
 
-- `argis-extensions-preserved-20261114`, `zz-argis-extensions`, `hexakit`, `zz-HexaKit`: fully
-  present on `origin/main` already; no action.
-- `argis-extensions` main tip: present at `crates/argis-extensions/` on main; no action.
-- `argis-extensions` non-main branch content (396 blobs): retained at
-  `refs/absorbed/argis-extensions/heads/*` on origin. Nothing to merge into main (46 collide with
-  canonical, 38 are CI/scaffold artifacts with no semantic home).
+## Files in this directory
+
+- `coverage.csv` - per-source verdict table (the machine-readable summary).
+- `netnew-provenance.tsv` - the 113 tip net-new files, branch -> landed path -> blob SHA.
+- `argis-extensions-collisions.tsv` - 82 divergent branch blobs vs main, both SHAs.
+- `argis-extensions-divergent-paths.tsv` - path-level classification (net-new vs collide).
+- `source-refs.tsv` - the `refs/absorbed/*` refs used as the secondary copy.
+- `tip-missing-on-main.argis-extensions.txt` - the original 396 missing blob SHAs.
 
 ## Deletion gate
 
-All five sources: **SAFE_TO_DELETE**. Re-verify at any time with:
+All five sources: **SAFE_TO_DELETE** - re-verify with:
 
-    git -C PhenoShared rev-list --objects origin/main refs/absorbed/argis-extensions/* | ...
+    git -C PhenoShared rev-list --objects origin/main | awk 'NF>=2{print $1}' \
+      | git -C PhenoShared cat-file --batch-check='%(objectname) %(objecttype)' \
+      | grep ' blob$' | awk '{print $1}' | sort -u > /tmp/main_blobs.txt
+    # intersect with the source's own rev-list --objects blob set; expect 0 missing

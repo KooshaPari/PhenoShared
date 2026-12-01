@@ -1,6 +1,6 @@
-source,total_blobs,covered_by_origin_main,covered_by_refs_absorbed,total_covered,missing,verdict
-argis-extensions,    2333,    1937,396,    2333,0,SAFE_TO_DELETE
-argis-extensions-preserved-20261114,    1611,    1611,0,    1611,0,SAFE_TO_DELETE
-zz-argis-extensions,     298,     298,0,     298,0,SAFE_TO_DELETE
-hexakit,    2879,    2879,0,    2879,0,SAFE_TO_DELETE
-zz-HexaKit,     326,     326,0,     326,0,SAFE_TO_DELETE
+source,total_blobs,reachable_from_origin_main,from_refs_only,missing,verdict
+argis-extensions,2333,2333,0,0,SAFE_TO_DELETE
+argis-extensions-preserved-20261114,1611,1611,0,0,SAFE_TO_DELETE
+zz-argis-extensions,298,298,0,0,SAFE_TO_DELETE
+hexakit,2879,2879,0,0,SAFE_TO_DELETE
+zz-HexaKit,326,326,0,0,SAFE_TO_DELETE
