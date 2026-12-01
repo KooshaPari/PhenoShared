@@ -5465,7 +5465,7 @@ dependencies = [
  "polars",
  "polars-arrow",
  "pprof 0.14.1",
- "rand 0.9.5",
+ "rand 0.10.1",
  "random_word",
  "regex",
  "reqwest 0.12.28",
