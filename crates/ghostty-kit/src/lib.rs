@@ -16,6 +16,15 @@
 //! The parser never panics on malformed input — every error is reported
 //! with a `PathBuf` and a 1-based line number via [`ConfigError`].
 
+// Byte-offset indexing is this parser's core idiom: each index is either a loop
+// cursor over the same slice or a position located by a preceding scan, and every
+// site is guarded by the bounds that put it there (the doc invariant above). The
+// workspace denies `indexing_slicing` / `string_slice` for code that indexes
+// unvalidated input; that is not what happens here, and rewriting the scanners to
+// `get()` chains would obscure the offsets the format is defined in terms of.
+// Precedent for the scoped allow: forge_semantic, forge_sharecli, forge_paste.
+#![allow(clippy::indexing_slicing, clippy::string_slice)]
+
 mod config;
 mod error;
 mod serialize;

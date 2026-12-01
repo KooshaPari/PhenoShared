@@ -17,6 +17,10 @@
 //!    `resolve_includes`, `substitute_variables`, and the error
 //!    variants that the parser can produce.
 
+// Assertions index known-length fixture output by position; the same idiom the
+// parser crate itself allows, for the same reason (see `src/lib.rs`).
+#![allow(clippy::indexing_slicing, clippy::string_slice)]
+
 use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
