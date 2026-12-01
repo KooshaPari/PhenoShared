@@ -58,6 +58,7 @@ members = [
   "crates/forge_graph",
   "crates/forge3d",
   "crates/ghostty-kit",
+  "crates/forge_loop",
   "crates/helios-bot",
   "benchmarks/forge_daemon_bench",
   "benchmarks/perf_harness",
@@ -265,6 +266,7 @@ forge_eventsource = { path = "crates/forge_eventsource" }
 forge_eventsource_stream = { path = "crates/forge_eventsource_stream" }
 
 forge3d = { path = "crates/forge3d" }
+forge_loop = { path = "crates/forge_loop" }
 forge_drift = { path = "crates/forge_drift" }
 forge_similarity = { path = "crates/forge_similarity" }
 forge_mux = { path = "crates/forge_mux" }
