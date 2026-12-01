@@ -2969,6 +2969,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "forge_loop"
+version = "2.13.21"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "bstr",
+ "chrono",
+ "dirs",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.20",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
 name = "forge_lsp"
 version = "0.1.0"
 dependencies = [
