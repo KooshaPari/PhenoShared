@@ -64,6 +64,9 @@ func (s *Server) familyForModel(model, fallback string) string {
 	if model == "" {
 		return fallback
 	}
+	if s.Claude != nil && isClaudeModel(model) {
+		return "claude"
+	}
 	if Families[fallback].Claims(model) {
 		return fallback
 	}
@@ -87,7 +90,29 @@ func (s *Server) tierServesModel(family, tier, model string) bool {
 	if model == "" || tier == family {
 		return true
 	}
+	if isClaudeModel(model) {
+		return tier == "claude"
+	}
 	return Families[tier].Claims(model)
+}
+
+// bridgeOwns reports whether an OAuth bridge can serve the requested model. An empty model
+// (no field set) is allowed through so the bridge may apply its own default.
+func (s *Server) bridgeOwns(name, model string) bool {
+	if model == "" {
+		return true
+	}
+	switch name {
+	case "claude":
+		return isClaudeModel(model)
+	}
+	// luna is the generic last resort and may answer any id, so it is never restricted here.
+	return true
+}
+
+func isClaudeModel(model string) bool {
+	model = strings.ToLower(strings.TrimSpace(model))
+	return strings.HasPrefix(model, "claude")
 }
 
 var cooldown = map[string]time.Duration{
@@ -242,7 +267,9 @@ func (p *Pool) RecordHeal(key *Key) {
 	key.Healed++
 }
 
-// KeyStatus is the JSON view of one key.
+// KeyStatus is the JSON view of one key. Key is whatever the snapshot's mask function produced:
+// a tail mask for local rendering, or RedactedKey on the HTTP admin surface. ID is an opaque
+// SHA-256 fingerprint that cannot be inverted, so operators can still tell keys apart.
 type KeyStatus struct {
 	Name            string  `json:"name"`
 	ID              string  `json:"id"`
@@ -292,12 +319,13 @@ func (p *Pool) snapshot(maskKey func(string) string) []KeyStatus {
 	return out
 }
 
-// Mask hides the secret part of a credential.
+// Mask reduces a credential to at most a 4-character tail. Nothing else about the value is
+// revealed: no prefix, no length, no middle. Very short values reveal nothing at all.
 func Mask(value string) string {
-	if len(value) <= 14 {
-		return value[:min(4, len(value))] + "…"
+	if len(value) <= 4 {
+		return "…"
 	}
-	return value[:10] + "…" + value[len(value)-4:]
+	return "…" + value[len(value)-4:]
 }
 
 func classify(status int) string {

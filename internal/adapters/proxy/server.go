@@ -41,6 +41,7 @@ type Server struct {
 	SessionID     string
 	HealTestAfter int
 	Luna          *Luna
+	Claude        *Claude
 	Priority      []string
 	Sticky        *Sticky
 	SessionCap    int
@@ -147,7 +148,7 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	case "/healthz", "/health":
 		s.writeJSON(w, http.StatusOK, map[string]any{
 			"ok": true, "families": s.counts(), "reloads": s.reloads.Load(),
-			"heal": s.Heal, "luna": s.Luna != nil,
+			"heal": s.Heal, "luna": s.Luna != nil, "claude": s.Claude != nil,
 			"priority": s.Priority, "sessionCap": s.SessionCap,
 		})
 		return
@@ -252,7 +253,7 @@ type tier struct {
 // false only when nothing was written to the client, so the next tier can still try.
 type Bridge struct {
 	Name  string
-	Serve func(s *Server, w http.ResponseWriter, body []byte, streamWanted bool) bool
+	Serve func(s *Server, r *http.Request, w http.ResponseWriter, body []byte, streamWanted bool) bool
 }
 
 // bridge resolves a priority entry to a configured OAuth bridge, or nil for a pooled tier.
@@ -263,6 +264,13 @@ func (s *Server) bridge(name string) *Bridge {
 			return nil
 		}
 		return &Bridge{Name: name, Serve: (*Server).serveLuna}
+	case "claude":
+		if s.Claude == nil {
+			return nil
+		}
+		return &Bridge{Name: name, Serve: func(s *Server, r *http.Request, w http.ResponseWriter, body []byte, streamWanted bool) bool {
+			return s.serveClaude(w, r, body, streamWanted)
+		}}
 	default:
 		return nil
 	}
@@ -374,9 +382,15 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 	body []byte, streamWanted bool) (bool, int) {
 
 	lastStatus := 0
-	for _, step := range s.tiers(family, session, ModelOf(body)) {
+	requested := ModelOf(body)
+	for _, step := range s.tiers(family, session, requested) {
+		// A tier that cannot own the requested model is skipped outright. Sending a MiniMax id to
+		// the Claude bridge only produces a 404 and then a wrong-provider answer from Luna.
+		if step.bridge != nil && !s.bridgeOwns(step.name, requested) {
+			continue
+		}
 		if step.bridge != nil {
-			if step.bridge.Serve(s, w, body, streamWanted) {
+			if step.bridge.Serve(s, r, w, body, streamWanted) {
 				return true, 0
 			}
 			continue

@@ -87,7 +87,7 @@ func (l *Luna) credentials() (lunaCredentials, error) {
 
 // serveLuna synthesises an OpenAI-shaped answer from the Responses backend. It reports false
 // only when nothing was written to the client, so the chain can still try another tier.
-func (s *Server) serveLuna(w http.ResponseWriter, body []byte, streamWanted bool) bool {
+func (s *Server) serveLuna(_ *http.Request, w http.ResponseWriter, body []byte, streamWanted bool) bool {
 	if s.Luna == nil {
 		return false
 	}
