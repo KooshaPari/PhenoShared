@@ -39,6 +39,8 @@ func main() {
 		err = runConsole(os.Args[2:])
 	case "watch":
 		err = runWatch(os.Args[2:])
+	case "env":
+		err = runEnv(os.Args[2:])
 	case "version", "--version", "-v":
 		fmt.Printf("ocgo %s\n", version)
 	case "help", "--help", "-h":
@@ -65,6 +67,7 @@ func usage() {
   ocgo console  [--env PATH] [--addr 127.0.0.1:8792] [--proxy] [--open]
                 [--token TOKEN] [--token-file PATH]
   ocgo watch    [--env PATH] [--interval 30s] [--once] [--no-clear]
+  ocgo env      init | ls | get <NAME> | add [NAME] | update [NAME] | rm <NAME>
 
   usage     current windows per key (5h / Weekly / Monthly)
   burn      projected drain in plans + forward blackout windows
@@ -74,6 +77,8 @@ func usage() {
   console   local control surface: one embedded page plus an authenticated JSON API on
             127.0.0.1; --proxy mounts the pool on the same listener
   watch     small console view that repaints in place
+  env       create, read (gated), update and delete the API keys in the env file;
+            list shows derived labels and masked values only
 
 Keys come from OC_*_API_KEY / MINIMAX_*_API_KEY in the env file. Demand is measured from the
 jcode and kcode session stores (timestamps and token counts only).

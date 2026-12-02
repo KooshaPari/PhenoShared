@@ -3,6 +3,7 @@ package proxy
 import (
 	"math/rand"
 	"testing"
+	"time"
 
 	"ocgo/internal/ports"
 )
@@ -89,7 +90,7 @@ func TestPlacementFallsBackToPriorityWhenAllCapped(t *testing.T) {
 }
 
 func TestActiveByProviderCountsFreshPinsOnly(t *testing.T) {
-	sticky := NewSticky(1)
+	sticky := NewSticky(time.Hour)
 	sticky.PinProvider("a", "ocgo")
 	sticky.PinProvider("b", "ocgo")
 	sticky.PinProvider("c", "minimax")
