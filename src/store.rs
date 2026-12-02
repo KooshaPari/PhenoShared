@@ -29,7 +29,7 @@ pub fn session_identity(socket: &Path) -> Result<(PathBuf, String)> {
         .context("socket has no parent")?
         .canonicalize()
         .context("cannot resolve socket directory")?;
-    let normalized = parent.join(name);
+    let normalized = normalize_socket_path(parent.join(name));
     let text = normalized
         .to_str()
         .context("non-UTF-8 socket paths are unsupported")?;
@@ -40,12 +40,30 @@ pub fn session_identity(socket: &Path) -> Result<(PathBuf, String)> {
     ))
 }
 
+/// Windows `canonicalize` answers a verbatim path (`\\?\C:\...`, `\\?\UNC\host\...`).
+/// Herdr serves its socket as the Win32 pipe `\\.\pipe\<socket path>`, and a verbatim
+/// prefix inside a pipe name is not addressable, so strip it before the name is built.
+pub fn normalize_socket_path(path: PathBuf) -> PathBuf {
+    let Some(text) = path.to_str() else {
+        return path;
+    };
+    if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{rest}"));
+    }
+    match text.strip_prefix(r"\\?\") {
+        Some(rest) => PathBuf::from(rest),
+        None => path,
+    }
+}
+
 pub fn private_dir(path: &Path) -> Result<()> {
     if !path.exists() {
         let parent = path.parent().context("state directory has no parent")?;
         if !parent.exists() {
             private_dir(parent)?;
         }
+        // `mode` takes `&mut self`, so the binding is only mutable on Unix.
+        #[cfg_attr(windows, allow(unused_mut))]
         let mut builder = fs::DirBuilder::new();
         #[cfg(unix)]
         {
@@ -57,8 +75,8 @@ pub fn private_dir(path: &Path) -> Result<()> {
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
             Err(e) => return Err(e.into()),
         }
-        File::open(path)?.sync_all()?;
-        File::open(parent)?.sync_all()?;
+        sync_dir(path)?;
+        sync_dir(parent)?;
     }
     let meta = fs::symlink_metadata(path)?;
     ensure!(
@@ -74,10 +92,28 @@ pub fn private_dir(path: &Path) -> Result<()> {
         );
         if meta.permissions().mode() & 0o777 != 0o700 {
             fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
-            File::open(path)?.sync_all()?;
+            sync_dir(path)?;
         }
     }
-    File::open(path.parent().context("state directory has no parent")?)?.sync_all()?;
+    sync_dir(path.parent().context("state directory has no parent")?)?;
+    Ok(())
+}
+
+/// Flush a directory entry so a later reader sees it after a crash.
+///
+/// Unix opens the directory itself and calls `fsync`. Windows has no equivalent
+/// through this API: `File::open` on a directory is refused with
+/// `Access is denied` (os error 5), so directory durability is left to NTFS
+/// rather than pretended.
+pub(crate) fn sync_dir(path: &Path) -> Result<()> {
+    #[cfg(unix)]
+    {
+        File::open(path)?.sync_all()?;
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = path;
+    }
     Ok(())
 }
 
@@ -150,9 +186,7 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
     temp.persist(path)
         .map_err(|e| e.error)
         .context("atomic replacement failed")?;
-    File::open(parent)?
-        .sync_all()
-        .context("directory sync failed; replacement durability uncertain")?;
+    sync_dir(parent).context("directory sync failed; replacement durability uncertain")?;
     Ok(())
 }
 
@@ -263,7 +297,7 @@ impl Store {
             for file in files.into_iter().take(remove_count) {
                 fs::remove_file(file)?;
             }
-            File::open(self.root.join("snapshots"))?.sync_all()?;
+            sync_dir(&self.root.join("snapshots"))?;
         }
         Ok(())
     }
@@ -300,4 +334,33 @@ pub fn validate_name(name: &str) -> Result<()> {
         bail!("space name must be 1..64 ASCII letters, digits, hyphens or underscores");
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_socket_path;
+    use std::path::PathBuf;
+
+    #[test]
+    fn normalize_strips_verbatim_drive_prefix() {
+        let got = normalize_socket_path(PathBuf::from(
+            r"\\?\C:\Users\koosh\AppData\Roaming\herdr\herdr.sock",
+        ));
+        assert_eq!(
+            got,
+            PathBuf::from(r"C:\Users\koosh\AppData\Roaming\herdr\herdr.sock")
+        );
+    }
+
+    #[test]
+    fn normalize_turns_verbatim_unc_into_unc() {
+        let got = normalize_socket_path(PathBuf::from(r"\\?\UNC\server\share\herdr.sock"));
+        assert_eq!(got, PathBuf::from(r"\\server\share\herdr.sock"));
+    }
+
+    #[test]
+    fn normalize_leaves_plain_paths_unchanged() {
+        let plain = PathBuf::from("/home/user/.herdr/herdr.sock");
+        assert_eq!(normalize_socket_path(plain.clone()), plain);
+    }
 }
