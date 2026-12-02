@@ -117,6 +117,15 @@ type Key struct {
 	Fail          int
 	Healed        int
 	LastStatus    int
+	// parks holds per-scope cooldowns: "model:<id>" for a per-model refusal and "tier:<paid|free>"
+	// for a usage limit. Only a 401 parks the whole key.
+	parks map[string]*park
+}
+
+// park is one scoped cooldown and how many times it has been struck in a row.
+type park struct {
+	until   time.Time
+	strikes int
 }
 
 // Pool is the round-robin rotation for one family.
@@ -168,6 +177,13 @@ func (p *Pool) Len() int {
 
 // Candidates returns up to limit keys, ready ones first, then the ones recovering soonest.
 func (p *Pool) Candidates(limit int) []*Key {
+	return p.CandidatesFor(limit, "")
+}
+
+// CandidatesFor is Candidates for one model. Keys parked for that model (or its quota tier) are
+// dropped before the limit is applied, so they never consume an attempt: a request for a model
+// that only one key serves still reaches that key.
+func (p *Pool) CandidatesFor(limit int, model string) []*Key {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if len(p.keys) == 0 {
@@ -179,6 +195,9 @@ func (p *Pool) Candidates(limit int) []*Key {
 	var ready, cooling []*Key
 	for i := 0; i < n; i++ {
 		key := p.keys[(start+i)%n]
+		if key.parkedFor(model, now) {
+			continue
+		}
 		if key.CooldownUntil.After(now) {
 			cooling = append(cooling, key)
 		} else {
@@ -193,6 +212,50 @@ func (p *Pool) Candidates(limit int) []*Key {
 		ready = ready[:limit]
 	}
 	return ready
+}
+
+// parkedFor reports whether this key is parked for model's scope or its quota tier.
+func (k *Key) parkedFor(model string, now time.Time) bool {
+	if model == "" {
+		return false
+	}
+	for _, scope := range []string{"model:" + strings.ToLower(model), "tier:" + tierOf(model)} {
+		if pk, ok := k.parks[scope]; ok && pk.until.After(now) {
+			return true
+		}
+	}
+	return false
+}
+
+// RecordModelFailure parks one key for a single model, or for a quota tier on a 429. The
+// cooldown doubles per consecutive strike of that scope, as RecordFailure does for the key.
+func (p *Pool) RecordModelFailure(key *Key, model, class string, status int, retryAfter time.Duration) time.Duration {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	scope := "model:" + strings.ToLower(model)
+	if status == 429 {
+		scope = "tier:" + tierOf(model)
+	}
+	if key.parks == nil {
+		key.parks = map[string]*park{}
+	}
+	pk := key.parks[scope]
+	if pk == nil {
+		pk = &park{}
+		key.parks[scope] = pk
+	}
+	pk.strikes++
+	if pk.strikes > maxSteps {
+		pk.strikes = maxSteps
+	}
+	wait := cooldown[class] * time.Duration(1<<uint(pk.strikes-1))
+	if retryAfter > wait {
+		wait = retryAfter
+	}
+	pk.until = time.Now().Add(wait)
+	key.Fail++
+	key.LastStatus = status
+	return wait
 }
 
 // Advance moves the rotation past a key that served a request.
@@ -244,16 +307,17 @@ func (p *Pool) RecordHeal(key *Key) {
 
 // KeyStatus is the JSON view of one key.
 type KeyStatus struct {
-	Name            string  `json:"name"`
-	ID              string  `json:"id"`
-	Key             string  `json:"key"`
-	State           string  `json:"state"`
-	CooldownSeconds float64 `json:"cooldownSeconds"`
-	Strikes         int     `json:"strikes"`
-	OK              int     `json:"ok"`
-	Fail            int     `json:"fail"`
-	Healed          int     `json:"healed"`
-	LastStatus      int     `json:"lastStatus"`
+	Name            string   `json:"name"`
+	ID              string   `json:"id"`
+	Key             string   `json:"key"`
+	State           string   `json:"state"`
+	CooldownSeconds float64  `json:"cooldownSeconds"`
+	Strikes         int      `json:"strikes"`
+	OK              int      `json:"ok"`
+	Fail            int      `json:"fail"`
+	Healed          int      `json:"healed"`
+	LastStatus      int      `json:"lastStatus"`
+	Parked          []string `json:"parked,omitempty"`
 }
 
 // Snapshot masks every credential and reports the current state.
@@ -269,10 +333,17 @@ func (p *Pool) Snapshot() []KeyStatus {
 			state = "cooling"
 			remaining = key.CooldownUntil.Sub(now).Seconds()
 		}
+		var parked []string
+		for scope, pk := range key.parks {
+			if pk.until.After(now) {
+				parked = append(parked, scope)
+			}
+		}
+		sort.Strings(parked)
 		out = append(out, KeyStatus{
 			Name: key.Name, ID: key.ID, Key: Mask(key.Value), State: state,
 			CooldownSeconds: remaining, Strikes: key.Strikes, OK: key.OK,
-			Fail: key.Fail, Healed: key.Healed, LastStatus: key.LastStatus,
+			Fail: key.Fail, Healed: key.Healed, LastStatus: key.LastStatus, Parked: parked,
 		})
 	}
 	return out

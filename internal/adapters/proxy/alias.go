@@ -16,6 +16,15 @@ import (
 // subset. Otherwise the upstream catalogue is queried once every ten minutes and filtered to
 // the ids ending in `-free`, which is the definition of the alias.
 func (s *Server) FreeAliasCandidates(ctx context.Context, family string, requested string) []string {
+	candidates := s.freeAliasCandidates(ctx, family, requested)
+	if family == "ocgo" && candidates != nil {
+		// The alias may only resolve to operator-approved models on the ocgo pool.
+		return approvedOnly(candidates)
+	}
+	return candidates
+}
+
+func (s *Server) freeAliasCandidates(ctx context.Context, family string, requested string) []string {
 	if s.FreeAlias == "" {
 		s.FreeAlias = "free"
 	}
