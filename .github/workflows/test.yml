@@ -1,0 +1,89 @@
+name: ci
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+      - integration/forgecode-h0.1.7
+  push:
+    branches:
+      - main
+      - integration/forgecode-h0.1.7
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ci / test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install system deps
+        run: sudo apt-get update -q && sudo apt-get install -y libsqlite3-dev protobuf-compiler
+
+      - name: Setup Rust toolchain (stable)
+        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659
+        with:
+          toolchain: stable
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+        with:
+          version: 0.16.0
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@7e35be21c2b94d972b1143087fabc27d7dc881ef
+
+      - name: Install cargo-nextest
+        uses: taiki-e/install-action@c44f6b046f1c29ae5918b1e0bfdbb2f1813836fd
+        with:
+          tool: cargo-nextest
+
+      # PR #308 (test(lsp): add e2e integration test against real rust-analyzer
+      # binary) added `crates/forge_lsp/tests/e2e_rust_analyzer.rs`, which
+      # silently passes when `rust-analyzer` is not on PATH. Installing the
+      # prebuilt rust-analyzer here makes the nextest run actually exercise the
+      # LSP round-trip instead of taking the early-return skip path.
+      - name: Install rust-analyzer
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -s)/$(uname -m)" in
+            Linux/x86_64)  asset="rust-analyzer-x86_64-unknown-linux-gnu"  bin="$HOME/.cargo/bin/rust-analyzer" ;;
+            Linux/aarch64) asset="rust-analyzer-aarch64-unknown-linux-gnu" bin="$HOME/.cargo/bin/rust-analyzer" ;;
+            Darwin/x86_64) asset="rust-analyzer-x86_64-apple-darwin"       bin="$HOME/.cargo/bin/rust-analyzer" ;;
+            Darwin/arm64)  asset="rust-analyzer-aarch64-apple-darwin"      bin="$HOME/.cargo/bin/rust-analyzer" ;;
+            MINGW*|MSYS*|CYGWIN*|Windows_NT/x86_64)
+              asset="rust-analyzer-x86_64-pc-windows-msvc"
+              bin="$HOME/.cargo/bin/rust-analyzer.exe" ;;
+            MINGW*|MSYS*|CYGWIN*|Windows_NT/aarch64)
+              asset="rust-analyzer-aarch64-pc-windows-msvc"
+              bin="$HOME/.cargo/bin/rust-analyzer.exe" ;;
+            *) echo "::error::unsupported platform: $(uname -s)/$(uname -m)" >&2; exit 1 ;;
+          esac
+          mkdir -p "$(dirname "$bin")"
+          url="https://github.com/rust-lang/rust-analyzer/releases/latest/download/${asset}"
+          if [[ "$bin" == *.exe ]]; then
+            tmp="$(mktemp -d)/${asset}.zip"
+            curl -fsSL "${url}.zip" -o "$tmp"
+            unzip -q -o "$tmp" -d "$(dirname "$bin")"
+            rm -rf "$(dirname "$tmp")"
+          else
+            curl -fsSL "${url}.gz" | gunzip -c - > "$bin"
+            chmod +x "$bin"
+          fi
+          "$bin" --version
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: cargo nextest run
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo nextest run --all-features --workspace

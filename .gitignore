@@ -1,0 +1,73 @@
+# Phenotype-org standard .gitignore — Python
+# Source: https://github.com/KooshaPari/phenotype-tooling/blob/main/templates/gitignore-python
+
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Repo-specific additions (preserved from prior .gitignore)
+.ai
+.aider*
+.env
+.fastembed_cache
+.mcp.json
+.tasks
+*-dump.html
+*-dump.json
+*.bak
+*.d.ts
+*.db
+*.db-*
+*.db-shm
+*.db-wal
+*.js
+*.log*
+*.map
+*.new
+*.pdb
+*.rs.bak
+*.sqlite
+*.sqlite3
+**/.forge/request.body.json
+**/*.rs.bk
+bench/__pycache__
+debug
+jobs/**
+node_modules
+target

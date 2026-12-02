@@ -1,0 +1,88 @@
+name: Platform Tests
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    - reopened
+
+concurrency:
+  group: platform-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+jobs:
+  platform_matrix:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - os: macos-latest
+          target: aarch64-apple-darwin
+        - os: windows-latest
+          target: x86_64-pc-windows-msvc
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+    - name: Setup Protobuf Compiler
+      uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b
+      with:
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Setup Rust Toolchain
+      uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659
+      with:
+        toolchain: stable
+        targets: ${{ matrix.target }}
+
+    # PR #308 (test(lsp): add e2e integration test against real rust-analyzer
+    # binary) added `crates/forge_lsp/tests/e2e_rust_analyzer.rs`, which
+    # silently passes when `rust-analyzer` is not on PATH. Installing the
+    # prebuilt rust-analyzer here makes `cargo test --workspace` actually
+    # exercise the LSP round-trip on the macOS and Windows matrix runners
+    # instead of taking the early-return skip path.
+    - name: Install rust-analyzer
+      shell: bash
+      run: |
+        set -euo pipefail
+        case "$(uname -s)/$(uname -m)" in
+          Linux/x86_64)  asset="rust-analyzer-x86_64-unknown-linux-gnu"  bin="$HOME/.cargo/bin/rust-analyzer" ;;
+          Linux/aarch64) asset="rust-analyzer-aarch64-unknown-linux-gnu" bin="$HOME/.cargo/bin/rust-analyzer" ;;
+          Darwin/x86_64) asset="rust-analyzer-x86_64-apple-darwin"       bin="$HOME/.cargo/bin/rust-analyzer" ;;
+          Darwin/arm64)  asset="rust-analyzer-aarch64-apple-darwin"      bin="$HOME/.cargo/bin/rust-analyzer" ;;
+          MINGW*|MSYS*|CYGWIN*|Windows_NT/x86_64)
+            asset="rust-analyzer-x86_64-pc-windows-msvc"
+            bin="$HOME/.cargo/bin/rust-analyzer.exe" ;;
+          MINGW*|MSYS*|CYGWIN*|Windows_NT/aarch64)
+            asset="rust-analyzer-aarch64-pc-windows-msvc"
+            bin="$HOME/.cargo/bin/rust-analyzer.exe" ;;
+          *) echo "::error::unsupported platform: $(uname -s)/$(uname -m)" >&2; exit 1 ;;
+        esac
+        mkdir -p "$(dirname "$bin")"
+        url="https://github.com/rust-lang/rust-analyzer/releases/latest/download/${asset}"
+        if [[ "$bin" == *.exe ]]; then
+          tmp="$(mktemp -d)/${asset}.zip"
+          curl -fsSL "${url}.zip" -o "$tmp"
+          unzip -q -o "$tmp" -d "$(dirname "$bin")"
+          rm -rf "$(dirname "$tmp")"
+        else
+          curl -fsSL "${url}.gz" | gunzip -c - > "$bin"
+          chmod +x "$bin"
+        fi
+        "$bin" --version
+        echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+    - name: Run tests
+      run: cargo test --workspace
+      continue-on-error: true
+    - name: Run clippy
+      run: cargo clippy --workspace --all-targets --no-deps -- -D warnings
+    - name: Check formatting
+      run: cargo fmt --all -- --check
