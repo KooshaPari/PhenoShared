@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"strconv"
 	"strings"
 
 	"ocgo/internal/adapters/envfile"
@@ -68,31 +70,37 @@ func runEnv(args []string) error {
 }
 
 func envInit(args []string) error {
-	fs := flag.NewFlagSet("env init", flag.ExitOnError)
-	env := fs.String("env", defaultEnv(), "env file holding the API keys")
-	if err := fs.Parse(args); err != nil {
+	fs := envFlagSet("init")
+	if err := parseAnywhere(fs, args); err != nil {
 		return err
 	}
-	created, err := envfile.NewStore(*env).Init()
+	env := flagString(fs, "env")
+	if err := checkEnvTarget(args, env); err != nil {
+		return err
+	}
+	created, err := envfile.NewStore(env).Init()
 	if err != nil {
 		return err
 	}
 	if created {
-		fmt.Printf("created %s (mode 600)\n", *env)
+		fmt.Printf("created %s (mode 600)\n", env)
 	} else {
-		fmt.Printf("exists  %s (mode 600)\n", *env)
+		fmt.Printf("exists  %s (mode 600)\n", env)
 	}
 	return nil
 }
 
 func envList(args []string) error {
-	fs := flag.NewFlagSet("env ls", flag.ExitOnError)
-	env := fs.String("env", defaultEnv(), "env file holding the API keys")
-	asJSON := fs.Bool("json", false, "machine-readable output")
-	if err := fs.Parse(args); err != nil {
+	fs := envFlagSet("ls")
+	if err := parseAnywhere(fs, args); err != nil {
 		return err
 	}
-	entries, err := envfile.NewStore(*env).List()
+	env := flagString(fs, "env")
+	asJSON := flagBool(fs, "json")
+	if err := checkEnvTarget(args, env); err != nil {
+		return err
+	}
+	entries, err := envfile.NewStore(env).List()
 	if err != nil {
 		return err
 	}
@@ -115,11 +123,11 @@ func envList(args []string) error {
 			What:   label.What,
 		})
 	}
-	if *asJSON {
+	if asJSON {
 		return renderJSON(os.Stdout, rows)
 	}
 	if len(rows) == 0 {
-		fmt.Printf("no keys in %s\n", *env)
+		fmt.Printf("no keys in %s\n", env)
 		return nil
 	}
 
@@ -138,9 +146,12 @@ func envList(args []string) error {
 }
 
 func envGet(args []string) error {
-	fs := flag.NewFlagSet("env get", flag.ExitOnError)
-	env := fs.String("env", defaultEnv(), "env file holding the API keys")
-	if err := fs.Parse(args); err != nil {
+	fs := envFlagSet("get")
+	if err := parseAnywhere(fs, args); err != nil {
+		return err
+	}
+	env := flagString(fs, "env")
+	if err := checkEnvTarget(args, env); err != nil {
 		return err
 	}
 	name := strings.TrimSpace(fs.Arg(0))
@@ -151,12 +162,12 @@ func envGet(args []string) error {
 	if err := keygate.Default().Require(); err != nil {
 		return err
 	}
-	value, ok, err := envfile.NewStore(*env).Get(name)
+	value, ok, err := envfile.NewStore(env).Get(name)
 	if err != nil {
 		return err
 	}
 	if !ok {
-		return fmt.Errorf("no such key %q in %s", name, *env)
+		return fmt.Errorf("no such key %q in %s", name, env)
 	}
 	// The value goes straight to stdout. It is never logged, never written to a temp file,
 	// and the command line the shell records contains only the key NAME.
@@ -169,26 +180,26 @@ func envWrite(args []string, create bool) error {
 	if create {
 		verb = "add"
 	}
-	fs := flag.NewFlagSet("env "+verb, flag.ExitOnError)
-	env := fs.String("env", defaultEnv(), "env file holding the API keys")
-	value := fs.String("value", "", "value to store (visible in the process list; prefer stdin)")
-	paste := fs.Bool("paste", false, "read a pasted KEY=value line from stdin")
-	mode := fs.String("mode", "in-place", "in-place | rewrite")
-	if err := fs.Parse(args); err != nil {
+	fs := envFlagSet(verb)
+	if err := parseAnywhere(fs, args); err != nil {
 		return err
 	}
-	modeValue, err := parseMode(*mode)
+	env := flagString(fs, "env")
+	if err := checkEnvTarget(args, env); err != nil {
+		return err
+	}
+	modeValue, err := parseMode(flagString(fs, "mode"))
 	if err != nil {
 		return err
 	}
 
 	in := keyinput.Input{
 		Name:       strings.TrimSpace(fs.Arg(0)),
-		Value:      *value,
+		Value:      flagString(fs, "value"),
 		EnvValue:   os.Getenv("OCGO_KEY_VALUE"),
 		Stdin:      os.Stdin,
 		StdinIsTTY: keygate.StdinIsTerminal(),
-		Paste:      *paste,
+		Paste:      flagBool(fs, "paste"),
 		Prompt:     hiddenPrompt,
 	}
 	name, secret, err := keyinput.Resolve(in)
@@ -199,7 +210,7 @@ func envWrite(args []string, create bool) error {
 		return envfile.ErrValueNewline
 	}
 
-	store := envfile.NewStore(*env)
+	store := envfile.NewStore(env)
 	entries, err := store.List()
 	if err != nil {
 		return err
@@ -217,35 +228,185 @@ func envWrite(args []string, create bool) error {
 	if !create && !exists {
 		return fmt.Errorf("%s does not exist; use: ocgo env add %s", name, name)
 	}
-	if err := store.Set(name, secret, modeValue); err != nil {
+	backup, err := store.Set(name, secret, modeValue)
+	if err != nil {
 		return err
 	}
 
 	label := domain.DeriveLabel(name)
 	fmt.Printf("%sd %s  (Type: %s  Name: %s  What: %s  Value: %s)\n",
 		verb, name, label.Type, label.Name, label.What, envfile.Mask(secret))
-	fmt.Printf("backup written to %s.<UTC timestamp>.bak\n", *env)
+	printBackup(backup)
 	return nil
 }
 
+// parseAnywhere parses flags regardless of where they appear. Go's stdlib parser stops at the
+// first non-flag argument, so `ocgo env add KEY --env P` silently dropped --env and wrote to
+// the default file. Every env subcommand goes through this so no subcommand can regress.
+func parseAnywhere(fs *flag.FlagSet, args []string) error {
+	return fs.Parse(permuteFlags(fs, args))
+}
+
+// envFlagSet builds the flag set for one env subcommand. Tests build the same set, so a flag
+// that exists here is a flag the tests exercise in both argument positions.
+func envFlagSet(verb string) *flag.FlagSet {
+	fs := flag.NewFlagSet("env "+verb, flag.ExitOnError)
+	fs.String("env", defaultEnv(), "env file holding the API keys")
+	switch verb {
+	case "add", "update":
+		fs.String("value", "", "value to store (visible in the process list; prefer stdin)")
+		fs.Bool("paste", false, "read a pasted KEY=value line from stdin")
+		fs.String("mode", "in-place", "in-place | rewrite")
+	case "ls":
+		fs.Bool("json", false, "machine-readable output")
+	}
+	return fs
+}
+
+func flagString(fs *flag.FlagSet, name string) string {
+	if f := fs.Lookup(name); f != nil {
+		return f.Value.String()
+	}
+	return ""
+}
+
+func flagBool(fs *flag.FlagSet, name string) bool {
+	value, err := strconv.ParseBool(flagString(fs, name))
+	return err == nil && value
+}
+
+// permuteFlags moves recognised flags (and the value they consume) ahead of the positionals.
+func permuteFlags(fs *flag.FlagSet, args []string) []string {
+	flags := make([]string, 0, len(args))
+	positional := make([]string, 0, len(args))
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		if arg == "--" {
+			positional = append(positional, args[i+1:]...)
+			break
+		}
+		if len(arg) < 2 || arg[0] != '-' {
+			positional = append(positional, arg)
+			continue
+		}
+		name := strings.TrimLeft(arg, "-")
+		if strings.Contains(name, "=") {
+			flags = append(flags, arg)
+			continue
+		}
+		if f := fs.Lookup(name); f != nil && !isBoolFlag(f) && i+1 < len(args) {
+			i++
+			flags = append(flags, arg, args[i])
+			continue
+		}
+		flags = append(flags, arg)
+	}
+	return append(flags, positional...)
+}
+
+func isBoolFlag(f *flag.Flag) bool {
+	bf, ok := f.Value.(interface{ IsBoolFlag() bool })
+	return ok && bf.IsBoolFlag()
+}
+
+// checkEnvTarget fails closed when --env was passed explicitly but the path that will actually
+// be written is not that file. An explicit --env is never silently ignored: on a case-insensitive
+// filesystem two spellings can be the same inode, so the comparison is on canonical paths.
+func checkEnvTarget(args []string, resolved string) error {
+	requested, explicit := explicitEnv(args)
+	if !explicit {
+		return nil
+	}
+	same, err := sameFile(requested, resolved)
+	if err != nil {
+		return err
+	}
+	if !same {
+		return fmt.Errorf("refusing to proceed: --env %q resolved to %q", requested, resolved)
+	}
+	return nil
+}
+
+// explicitEnv finds the --env value on the raw command line, before flag parsing has a chance to
+// substitute the default.
+func explicitEnv(args []string) (string, bool) {
+	for i, arg := range args {
+		switch {
+		case arg == "--":
+			return "", false
+		case arg == "-env" || arg == "--env":
+			if i+1 < len(args) {
+				return args[i+1], true
+			}
+		case strings.HasPrefix(arg, "-env="):
+			return strings.TrimPrefix(arg, "-env="), true
+		case strings.HasPrefix(arg, "--env="):
+			return strings.TrimPrefix(arg, "--env="), true
+		}
+	}
+	return "", false
+}
+
+func sameFile(a, b string) (bool, error) {
+	ca, err := canonicalPath(a)
+	if err != nil {
+		return false, err
+	}
+	cb, err := canonicalPath(b)
+	if err != nil {
+		return false, err
+	}
+	return ca == cb, nil
+}
+
+// canonicalPath makes a path absolute and resolves symlinks. A path that does not exist yet has
+// its parent resolved, so a new file in a symlinked directory still compares correctly.
+func canonicalPath(p string) (string, error) {
+	abs, err := filepath.Abs(p)
+	if err != nil {
+		return "", err
+	}
+	if resolved, err := filepath.EvalSymlinks(abs); err == nil {
+		return resolved, nil
+	}
+	dir := filepath.Dir(abs)
+	if resolvedDir, err := filepath.EvalSymlinks(dir); err == nil {
+		return filepath.Join(resolvedDir, filepath.Base(abs)), nil
+	}
+	return abs, nil
+}
+
+// printBackup reports the backup the store actually wrote, never a fabricated name.
+func printBackup(path string) {
+	if path == "" {
+		fmt.Println("no previous file: nothing to back up")
+		return
+	}
+	fmt.Printf("backup written to %s\n", path)
+}
+
 func envRemove(args []string) error {
-	fs := flag.NewFlagSet("env rm", flag.ExitOnError)
-	env := fs.String("env", defaultEnv(), "env file holding the API keys")
-	if err := fs.Parse(args); err != nil {
+	fs := envFlagSet("rm")
+	if err := parseAnywhere(fs, args); err != nil {
+		return err
+	}
+	env := flagString(fs, "env")
+	if err := checkEnvTarget(args, env); err != nil {
 		return err
 	}
 	name := strings.TrimSpace(fs.Arg(0))
 	if name == "" {
 		return fmt.Errorf("usage: ocgo env rm <NAME>")
 	}
-	removed, err := envfile.NewStore(*env).Remove(name)
+	removed, backup, err := envfile.NewStore(env).Remove(name)
 	if err != nil {
 		return err
 	}
 	if !removed {
-		return fmt.Errorf("no such key %q in %s", name, *env)
+		return fmt.Errorf("no such key %q in %s", name, env)
 	}
-	fmt.Printf("removed %s\nbackup written to %s.<UTC timestamp>.bak\n", name, *env)
+	fmt.Printf("removed %s\n", name)
+	printBackup(backup)
 	return nil
 }
 

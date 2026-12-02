@@ -5,6 +5,7 @@ package envfile
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -145,16 +146,17 @@ func (s *Store) Get(name string) (string, bool, error) {
 
 // Set writes one key. Existing occurrences of the name are replaced in place (at the first
 // occurrence) and any duplicates collapse into that one line; a new name is appended.
-func (s *Store) Set(name, value string, mode WriteMode) error {
+// It returns the path of the backup it wrote, or "" when there was no previous file.
+func (s *Store) Set(name, value string, mode WriteMode) (string, error) {
 	if !validName.MatchString(name) {
-		return fmt.Errorf("%w: %q", ErrInvalidName, name)
+		return "", fmt.Errorf("%w: %q", ErrInvalidName, name)
 	}
 	if strings.ContainsAny(value, "\r\n") {
-		return ErrValueNewline
+		return "", ErrValueNewline
 	}
 	lines, err := s.Load()
 	if err != nil {
-		return err
+		return "", err
 	}
 
 	placed := false
@@ -190,11 +192,12 @@ func (s *Store) Set(name, value string, mode WriteMode) error {
 	return s.save(out)
 }
 
-// Remove deletes every line for the name. It reports whether anything matched.
-func (s *Store) Remove(name string) (bool, error) {
+// Remove deletes every line for the name. It reports whether anything matched, plus the path
+// of the backup it wrote ("" when there was no previous file).
+func (s *Store) Remove(name string) (bool, string, error) {
 	lines, err := s.Load()
 	if err != nil {
-		return false, err
+		return false, "", err
 	}
 	found := false
 	out := make([]line, 0, len(lines))
@@ -206,9 +209,13 @@ func (s *Store) Remove(name string) (bool, error) {
 		out = append(out, l)
 	}
 	if !found {
-		return false, nil
+		return false, "", nil
 	}
-	return true, s.save(out)
+	backup, err := s.save(out)
+	if err != nil {
+		return false, "", err
+	}
+	return true, backup, nil
 }
 
 // Init creates the file (or confirms it exists) with mode 600.
@@ -219,59 +226,87 @@ func (s *Store) Init() (bool, error) {
 		return false, err
 	}
 	header := line{raw: "# ocgo env file — created by `ocgo env init`"}
-	return true, s.save([]line{header})
+	_, err := s.save([]line{header})
+	return true, err
 }
 
 // save renders and atomically replaces the file: temp file in the same directory, fsync,
-// rename. The previous content is copied to a timestamped backup first.
-func (s *Store) save(lines []line) error {
+// rename. The previous content is copied to a timestamped backup first; the backup path is
+// returned so callers can report the file that actually exists.
+func (s *Store) save(lines []line) (string, error) {
 	if err := os.MkdirAll(filepath.Dir(s.Path), 0o700); err != nil {
-		return err
+		return "", err
 	}
-	if err := s.backup(); err != nil {
-		return err
+	backupPath, err := s.backup()
+	if err != nil {
+		return "", err
 	}
 	data := render(lines)
 	dir := filepath.Dir(s.Path)
 	tmp, err := os.CreateTemp(dir, ".ocgo-env-*")
 	if err != nil {
-		return err
+		return "", err
 	}
 	tmpPath := tmp.Name()
 	defer os.Remove(tmpPath) // no-op after a successful rename
 	if err := tmp.Chmod(0o600); err != nil {
 		tmp.Close()
-		return err
+		return "", err
 	}
 	if _, err := tmp.Write(data); err != nil {
 		tmp.Close()
-		return err
+		return "", err
 	}
 	if err := tmp.Sync(); err != nil {
 		tmp.Close()
-		return err
+		return "", err
 	}
 	if err := tmp.Close(); err != nil {
-		return err
+		return "", err
 	}
-	return os.Rename(tmpPath, s.Path)
+	if err := os.Rename(tmpPath, s.Path); err != nil {
+		return "", err
+	}
+	return backupPath, nil
 }
 
-// backup copies the current file to <path>.<UTC timestamp>.bak when it exists.
-func (s *Store) backup() error {
+// backup copies the current file to <path>.<UTC timestamp>.bak when it exists and returns the
+// path it wrote. A fresh name that already exists gains a second-resolution suffix rather than
+// silently replacing another backup.
+func (s *Store) backup() (string, error) {
 	data, err := os.ReadFile(s.Path)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return nil
+			return "", nil
 		}
-		return err
+		return "", err
 	}
-	stamp := time.Now().UTC().Format("20060102T150405Z")
-	dest := fmt.Sprintf("%s.%s.bak", s.Path, stamp)
-	if err := os.WriteFile(dest, data, 0o600); err != nil {
-		return err
+	base := fmt.Sprintf("%s.%s", s.Path, time.Now().UTC().Format("20060102T150405Z"))
+	for attempt := 0; attempt < 100; attempt++ {
+		dest := base + ".bak"
+		if attempt > 0 {
+			dest = fmt.Sprintf("%s-%d.bak", base, attempt)
+		}
+		// O_EXCL means a second write inside the same second cannot destroy the earlier backup.
+		f, err := os.OpenFile(dest, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+		if errors.Is(err, fs.ErrExist) {
+			continue
+		}
+		if err != nil {
+			return "", err
+		}
+		_, writeErr := f.Write(data)
+		closeErr := f.Close()
+		if writeErr != nil || closeErr != nil {
+			os.Remove(dest) // never leave a partial backup that looks restorable
+			if writeErr != nil {
+				return "", writeErr
+			}
+			return "", closeErr
+		}
+		return dest, nil
 	}
-	return os.Chmod(dest, 0o600)
+	return "", fmt.Errorf("cannot create a unique backup next to %s", s.Path)
 }
 
 // render joins lines with a single trailing newline.

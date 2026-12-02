@@ -41,10 +41,10 @@ func TestInitCreatesMode600(t *testing.T) {
 func TestSetGetListRemove(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "ocgo.env")
 	s := envfile.NewStore(path)
-	if err := s.Set("OC_ASU_API_KEY", "sk-aaaa1111", envfile.InPlace); err != nil {
+	if _, err := s.Set("OC_ASU_API_KEY", "sk-aaaa1111", envfile.InPlace); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.Set("MINIMAX_API_KEY", "mm-bbbb2222", envfile.InPlace); err != nil {
+	if _, err := s.Set("MINIMAX_API_KEY", "mm-bbbb2222", envfile.InPlace); err != nil {
 		t.Fatal(err)
 	}
 	value, ok, err := s.Get("OC_ASU_API_KEY")
@@ -55,14 +55,14 @@ func TestSetGetListRemove(t *testing.T) {
 	if err != nil || len(entries) != 2 {
 		t.Fatalf("List = %v, %v", entries, err)
 	}
-	removed, err := s.Remove("OC_ASU_API_KEY")
+	removed, _, err := s.Remove("OC_ASU_API_KEY")
 	if err != nil || !removed {
 		t.Fatalf("Remove = %v, %v", removed, err)
 	}
 	if _, ok, _ := s.Get("OC_ASU_API_KEY"); ok {
 		t.Fatal("key still present after Remove")
 	}
-	removed, err = s.Remove("OC_ASU_API_KEY")
+	removed, _, err = s.Remove("OC_ASU_API_KEY")
 	if err != nil || removed {
 		t.Fatalf("second Remove = %v, %v; want false", removed, err)
 	}
@@ -80,10 +80,10 @@ func TestInPlaceAndRewriteProduceIdenticalBytes(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if err := envfile.NewStore(inPlace).Set("OC_ROTATE_API_KEY", "new-3333", envfile.InPlace); err != nil {
+	if _, err := envfile.NewStore(inPlace).Set("OC_ROTATE_API_KEY", "new-3333", envfile.InPlace); err != nil {
 		t.Fatal(err)
 	}
-	if err := envfile.NewStore(rewrite).Set("OC_ROTATE_API_KEY", "new-3333", envfile.Rewrite); err != nil {
+	if _, err := envfile.NewStore(rewrite).Set("OC_ROTATE_API_KEY", "new-3333", envfile.Rewrite); err != nil {
 		t.Fatal(err)
 	}
 	if a, b := read(t, inPlace), read(t, rewrite); a != b {
@@ -101,7 +101,7 @@ func TestRewriteNormalisesDriftedLines(t *testing.T) {
 	if err := os.WriteFile(path, []byte(seed), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := envfile.NewStore(path).Set("OC_B_API_KEY", "fresh-b", envfile.Rewrite); err != nil {
+	if _, err := envfile.NewStore(path).Set("OC_B_API_KEY", "fresh-b", envfile.Rewrite); err != nil {
 		t.Fatal(err)
 	}
 	want := "OC_A_API_KEY=dupe-a\nOC_B_API_KEY=fresh-b\n"
@@ -116,7 +116,7 @@ func TestSetIsAtomicAndBacksUp(t *testing.T) {
 	if err := os.WriteFile(path, []byte("OC_X_API_KEY=one\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := envfile.NewStore(path).Set("OC_X_API_KEY", "two", envfile.InPlace); err != nil {
+	if _, err := envfile.NewStore(path).Set("OC_X_API_KEY", "two", envfile.InPlace); err != nil {
 		t.Fatal(err)
 	}
 	backups, err := filepath.Glob(path + ".*.bak")
@@ -169,7 +169,7 @@ func TestEntryModesProduceIdenticalFileContent(t *testing.T) {
 		if err := os.WriteFile(path, []byte("# seed\n"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if err := envfile.NewStore(path).Set(name, got, envfile.InPlace); err != nil {
+		if _, err := envfile.NewStore(path).Set(name, got, envfile.InPlace); err != nil {
 			t.Fatalf("%s: Set: %v", mode.label, err)
 		}
 		contents[mode.label] = read(t, path)
@@ -204,5 +204,33 @@ func TestParsePasted(t *testing.T) {
 	}
 	if _, _, err := envfile.ParsePasted("not a pair"); err == nil {
 		t.Fatal("ParsePasted accepted garbage")
+	}
+}
+
+// TestBackupsInTheSameSecondDoNotOverwrite pins the fixed defect where two writes inside one
+// second produced the same backup name, so the second destroyed the first backup's content.
+func TestBackupsInTheSameSecondDoNotOverwrite(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "target.env")
+	if err := os.WriteFile(path, []byte("OC_A_API_KEY=v0\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	store := envfile.NewStore(path)
+	first, err := store.Set("OC_A_API_KEY", "v1", envfile.InPlace)
+	if err != nil || first == "" {
+		t.Fatalf("first backup = %q, %v", first, err)
+	}
+	second, err := store.Set("OC_A_API_KEY", "v2", envfile.InPlace)
+	if err != nil || second == "" {
+		t.Fatalf("second backup = %q, %v", second, err)
+	}
+	if first == second {
+		t.Fatalf("both writes chose the same backup path %q", first)
+	}
+	if got := read(t, first); got != "OC_A_API_KEY=v0\n" {
+		t.Fatalf("first backup content = %q, want the original", got)
+	}
+	if got := read(t, second); got != "OC_A_API_KEY=v1\n" {
+		t.Fatalf("second backup content = %q, want the pre-second-write state", got)
 	}
 }
