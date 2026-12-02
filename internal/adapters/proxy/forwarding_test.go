@@ -113,13 +113,13 @@ func TestForwardedModelIsUnchanged(t *testing.T) {
 	withUpstreams(t, map[string]string{"ocgo": fake.URL})
 
 	server := newTestServer(staticKeys{{Name: "OC_A_API_KEY", Value: "oc_sk_a", Provider: "ocgo"}}, "ocgo")
-	out := postChat(t, server, "deepseek-v4.1-flash")
+	out := postChat(t, server, "hy4-flash")
 	if out.Code != http.StatusOK {
 		t.Fatalf("status = %d, body = %s", out.Code, out.Body.String())
 	}
 	models, sessions, _ := rec.seen()
-	if len(models) != 1 || models[0] != "deepseek-v4.1-flash" {
-		t.Fatalf("forwarded model = %v, want [deepseek-v4.1-flash]", models)
+	if len(models) != 1 || models[0] != "hy4-flash" {
+		t.Fatalf("forwarded model = %v, want [hy4-flash]", models)
 	}
 	if len(sessions) != 1 || sessions[0] != "ocgo-test-session" {
 		t.Errorf("forwarded session header = %v, want the pool session id", sessions)
@@ -138,7 +138,7 @@ func TestForeignFamilyNeverReceivesUnknownModel(t *testing.T) {
 		{Name: "OC_A_API_KEY", Value: "oc_sk_a", Provider: "ocgo"},
 		{Name: "MINIMAX_A_API_KEY", Value: "mm_a", Provider: "minimax"},
 	}, "ocgo", "minimax")
-	out := postChat(t, server, "deepseek-v4.1-flash")
+	out := postChat(t, server, "hy4-flash")
 	models, _, _ := minimaxRec.seen()
 	if len(models) != 0 {
 		t.Fatalf("MiniMax received a foreign model %v; it must never see an ocgo model", models)

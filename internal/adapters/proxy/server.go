@@ -214,6 +214,17 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	if resolved, ok := s.resolveModel(ctx, family, session, body); ok {
 		body = resolved
 	}
+	if family == "ocgo" && upstreamPath == "/v1/models" && r.Method == http.MethodGet {
+		s.writeJSON(w, http.StatusOK, s.modelList(ctx, family))
+		return
+	}
+	// Only operator-approved models are served. Refusing here costs no key: the provider would
+	// answer 403 "Model access is disabled" on every key and each would be parked for nothing.
+	if model := ModelOf(body); family == "ocgo" && model != "" && !IsApproved(model) {
+		s.writeJSON(w, http.StatusBadRequest, map[string]any{"error": map[string]string{
+			"message": notApprovedMessage(model), "type": "model_not_approved"}})
+		return
+	}
 
 	streamWanted := bytes.Contains(bytes.ToLower(bytes.ReplaceAll(body, []byte(" "), nil)), []byte(`"stream":true`))
 
@@ -399,7 +410,7 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 		if upstream == "" {
 			continue
 		}
-		for _, key := range s.candidates(step.pool, session) {
+		for _, key := range s.candidates(step.pool, session, ModelOf(body)) {
 			committed, status := s.attempt(w, r, step.pool, key, upstream, path, body, streamWanted)
 			if committed {
 				s.Sticky.PinKey(session, key.ID)         // keep this conversation on this key for cache warmth
@@ -416,8 +427,8 @@ func (s *Server) walk(w http.ResponseWriter, r *http.Request, family, session, p
 
 // candidates orders the keys to try: the session's pinned key first (cache-warm), then the
 // normal rotation. A successful attempt re-pins the session to whichever key served it.
-func (s *Server) candidates(pool *Pool, session string) []*Key {
-	rotation := pool.Candidates(s.MaxAttempts)
+func (s *Server) candidates(pool *Pool, session, model string) []*Key {
+	rotation := pool.CandidatesFor(s.MaxAttempts, model)
 	if s.Sticky == nil || session == "" {
 		return rotation
 	}
@@ -563,12 +574,32 @@ func (s *Server) attempt(w http.ResponseWriter, r *http.Request, pool *Pool, key
 		return false, 0
 	}
 
+	model := ModelOf(body)
+	if resp.StatusCode == http.StatusBadRequest {
+		// A 400 is a per-key refusal when the provider says so (data policy, model not
+		// served here); anything else is the client's own malformed request and is relayed.
+		buf, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+		resp.Body = io.NopCloser(io.MultiReader(bytes.NewReader(buf), resp.Body))
+		if bytes.Contains(bytes.ToLower(buf), []byte("invalid_request")) {
+			wait := pool.RecordModelFailure(key, model, "auth", resp.StatusCode, 0)
+			resp.Body.Close()
+			s.Logger.Printf("key=%s model=%s status=400 invalid_request parked=%s retry",
+				key.ID, model, wait.Round(time.Second))
+			return false, resp.StatusCode
+		}
+	}
 	if retryable[resp.StatusCode] {
-		wait := pool.RecordFailure(key, classify(resp.StatusCode), resp.StatusCode,
-			parseRetryAfter(resp.Header.Get("Retry-After")))
+		retryAfter := parseRetryAfter(resp.Header.Get("Retry-After"))
+		var wait time.Duration
+		if resp.StatusCode == http.StatusUnauthorized {
+			// Only a 401 says the credential itself is bad, so only a 401 parks the whole key.
+			wait = pool.RecordFailure(key, classify(resp.StatusCode), resp.StatusCode, retryAfter)
+		} else {
+			wait = pool.RecordModelFailure(key, model, classify(resp.StatusCode), resp.StatusCode, retryAfter)
+		}
 		io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
 		resp.Body.Close()
-		s.Logger.Printf("key=%s status=%d parked=%s retry", key.ID, resp.StatusCode, wait.Round(time.Second))
+		s.Logger.Printf("key=%s model=%s status=%d parked=%s retry", key.ID, model, resp.StatusCode, wait.Round(time.Second))
 		return false, resp.StatusCode
 	}
 
@@ -636,7 +667,7 @@ func (s *Server) relayStream(w http.ResponseWriter, r *http.Request, pool *Pool,
 func (s *Server) heal(w http.ResponseWriter, r *http.Request, pool *Pool, failed *Key,
 	upstream, path string, body []byte, delivered string, flusher http.Flusher) bool {
 
-	for _, key := range pool.Candidates(2) {
+	for _, key := range pool.CandidatesFor(2, ModelOf(body)) {
 		if key == failed {
 			continue
 		}
@@ -787,6 +818,39 @@ func (c *cutWriter) Write(p []byte) (int, error) {
 	}
 	c.left -= len(p)
 	return c.inner.Write(p)
+}
+
+// modelList is the local /v1/models answer: the approved ids that some key of the pool is not
+// parked for. When every key is parked for every approved id the full approved list is still
+// advertised, so a client is never shown an empty catalogue for a transient quota limit.
+func (s *Server) modelList(ctx context.Context, family string) map[string]any {
+	pool := s.Pools[family]
+	now := time.Now()
+	var data []map[string]any
+	for _, model := range ApprovedModels {
+		if pool != nil && !poolHasUnparked(pool, model, now) {
+			continue
+		}
+		data = append(data, map[string]any{"id": model, "object": "model", "owned_by": family})
+	}
+	if len(data) == 0 {
+		for _, model := range ApprovedModels {
+			data = append(data, map[string]any{"id": model, "object": "model", "owned_by": family})
+		}
+	}
+	return map[string]any{"object": "list", "data": data}
+}
+
+// poolHasUnparked reports whether at least one key may currently serve model.
+func poolHasUnparked(pool *Pool, model string, now time.Time) bool {
+	pool.mu.Lock()
+	defer pool.mu.Unlock()
+	for _, key := range pool.keys {
+		if !key.parkedFor(model, now) {
+			return true
+		}
+	}
+	return false
 }
 
 func copyHeaders(dst, src http.Header) {

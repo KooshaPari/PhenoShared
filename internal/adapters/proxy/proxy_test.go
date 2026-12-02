@@ -107,12 +107,12 @@ func TestStickyKeyPinAndTTL(t *testing.T) {
 
 func TestFreeAliasCandidatesOnlyForAlias(t *testing.T) {
 	server := New(nil)
-	server.FreeModels = []string{"beam-free", "beam-free", "hy4-flash-free"}
+	server.FreeModels = []string{"iceman-contributor-free", "iceman-contributor-free", "beam-free", "hy4-flash"}
 	if got := server.FreeAliasCandidates(context.Background(), "ocgo", "gpt-6-astra"); got != nil {
 		t.Errorf("a concrete model must pass through, got %v", got)
 	}
 	got := server.FreeAliasCandidates(context.Background(), "ocgo", "free")
-	want := []string{"beam-free", "hy4-flash-free"}
+	want := []string{"iceman-contributor-free", "hy4-flash"} // beam-free is not approved and is dropped
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("free alias = %v, want %v", got, want)
 	}

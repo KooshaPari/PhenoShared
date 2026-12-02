@@ -241,8 +241,9 @@ func TestProxyRouteStaysOpenWithoutClientKey(t *testing.T) {
 	withUpstreams(t, map[string]string{"ocgo": fake.URL})
 
 	server := newTestServer(staticKeys{{Name: "OC_A_API_KEY", Value: "sample-key-value", Provider: "ocgo"}}, "ocgo")
+	server.ClientKey = "" // no key configured: the proxy must stay open
 	// postChat sends no Authorization header and a non-loopback RemoteAddr.
-	out := postChat(t, server, "deepseek-v4.1-flash")
+	out := postChat(t, server, "hy4-flash")
 	if out.Code != http.StatusOK {
 		t.Fatalf("proxy with no client key = %d, want 200; body=%s", out.Code, out.Body.String())
 	}
