@@ -1412,6 +1412,7 @@ impl Recovery {
             .map(|pane| herdr_revive::app::JournalEntry {
                 pane_id: (*pane).into(),
                 outcome: herdr_revive::app::Outcome::Applied,
+                reason: None,
             })
             .collect();
         herdr_revive::app::finish(&store, &journal).unwrap();

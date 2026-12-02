@@ -204,7 +204,24 @@ pub fn run(cli: Cli) -> Result<i32> {
                 sent.push(record);
             }
             let mut document = plan_json(&saved, &plan);
+            let applied = sent.len();
+            let refused_count = refused.len();
+            let status = if applied == 0 && refused_count > 0 {
+                "nothing_restored"
+            } else if dry_run {
+                "dry_run"
+            } else {
+                "restored"
+            };
+            if status == "nothing_restored" {
+                eprintln!(
+                    "herdr-revive: warning: restore refused every candidate pane (applied={applied}, refused={refused_count})"
+                );
+            }
+            document["status"] = json!(status);
             document["dry_run"] = json!(dry_run);
+            document["applied"] = json!(applied);
+            document["refused_count"] = json!(refused_count);
             document["sent"] = json!(sent);
             document["refused"] = json!(refused);
             print(cli.json, document)?;

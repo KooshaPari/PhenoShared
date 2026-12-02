@@ -757,7 +757,7 @@ fn relaunch_pane(
         saved_pane,
         entry,
         generation,
-        |_, saved, entry, host| {
+        |journal_entry, saved, entry, host| {
             ensure!(
                 &platform::generation(socket)? == generation,
                 "server changed during relaunch"
@@ -768,6 +768,18 @@ fn relaunch_pane(
                 "automatic restore disabled during execution"
             );
             if unbacked_resume(saved) {
+                if let Some(why) = crate::session_store::missing_record(saved.command.as_ref().unwrap())
+                {
+                    let message = if !host.supports_layout() {
+                        format!("{why}; pane could not be re-derived on a host with supports_layout() = false")
+                    } else {
+                        why
+                    };
+                    eprintln!("herdr-revive: warning: pane {}: {message}; not resumed", saved.pane_id);
+                    journal_entry.reason = Some(message);
+                } else {
+                    journal_entry.reason = Some("refused by pre-send validation".into());
+                }
                 return Ok(None);
             }
             let argv = saved
@@ -818,6 +830,10 @@ pub enum BootState {
     Restoring,
     Done,
     Failed,
+    /// Every candidate pane was refused; nothing was restored. Additive:
+    /// existing consumers that only know `done` still see it for successful
+    /// restores that applied at least one pane.
+    NothingRestored,
 }
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -827,12 +843,19 @@ pub enum Outcome {
     Applied,
     Skipped,
     Failed,
+    /// The pane was a candidate but was refused before any text was sent
+    /// (unbacked resume, unwriteable argv, busy pane, unsupported host).
+    Refused,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct JournalEntry {
     pub pane_id: String,
     pub outcome: Outcome,
+    /// Why a pane was refused or skipped with a specific cause. Additive;
+    /// absent in records written before this field existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -915,7 +938,7 @@ pub fn boot(store: &Store, generation: &str) -> Result<Option<Journal>> {
             "boot filename/identity mismatch"
         );
         ensure!(
-            record.state == BootState::Done,
+            record.state == BootState::Done || record.state == BootState::NothingRestored,
             "unfinished boot record requires inspection"
         );
     }
@@ -942,7 +965,7 @@ fn persist_pending(store: &Store, journal: &Journal) -> Result<()> {
 pub fn finish(store: &Store, journal: &Journal) -> Result<()> {
     journal.validate(store)?;
     ensure!(
-        journal.state == BootState::Done,
+        journal.state == BootState::Done || journal.state == BootState::NothingRestored,
         "cannot finish an unresolved restore"
     );
     store::atomic_json(&boot_path(store, &journal.generation), journal)?;
@@ -984,11 +1007,18 @@ pub fn execute(
             } else {
                 Outcome::Skipped
             },
+            reason: if e.decision == planner::Decision::Candidate {
+                None
+            } else {
+                Some(decision_reason(e.decision.clone()))
+            },
         })
         .collect();
     persist_pending(store, &journal)?;
     for i in 0..journal.entries.len() {
-        if journal.entries[i].outcome == Outcome::Skipped {
+        if journal.entries[i].outcome == Outcome::Skipped
+            || journal.entries[i].outcome == Outcome::Refused
+        {
             continue;
         }
         let pane = saved
@@ -1008,12 +1038,36 @@ pub fn execute(
         )?;
         persist_pending(store, &journal)?;
     }
-    journal.state = BootState::Done;
+    journal.state = journal_terminal_state(&journal);
     finish(store, &journal)?;
     Ok(journal)
 }
 
-/// Sends journal entry `i` and records its outcome in memory; the caller
+fn decision_reason(decision: planner::Decision) -> String {
+    match decision {
+        planner::Decision::NoCommand => "no saved command".into(),
+        planner::Decision::MissingPane => "pane missing from live snapshot".into(),
+        planner::Decision::IdentityMismatch => "pane identity mismatch (workspace/tab changed)".into(),
+        planner::Decision::DeniedByPolicy => "denied by restore policy".into(),
+        planner::Decision::Candidate => "candidate".into(),
+    }
+}
+
+fn journal_terminal_state(journal: &Journal) -> BootState {
+    let applied = journal
+        .entries
+        .iter()
+        .any(|e| e.outcome == Outcome::Applied);
+    let refused = journal
+        .entries
+        .iter()
+        .any(|e| e.outcome == Outcome::Refused);
+    if !applied && refused {
+        BootState::NothingRestored
+    } else {
+        BootState::Done
+    }
+}
 /// persists a success. A failure is persisted here as `Failed` evidence.
 #[allow(clippy::too_many_arguments)]
 fn send_entry(
@@ -1036,7 +1090,13 @@ fn send_entry(
     persist_pending(store, journal)?;
     let result: Result<Outcome> = (|| {
         let Some(text) = revalidate(&mut journal.entries[i], pane, entry, host)? else {
-            return Ok(Outcome::Skipped);
+            if journal.entries[i].outcome != Outcome::Refused {
+                if journal.entries[i].reason.is_none() {
+                    journal.entries[i].reason = Some("skipped by pre-send validation".into());
+                }
+                journal.entries[i].outcome = Outcome::Skipped;
+            }
+            return Ok(journal.entries[i].outcome.clone());
         };
         host.run(&pane.pane_id, &text)?;
         Ok(Outcome::Applied)
@@ -1098,8 +1158,9 @@ pub fn execute_pane(
         journal.entries.push(JournalEntry {
             pane_id: pane.pane_id.clone(),
             outcome: Outcome::Skipped,
+            reason: Some(decision_reason(entry.decision.clone())),
         });
-        journal.state = BootState::Done;
+        journal.state = journal_terminal_state(&journal);
         finish(store, &journal)?;
         return Ok(Some(Outcome::Skipped));
     }
@@ -1107,6 +1168,7 @@ pub fn execute_pane(
     journal.entries.push(JournalEntry {
         pane_id: pane.pane_id.clone(),
         outcome: Outcome::Pending,
+        reason: None,
     });
     let i = journal.entries.len() - 1;
     let outcome = send_entry(
@@ -1119,7 +1181,7 @@ pub fn execute_pane(
         &mut revalidate,
         "relaunch stopped; inspect recovery evidence before any further save/restore",
     )?;
-    journal.state = BootState::Done;
+    journal.state = journal_terminal_state(&journal);
     finish(store, &journal)?;
     Ok(Some(outcome))
 }
@@ -2108,7 +2170,7 @@ fn restore(
     let generation = platform::generation(socket)?;
     if automatic && let Some(record) = boot(store, &generation)? {
         ensure!(
-            record.state == BootState::Done,
+            record.state == BootState::Done || record.state == BootState::NothingRestored,
             "unfinished boot record requires inspection"
         );
         return Ok(json!({"status": "already_claimed"}));
@@ -2134,7 +2196,7 @@ fn restore(
         &saved,
         &plan,
         &claim,
-        |_, saved, entry, host| {
+        |journal_entry, saved, entry, host| {
             ensure!(
                 platform::generation(socket)? == generation,
                 "server changed during restore"
@@ -2145,6 +2207,18 @@ fn restore(
                 "automatic restore disabled during execution"
             );
             if unbacked_resume(saved) {
+                if let Some(why) = crate::session_store::missing_record(saved.command.as_ref().unwrap())
+                {
+                    let message = if !host.supports_layout() {
+                        format!("{why}; pane could not be re-derived on a host with supports_layout() = false")
+                    } else {
+                        why
+                    };
+                    eprintln!("herdr-revive: warning: pane {}: {message}; not resumed", saved.pane_id);
+                    journal_entry.reason = Some(message);
+                } else {
+                    journal_entry.reason = Some("refused by pre-send validation".into());
+                }
                 return Ok(None);
             }
             let argv = saved
@@ -2174,7 +2248,19 @@ fn restore(
             Ok(Some(platform::shell_command(&shell, &saved.cwd, &argv)?))
         },
     )?;
-    Ok(json!({"status": "restored", "journal": record}))
+    let applied = record.entries.iter().filter(|e| e.outcome == Outcome::Applied).count();
+    let refused = record.entries.iter().filter(|e| e.outcome == Outcome::Refused).count();
+    let status = if applied == 0 && refused > 0 {
+        "nothing_restored"
+    } else {
+        "restored"
+    };
+    if status == "nothing_restored" {
+        eprintln!(
+            "herdr-revive: warning: restore refused every candidate pane (applied={applied}, refused={refused})"
+        );
+    }
+    Ok(json!({"status": status, "applied": applied, "refused": refused, "journal": record}))
 }
 
 #[derive(Deserialize)]
@@ -2533,5 +2619,194 @@ mod tests {
             HostKind::resolve(Some(HostKind::Core), true).unwrap(),
             HostKind::Core
         );
+    }
+}
+
+#[cfg(test)]
+mod refusal_visibility_tests {
+    use super::*;
+    use crate::planner;
+    use crate::transport::Host;
+
+    struct NoLayoutHost {
+        snapshot: LiveSnapshot,
+    }
+
+    impl Host for NoLayoutHost {
+        fn snapshot(&mut self) -> anyhow::Result<LiveSnapshot> { Ok(self.snapshot.clone()) }
+        fn process_info(&mut self, pane: &str) -> anyhow::Result<ProcessInfo> {
+            Ok(ProcessInfo { pane_id: pane.to_string(), shell_pid: Some(1), foreground_process_group_id: None, foreground_processes: vec![], shell_name: Some("bash".into()) })
+        }
+        fn pane(&mut self, pane: &str) -> anyhow::Result<LivePane> {
+            self.snapshot.panes.iter().find(|p| p.pane_id == pane).cloned().ok_or_else(|| anyhow::anyhow!("missing {pane}"))
+        }
+        fn run(&mut self, _pane: &str, _text: &str) -> anyhow::Result<()> { Ok(()) }
+        fn supports_layout(&self) -> bool { false }
+        fn reports_agent_sessions(&self) -> bool { false }
+    }
+
+    fn sample_snapshot(session: &str) -> Snapshot {
+        Snapshot {
+            tool: TOOL.into(),
+            schema: SCHEMA,
+            session: session.into(),
+            created_ms: 1,
+            scope: Scope::Session,
+            panes: vec![SavedPane {
+                workspace_id: "w1".into(),
+                tab_id: "w1:t1".into(),
+                pane_id: "w1:p1".into(),
+                cwd: "/tmp".into(),
+                command: Some(CommandSpec::Agent {
+                    executable: "jcode".into(),
+                    agent: AgentKind::Jcode,
+                    session_id: "session_missing".into(),
+                    session_mode: AgentSessionMode::Resume,
+                    claude_config_dir: None,
+                    claude_home: None,
+                    null_stdio: [false, false, false],
+                }),
+            }],
+            layout: vec![],
+            focused_workspace_id: Some("w1".into()),
+        }
+    }
+
+    #[test]
+    fn unbacked_resume_is_never_silent() {
+        let tmp = tempfile::tempdir().expect("tmp");
+        let session = "a".repeat(64);
+        let store = Store::new(tmp.path(), session.clone()).expect("store");
+        std::fs::create_dir_all(store.root.join("snapshots")).expect("snapshots");
+        std::fs::create_dir_all(store.root.join("boots")).expect("boots");
+        let saved = sample_snapshot(&store.session);
+        let live = LiveSnapshot {
+            focused_pane_id: Some("w1:p1".into()),
+            workspaces: vec![Workspace { workspace_id: "w1".into(), label: "w".into(), active_tab_id: Some("w1:t1".into()) }],
+            tabs: vec![Tab { workspace_id: "w1".into(), tab_id: "w1:t1".into(), label: "t".into() }],
+            panes: vec![LivePane {
+                workspace_id: "w1".into(),
+                tab_id: "w1:t1".into(),
+                pane_id: "w1:p1".into(),
+                terminal_id: "term1".into(),
+                cwd: Some("/tmp".into()),
+                agent: Some("jcode".into()),
+                agent_session: None,
+                terminal_title: None,
+            }],
+            focused_workspace_id: Some("w1".into()),
+        };
+        let mut config = Config::default();
+        config.allowed_programs = vec!["jcode".into()];
+        config.match_program_basename = true;
+        let mut host = NoLayoutHost { snapshot: live.clone() };
+        let plan = planner::plan(&saved, &store.session, &live, &config).expect("plan");
+        let generation = "a".repeat(64);
+        let record = execute(
+            &mut host,
+            &store,
+            &saved,
+            &plan,
+            &generation,
+            |journal_entry, saved, _entry, host| {
+                if unbacked_resume(saved) {
+                    let why = crate::session_store::missing_record(saved.command.as_ref().unwrap())
+                        .unwrap_or_else(|| "missing".into());
+                    let message = if !host.supports_layout() {
+                        format!(
+                            "{why}; pane could not be re-derived on a host with supports_layout() = false"
+                        )
+                    } else {
+                        why
+                    };
+                    journal_entry.reason = Some(message);
+                    journal_entry.outcome = Outcome::Refused;
+                    return Ok(None);
+                }
+                Ok(None)
+            },
+        )
+        .expect("execute");
+        assert_eq!(
+            record.state,
+            BootState::NothingRestored,
+            "all-refused run must not be restored/done: {:?}",
+            record
+        );
+        assert!(
+            record.entries.iter().any(|e| e.outcome == Outcome::Refused),
+            "{:?}",
+            record.entries
+        );
+        assert!(
+            record.entries.iter().any(|e| e
+                .reason
+                .as_deref()
+                .unwrap_or("")
+                .contains("supports_layout() = false")),
+            "{:?}",
+            record.entries
+        );
+        assert!(
+            !record.entries.iter().any(|e| e.outcome == Outcome::Applied),
+            "{:?}",
+            record.entries
+        );
+    }
+
+    #[test]
+    fn successful_restore_applies_and_reports_done() {
+        let tmp = tempfile::tempdir().expect("tmp");
+        let session = "a".repeat(64);
+        let store = Store::new(tmp.path(), session.clone()).expect("store");
+        std::fs::create_dir_all(store.root.join("snapshots")).expect("snapshots");
+        std::fs::create_dir_all(store.root.join("boots")).expect("boots");
+        let saved = sample_snapshot(&store.session);
+        let live = LiveSnapshot {
+            focused_pane_id: Some("w1:p1".into()),
+            workspaces: vec![Workspace { workspace_id: "w1".into(), label: "w".into(), active_tab_id: Some("w1:t1".into()) }],
+            tabs: vec![Tab { workspace_id: "w1".into(), tab_id: "w1:t1".into(), label: "t".into() }],
+            panes: vec![LivePane {
+                workspace_id: "w1".into(),
+                tab_id: "w1:t1".into(),
+                pane_id: "w1:p1".into(),
+                terminal_id: "term1".into(),
+                cwd: Some("/tmp".into()),
+                agent: Some("jcode".into()),
+                agent_session: None,
+                terminal_title: None,
+            }],
+            focused_workspace_id: Some("w1".into()),
+        };
+        let mut config = Config::default();
+        config.allowed_programs = vec!["jcode".into()];
+        config.match_program_basename = true;
+        let mut host = NoLayoutHost { snapshot: live.clone() };
+        let plan = planner::plan(&saved, &store.session, &live, &config).expect("plan");
+        let generation = "b".repeat(64);
+        let record = execute(
+            &mut host,
+            &store,
+            &saved,
+            &plan,
+            &generation,
+            |_journal_entry, _saved, _entry, _host| Ok(Some("echo restored".into())),
+        )
+        .expect("execute");
+        assert_eq!(record.state, BootState::Done, "successful restore must be Done: {:?}", record);
+        assert!(
+            record.entries.iter().any(|e| e.outcome == Outcome::Applied),
+            "successful restore must have Applied outcome: {:?}",
+            record.entries
+        );
+        assert!(
+            !record.entries.iter().any(|e| e.outcome == Outcome::Refused),
+            "successful restore must not be Refused: {:?}",
+            record.entries
+        );
+        let applied = record.entries.iter().filter(|e| e.outcome == Outcome::Applied).count();
+        let refused = record.entries.iter().filter(|e| e.outcome == Outcome::Refused).count();
+        let status = if applied == 0 && refused > 0 { "nothing_restored" } else { "restored" };
+        assert_eq!(status, "restored", "successful restore must report restored status");
     }
 }
