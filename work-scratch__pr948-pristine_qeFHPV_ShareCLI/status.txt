@@ -1,0 +1,2 @@
+?? pristine.log
+?? pristine2.log

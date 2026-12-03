@@ -1,0 +1,19 @@
+01be783 Merge branch 'main' into work-552
+e51dabe absorb: 016 (phenotype-infrakit) unique content into registry [2026-09-10] (#554)
+d8119bd fix: restore secret-safe Infisical and pinned routing evidence (#560)
+c50280b ci(mergify): upgrade configuration to current format (#562)
+94a243d chore(deps): bump @vitest/mocker (#563)
+b4237b3 ci(mergify): upgrade configuration to current format (#561)
+6014797 ci(mergify): upgrade configuration to current format (#559)
+28f092e chore: remove wrongly dumped commons/ directory (647 files)
+2aceebc ci(mergify): upgrade configuration to current format (#558)
+0ab9335 docs(registry): link ResearchLedger owner routing inventory (#550)
+efe6165 chore(deps-dev): bump vitest (#551)
+2b8a4e4 absorb: PhenoHandbook into registry [2026-09-10] (#553)
+73de299 fix(audit): unbreak gitleaks + commit package-lock.json + patch vite/esbuild via overrides (#555)
+0310ee5 ci(mergify): upgrade configuration to current format (#537)
+b7ed2ff fix(ci): disable broken SLSA provenance job in security.yml
+23a1eba chore: remove orphaned gitleaks.toml (real config is .gitleaks.toml)
+e0699dc ci: pin all GitHub Actions to SHA hashes, fix naming-conventions, format with prettier
+41985c7 fix(ci): pin lefthook binary with SHA256 verification (#556)
+6019700 chore: absorb zz-phenokits-commons into commons/ subdirectory

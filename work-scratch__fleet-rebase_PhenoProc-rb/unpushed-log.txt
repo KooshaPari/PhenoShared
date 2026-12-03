@@ -1,0 +1,78 @@
+36b3000 Merge branch 'main' into work-68
+37e2c0d fix(PhenoProc): CI hygiene -- ubuntu-24.04 + inline CI + double-pinned fixes (#63)
+a265c84 fix(PhenoProc): pin GitHub Pages action SHAs (#64)
+8c31370 chore(cliff): upgrade to v2 template (⚠️ **BREAKING** suffix) (#66)
+01b7829 chore(deps): update reqwest requirement from 0.12 to 0.13 (#67)
+5eee2ef chore(deps): update dashmap requirement from 5 to 6 (#69)
+ad36a9d chore(deps): update toml requirement from 0.8 to 1.1 (#71)
+9ee09e3 chore(deps): update criterion requirement from 0.5 to 0.8 (#72)
+12cd26c chore(deps): update ulid requirement from 1.1 to 3.0 (#73)
+5973ad8 chore(deps): batch minor/patch bumps - reqwest 0.13, sysinfo 0.39, dashmap 6 (#77)
+52eaccc chore(deps): bump toml to 1.1 and ulid to 3.0 (#78)
+1f60ccc test(uds): 4 patterns exercising real consumer protocol flows (#76)
+3676e9a fix(uds): bound length-prefixed messages (#75)
+3b9623c docs(readme): add AI slop inside + downloads badges (#74)
+930fa5a chore(cliff): adopt shared template + wire adoption check (#65)
+3dba830 ci: add Infisical integration workflow
+f75848b ci: update workflow with stable lint/test gate names
+32c23e2 ci: update workflow with stable lint/test gate names
+99bca23 ci: update .pre-commit-config.yaml
+c7a5e28 ci: update renovate.json
+5385a61 ci: update trunk.yaml
+b588868 ci: update .trunk/trunk.yaml
+9abdd63 ci: update .circleci/config.yml
+36ed783 ci: update .github/stale.yml
+7e3e180 ci: update .github/workflows/scorecard.yml
+ea58080 ci: update .github/workflows/trunk-check.yml
+ef0e8b7 ci: update .github/workflows/ci.yml
+3a4f76f ci: update .mergify.yml
+7e702ce ci: add .pre-commit-config.yaml
+4a75d09 ci: add renovate.json
+c00e423 ci: add trunk.yaml
+1fe49d4 ci: add .trunk/trunk.yaml
+328a226 ci: add .circleci/config.yml
+5489d49 ci: add .github/stale.yml
+181278d ci: add .github/workflows/scorecard.yml
+05a98c3 ci: add .github/workflows/trunk-check.yml
+3d6e914 ci: add .github/workflows/ci.yml
+025629f ci: add .mergify.yml
+f85a7da ci: add .pre-commit-config.yaml
+82f1bcc ci: add renovate.json
+10864c2 ci: add trunk.yaml
+bde89b4 ci: add .trunk/trunk.yaml
+28f01a1 ci: add .circleci/config.yml
+9bbadb5 ci: add .github/stale.yml
+3c4360c ci: add .github/workflows/scorecard.yml
+a174f9e ci: add .github/workflows/trunk-check.yml
+777da28 ci: add .github/workflows/ci.yml
+6592921 ci: add .mergify.yml
+19dfe06 ci: add .pre-commit-config.yaml
+011b128 ci: add renovate.json
+54dab22 ci: add trunk.yaml
+d03ecd3 ci: add .trunk/trunk.yaml
+adc669e ci: add .circleci/config.yml
+fd5dccf ci: add .github/stale.yml
+670f78b ci: add .github/workflows/scorecard.yml
+68630e1 ci: add .github/workflows/trunk-check.yml
+5045600 ci: add .github/workflows/ci.yml
+c28e150 ci: add .mergify.yml
+968b0d7 ci: add .pre-commit-config.yaml
+dbbf8e5 ci: add renovate.json
+3ccdeb4 ci: add trunk.yaml
+3aa3faf ci: add .trunk/trunk.yaml
+ac78839 ci: add .circleci/config.yml
+63a57bd ci: add .github/stale.yml
+ae8b6b2 ci: add .github/workflows/scorecard.yml
+f459214 ci: add .github/workflows/trunk-check.yml
+9695f78 ci: add .github/workflows/ci.yml
+e9f670f ci: add .mergify.yml
+9d897f5 ci: update .pre-commit-config.yaml
+f7460ba ci: update renovate.json
+743c811 ci: update .trunk/trunk.yaml
+51f950e ci: update trunk.yaml
+661588f ci: update .circleci/config.yml
+72d3486 ci: update .github/stale.yml
+879199a ci: update .github/workflows/scorecard.yml
+12004f3 ci: update .github/workflows/trunk-check.yml
+adbc37d ci: update .github/workflows/ci.yml
+ced1d66 ci: update .mergify.yml

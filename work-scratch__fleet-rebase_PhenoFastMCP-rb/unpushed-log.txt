@@ -1,0 +1,74 @@
+e7a778c Merge branch 'main' into work-4
+b65e505 chore: add script to mirror rust dependencies (#6)
+8f9621c chore(deps): bump actions/setup-node from 4 to 7 (#11)
+4a15190 chore(deps): bump ossf/scorecard-action from 2.4.0 to 2.4.4 (#14)
+71ea537 chore(deps): bump actions/checkout from 4 to 7 (#10)
+00e4c21 chore(deps): bump actions/upload-artifact from 4.6.2 to 7.0.1 (#15)
+1fe73ca core/mcp-idl: classify polyglot scaffolding state (POLYGLOT-STATUS.md) (#18)
+6c7e28b feat(polyglot): scaffold MCP IDL bindings (Rust + Go + more) (#17)
+17af6c0 docs(readme): add AI slop inside + downloads badges (#16)
+77236f0 docs: add phenotype fork policy and mirror-all-branches script (#5)
+13703f3 ci: add Infisical integration workflow
+8619f30 ci: update workflow with stable lint/test gate names
+c39149b ci: update workflow with stable lint/test gate names
+44e24be ci: update .pre-commit-config.yaml
+f5b17b6 ci: update renovate.json
+6288cfb ci: update trunk.yaml
+22a7c64 ci: update .trunk/trunk.yaml
+035f24a ci: update .circleci/config.yml
+16e2251 ci: update .github/stale.yml
+c165ca1 ci: update .github/workflows/scorecard.yml
+8aaaac3 ci: update .github/workflows/trunk-check.yml
+5ae6b0d ci: update .github/workflows/ci.yml
+05f8be7 ci: update .mergify.yml
+37e5f25 ci: add .pre-commit-config.yaml
+04a83e5 ci: add renovate.json
+3f69eb7 ci: add trunk.yaml
+e73e4d1 ci: add .trunk/trunk.yaml
+e56ad73 ci: add .circleci/config.yml
+30ca5f8 ci: add .github/stale.yml
+c07bdff ci: add .github/workflows/scorecard.yml
+989e019 ci: add .github/workflows/trunk-check.yml
+6a0cf26 ci: add .github/workflows/ci.yml
+23d17ea ci: add .mergify.yml
+7409b57 ci: add .pre-commit-config.yaml
+ff5a9ef ci: add renovate.json
+246a86d ci: add trunk.yaml
+c50e071 ci: add .trunk/trunk.yaml
+45ecf59 ci: add .circleci/config.yml
+eb8a5d0 ci: add .github/stale.yml
+3d3d2ab ci: add .github/workflows/scorecard.yml
+3815876 ci: add .github/workflows/trunk-check.yml
+513f499 ci: add .github/workflows/ci.yml
+a2deda1 ci: add .mergify.yml
+4f2872b ci: add .pre-commit-config.yaml
+6dbee95 ci: add renovate.json
+8d8d95a ci: add trunk.yaml
+7cffbb9 ci: add .trunk/trunk.yaml
+5bd6bf9 ci: add .circleci/config.yml
+67e6155 ci: add .github/stale.yml
+2bc96b1 ci: add .github/workflows/scorecard.yml
+5faaab2 ci: add .github/workflows/trunk-check.yml
+4587552 ci: add .github/workflows/ci.yml
+ac7c36e ci: add .mergify.yml
+48e8a67 ci: add .pre-commit-config.yaml
+a547d6a ci: add renovate.json
+aea3c8c ci: add trunk.yaml
+d4c2a71 ci: add .trunk/trunk.yaml
+215436b ci: add .circleci/config.yml
+6a258a3 ci: add .github/stale.yml
+79d4f80 ci: add .github/workflows/scorecard.yml
+f0e715e ci: add .github/workflows/trunk-check.yml
+7d3246a ci: add .github/workflows/ci.yml
+681ae8d ci: add .mergify.yml
+af8467f ci: update .pre-commit-config.yaml
+8f63a88 ci: update renovate.json
+1455efe ci: update .trunk/trunk.yaml
+b336281 ci: update trunk.yaml
+e2a8967 ci: update .circleci/config.yml
+c15b1fb ci: update .github/stale.yml
+4e7bdd0 ci: update .github/workflows/scorecard.yml
+8703dbe ci: update .github/workflows/trunk-check.yml
+b5b695c ci: update .mergify.yml
+8b48a38 ci: add .github/workflows/ci.yml (smart-discover template)
+838d21d chore(deps): bump the uv group across 2 directories with 11 updates (#12)

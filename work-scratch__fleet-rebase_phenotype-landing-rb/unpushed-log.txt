@@ -1,0 +1,8 @@
+a1cb89d Merge branch 'main' into work-49
+a34cb10 chore(ci): bump actions/setup-go from 5 to 7 (#53)
+5a87d2c chore(ci): bump actions/dependency-review-action from 4 to 5 (#54)
+da7666a chore(deps): bump the npm_and_yarn group across 1 directory with 6 updates (#57)
+964552c chore(ci): bump actions/upload-artifact from 4 to 7 (#55)
+e58d416 chore(deps): bump the npm_and_yarn group across 12 directories with 6 updates (#51)
+22d040a chore(ci): bump EmbarkStudios/cargo-deny-action from 1 to 2 (#56)
+a986d7a docs(readme): add AI slop inside + downloads badges (#52)

@@ -1,0 +1,67 @@
+a861cfe Merge branch 'main' into pr-work
+b9ca258 chore(deps): bump EmbarkStudios/cargo-deny-action from 1 to 2 (#114)
+37b23f8 chore(deps): bump actions/checkout from 4 to 7 (#121)
+43cb81d chore(deps): bump the uv group across 1 directory with 2 updates (#123)
+32d5b35 chore(deps-dev): bump postcss (#125)
+5617674 chore(deps): bump the patches group across 1 directory with 2 updates (#117)
+70396df chore(deps): bump ossf/scorecard-action from 2.4.0 to 2.4.4 (#122)
+4e42664 ci(trunk): revert pin from v2.0.0 to v1.3.1 — v2 requires v2 config schema
+d902da3 ci(trunk): pin trunk-action to v2.0.0 (SHA e1234e67a8601)
+3d41df7 chore: refresh Cargo.lock
+4fac11f docs(readme): add AI slop inside + downloads badges (#124)
+a71fffc ci: add Infisical integration workflow
+52994e0 ci: update workflow with stable lint/test gate names
+348374d ci: update workflow with stable lint/test gate names
+8c9ef69 ci: update .pre-commit-config.yaml
+f87bd39 ci: update renovate.json
+ad99575 ci: update trunk.yaml
+6f35dbc ci: update .trunk/trunk.yaml
+0cdc60e ci: update .circleci/config.yml
+ece8d4f ci: update .github/stale.yml
+aac6c0d ci: update .github/workflows/scorecard.yml
+c6118a5 ci: update .github/workflows/trunk-check.yml
+e44d731 ci: update .github/workflows/ci.yml
+69ccc80 ci: update .mergify.yml
+e6620a2 ci: add .pre-commit-config.yaml
+3e813d6 ci: add renovate.json
+4fb033f ci: add trunk.yaml
+759afa1 ci: add .trunk/trunk.yaml
+1cce55a ci: add .circleci/config.yml
+323bfd9 ci: add .github/stale.yml
+9050347 ci: add .github/workflows/scorecard.yml
+c8c5602 ci: add .github/workflows/trunk-check.yml
+e31e940 ci: add .github/workflows/ci.yml
+6f36342 ci: add .mergify.yml
+b6d57d3 ci: add .pre-commit-config.yaml
+41d7a24 ci: add renovate.json
+2ddc195 ci: add trunk.yaml
+3011d4d ci: add .trunk/trunk.yaml
+4c3b832 ci: add .circleci/config.yml
+69ce690 ci: add .github/stale.yml
+f4a54d6 ci: add .github/workflows/scorecard.yml
+0ab8060 ci: add .github/workflows/trunk-check.yml
+3a30504 ci: add .github/workflows/ci.yml
+a121424 ci: add .mergify.yml
+d748a53 ci: add .pre-commit-config.yaml
+f2b422c ci: add renovate.json
+5ac41de ci: add trunk.yaml
+5c36fa3 ci: add .trunk/trunk.yaml
+16b2929 ci: add .circleci/config.yml
+5c8c97b ci: add .github/stale.yml
+ec162d7 ci: add .github/workflows/scorecard.yml
+8cc8fe5 ci: add .github/workflows/trunk-check.yml
+66e8beb ci: add .github/workflows/ci.yml
+f4b2588 ci: add .mergify.yml
+474d723 ci: update .pre-commit-config.yaml
+3e934e2 ci: update renovate.json
+b132cf3 ci: update .trunk/trunk.yaml
+faa6d49 ci: update .github/stale.yml
+7c4bff1 ci: update .github/workflows/scorecard.yml
+782b8db ci: update .github/workflows/trunk-check.yml
+644a9f7 ci: update .github/workflows/ci.yml
+aca23fe chore(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4 (#119)
+e606f6e ci: add CircleCI parallel pipeline
+5a3210e ci: add Trunk.io lint/format config
+3975c96 ci: add Mergify auto-merge rules
+5f1d66a chore(autocommit): 2026-07-15 dirty=1 branch=main
+288703f chore(autocommit): 2026-07-15 dirty=1 branch=main
