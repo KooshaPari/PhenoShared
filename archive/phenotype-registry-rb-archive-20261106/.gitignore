@@ -1,0 +1,99 @@
+# Phenotype-org standard .gitignore — Node
+# Source: https://github.com/KooshaPari/phenotype-tooling/blob/main/templates/gitignore-node
+
+docs/.vitepress/dist/
+
+# ===== Standard auto-generated hygiene ignores (do not edit manually) =====
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*_rsa
+*id_rsa*
+*credential*.json
+*credentials*.json
+*service-account*.json
+.npmrc
+.pypirc
+.netrc
+node_modules/
+target/
+dist/
+build/
+coverage/
+.pytest_cache/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+# ===== End standard hygiene ignores =====
+# Grade artifacts (generated)
+.grade-reports/
+grade.sh
+lefthook.yml
+
+# --- adopted from phenotype-tooling/templates/gitignore-node ---
+.cache/
+.eslintcache
+.idea/
+.npm/
+.parcel-cache/
+.pnp
+.pnp.js
+.vscode/
+*.log
+*.swp
+/build/
+/coverage/
+/dist/
+/out/
+/target/
+lerna-debug.log*
+npm-debug.log*
+pnpm-debug.log*
+Thumbs.db
+yarn-debug.log*
+yarn-error.log*
+
+# Local-only incident evidence. Keep provider screenshots, exports, and
+# rotation proof outside git; use sanitized docs/issue references only.
+incident-evidence/
+.incident-evidence/
+local/incident-evidence/
+
+# Top-level Rust auto-generated lockfiles — workspaces should
+# re-generate these on first build. Tracked per-project Cargo.lock
+# files (under Cargo workspace members) are unaffected.
+Cargo.lock
+worktrees/
+worktrees/consolidation-wave-3-20260723
+worktrees/phenotype-omlx-ffi-validation
+registry/absorbed-crates/phenotype-omlx.worktrees/*/
+_ci*.json 
+_fail.json 
+_sc*.json 
+_test_sc.json 
+_wfs.json 
+_logs_* 
+_log_*.txt 
+
+# Forge session scratch artifacts
+registry/absorbed-crates/**/*.lock
+registry/absorbed-crates/**/target/
+registry/absorbed-crates/**/node_modules/
+registry/absorbed-crates/phenotype-omlx.worktrees/
+registry/absorbed-crates/**/*.db
+registry/absorbed-crates/ResilienceKit/
+registry/absorbed-crates/clap-ext/
+registry/absorbed-crates/phenotype-hub/
+registry/absorbed-crates/phenotype-omlx/
+ecosystem-consolidation/
+audits/wtree-archives-*/
+audits/wtree-sprawl-*.md
+.agileplus/
+docs/sessions/
+.grade-reports/
+grade.sh

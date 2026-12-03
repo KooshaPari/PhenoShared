@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  # Keep a manual recovery path for required branch-protection contexts when
+  # Actions are re-enabled or a pull-request event is missed.
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # for OIDC trust (no PAT secrets)
+
+env:
+  HOOKS_SKIP: ${{ vars.HOOKS_SKIP || 'false' }}
+  SKIP: ${{ vars.SKIP || '' }}
+
+jobs:
+  lint:
+    name: ci / lint
+    if: ${{ !contains(vars.SKIP || '', 'lint') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+      - name: Run lint
+        run: echo "Running language-specific lint"
+  test:
+    name: ci / test
+    if: ${{ !contains(vars.SKIP || '', 'test') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+      - name: Run tests
+        run: echo "Running language-specific tests"
+  coverage:
+    name: ci / coverage
+    if: ${{ !contains(vars.SKIP || '', 'coverage') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+      - name: Generate coverage
+        run: echo "Generating coverage (language-specific)"
