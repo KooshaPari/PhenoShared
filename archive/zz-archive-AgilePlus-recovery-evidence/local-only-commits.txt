@@ -1,0 +1,29 @@
+0f9f237064a1e8d028e1763070fedd717fabf8ff	32f6641562b2cea94b1f247c8cd23a821f463f90	2026-07-13T23:05:10-07:00	codex/agileplus-traceability	ci(agileplus): remove duplicate traceability workflow
+32f6641562b2cea94b1f247c8cd23a821f463f90	29147902fd2a54b85e2ba6dd15ad13cf6126f569	2026-07-13T22:51:00-07:00		style(ci): satisfy traceability workflow lint
+29147902fd2a54b85e2ba6dd15ad13cf6126f569	50125170be3f914fec76f77a28677586e9d0d346	2026-07-13T22:39:48-07:00		fix(ci): harden traceability gate inputs
+50125170be3f914fec76f77a28677586e9d0d346	b288ac61b4c855c5eb21b6bf4456e4a70eb0731c	2026-07-13T19:43:08-07:00		ci(agileplus): enforce spec traceability inputs
+04597cee4b44d41cacacaafb769ae85ffe015bf2	5b01e1d29a1fa172802f6b298048c8718ab548a6	2026-07-05T17:53:43-07:00	chore/vision-pillar-audit	test(brand): add check-palette-overlap.sh verifier (5-family cross-palette guard)
+5b01e1d29a1fa172802f6b298048c8718ab548a6	5b95794c69e4b7ad1accf7658bfea986942adbdc	2026-07-05T17:49:37-07:00		fix(brand): sync tokens.css Lab-Coat amber to #f97316 (MelosViz overlap)
+5b95794c69e4b7ad1accf7658bfea986942adbdc	3f2835d8a8db4b3f7accb910d122282d49eaa84b	2026-07-05T17:31:24-07:00		feat(brand): add shared tokens.css palette library (vision-pillar L107)
+42cc4ade8c5312519a1166e00cd92ef3c133e9e8	eef51a8936f0b4d7d4f5428047c173371a207b9f	2026-07-05T17:02:01-07:00	feat/agileplus-splash	feat(cli): add first-launch + --version splash banner (vision-pillar L98)
+69bf2c0ea2be9d1081623aeb158d6264a04808d4	9f0e4a3f06f558bb03e14b32ca64f5c106d2f2f9 8a85578e1f8b8770a1d593a222a19d7fe518e2cb 98b3a3cdce3e264e484ec21ae42e9604d8ec13e9	2026-07-04T22:30:00-07:00	refs/stash	On chore/cli-test-reconcile: codex-wip-9292-1B-2026-07-04T22:35
+8a85578e1f8b8770a1d593a222a19d7fe518e2cb	9f0e4a3f06f558bb03e14b32ca64f5c106d2f2f9	2026-07-04T22:30:00-07:00		index on chore/cli-test-reconcile: 9f0e4a3 fix(docs): wire real sidebar so 612 docs pages are reachable (#892)
+98b3a3cdce3e264e484ec21ae42e9604d8ec13e9		2026-07-04T22:30:00-07:00		untracked files on chore/cli-test-reconcile: 9f0e4a3 fix(docs): wire real sidebar so 612 docs pages are reachable (#892)
+de0aec1fddcabe53fc2e9cd5a79823acb20363af	d339500084f2f2656c3fcccde5629424bbcafad2	2026-07-02T18:52:53-07:00	main	fix(deploy): declare tailwind postcss plugin
+d339500084f2f2656c3fcccde5629424bbcafad2	1328a2aba5bd82d73f269f91f2f5f28bb1c2bf7e	2026-07-02T18:50:40-07:00		fix(deploy): install agileplus dashboard on vercel
+1328a2aba5bd82d73f269f91f2f5f28bb1c2bf7e	42cc45a8b355be860b8d9b2fde92a69c0b02fb6e	2026-07-02T17:06:17-07:00		fix(deploy): target agileplus dashboard
+ebeebddde22b771fa20a55131c1f92fac9696bec	a83f04ca53c12103b4cc20175104b63f64451dc0	2026-03-29T07:47:59-07:00	tag: v2026.04.0	chore(versioning): add git-cliff configuration and regenerated CHANGELOG
+a83f04ca53c12103b4cc20175104b63f64451dc0	53eb43dc4e64740f1a54c66d7a96fcaf3a66fe5f	2026-03-29T07:45:37-07:00		chore: ignore cloned fork repos and worktrees
+53eb43dc4e64740f1a54c66d7a96fcaf3a66fe5f	5ec35e90236abee74342dedce8c1339606f12817	2026-03-29T07:45:12-07:00		fix: remove incorrect AgilePlus remote from repos shelf
+97909772be67f42ed42c15e94ab1d5e7ceb197df	3f095ac8367a1f1d6e688be4c74265f72a7ef3f6	2026-03-29T06:55:25-07:00	tag: v0.2.0	chore(release): create VERSION file and bump to 0.2.0
+3f095ac8367a1f1d6e688be4c74265f72a7ef3f6	666cca9521f4e9bf270225634a8865d831e133ab	2026-03-29T06:44:09-07:00		docs(changelog): add unlogged commits to feat-seed worktree CHANGELOG.md
+666cca9521f4e9bf270225634a8865d831e133ab	e789ec94d029cc4a08fe9a48f4388f99856155e8	2026-03-29T01:24:43-07:00		docs: update FR tracker - validate command now documented as implemented
+e789ec94d029cc4a08fe9a48f4388f99856155e8	dcabd74fda77247277f093acfe08bcc5c04c20d2	2026-03-29T00:46:20-07:00		fix(tests): resolve compiler errors in api_integration and service_control tests
+dcabd74fda77247277f093acfe08bcc5c04c20d2	60f9fa7e3c7ef0afcc1c1981ed874ac3145ced02	2026-03-29T00:32:28-07:00		fix(dashboard): fix potential panic in process_detector task context parsing
+60f9fa7e3c7ef0afcc1c1981ed874ac3145ced02	8e49f5944f5646493052b760de92064a59be6f07	2026-03-29T00:28:38-07:00		feat(cli): add list command for feature database query
+8e49f5944f5646493052b760de92064a59be6f07	4b986faec00133f53a9ff29d5866d1f3ad5466ca	2026-03-29T00:07:51-07:00		docs: add FR traceability index and quick reference
+4b986faec00133f53a9ff29d5866d1f3ad5466ca	a57503f08773209e534339ac912cf07f73d2827d	2026-03-29T00:04:43-07:00		docs(guides): add FR annotation guide for test files
+a57503f08773209e534339ac912cf07f73d2827d	ba8eb048cfd4b5882656f6d113d91443cf875599	2026-03-29T00:02:17-07:00		feat(evidence): implement evidence bundle JSON API endpoint
+ba8eb048cfd4b5882656f6d113d91443cf875599	91df100798e01b45a49d221478ed13749f244817	2026-03-29T00:01:49-07:00		docs(reports): add FR traceability completion report
+91df100798e01b45a49d221478ed13749f244817	6165b9e7b5c2154fc215221d402ed221f2d5538d	2026-03-28T23:59:31-07:00		docs(traceability): create comprehensive FR tracker and code entity map
+6165b9e7b5c2154fc215221d402ed221f2d5538d	d3a6b648cc76688a6184c6916d6acb4bbe9c508c	2026-03-28T23:54:01-07:00		feat(seed): add script to seed AgilePlus with all Phenotype ecosystem repos

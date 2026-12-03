@@ -1,0 +1,141 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index bbed11c0fbd79871491769a6d62ef661b16a7f85..034dba48d54f61cc3c099b61207a5c3bcb905fe0 100644
+GIT binary patch
+delta 1263
+zcmZvbO=w(I6vufaX(x%aV$&p=MaQ98C`q~J-gCbeG8K0!39)Js)N()0Eklw?J2Ofu
+zx`+#<(1mg-4@AK(+!v;hts57DAQ3^AErL+GkgmJ&W@^(m$XncZ&U>75&;S2Bx4&%s
+z{Y~TMk+DXfdV>pLGv==+n)%e&LW5!_xB>OE82fWFc6$BgE^QC$omic$Z@ykl<;C&E
+z{9s}-|K50UxIX^;iTu^<_;dRuT2miWuix3~HeYGBc>d9yYjfv><D4NUl#$9QWzaqe
+z#T9X36H3MzOOc@!0Z16mm5_*@Ge<7pSenh>&OGy)?+<#drKx6XqvONq<x=m_MGu9`
+zVXH@nbAuk$SKh0ZhM&)M<U~rPO#RDV<<2TFNTPHUpg0OGK?Y9TqtSrcmT%giq+pE%
+z4PXJO1W_=P6nQfF{;|2?-8b)4<0F;szFfJsw<aV*K7kD)g6CWiNJ!Q?Og1rPSqu)L
+zJX#B3Sqg?@xrhr!2+C`0F8}jR<9M?*lD~iDp#^!b@xt(@m6>X~cyf?z{_4&m`RD*K
+zU?RpNBux&Sj#eRfm4fopFc(8|jH9D6o7EH|d1bit81v5B-1XJ!=ycI^Yx}}Sg^7N?
+z*Ipd{v3mVjV`Iw=mc!<y`up|Dw>`5V36N3<P8QKx2FOY)ol?<>yk;?JZM?v8M8mX<
+z9u=WxNGj$#S7+-_r>fJ#^$)N8Fw@&~8=X&Rd85;%W$MOG_hLW)cHXs%FHG;(VLT<l
+ztd_(eVPYDB@eWvE1uMyuEuFZ<VoegHKt>QGeSP`aYQA2XsE+JD7_06rp8OB$rw|o&
+z`&M<X?V>Y@Tfq}Ij%y;lKSNXjg0SS6(lSWtgetN*Z+Q|<gCysGlnAN5e7>5?-_1;~
+z#Lft;5qs&8YNM#T^?!pNhV%g39$lpEeY=l8rhJ5TzCUv!pMGPt9b6Pfqbg1)<&g>S
+z;8+yaMVqX|7`X+~Mq&zq5k<*~u>9gBi-7gst!n<%6UEDZ&{NvL8CKtZw|c7`StRfV
+zwHG!R5D+~>rOCzwDJfPwWm0kH4Os_@q%tm+h4w<1JxcYf&1!bxiB1PY4yd<T+UB*N
+z7k2-8sk-t0(T54j&~j~)Buiz%%0?8d2x5T%q(F$qN8~mY%tKJz2k#2)oatgy*-Mbj
+WpfY)9eZKzSYBjlg?ThN|&;AAfSc&%l
+
+delta 69
+zcmV-L0J{I?nh4;B2(ShNlNAFrlUM`Mll=r>v!DbS6SMRfXEn1LPu~Hv>QN5?v-MMx
+b4zp}yi>0^42?6gVx2!S&o?N#IkO5qM<y#!S
+
+diff --git a/crates/agileplus-cli/Cargo.toml b/crates/agileplus-cli/Cargo.toml
+index a6c61a2..6ae3ed5 100644
+--- a/crates/agileplus-cli/Cargo.toml
++++ b/crates/agileplus-cli/Cargo.toml
+@@ -38,6 +38,8 @@ serde_json.workspace = true
+ comfy-table = "7"
+ 
+ [dev-dependencies]
++assert_cmd = "2"
++predicates = "3"
+ proptest = "1"
+ tokio-test = "0.4"
+ tempfile = "3"
+diff --git a/crates/agileplus-cli/src/main.rs b/crates/agileplus-cli/src/main.rs
+index 4a08f86..a4c26a9 100644
+--- a/crates/agileplus-cli/src/main.rs
++++ b/crates/agileplus-cli/src/main.rs
+@@ -510,15 +510,18 @@ fn mock_store_seed_contains_cli_fixtures() {
+ 
+     #[test]
+     fn db_path_defaults_when_env_missing() {
+-        std::env::remove_var("AGILEPLUS_DB");
++        // SAFETY: this unit test mutates process env before any threads are spawned or observed.
++        unsafe { std::env::remove_var("AGILEPLUS_DB") };
+         assert_eq!(db_path_from_env(), PathBuf::from("agileplus.db"));
+     }
+ 
+     #[test]
+     fn db_path_uses_env_override() {
+-        std::env::set_var("AGILEPLUS_DB", "/tmp/agileplus-test.db");
++        // SAFETY: this unit test mutates process env before any threads are spawned or observed.
++        unsafe { std::env::set_var("AGILEPLUS_DB", "/tmp/agileplus-test.db") };
+         assert_eq!(db_path_from_env(), PathBuf::from("/tmp/agileplus-test.db"));
+-        std::env::remove_var("AGILEPLUS_DB");
++        // SAFETY: this unit test mutates process env before any threads are spawned or observed.
++        unsafe { std::env::remove_var("AGILEPLUS_DB") };
+     }
+ }
+ 
+diff --git a/crates/agileplus-cli/tests/cli_integration.rs b/crates/agileplus-cli/tests/cli_integration.rs
+index 538233b..21c0cd2 100644
+--- a/crates/agileplus-cli/tests/cli_integration.rs
++++ b/crates/agileplus-cli/tests/cli_integration.rs
+@@ -14,6 +14,16 @@ fn help_prints_usage() {
+         .stdout(predicates::str::contains("Spec-driven development engine"));
+ }
+ 
++#[test]
++fn version_flag_prints_package_version() {
++    Command::cargo_bin("agileplus")
++        .unwrap()
++        .arg("--version")
++        .assert()
++        .success()
++        .stdout(predicates::str::contains(env!("CARGO_PKG_VERSION")));
++}
++
+ // NOTE: The tests below (specify/research/specs/frontend/plan subcommand
+ // coverage) were removed here. They were merged in verbatim from a stale
+ // `pr-769` branch that assumed CLI subcommands — `specify`, `research`,
+diff --git a/crates/agileplus-domain/Cargo.toml b/crates/agileplus-domain/Cargo.toml
+index 87ae3ed..d512b51 100644
+--- a/crates/agileplus-domain/Cargo.toml
++++ b/crates/agileplus-domain/Cargo.toml
+@@ -11,6 +11,9 @@ serde_json.workspace = true
+ thiserror.workspace = true
+ chrono.workspace = true
+ sha2.workspace = true
++dirs-next.workspace = true
++toml.workspace = true
++traceability-core = { path = "../traceability-core" }
+ 
+ [dev-dependencies]
+ tokio.workspace = true
+diff --git a/crates/agileplus-domain/src/domain/mod.rs b/crates/agileplus-domain/src/domain/mod.rs
+index e886371..8ad3460 100644
+--- a/crates/agileplus-domain/src/domain/mod.rs
++++ b/crates/agileplus-domain/src/domain/mod.rs
+@@ -1,4 +1,21 @@
+ //! Domain types for the AgilePlus event sourcing system.
+ 
++pub mod api_key;
++pub mod audit;
++pub mod backlog;
++pub mod cycle;
++pub mod device_node;
++pub mod epic;
+ pub mod event;
++pub mod feature;
++pub mod governance;
++pub mod metric;
++pub mod module;
++pub mod project;
++pub mod service_health;
+ pub mod snapshot;
++pub mod state_machine;
++pub mod story;
++pub mod sync_mapping;
++pub mod user;
++pub mod work_package;
+diff --git a/crates/agileplus-domain/src/lib.rs b/crates/agileplus-domain/src/lib.rs
+index 2bd1e72..2b602ec 100644
+--- a/crates/agileplus-domain/src/lib.rs
++++ b/crates/agileplus-domain/src/lib.rs
+@@ -12,7 +12,9 @@
+ pub mod intent_graph;
+ pub mod ports;
+ pub mod adapters;
++pub mod builder;
+ pub mod traceability;
++pub mod validate;
+ 
+ // Shared PM/traceability spine (phenotype-pm-core). AgilePlus-local aggregates
+ // remain in `domain::*`; lifecycle, governance, and intent graph are canonical

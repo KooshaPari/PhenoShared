@@ -1,0 +1,16 @@
+.github/workflows/accessibility.yml
+.github/workflows/pheno-release-drafter.yml
+.github/workflows/pheno-security-guard-hook-audit.yml
+.github/workflows/pheno-self-merge-gate.yml
+.github/workflows/pheno-tag-automation.yml
+.github/workflows/pheno-vitepress-pages.yml
+clients/grapheon/Makefile
+clients/grapheon/Taskfile.yml
+clients/grapheon/grapheon-frontend
+clients/grapheon/grapheon-server
+clients/grapheon/justfile
+crates/agileplus-cli/src/db_path.rs
+crates/agileplus-dashboard/web/src/tests/a11y/axe-audit.test.tsx
+crates/agileplus-dashboard/web/src/tests/a11y/keyboard-navigation.test.tsx
+docs/accessibility/AUDIT_REPORT.md
+scripts/seed_polyrepo_program.py
