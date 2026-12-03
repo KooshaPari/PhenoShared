@@ -1,0 +1,81 @@
+[project]
+name = "4sgm"
+version = "2.0.0"
+description = "4SGM - LangGraph + MCP Server"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # FastAPI & Web
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+    # LangGraph & LangChain
+    "langgraph>=0.0.50",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.0.5",
+    "langchain-mcp-adapters>=0.1.0",
+    # MCP
+    "mcp>=1.0.0",
+    "fastmcp>=0.2.0",
+    # Async
+    "httpx>=0.25.0",
+    "aiohttp>=3.9.0",
+    # CLI
+    "typer[all]>=0.12.0",
+    "rich>=13.7.0",
+    # Utilities
+    "python-dotenv>=1.0.0",
+    # Security fixes
+    "python-multipart>=0.0.20",
+    # Testing
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+4sgm = "sgm_cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.0.0",
+    "ruff>=0.6.0",
+    "ty>=0.0.2",
+    "basedpyright>=1.12.0",
+    "ipython>=8.0.0",
+    "jupyter>=1.0.0",
+    "vulture>=2.11",
+    "tach>=0.4.0",
+    "mypy>=1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*", "mcp_server*", "cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.uv]
+# Force safe versions of transitive dependencies
+override-dependencies = [
+    "urllib3>=2.2.3",
+    "mcp>=1.1.0",
+    "fastmcp>=0.3.0",
+    "httpx>=0.28.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+lint.ignore = ["E501", "F821", "F811", "F401", "ANN", "E402"]
