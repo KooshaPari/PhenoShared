@@ -1,0 +1,199 @@
+[workspace]
+resolver = "2"
+exclude = ["tooling/fr-coverage", "tooling/target-pruner", "examples/rule-library/tests", "fuzz", "assets/motion", "phenotype-otel", "kmobile", "phenotype-voxel", "Pine"]
+members = [
+    "tooling/agent-orchestrator",
+    "tooling/bench-guard",
+    "tooling/release-cut",
+    "crates/connector-canvas",
+    "crates/connector-fitbit",
+    "crates/connector-gcal",
+    "crates/connector-github",
+    "crates/connector-linear",
+    "crates/connector-notion",
+    "crates/connector-readwise",
+    "crates/connector-strava",
+    "crates/connector-testkit",
+    "crates/focus-always-on",
+    "crates/focus-asset-fetcher",
+    "crates/focus-audit",
+    "crates/focus-auth",
+    "crates/focus-backup",
+    "crates/focus-calendar",
+    "crates/focus-ci-watcher",
+    "crates/focus-cli",
+    "crates/focus-coaching",
+    "crates/focus-config",
+    "crates/focus-connectors",
+    "crates/focus-connectors-mock-familycontrols",
+    "crates/focus-crypto",
+    "crates/focus-demo-seed",
+    "crates/focus-domain",
+    "crates/focus-entitlements",
+    "crates/focus-errors",
+    "crates/focus-eval",
+    "crates/focus-events",
+    "crates/focus-events-core",
+    "crates/focus-ffi",
+    "crates/focus-hash",
+    "crates/focus-icon-gen",
+    "crates/focus-ir",
+    "crates/focus-lang",
+    "crates/focus-mascot",
+    "crates/focus-mcp-server",
+    "crates/focus-observability",
+    "crates/focus-penalties",
+    "crates/focus-planning",
+    "crates/focus-plugin-sdk",
+    "crates/focus-policy",
+    "crates/focus-release-bot",
+    "crates/focus-replay",
+    "crates/focus-result",
+    "crates/focus-rewards",
+    "crates/focus-rituals",
+    "crates/focus-rule-suggester",
+    "crates/focus-rules",
+    "crates/focus-scheduler",
+    "crates/focus-storage",
+    "crates/focus-sync",
+    "crates/focus-sync-store",
+    "crates/focus-templates",
+    "crates/focus-telemetry",
+    "crates/focus-time",
+    "crates/focus-transpilers",
+    "crates/focus-ui",
+    "crates/focus-webhook-server",
+    "crates/pheno-tracing",
+    "crates/phenotype-config",
+    "crates/phenotype-crypto",
+    "crates/phenotype-error-core",
+    "crates/phenotype-contracts",
+    "crates/phenotype-event-sourcing",
+    "crates/phenotype-test-utils",
+    "crates/phenotype-derive",
+    "crates/phenotype-workflow",
+    "crates/phenotype-policy-engine",
+    "tests/e2e",
+    "melosviz/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.0.12"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.82"
+
+[workspace.dependencies]
+# Core
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+anyhow = "1.0"
+uuid = { version = "1.11", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Async
+tokio = { version = "1.39", features = ["full"] }
+tokio-test = "0.4"
+async-trait = "0.1"
+futures = "0.3"
+
+# HTTP / OAuth
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+oauth2 = "5.0"
+url = "2.5"
+
+# Storage
+rusqlite = { version = "0.33", features = ["bundled"] }
+
+# Crypto
+sha2 = "0.10"
+ring = "0.17"
+secrecy = "0.10"
+blake3 = "1.5"
+aes-gcm = "0.10"
+pbkdf2 = "0.12"
+rand = "0.8"
+hmac = "0.12"
+zeroize = "1.7"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Concurrency
+parking_lot = "0.12"
+rayon = "1.10"
+
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# GraphQL (for graphql-gateway service)
+async-graphql = { version = ">=0.13", features = ["chrono", "uuid"] }
+async-graphql-axum = ">=0.13"
+axum = "0.8"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace"] }
+
+strum = "0.26"
+strum_macros = "0.26"
+
+# FFI
+uniffi = "0.28"
+
+# Config / Signing
+toml = "0.8"
+ed25519-dalek = { version = "2.1", features = ["rand_core", "std"] }
+rand_core = "0.6"
+
+# MCP SDK
+mcp-sdk = "0.0.3"
+
+# Platform-specific paths
+dirs = "5.0"
+
+# Benchmarking
+criterion = { version = "0.5", default-features = false }
+tempfile = "3.10"
+
+# Backup / Archive
+tar = "0.4"
+hex = "0.4"
+zstd = "0.13"
+
+# Bulk Import/Export
+csv = "1.3"
+serde_yaml = "0.9"
+
+# Workspace-local crates
+focus-config = { path = "crates/focus-config" }
+focus-connectors = { path = "crates/focus-connectors" }
+focus-events = { path = "crates/focus-events" }
+focus-ir = { path = "crates/focus-ir" }
+focus-lang = { path = "crates/focus-lang" }
+focus-rules = { path = "crates/focus-rules" }
+focus-rewards = { path = "crates/focus-rewards" }
+focus-penalties = { path = "crates/focus-penalties" }
+focus-policy = { path = "crates/focus-policy" }
+focus-storage = { path = "crates/focus-storage" }
+
+# Phenotype shared crates
+phenotype-config = { path = "crates/phenotype-config" }
+phenotype-error-core = { path = "crates/phenotype-error-core" }
+phenotype-contracts = { path = "crates/phenotype-contracts" }
+phenotype-event-sourcing = { path = "crates/phenotype-event-sourcing" }
+phenotype-test-utils = { path = "crates/phenotype-test-utils" }
+phenotype-derive = { path = "crates/phenotype-derive" }
+phenotype-workflow = { path = "crates/phenotype-workflow" }
+phenotype-policy-engine = { path = "crates/phenotype-policy-engine" }
+focus-auth = { path = "crates/focus-auth" }
+focus-audit = { path = "crates/focus-audit" }
+focus-time = { path = "crates/focus-time" }
+focus-domain = { path = "crates/focus-domain" }
+focus-demo-seed = { path = "crates/focus-demo-seed" }
+focus-observability = { path = "crates/focus-observability" }
+focus-telemetry = { path = "crates/focus-telemetry" }
+pheno-tracing = { path = "crates/pheno-tracing" }
+
+[profile.release]
+lto = true

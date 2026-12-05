@@ -1,0 +1,29 @@
+W8-02: cargo-bloat analysis
+[1m[92m    Blocking[0m waiting for file lock on artifact directory
+[1m[92m   Compiling[0m melosviz-desktop v0.1.0 (/Users/kooshapari/CodeProjects/Phenotype/repos/melosviz/desktop/src-tauri)
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`release` profile [optimized]]8;;\ target(s) in 4m 40s
+    Analyzing target/release/melosviz-desktop
+
+ File  .text     Size             Crate Name
+ 2.4%   3.8% 149.1KiB  melosviz_desktop melosviz_desktop::main::inner::{{closure}}
+ 0.5%   0.8%  30.9KiB tauri_runtime_wry tauri_runtime_wry::handle_user_message
+ 0.4%   0.7%  27.1KiB tauri_runtime_wry tauri_runtime_wry::handle_user_message
+ 0.4%   0.6%  24.0KiB  melosviz_desktop melosviz_desktop::main
+ 0.3%   0.5%  19.7KiB      tauri_utils? <tauri_utils::config::_::<impl serde_core...
+ 0.3%   0.5%  18.7KiB             tauri tauri::menu::plugin::PredefinedMenuItemPa...
+ 0.3%   0.5%  18.5KiB               wry wry::wkwebview::InnerWebView::new_ns_view
+ 0.3%   0.5%  18.3KiB             tauri tauri::menu::plugin::init::{{closure}}
+ 0.3%   0.5%  17.8KiB             tauri tauri::tray::plugin::init::{{closure}}
+ 0.3%   0.4%  17.4KiB tauri_runtime_wry tauri_runtime_wry::create_webview
+ 0.2%   0.4%  14.6KiB               wry wry::wkwebview::class::url_scheme_handler...
+ 0.2%   0.4%  14.0KiB             tauri tauri::protocol::tauri::get::{{closure}}
+ 0.2%   0.3%  13.1KiB       tauri_utils brotli_decompressor::BrotliDecompressCust...
+ 0.2%   0.3%  13.0KiB              http http::header::name::StandardHeader::from_...
+ 0.2%   0.3%  12.4KiB             tauri tauri::manager::webview::WebviewManager<R...
+ 0.2%   0.3%  12.1KiB             tokio tokio::runtime::builder::Builder::build
+ 0.2%   0.3%  11.3KiB               tao tao::platform_impl::platform::window::Uno...
+ 0.2%   0.3%  10.5KiB             tauri <D as tauri::ipc::command::CommandArg<R>>...
+ 0.2%   0.3%  10.1KiB             tauri tauri::menu::plugin::new
+ 0.2%   0.3%  10.0KiB             tauri tauri::window::plugin::init::{{closure}}
+54.8%  88.3%   3.3MiB                   And 5878 smaller methods. Use -n N to sho...
+62.1% 100.0%   3.8MiB                   .text section size, the file size is 6.1MiB
