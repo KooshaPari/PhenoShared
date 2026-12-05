@@ -1,0 +1,73 @@
+version: "3"
+
+vars:
+  CRATE: kmobile
+  FEATURES: ""
+
+env:
+  RUSTFLAGS: "-D warnings"
+  RUST_BACKTRACE: "1"
+
+tasks:
+  check:
+    desc: "Type-check the crate"
+    cmds:
+      - cargo check --all-features
+
+  test:
+    desc: "Run unit + integration tests"
+    cmds:
+      - cargo test --all-features
+
+  build:
+    desc: "Release build"
+    cmds:
+      - cargo build --release --all-features
+
+  build-cross:
+    desc: "Cross-compile for release targets"
+    cmds:
+      - cargo build --release --target x86_64-pc-windows-msvc
+      - cargo build --release --target x86_64-unknown-linux-gnu
+      - cargo build --release --target x86_64-apple-darwin
+      - cargo build --release --target aarch64-apple-darwin
+
+  lint:
+    desc: "Run clippy + rustfmt"
+    cmds:
+      - cargo fmt --check
+      - cargo clippy --all-features -- -D warnings
+
+  fix:
+    desc: "Auto-fix clippy + fmt"
+    cmds:
+      - cargo fmt
+      - cargo clippy --all-features --fix --allow-dirty --allow-staged
+
+  audit:
+    desc: "Security + outdated audit"
+    cmds:
+      - cargo audit
+      - cargo outdated
+
+  deny:
+    desc: "License + ban check"
+    cmds:
+      - cargo deny check
+
+  cov:
+    desc: "Generate coverage report"
+    cmds:
+      - cargo llvm-cov --html --all-features
+
+  default:
+    desc: "Run the full quality gate (check, lint, test)"
+    cmds:
+      - task: check
+      - task: lint
+      - task: test
+
+  coverage:
+    desc: Measure code coverage (SSOT: see grade.sh for the canonical command).
+    cmds:
+      - cargo llvm-cov --workspace --fail-under-lines 85
