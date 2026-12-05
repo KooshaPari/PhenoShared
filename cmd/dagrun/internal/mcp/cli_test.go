@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"runtime"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -27,6 +28,29 @@ func buildCLI(t *testing.T) string {
 		t.Fatalf("build: %v\n%s", err, out)
 	}
 	return bin
+}
+
+// lockedBuffer is a bytes.Buffer that is safe to read while a subprocess is
+// still writing to it.
+//
+// exec.Cmd copies the child's stderr into the buffer from its own goroutine, so
+// reading a plain bytes.Buffer while the child runs is a data race. CI runs
+// `go test -race`, where it fails deterministically rather than intermittently.
+type lockedBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *lockedBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *lockedBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
 }
 
 // readyLineRE is the shape of the line the HTTP transport prints when it is
@@ -63,7 +87,7 @@ func TestCLIServesMCPOverHTTPAndStopsCleanly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var stderr bytes.Buffer
+	var stderr lockedBuffer
 	cmd.Stderr = &stderr
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
