@@ -1,0 +1,145 @@
+name: ResearchLedger Imported App Validation
+
+on:
+  push:
+    branches:
+      - absorb-researchledger
+    paths:
+      - ResearchLedger/**
+      - .github/workflows/researchledger-app-validation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: "true"
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    defaults:
+      run:
+        working-directory: ResearchLedger
+    steps:
+      - name: Fetch exact imported application without traversing unrelated submodules
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          test -f ResearchLedger/package.json
+
+      - name: Setup pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.3.5"
+      - name: Frozen application dependency installation
+        run: bun install --frozen-lockfile
+      - name: Type check
+        run: bun run lint
+      - name: Unit tests
+        run: bun run test
+      - name: Build frontend
+        run: bun run build
+
+  backend-metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Fetch exact imported Rust application without unrelated submodules
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          test -f ResearchLedger/apps/desktop/src-tauri/Cargo.toml
+
+      - name: Verify imported Tauri backend manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The imported app is a standalone Cargo crate with its own lockfile.
+          # The monorepo parent workspace currently has unrelated incomplete
+          # members. Copy the app outside that workspace before running metadata.
+          cp -a ResearchLedger "$RUNNER_TEMP/researchledger-standalone"
+          cargo metadata --no-deps --format-version 1 \
+            --manifest-path "$RUNNER_TEMP/researchledger-standalone/apps/desktop/src-tauri/Cargo.toml" \
+            > "$RUNNER_TEMP/researchledger-cargo-metadata.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          metadata = json.loads((Path(os.environ["RUNNER_TEMP"]) / "researchledger-cargo-metadata.json").read_text())
+          crates = [x["name"] for x in metadata["packages"]]
+          assert "researchledger" in crates, crates
+          print("Imported Rust backend metadata validated")
+          PY
+
+  backend-unit-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RESEARCHLEDGER_SKIP_BUNDLE_RESOURCE_VALIDATION: "1"
+    steps:
+      - name: Fetch exact imported Rust application without unrelated submodules
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+          test -f ResearchLedger/apps/desktop/src-tauri/Cargo.toml
+
+      - name: Install Tauri 2 Linux test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev \
+            libssl-dev librsvg2-dev libayatana-appindicator3-dev
+
+      - name: Run isolated Rust library tests using committed Cargo lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a ResearchLedger "$RUNNER_TEMP/researchledger-standalone"
+          cargo test --locked --lib \
+            --manifest-path "$RUNNER_TEMP/researchledger-standalone/apps/desktop/src-tauri/Cargo.toml"

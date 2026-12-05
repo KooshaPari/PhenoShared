@@ -1,0 +1,64 @@
+name: ResearchLedger Lockfile Candidate
+
+# Manual-only; lockfile changes require explicit developer review.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CI: "true"
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - name: Read exact imported app without orphan submodule traversal
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set ResearchLedger
+          git checkout --detach FETCH_HEAD
+          unset AUTH GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+
+      - name: Install pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.3.5"
+
+      - name: Generate lockfile without running scripts or altering the PR
+        working-directory: ResearchLedger
+        run: |
+          set -euo pipefail
+          bun install --lockfile-only --ignore-scripts
+          if git diff --quiet -- bun.lock; then
+            echo 'Lockfile already matches import package.json'
+          else
+            echo 'Candidate differs from committed lockfile'
+            git diff --stat -- bun.lock
+          fi
+          mkdir -p "$RUNNER_TEMP/researchledger-lock-candidate"
+          cp bun.lock "$RUNNER_TEMP/researchledger-lock-candidate/bun.lock"
+          cp package.json "$RUNNER_TEMP/researchledger-lock-candidate/package.json"
+          sha256sum bun.lock package.json > "$RUNNER_TEMP/researchledger-lock-candidate/SHA256SUMS"
+
+      - name: Upload private ephemeral candidate for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: researchledger-reviewed-bun-lock-${{ github.run_id }}
+          path: ${{ runner.temp }}/researchledger-lock-candidate/
+          retention-days: 1
+          if-no-files-found: error
