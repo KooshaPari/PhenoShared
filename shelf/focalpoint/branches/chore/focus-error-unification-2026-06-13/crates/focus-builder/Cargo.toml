@@ -1,0 +1,20 @@
+[package]
+name = "focus-builder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+description = "Shared builder traits and utilities for the FocalPoint ecosystem"
+
+[dependencies]
+focus-errors = { path = "../focus-errors" }
+focus-result = { path = "../focus-result" }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+
+[lib]

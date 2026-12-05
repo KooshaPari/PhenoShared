@@ -1,0 +1,33 @@
+pr_details.jsonl
+
+# Rust build artifacts
+/target
+
+# llvm-cov profile
+/build_rs_cov.profraw
+
+# Example FPL scripts (scaffold output)
+/examples/fpl
+
+# iOS / SwiftPM / Xcode build artifacts (must never be committed)
+apps/ios/**/.build/
+**/.build/
+**/DerivedData/
+*.xcframework/
+PhenoObservability
+.FocalPoint-wtrees-temp/
+.agileplus/
+target-focus-test/
+PhenoObservability/
+.worktrees/
+
+# Local audit / planning noise (tooling probes and one-off planning docs)
+.audit/
+00_START_HERE.md
+ADR.md
+FUNCTIONAL_REQUIREMENTS.md
+PLAN.md
+PRD.md
+USER_JOURNEYS.md
+docs/research/
+docs/roadmap_v2.md
