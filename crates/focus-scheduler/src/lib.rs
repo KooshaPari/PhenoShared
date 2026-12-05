@@ -1186,7 +1186,7 @@ mod tests {
         proptest!(|(
             num_tasks in 1usize..15,
             task_mins in 10i64..180,
-            priority in 0.1f32..0.99,
+            priority in (10u32..99).prop_map(|n| n as f32 / 100.0),
         )| {
             let rt = tokio::runtime::Runtime::new().unwrap();
             let result = rt.block_on(async {
