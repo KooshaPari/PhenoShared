@@ -141,7 +141,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Set up Python
-        uses: actions/setup-python@ad3497abcd142e169a10aac37abd5175c44f33c4 # v-latest
+        uses: actions/setup-python@5043d30437de73e5e7500b5c41676e0c30aa54f2 # v-latest
         with:
           python-version: "3.12"
 
@@ -190,7 +190,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Set up Python
-        uses: actions/setup-python@ad3497abcd142e169a10aac37abd5175c44f33c4 # v-latest
+        uses: actions/setup-python@5043d30437de73e5e7500b5c41676e0c30aa54f2 # v-latest
         with:
           python-version: "3.12"
 

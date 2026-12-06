@@ -47,7 +47,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Set up Python
-        uses: actions/setup-python@ad3497abcd142e169a10aac37abd5175c44f33c4 # v-latest
+        uses: actions/setup-python@5043d30437de73e5e7500b5c41676e0c30aa54f2 # v-latest
         with:
           python-version: "3.12"
 
@@ -93,7 +93,7 @@ jobs:
 
       - name: Upload coverage to artifacts
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v-latest@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v-latest@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: backend-coverage
           path: |
@@ -120,7 +120,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Set up Python
-        uses: actions/setup-python@ad3497abcd142e169a10aac37abd5175c44f33c4 # v-latest
+        uses: actions/setup-python@5043d30437de73e5e7500b5c41676e0c30aa54f2 # v-latest
         with:
           python-version: "3.12"
 
@@ -143,7 +143,7 @@ jobs:
 
       - name: Upload security reports
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v-latest@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v-latest@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: security-reports
           path: |
