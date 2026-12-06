@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-kodevibe/engine/docs/screenshots/kodevibe-dashboard-demo.gif
+sha: b2bdb5e4ef7d7a7a70775ee661a01af571c1a267
+size_bytes: 6362645
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p b2bdb5e4ef7d7a7a70775ee661a01af571c1a267 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

@@ -1,0 +1,294 @@
+name: mutation
+
+on:
+  schedule:
+    # Weekly Monday 04:00 UTC
+    - cron: "0 4 * * 1"
+  pull_request:
+    # WP-24: mutation-score is a required branch-protection check
+    # (see .github/branch-protection/main.json). Run on every PR.
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      timeout_min:
+        description: "Per-crate timeout in minutes (default 60)"
+        required: false
+        default: "60"
+      crate_filter:
+        description: "Run only matching crates (comma-separated, e.g. phenotype-config,phenotype-diff). Empty = all."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  scope:
+    name: mutation-scope
+    runs-on: ubuntu-latest
+    outputs:
+      required: ${{ steps.scope.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine whether Rust mutation testing is in scope
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          # Scheduled and manually-dispatched runs are the full workspace
+          # quality sweep. Pull requests only need this expensive gate when
+          # Rust source or build/test configuration changed; CI/docs-only
+          # changes must not inherit an unrelated workspace baseline score.
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          if printf '%s\n' "$changed" | awk '
+            /(^|\/)Cargo\.toml$/ ||
+            /(^|\/)rust-toolchain(\.toml)?$/ ||
+            /(^|\/)clippy\.toml$/ ||
+            /(^|\/)\.cargo\// ||
+            /\.rs$/ { found=1 }
+            END { exit(found ? 0 : 1) }
+          '; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            echo "Rust/build configuration changes detected; mutation gate required."
+          else
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            echo "No Rust/Cargo changes detected; mutation gate is not applicable."
+          fi
+
+  mutation:
+    name: cargo-mutants (nightly correctness check)
+    needs: scope
+    if: ${{ needs.scope.outputs.required == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        crate:
+          - acceptance-contract
+          - agent-forecast
+          - agent-orchestrator
+          - anthropic-usage-poll
+          - audit-implementation
+          - audit-privacy
+          - bench-guard
+          - cargo-runner
+          - ci-pipeline-check
+          - commit-msg-check
+          - compliance-check
+          - dag-scheduler
+          - doc-link-check
+          - docs-health
+          - ecosystem-check
+          - fr-coverage
+          - fr-trace
+          - legacy-scan
+          - perfharness
+          - phenotype-cli
+          - phenotype-config
+          - phenotype-diff
+          - phenotype-tooling-observability
+          - pr-health
+          - quality-gate
+          - release-cut
+          - sbom-gen
+          - temporal-grounding
+          - worktree-manager
+        exclude:
+          # Crates that are pure forwarders, no meaningful mutations possible
+          - { crate: cargo-runner }       # tiny shim, no logic
+          - { crate: ci-pipeline-check }  # asserts external CI state
+          - { crate: ecosystem-check }    # external API consumer
+          - { crate: pr-health }          # external API consumer
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Filter matrix (skip if not in crate_filter input)
+        if: ${{ inputs.crate_filter != '' && !contains(inputs.crate_filter, matrix.crate) }}
+        run: |
+          echo "skipping ${{ matrix.crate }} (not in crate_filter)"
+          exit 0
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry + target
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-mutants-${{ matrix.crate }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-mutants-${{ matrix.crate }}-
+            ${{ runner.os }}-mutants-
+
+      - name: Install cargo-mutants
+        run: cargo install cargo-mutants --locked
+
+      - name: Run cargo-mutants
+        id: mutants
+        run: |
+          mkdir -p mutants-out/${{ matrix.crate }}
+          cargo mutants \
+            -p ${{ matrix.crate }} \
+            --output mutants-out/${{ matrix.crate }} \
+            --timeout 60 \
+            --jobs 2 \
+            --no-shuffle \
+            2>&1 | tee mutants-out/${{ matrix.crate }}/run.log
+          # cargo-mutants exits 0 if all mutants are caught; non-zero means
+          # at least one mutant survived (bad — needs a test).
+          echo "mutants_exit=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Parse mutants summary
+        if: always()
+        run: |
+          OUT=mutants-out/${{ matrix.crate }}/mutants.out
+          if [ ! -d "$OUT" ]; then
+            echo "::error::cargo-mutants produced no output for ${{ matrix.crate }}"
+            exit 1
+          fi
+          count_lines() {
+            [ -f "$1" ] && wc -l < "$1" || echo 0
+          }
+          CAUGHT=$(count_lines "$OUT/caught.txt")
+          MISSED=$(($(count_lines "$OUT/missed.txt") + $(count_lines "$OUT/timeout.txt")))
+          TOTAL=$((CAUGHT + MISSED))
+          if [ "$TOTAL" -eq 0 ]; then
+            PCT="0.00"
+          else
+            PCT=$(awk "BEGIN { printf \"%.2f\", ($CAUGHT/$TOTAL)*100 }")
+          fi
+          {
+            echo "## cargo-mutants summary for ${{ matrix.crate }}"
+            echo ""
+            echo "- caught: $CAUGHT"
+            echo "- missed: $MISSED"
+            echo "- total: $TOTAL"
+            echo "- caught-pct: ${PCT}%"
+            echo ""
+            echo "See mutants-out/${{ matrix.crate }}/ for the full report."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.crate }} caught=${CAUGHT} missed=${MISSED} pct=${PCT}%" >> mutants-summary.txt
+
+      - name: Upload mutant artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutants-${{ matrix.crate }}
+          path: |
+            mutants-out/${{ matrix.crate }}
+            mutants-summary.txt
+
+      - name: Fail if mutants survived
+        if: steps.mutants.outputs.mutants_exit != '0'
+        run: |
+          echo "::error::cargo-mutants found surviving mutants in ${{ matrix.crate }}"
+          echo "  See the mutants-${{ matrix.crate }} artifact for details."
+          exit 1
+
+  summarize:
+    name: mutation-score
+    needs: [scope, mutation]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Report mutation gate not applicable
+        if: ${{ needs.scope.outputs.required != 'true' }}
+        run: |
+          {
+            echo "## Mutation score (workspace aggregate)"
+            echo ""
+            echo "No Rust source or build/test configuration changed in this pull request; mutation testing is not applicable."
+            echo "The 60.00% threshold remains enforced for Rust/build configuration changes and scheduled/manual sweeps."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Download all mutants-summary.txt files
+        if: ${{ needs.scope.outputs.required == 'true' }}
+        uses: actions/download-artifact@v8
+        with:
+          path: mutants-out
+          pattern: mutants-*
+      - name: Aggregate mutation score across workspace
+        if: ${{ needs.scope.outputs.required == 'true' }}
+        id: agg
+        run: |
+          set -euo pipefail
+          TOTAL_CAUGHT=0
+          TOTAL_MISSED=0
+          > mutants-summary-all.txt
+          if [ -d mutants-out ]; then
+            while IFS= read -r f; do
+              while IFS= read -r line; do
+                echo "$line" >> mutants-summary-all.txt
+                # Lines look like:  "<crate> caught=N missed=M pct=XX.XX%"
+                if [[ "$line" =~ caught=([0-9]+)\ missed=([0-9]+) ]]; then
+                  TOTAL_CAUGHT=$((TOTAL_CAUGHT + ${BASH_REMATCH[1]}))
+                  TOTAL_MISSED=$((TOTAL_MISSED + ${BASH_REMATCH[2]}))
+                fi
+              done < "$f"
+            done < <(find mutants-out -type f -name mutants-summary.txt -print)
+          fi
+          GRAND_TOTAL=$((TOTAL_CAUGHT + TOTAL_MISSED))
+          if [ "$GRAND_TOTAL" -eq 0 ]; then
+            PCT="0.00"
+          else
+            PCT=$(awk "BEGIN { printf \"%.2f\", ($TOTAL_CAUGHT/$GRAND_TOTAL)*100 }")
+          fi
+          echo "caught=${TOTAL_CAUGHT} missed=${TOTAL_MISSED} pct=${PCT}%" >> mutants-summary-all.txt
+          {
+            echo "## Mutation score (workspace aggregate)"
+            echo ""
+            echo "- crates: $(awk '/caught=[0-9]+ missed=[0-9]+/{count++} END{print count+0}' mutants-summary-all.txt)"
+            echo "- caught: ${TOTAL_CAUGHT}"
+            echo "- missed: ${TOTAL_MISSED}"
+            echo "- caught-pct: ${PCT}%"
+            echo ""
+            echo "Threshold for passing: **60.00%**. Per-crate details:"
+            echo ""
+            cat mutants-summary-all.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "mutation_score=${PCT}" >> "$GITHUB_OUTPUT"
+          echo "caught=${TOTAL_CAUGHT}" >> "$GITHUB_OUTPUT"
+          echo "missed=${TOTAL_MISSED}" >> "$GITHUB_OUTPUT"
+          echo "AGGREGATE_CAUGHT_PCT=${PCT}" >> "$GITHUB_ENV"
+
+      - name: Threshold gate (fail if caught-pct < 60.00%)
+        if: ${{ needs.scope.outputs.required == 'true' }}
+        env:
+          PCT: ${{ steps.agg.outputs.mutation_score }}
+        run: |
+          awk -v pct="$PCT" 'BEGIN {
+            if (pct+0 < 60.0) {
+              print "FAIL: aggregate mutation score " pct "% is below 60.00% threshold";
+              exit 1;
+            }
+            print "PASS: aggregate mutation score " pct "% >= 60.00% threshold";
+          }'
+
+      - name: Upload aggregate mutation summary
+        if: ${{ needs.scope.outputs.required == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-summary
+          path: mutants-summary-all.txt
+          if-no-files-found: ignore

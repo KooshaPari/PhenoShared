@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-PhenoProc/apps/pheno-cli/pheno-test
+sha: 74ae204266aeb52465988db824cde475f332bf4e
+size_bytes: 12598514
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p 74ae204266aeb52465988db824cde475f332bf4e > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-phenotype-omlx/omlx/eval/data/mmlu_test.jsonl
+sha: db2f9f38eb9eb3592cae63e1d8472ffb98a3aa49
+size_bytes: 7510640
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p db2f9f38eb9eb3592cae63e1d8472ffb98a3aa49 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

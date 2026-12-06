@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-vibeproxy/src/Sources/Resources/cli-proxy-api-plus
+sha: bd927aae3db729f6f739e298f4aad676894d8872
+size_bytes: 48952130
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p bd927aae3db729f6f739e298f4aad676894d8872 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

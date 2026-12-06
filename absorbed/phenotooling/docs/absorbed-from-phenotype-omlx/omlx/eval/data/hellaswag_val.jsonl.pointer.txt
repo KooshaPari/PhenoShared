@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-phenotype-omlx/omlx/eval/data/hellaswag_val.jsonl
+sha: a4cad292748b4b09a8c8873cb891839f87cac413
+size_bytes: 12264547
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p a4cad292748b4b09a8c8873cb891839f87cac413 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

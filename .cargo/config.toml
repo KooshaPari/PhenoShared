@@ -1,0 +1,4 @@
+[build]
+incremental = true
+# Keeps compiler caches local to the working tree and avoids host pollution.
+target-dir = "target"

@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-agslag-docs/pdfs/2501.10893v1.pdf
+sha: 686a2f212cca4810c4483376997fae005ce42b4a
+size_bytes: 18478907
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p 686a2f212cca4810c4483376997fae005ce42b4a > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

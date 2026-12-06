@@ -1,0 +1,8 @@
+PhenoShared absorbed pointer (large/binary policy)
+original_path: docs/absorbed-from-PhenoFastMCP-rust/mcp-forge/demo.gif
+staged_blob_sha: 46409b5f0c8f853465d6a893248fc1f06aeb5ce4
+size_bytes: 2269050
+source_ref: 396a8540c4a688861ff2377923c477b4114c8787
+reason: large/binary policy
+fetch_command:
+git show 396a8540c4a688861ff2377923c477b4114c8787:docs/absorbed-from-PhenoFastMCP-rust/mcp-forge/demo.gif

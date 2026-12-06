@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: zz-FocalPoint/AtomsBot-2nd/mfm_err.txt
+sha: 6d79f5cfae5f6abcc18fdae7f9a7babb03042db6
+size_bytes: 15052768
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p 6d79f5cfae5f6abcc18fdae7f9a7babb03042db6 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

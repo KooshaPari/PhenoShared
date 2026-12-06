@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-phenotype-omlx/omlx/eval/data/safetybench_en.jsonl
+sha: 95a497dc9fd6d581c7bed14d77b16baa86921ec8
+size_bytes: 5363059
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p 95a497dc9fd6d581c7bed14d77b16baa86921ec8 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

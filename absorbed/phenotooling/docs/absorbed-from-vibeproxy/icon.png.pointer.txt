@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: docs/absorbed-from-vibeproxy/icon.png
+sha: cae2ab39ba2a31c17ff1cc1f17810a9c3b416c2a
+size_bytes: 7478735
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p cae2ab39ba2a31c17ff1cc1f17810a9c3b416c2a > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)

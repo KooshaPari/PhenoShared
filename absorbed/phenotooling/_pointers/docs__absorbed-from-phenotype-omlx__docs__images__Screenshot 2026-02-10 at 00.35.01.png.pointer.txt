@@ -1,0 +1,8 @@
+PhenoShared absorbed pointer (large/binary policy)
+original_path: docs/absorbed-from-phenotype-omlx/docs/images/Screenshot 2026-02-10 at 00.35.01.png
+staged_blob_sha: 82a2dc79fc2ce0ac97409c2d2054f8a899c55bb1
+size_bytes: 1208954
+source_ref: 396a8540c4a688861ff2377923c477b4114c8787
+reason: large/binary policy
+fetch_command:
+git show 396a8540c4a688861ff2377923c477b4114c8787:docs/absorbed-from-phenotype-omlx/docs/images/Screenshot 2026-02-10 at 00.35.01.png

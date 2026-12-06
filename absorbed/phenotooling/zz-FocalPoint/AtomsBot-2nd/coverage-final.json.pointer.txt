@@ -1,0 +1,7 @@
+PHENOTOOLING POINTER (text only)
+original_path: zz-FocalPoint/AtomsBot-2nd/coverage-final.json
+sha: 38c5be164c34435d2f5246641a6d7ebe5e40fb51
+size_bytes: 5481940
+source_ref: refs/absorb-src/phenotooling-main
+fetch_command: git -C /Users/kooshapari/CodeProjects/Phenotype/repos/PhenoShared-space/absorb/phenotooling-20261204/wtree cat-file -p 38c5be164c34435d2f5246641a6d7ebe5e40fb51 > '<dest>'
+note: raw blob intentionally not staged (size/binary policy)
