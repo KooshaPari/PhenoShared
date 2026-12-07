@@ -1,0 +1,180 @@
+[
+  {
+    "Name": "OC_GMAILDEF_API_KEY",
+    "Provider": "ocgo",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 3,
+        "ResetsAt": "2026-11-25T16:17:13Z",
+        "Status": "ok"
+      },
+      "Monthly": {
+        "Kind": "Monthly",
+        "Used": 56,
+        "ResetsAt": "2026-12-17T02:58:14Z",
+        "Status": "ok"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 12,
+        "ResetsAt": "2026-11-30T00:00:00Z",
+        "Status": "ok"
+      }
+    },
+    "Models": null,
+    "Err": null
+  },
+  {
+    "Name": "OC_GMAIL2_API_KEY",
+    "Provider": "ocgo",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 0,
+        "ResetsAt": "2026-11-25T17:37:16.613Z",
+        "Status": "ok"
+      },
+      "Monthly": {
+        "Kind": "Monthly",
+        "Used": 100,
+        "ResetsAt": "2026-12-19T02:21:28Z",
+        "Status": "rate-limited"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 100,
+        "ResetsAt": "2026-11-30T00:00:00Z",
+        "Status": "rate-limited"
+      }
+    },
+    "Models": null,
+    "Err": null
+  },
+  {
+    "Name": "OC_ASU_API_KEY",
+    "Provider": "ocgo",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 0,
+        "ResetsAt": "2026-11-25T17:37:16.754Z",
+        "Status": "ok"
+      },
+      "Monthly": {
+        "Kind": "Monthly",
+        "Used": 100,
+        "ResetsAt": "2026-12-11T08:46:29Z",
+        "Status": "rate-limited"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 0,
+        "ResetsAt": "2026-11-30T00:00:00Z",
+        "Status": "ok"
+      }
+    },
+    "Models": null,
+    "Err": null
+  },
+  {
+    "Name": "OC_MIKE_API_KEY",
+    "Provider": "ocgo",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 0,
+        "ResetsAt": "2026-11-25T17:37:16.95Z",
+        "Status": "ok"
+      },
+      "Monthly": {
+        "Kind": "Monthly",
+        "Used": 100,
+        "ResetsAt": "2026-12-11T08:46:29Z",
+        "Status": "rate-limited"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 0,
+        "ResetsAt": "2026-11-30T00:00:00Z",
+        "Status": "ok"
+      }
+    },
+    "Models": null,
+    "Err": null
+  },
+  {
+    "Name": "OC_RAM_API_KEY",
+    "Provider": "ocgo",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 4,
+        "ResetsAt": "2026-11-25T13:07:21Z",
+        "Status": "ok"
+      },
+      "Monthly": {
+        "Kind": "Monthly",
+        "Used": 55,
+        "ResetsAt": "2026-12-19T07:29:22Z",
+        "Status": "ok"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 11,
+        "ResetsAt": "2026-11-30T00:00:00Z",
+        "Status": "ok"
+      }
+    },
+    "Models": null,
+    "Err": null
+  },
+  {
+    "Name": "MINIMAX_API_KEY",
+    "Provider": "minimax",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 17,
+        "ResetsAt": "2026-11-25T17:09:49.409Z",
+        "Status": "ok"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 12,
+        "ResetsAt": "2026-12-02T07:09:20.394Z",
+        "Status": "ok"
+      }
+    },
+    "Models": [
+      "general"
+    ],
+    "Err": null
+  },
+  {
+    "Name": "OC_KO_API_KEY",
+    "Provider": "ocgo",
+    "Windows": {
+      "5h": {
+        "Kind": "5h",
+        "Used": 1,
+        "ResetsAt": "2026-11-25T13:04:21Z",
+        "Status": "ok"
+      },
+      "Monthly": {
+        "Kind": "Monthly",
+        "Used": 53,
+        "ResetsAt": "2026-12-19T09:43:07Z",
+        "Status": "ok"
+      },
+      "Weekly": {
+        "Kind": "Weekly",
+        "Used": 7,
+        "ResetsAt": "2026-11-30T00:00:00Z",
+        "Status": "ok"
+      }
+    },
+    "Models": null,
+    "Err": null
+  }
+]
