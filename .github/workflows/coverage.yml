@@ -220,7 +220,7 @@ jobs:
       - uses: ./.github/actions/setup-zig
 
       - name: Install cargo-tarpaulin
-        run: cargo install cargo-tarpaulin --locked
+        run: cargo install cargo-tarpaulin --version 0.38.1 --locked
 
       # No `--fail-under 37` here on purpose. This step only MEASURES; the
       # floors that fail the build are the per-group values and
@@ -392,7 +392,7 @@ jobs:
           workspaces: iac -> target
 
       - name: Install cargo-tarpaulin
-        run: cargo install cargo-tarpaulin --locked
+        run: cargo install cargo-tarpaulin --version 0.38.1 --locked
 
       - name: Run coverage gate (iac workspace)
         run: |
