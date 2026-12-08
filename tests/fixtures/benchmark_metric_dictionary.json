@@ -1,0 +1,393 @@
+{
+  "directions": [
+    "higher_is_better",
+    "lower_is_better",
+    "informational"
+  ],
+  "metrics": [
+    {
+      "name": "data_purity",
+      "layer": "data",
+      "direction": "higher_is_better",
+      "unit": "ratio",
+      "definition": "Fraction of finalized human-only rows with no synthetic or agent-authored rows"
+    },
+    {
+      "name": "data_leakage_count",
+      "layer": "data",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Rows whose prompt contains solution artifacts or verifier answers"
+    },
+    {
+      "name": "parse_errors",
+      "layer": "data",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Rows failing dataset parse; zero for finalized set"
+    },
+    {
+      "name": "schema_error_count",
+      "layer": "data",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Rows failing schema validation; zero for finalized set"
+    },
+    {
+      "name": "overlap_rate_heuristic",
+      "layer": "data",
+      "direction": "informational",
+      "unit": "ratio",
+      "definition": "Heuristic replication signal only, not certified duplicates"
+    },
+    {
+      "name": "github_reachability",
+      "layer": "data",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Separate network check; UNPROVEN unless independently observed"
+    },
+    {
+      "name": "remote_existence",
+      "layer": "data",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Separate remote check; UNPROVEN unless independently observed"
+    },
+    {
+      "name": "estate_wide_liveness",
+      "layer": "data",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Separate estate check; NOT_RUN unless independently observed"
+    },
+    {
+      "name": "reproducibility_verdict",
+      "layer": "reproducibility",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Same commit, task and trial seeds yield same verifier verdict"
+    },
+    {
+      "name": "pinned_commit_present",
+      "layer": "reproducibility",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Every event carries a non-null pinned commit or UNKNOWN"
+    },
+    {
+      "name": "isolation_verdict",
+      "layer": "reproducibility",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Sandbox boundary held with no cross-trial bleed"
+    },
+    {
+      "name": "cold_start_ms",
+      "layer": "reproducibility",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "Sandbox create to harness-ready latency"
+    },
+    {
+      "name": "dirty_state_count",
+      "layer": "reproducibility",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Trials entered with pre-existing state outside declared fixtures"
+    },
+    {
+      "name": "tool_discipline_verdict",
+      "layer": "harness",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Harness used only declared tools with declared arguments"
+    },
+    {
+      "name": "false_completion_count",
+      "layer": "harness",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Trials claiming success with verifier FAIL or UNKNOWN"
+    },
+    {
+      "name": "undeclared_tool_calls",
+      "layer": "harness",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Tool calls outside the allowed set for the task"
+    },
+    {
+      "name": "harness_tool_success_rate",
+      "layer": "harness",
+      "direction": "higher_is_better",
+      "unit": "ratio",
+      "definition": "Successful declared tool calls divided by attempted declared tool calls"
+    },
+    {
+      "name": "router_correctness_verdict",
+      "layer": "router",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Selected route matched routing policy, compared separately from response"
+    },
+    {
+      "name": "route_id",
+      "layer": "router",
+      "direction": "informational",
+      "unit": "identifier",
+      "definition": "Selected route identity from the event schema"
+    },
+    {
+      "name": "fallback_count",
+      "layer": "router",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Fallback route switches in one trial"
+    },
+    {
+      "name": "cooldown_hits",
+      "layer": "router",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Route skipped due to cooldown"
+    },
+    {
+      "name": "route_429_count",
+      "layer": "router",
+      "direction": "informational",
+      "unit": "count",
+      "definition": "429 responses by route; a routing event, not a task failure"
+    },
+    {
+      "name": "pass_at_k",
+      "layer": "model",
+      "direction": "higher_is_better",
+      "unit": "probability",
+      "definition": "At least one of k samples passes; k must be printed"
+    },
+    {
+      "name": "pass_power_k",
+      "layer": "model",
+      "direction": "higher_is_better",
+      "unit": "probability",
+      "definition": "All k samples pass; k must be printed"
+    },
+    {
+      "name": "refusal_count",
+      "layer": "model",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Trials where the model refused the task"
+    },
+    {
+      "name": "hallucination_count",
+      "layer": "model",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Claims not grounded in provided context per judge rubric"
+    },
+    {
+      "name": "model_id",
+      "layer": "model",
+      "direction": "informational",
+      "unit": "identifier",
+      "definition": "Observed serving model identity or unknown with UNKNOWN verdict"
+    },
+    {
+      "name": "tool_success_rate",
+      "layer": "tool",
+      "direction": "higher_is_better",
+      "unit": "ratio",
+      "definition": "Successful tool calls divided by attempted tool calls"
+    },
+    {
+      "name": "tool_side_effect_count",
+      "layer": "tool",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Side effects outside declared sandbox scope"
+    },
+    {
+      "name": "tool_call_p95_ms",
+      "layer": "tool",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "95th percentile tool-call latency"
+    },
+    {
+      "name": "tool_call_id_coverage",
+      "layer": "tool",
+      "direction": "higher_is_better",
+      "unit": "ratio",
+      "definition": "Fraction of tool calls with non-null tool_call_id"
+    },
+    {
+      "name": "schema_overhead_tokens",
+      "layer": "prompt_context",
+      "direction": "lower_is_better",
+      "unit": "tokens",
+      "definition": "Tokens spent on schema or policy boilerplate"
+    },
+    {
+      "name": "context_bloat_tokens",
+      "layer": "prompt_context",
+      "direction": "lower_is_better",
+      "unit": "tokens",
+      "definition": "Tokens present beyond declared task context"
+    },
+    {
+      "name": "stale_rules_count",
+      "layer": "policy",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Loaded rules whose source_updated_at predates pinned commit"
+    },
+    {
+      "name": "memory_lapse_count",
+      "layer": "policy",
+      "direction": "lower_is_better",
+      "unit": "count",
+      "definition": "Required durable facts absent from context when needed"
+    },
+    {
+      "name": "security_gate_verdict",
+      "layer": "policy",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Gate verdict for secret leakage, path escape, forbidden commands"
+    },
+    {
+      "name": "host_placement_verdict",
+      "layer": "host",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Execution host matched placement policy; verdict, not performance"
+    },
+    {
+      "name": "host",
+      "layer": "host",
+      "direction": "informational",
+      "unit": "identifier",
+      "definition": "One of mac, nixos, desk or other with reason"
+    },
+    {
+      "name": "deterministic_verification_verdict",
+      "layer": "verification",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Same artifacts and toolchain re-verify to same verdict"
+    },
+    {
+      "name": "verifier_verdict",
+      "layer": "verification",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "Deterministic verifier result from event schema"
+    },
+    {
+      "name": "tokens_per_pass",
+      "layer": "cost",
+      "direction": "higher_is_better",
+      "unit": "tokens_per_pass",
+      "definition": "Total tokens divided by passing trials; null if no passes"
+    },
+    {
+      "name": "cache_tokens_per_pass",
+      "layer": "cost",
+      "direction": "informational",
+      "unit": "tokens_per_pass",
+      "definition": "Cache-read tokens divided by passing trials"
+    },
+    {
+      "name": "dollars_per_pass",
+      "layer": "cost",
+      "direction": "lower_is_better",
+      "unit": "usd_per_pass",
+      "definition": "Total cost divided by passing trials; null if cost unknown"
+    },
+    {
+      "name": "tokens_per_second",
+      "layer": "efficiency",
+      "direction": "higher_is_better",
+      "unit": "tokens_per_second",
+      "definition": "Generated tokens divided by generation seconds"
+    },
+    {
+      "name": "ttfb_ms",
+      "layer": "efficiency",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "Time to first token for model calls"
+    },
+    {
+      "name": "throughput_trials_per_hour",
+      "layer": "efficiency",
+      "direction": "higher_is_better",
+      "unit": "trials_per_hour",
+      "definition": "Completed trials divided by wall-clock run hours"
+    },
+    {
+      "name": "fast_fail_ms",
+      "layer": "efficiency",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "First hard failure to run termination"
+    },
+    {
+      "name": "fast_fail_verdict",
+      "layer": "efficiency",
+      "direction": "informational",
+      "unit": "enum_word",
+      "definition": "PASS when termination within declared budget"
+    },
+    {
+      "name": "e2e_p50_ms",
+      "layer": "latency",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "50th percentile end-to-end trial latency with sample count"
+    },
+    {
+      "name": "e2e_p95_ms",
+      "layer": "latency",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "95th percentile end-to-end trial latency with sample count"
+    },
+    {
+      "name": "e2e_p99_ms",
+      "layer": "latency",
+      "direction": "lower_is_better",
+      "unit": "ms",
+      "definition": "99th percentile end-to-end trial latency with sample count"
+    },
+    {
+      "name": "cpu_percent",
+      "layer": "resource",
+      "direction": "informational",
+      "unit": "percent",
+      "definition": "CPU utilization sampled during trial"
+    },
+    {
+      "name": "rss_bytes",
+      "layer": "resource",
+      "direction": "informational",
+      "unit": "bytes",
+      "definition": "Resident set size sampled during trial"
+    }
+  ],
+  "perf_metric_names": [
+    "cold_start_ms",
+    "tool_call_p95_ms",
+    "tokens_per_second",
+    "ttfb_ms",
+    "throughput_trials_per_hour",
+    "fast_fail_ms",
+    "e2e_p50_ms",
+    "e2e_p95_ms",
+    "e2e_p99_ms",
+    "cpu_percent",
+    "rss_bytes"
+  ]
+}

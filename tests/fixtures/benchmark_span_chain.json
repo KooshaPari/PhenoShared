@@ -1,0 +1,66 @@
+{
+  "expected_chain": [
+    {
+      "order": 1,
+      "name": "bench.dataset_compile",
+      "parent": "root"
+    },
+    {
+      "order": 2,
+      "name": "bench.sandbox_boot",
+      "parent": "root"
+    },
+    {
+      "order": 3,
+      "name": "bench.harness_init",
+      "parent": "root"
+    },
+    {
+      "order": 4,
+      "name": "bench.router_decision",
+      "parent": "bench.harness_init"
+    },
+    {
+      "order": 5,
+      "name": "bench.model_call",
+      "parent": "bench.router_decision"
+    },
+    {
+      "order": 6,
+      "name": "bench.tool_call",
+      "parent": "bench.model_call"
+    },
+    {
+      "order": 7,
+      "name": "bench.verifier",
+      "parent": "root"
+    },
+    {
+      "order": 8,
+      "name": "bench.judge",
+      "parent": "bench.verifier"
+    },
+    {
+      "order": 9,
+      "name": "bench.artifact_write",
+      "parent": "root"
+    }
+  ],
+  "failed_read_verdicts": [
+    "UNKNOWN",
+    "NOT_RUN"
+  ],
+  "verdict_enum": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "NOT_RUN",
+    "STALE",
+    "BLOCKED",
+    "NOT_APPLICABLE",
+    "UNPROVEN",
+    "?",
+    "ACTIVE",
+    "OPEN"
+  ]
+}
