@@ -1,0 +1,21 @@
+{
+  "plugins": [
+    {
+      "id": "revive",
+      "enabled": true,
+      "source": "plugins/revive.js",
+      "config": {
+        "command": ["powershell.exe", "-NoLogo", "-NoProfile"]
+      }
+    },
+    {
+      "id": "state-sync",
+      "enabled": true,
+      "source": "plugins/state-sync.js",
+      "config": {
+        "machine": "local",
+        "maxEvents": 500
+      }
+    }
+  ]
+}
