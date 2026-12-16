@@ -1,0 +1,36 @@
+{
+  "title": "Herdr Plugins",
+  "place": "none",
+  "palette": [
+    {
+      "title": "Plugins: reload",
+      "command": "herdr-plugins.reload",
+      "group": "Herdr Plugins",
+      "words": "plugin hot reload config"
+    },
+    {
+      "title": "Plugins: status",
+      "command": "herdr-plugins.status",
+      "group": "Herdr Plugins",
+      "words": "plugin state"
+    },
+    {
+      "title": "Revive: queue terminal",
+      "command": "herdr-plugins.revive-queue",
+      "group": "Herdr Plugins",
+      "words": "revive protocol plugin"
+    },
+    {
+      "title": "State sync: snapshot",
+      "command": "herdr-plugins.sync-snapshot",
+      "group": "Herdr Plugins",
+      "words": "tabs panes spaces"
+    },
+    {
+      "title": "State sync: apply",
+      "command": "herdr-plugins.sync-apply",
+      "group": "Herdr Plugins",
+      "words": "tabs panes spaces"
+    }
+  ]
+}
