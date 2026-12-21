@@ -1,6 +1,6 @@
 cryptography>=51.0.1
 mlx==0.32.4
 mlx-lm==0.32.2
-transformers>=5.22.2
+transformers>=5.27.1
 numpy
 scipy
