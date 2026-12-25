@@ -12,7 +12,7 @@ homepage = "https://github.com/KooshaPari/phenotype-tooling"
 keywords = ["phenotype", "tooling", "cli"]
 categories = ["command-line-utilities"]
 [dependencies]
-walkdir = "2"
+walkdir = "3"
 pulldown-cmark = "0.13"
 anyhow = "1"
 thiserror = "2"

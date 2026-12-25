@@ -12,7 +12,7 @@ keywords = ["phenotype", "tooling", "cli"]
 categories = ["command-line-utilities"]
 [dependencies]
 regex = "1"
-walkdir = "2"
+walkdir = "3"
 anyhow = "1"
 
 [[bin]]
