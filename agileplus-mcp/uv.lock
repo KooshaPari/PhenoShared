@@ -1532,15 +1532,15 @@ wheels = [
 
 [[package]]
 name = "pact-python"
-version = "4.2.0"
+version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pact-python-ffi" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/a0/eeddea8954ad6307045332874f2da6555cb86c6f2bfb25c6bfbbbd8a26c3/pact_python-4.2.0.tar.gz", hash = "sha256:2940d8895421b10576e04b6f1a19a815d81be68b9f777a92c1014426c70d234f", size = 74213, upload-time = "2026-10-23T01:20:25.617Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/45/98/adb3b0bdf77affe11a552579c4daa2b445c9f1fb7ee2c1e977f412a6352a/pact_python-4.3.0.tar.gz", hash = "sha256:972651171e27d7c3014626117ead6dec7e7f98123ad4bff1808f640968ce512f", size = 76261, upload-time = "2026-12-16T03:46:21.697Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/92/bf6924265422c442c6767a9965a157954b49c4233275a6f61d387123db4f/pact_python-4.2.0-py3-none-any.whl", hash = "sha256:99bf0e5fbf6211a46bb0b362282fbdd09da4b59106b3ad02d10232f716f24965", size = 83300, upload-time = "2026-10-23T01:20:24.124Z" },
+    { url = "https://files.pythonhosted.org/packages/01/d7/96456276032e5aec2d39642e10c82c20f7d5f9294eb00e0335dfa478b835/pact_python-4.3.0-py3-none-any.whl", hash = "sha256:805114db2be4774d5c7f877db239b944696e37ab70482765cf1c69a35197b93d", size = 85683, upload-time = "2026-12-16T03:46:20.384Z" },
 ]
 
 [[package]]
