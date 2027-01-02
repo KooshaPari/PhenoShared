@@ -877,14 +877,14 @@ rust-version = "1.82"
 publish = false
 
 [workspace.dependencies]
-nix = "0.29"
+nix = "0.31"
 landlock = "0.4"
 seccompiler = "0.5"
-redis = "0.27"
-bollard = "0.18"
-ureq = "2"
-argon2 = "0.5"
-aes-gcm = "0.10"
+redis = "1.8"
+bollard = "0.22"
+ureq = "3"
+argon2 = "0.6"
+aes-gcm = "0.11"
 phenotype-error-core = { path = "crates/phenotype-error-core" }
 futures-util = "0.3"
 agileplus-error-core = { path = "crates/agileplus-error-core" }
@@ -914,7 +914,7 @@ tokio = { version = "1.42", features = [
   "signal",
   "io-std",
 ] }
-walkdir = "2.5"
+walkdir = "3.1"
 pheno-errors = { version = "0.3.10", path = "crates/pheno-errors" }
 regex = "1.11"
 anyhow = "1.0"
@@ -924,9 +924,9 @@ serde_yaml = "0.9"
 clap = { version = "4.5", features = ["derive", "env"] }
 unicode-normalization = "0.1"
 proptest = "1"
-comfy-table = "7"
+comfy-table = "8"
 plist = "1"
-dirs = "5"
+dirs = "6"
 log = "0.4"
 dashmap = "6"
 toml = "1.1"

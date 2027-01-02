@@ -15,8 +15,8 @@ thiserror.workspace = true
 toml = "0.8"
 dirs-next = "2"
 zeroize = { version = "1", features = ["derive"] }
-aes-gcm = "0.10"
-argon2 = "0.5"
+aes-gcm = "0.11"
+argon2 = "0.6"
 rand.workspace = true
 keyring = { version = "3", optional = true }
 phenotype-error-core = { path = "../phenotype-error-core" }
