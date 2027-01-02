@@ -1,0 +1,117 @@
+name: pr-visual-proof
+
+# Fail-closed visual proof for PRs: annotated PNG + GIF + MP4 (UI, backend/API, CLI).
+# Guarded per change kind; privacy/OCR gate runs before upload or comment.
+# All capture logic lives in scripts/proof/* so the workflow stays a thin driver.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: visual-proof-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PR_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Detect change kinds via git diff
+        id: changes
+        run: |
+          set -euo pipefail
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          FILES="$(git diff --name-only "$BASE" "$HEAD")"
+          echo "$FILES" > proof-files.txt
+          : > proof-changes.env
+          for kind in ui backend cli; do
+            case "$kind" in
+              ui)      pat='^(src/web|frontend|apps/ui|.*\.(tsx|jsx|css|scss|vue))$' ;;
+              backend) pat='^(src/api|server|internal|.*\.(py|go|rs|sql))$' ;;
+              cli)     pat='^(cmd|cli|bin|scripts)/' ;;
+            esac
+            hit=false
+            if printf '%s\n' "$FILES" | grep -Eq "$pat"; then hit=true; fi
+            echo "${kind}=${hit}" >> "$GITHUB_OUTPUT"
+            echo "${kind}=${hit}" >> proof-changes.env
+          done
+          cat "$GITHUB_OUTPUT"
+
+      - name: Install proof toolchain
+        if: steps.changes.outputs.ui == 'true' || steps.changes.outputs.backend == 'true' || steps.changes.outputs.cli == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg imagemagick tesseract-ocr asciinema
+
+      - name: Capture BEFORE (base worktree, UI only)
+        if: steps.changes.outputs.ui == 'true'
+        run: |
+          set -euo pipefail
+          git worktree add /tmp/proof-base "${{ github.event.pull_request.base.sha }}"
+          (cd /tmp/proof-base && npm ci && npm run build)
+          BASE_URL=http://127.0.0.1:4173 node scripts/proof-ui.mjs --out proof/out --label BEFORE
+          git worktree remove --force /tmp/proof-base
+
+      - name: Capture AFTER (guarded per change kind)
+        run: |
+          set -euo pipefail
+          mkdir -p proof/out
+          if [ "${{ steps.changes.outputs.ui }}" = true ]; then
+            node scripts/proof-ui.mjs --out proof/out --label AFTER
+          fi
+          if [ "${{ steps.changes.outputs.backend }}" = true ]; then
+            bash scripts/proof-api.sh
+          fi
+          if [ "${{ steps.changes.outputs.cli }}" = true ]; then
+            bash scripts/proof-cli.sh proof/out
+          fi
+          bash scripts/proof/annotate.sh proof/out AFTER "$PR_SHA"
+
+      - name: Privacy / OCR redaction gate
+        run: bash scripts/proof/redact-gate.sh proof/out
+
+      - name: Verify required evidence and build proof comment
+        run: |
+          set -euo pipefail
+          bash scripts/proof/verify-proof.sh proof-changes.env proof/out \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Upload proof artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: visual-proof-${{ github.event.pull_request.number }}
+          path: proof/out/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Post or update sticky PR comment
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- visual-proof -->';
+            const body = `${marker}\n${fs.readFileSync('proof-comment.md', 'utf8').trim()}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
