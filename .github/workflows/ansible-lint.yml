@@ -18,6 +18,6 @@ jobs:
       - name: Install Ansible collections used by the playbooks
         working-directory: iac/ansible
         run: uvx --no-build --from ansible-core==2.21.6 ansible-galaxy collection install -r requirements.yml
-      - uses: ansible/ansible-lint@9bce2bfb8f4a984e6b13767bc0d6bf0a49492164 # was: @main
+      - uses: ansible/ansible-lint@b5609548ec49df35aabb89b6cb71de8f398cd195 # was: @main
         with:
           working_directory: iac/ansible
