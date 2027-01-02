@@ -8,7 +8,7 @@ rust-version.workspace = true
 [dependencies]
 phenotype-error-core = { path = "../phenotype-error-core" }
 agileplus-domain = { path = "../agileplus-domain" }
-redis = { version = "0.27", features = ["aio", "tokio-comp"] }
+redis = { version = "1.8", features = ["aio", "tokio-comp"] }
 bb8 = "0.9"
 bb8-redis = "0.18"
 serde.workspace = true
