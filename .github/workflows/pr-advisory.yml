@@ -22,6 +22,11 @@ name: PR Advisory Checks
 
 on:
   pull_request:
+    paths-ignore:
+      - .github/pr-automation/**
+      - .github/workflows/pr-pool-select.yml
+      - .github/workflows/pr-visual-proof.yml
+      - scripts/proof/**
     branches: [main]
 
 permissions:
