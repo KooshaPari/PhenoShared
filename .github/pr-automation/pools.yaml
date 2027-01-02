@@ -1,0 +1,71 @@
+# Freemium PR provider pool pilot configuration.
+# All quota caps not verified against a vendor billing page are ASSUMED.
+# Policy forbids paid spend; selection only, no external dispatch in pilot.
+
+policy:
+  max_spend_usd: 0
+  paid_topups: false
+  one_provider_per_function_per_pr: true
+  cooldown_seconds: 300
+  reserve_units: 1
+  reserve_floor: 1
+  ledger: .github/pr-automation/quota-state.json
+
+functions:
+  code_review:
+    pool: [coderabbit, codeant, kilo, macroscope, greptile]
+    caps: {coderabbit: 50, codeant: ASSUMED, kilo: ASSUMED, macroscope: ASSUMED, greptile: ASSUMED}
+    skip_if_changed_files_gt: {coderabbit: 100}
+
+  code_analysis:
+    pool: [codeql, sonarqube, semgrep, socket]
+    caps: {codeql: ASSUMED, sonarqube: ASSUMED, semgrep: ASSUMED, socket: ASSUMED}
+
+  ci_runners:
+    pool: [github_hosted, self_hosted, cloudflare_build]
+    caps: {github_hosted: 2000, self_hosted: ASSUMED, cloudflare_build: ASSUMED}
+
+  deploy_gitops:
+    pool: [github_actions, cloudflare_workers, vercel, github_pages]
+    caps: {github_actions: ASSUMED, cloudflare_workers: ASSUMED, vercel: 100, github_pages: ASSUMED}
+
+  preview_hosting:
+    pool: [vercel, cloudflare_pages, github_pages]
+    caps: {vercel: 100, cloudflare_pages: ASSUMED, github_pages: ASSUMED}
+
+  preview_db:
+    pool: [neon, supabase, cloudflare_d1]
+    caps: {neon: ASSUMED, supabase: ASSUMED, cloudflare_d1: ASSUMED}
+
+  merge:
+    pool: [github_merge_queue, pr_merge_workflow]
+    caps: {github_merge_queue: ASSUMED, pr_merge_workflow: ASSUMED}
+
+  deps:
+    pool: [dependabot]
+    caps: {dependabot: ASSUMED}
+
+  security_scan:
+    pool: [github_security, codeql, osv_scanner, trufflehog, gitleaks, socket, gitguardian]
+    caps: {github_security: ASSUMED, codeql: ASSUMED, osv_scanner: ASSUMED, trufflehog: ASSUMED, gitleaks: ASSUMED, socket: ASSUMED, gitguardian: ASSUMED}
+
+  stale:
+    pool: [pr_stale_workflow, actions_stale]
+    caps: {pr_stale_workflow: ASSUMED, actions_stale: ASSUMED}
+
+  labels:
+    pool: [pr_labels_workflow, actions_labeler]
+    caps: {pr_labels_workflow: ASSUMED, actions_labeler: ASSUMED}
+
+  releases:
+    pool: [release_plz, release_drafter, semantic_release, github_releases]
+    caps: {release_plz: ASSUMED, release_drafter: ASSUMED, semantic_release: ASSUMED, github_releases: ASSUMED}
+
+  docs:
+    pool: [github_pages, cloudflare_pages, vercel_docs]
+    caps: {github_pages: ASSUMED, cloudflare_pages: ASSUMED, vercel_docs: ASSUMED}
+
+  visual_proof:
+    pool: [self_hosted_capture, github_hosted_capture]
+    caps: {self_hosted_capture: ASSUMED, github_hosted_capture: ASSUMED}
+    artifacts: [annotated_png, gif, mp4, terminal.cast]

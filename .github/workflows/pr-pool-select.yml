@@ -1,0 +1,77 @@
+name: PR Pool Select
+
+# Pilot: DRY-RUN provider selection only. No external bots are dispatched.
+# Always-on GitHub Apps must be repo-scoped by the operator before dispatch is enabled,
+# otherwise Apps pile onto the same PR alongside the selected provider.
+#
+# One workflow run per PR push; ETag/OCC protects the quota ledger against races.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      changed_files:
+        description: "Override changed-file count for dry-run testing (0 = PR API count)"
+        required: false
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-pool-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Changed file count
+        id: files
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          count=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.changed_files')
+          echo "count=${count}" >> "$GITHUB_OUTPUT"
+
+      - name: Select one freemium provider per function (dry-run, no dispatch)
+        id: quota
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || github.run_id }}
+          CHANGED_FILES: ${{ inputs.changed_files || steps.files.outputs.count || '0' }}
+        run: |
+          set -euo pipefail
+          python3 .github/pr-automation/select.py \
+            --pools .github/pr-automation/pools.yaml \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pr "${PR_NUMBER}" \
+            --changed-files "${CHANGED_FILES}"
+
+      - name: Post or update sticky selection comment
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        env:
+          SELECTION: ${{ steps.quota.outputs.selection }}
+        with:
+          script: |
+            const marker = '<!-- pr-pool-select -->';
+            const body = `${marker}\n## PR Pool Selection (dry-run pilot)\nNo external bots dispatched. One provider per function by highest remaining free quota.\n\n\`\`\`json\n${process.env.SELECTION}\n\`\`\``;
+            const { owner, repo } = context.repo;
+            if (!context.payload.pull_request) return;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
