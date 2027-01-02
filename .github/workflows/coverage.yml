@@ -20,6 +20,11 @@ on:
     # trigger and still runs the whole-workspace build twice.
     branches: [main]
   pull_request:
+    paths-ignore:
+      - .github/pr-automation/**
+      - .github/workflows/pr-pool-select.yml
+      - .github/workflows/pr-visual-proof.yml
+      - scripts/proof/**
     branches: [main]
 
 permissions:

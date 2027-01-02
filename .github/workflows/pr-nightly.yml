@@ -29,6 +29,11 @@ name: PR + nightly checks
 
 on:
   pull_request:
+    paths-ignore:
+      - .github/pr-automation/**
+      - .github/workflows/pr-pool-select.yml
+      - .github/workflows/pr-visual-proof.yml
+      - scripts/proof/**
   schedule:
     - cron: 0 0 * * * # Security Guard (trivy), daily 00:00 UTC
     - cron: 0 3 * * 1 # Trunk Check, weekly Monday 03:00 UTC
